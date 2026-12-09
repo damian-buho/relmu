@@ -7,6 +7,7 @@ package format
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -83,6 +84,17 @@ func keys[V any](m map[string]V) func(func(string) bool) {
 			}
 		}
 	}
+}
+
+// MustTable decodes an exporter’s embedded JSON table strictly; a malformed embed is a build defect.
+func MustTable[T any](data []byte) T {
+	var t T
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&t); err != nil {
+		panic(fmt.Sprintf("embedded format table: %v", err))
+	}
+	return t
 }
 
 // Picker answers tags of one variant and keeps the first error, so a template reads straight.

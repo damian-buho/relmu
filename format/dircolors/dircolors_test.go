@@ -15,6 +15,9 @@ import (
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 )
 
+// boldBlue is the default directory style.
+const boldBlue = "01;34"
+
 func fixture() ([]byte, error) {
 	return os.ReadFile(filepath.Join(labtest.Dir(), "..", "dircolors", "uutils-0.10.0.txt"))
 }
@@ -31,7 +34,7 @@ func TestDircolors_LabParity(t *testing.T) {
 // palette-lab targets/dircolors.py rewrite outputs.
 func TestRewrite_LabParity(t *testing.T) {
 	for in, want := range map[string]string{
-		"01;34":           "01;34",
+		boldBlue:          boldBlue,
 		"40;33;01":        "01;07;33",
 		"37;41":           "07;31",
 		"30;42":           "07;32",
@@ -51,7 +54,7 @@ func TestRewrite_LabParity(t *testing.T) {
 
 func TestCell(t *testing.T) {
 	for in, want := range map[string]string{
-		"01;34":    "bright-blue on bg",
+		boldBlue:   "bright-blue on bg",
 		"34":       "blue on bg",
 		"01;30":    "ansi-bright-black on bg",
 		"37":       "ansi-white on bg",
@@ -68,7 +71,7 @@ func TestCell(t *testing.T) {
 
 // A style below text in a variant fails the export and names variant, key and pair.
 func TestExport_BelowTextFails(t *testing.T) {
-	db := func() ([]byte, error) { return []byte("DIR 01;34\nFAINT 30\n"), nil }
+	db := func() ([]byte, error) { return []byte("DIR " + boldBlue + "\nFAINT 30\n"), nil }
 	_, err := Exporter{Database: db}.Export(labtest.Theme(t))
 	if err == nil || !strings.Contains(err.Error(), "dark FAINT 30: ansi-black on bg") {
 		t.Fatalf("error = %v, want dark FAINT 30 below text", err)

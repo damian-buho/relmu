@@ -276,7 +276,7 @@ func updateFile(path string, create, dryRun bool, transform func([]byte) ([]byte
 			}
 			flag = os.O_RDWR | os.O_CREATE
 		}
-		f, err := os.OpenFile(path, flag, 0o644)
+		f, err := os.OpenFile(path, flag, 0o600)
 		if create && dryRun && errors.Is(err, fs.ErrNotExist) {
 			_, err = transform(nil)
 			return true, err

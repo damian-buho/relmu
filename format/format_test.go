@@ -5,6 +5,7 @@
 package format
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -79,4 +80,16 @@ func TestWriteRegion(t *testing.T) {
 	if string(once) != string(twice) {
 		t.Errorf("second write changed the file:\n%q\n%q", once, twice)
 	}
+}
+
+func TestMustTable(t *testing.T) {
+	if got := MustTable[struct{ Keys []string }]([]byte(`{"keys": ["a"]}`)); len(got.Keys) != 1 {
+		t.Errorf("keys = %v", got.Keys)
+	}
+	defer func() {
+		if r := recover(); r == nil || !strings.Contains(fmt.Sprint(r), "unknown field") {
+			t.Errorf("unknown field: recover() = %v", r)
+		}
+	}()
+	MustTable[struct{ Keys []string }]([]byte(`{"kees": []}`))
 }

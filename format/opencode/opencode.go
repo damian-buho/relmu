@@ -6,6 +6,7 @@
 package opencode
 
 import (
+	_ "embed"
 	"fmt"
 	"strings"
 
@@ -13,59 +14,11 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+//go:embed table.json
+var tableJSON []byte
+
 // keys maps each OpenCode theme key to the tag that answers it, in file order.
-var keys = [][2]string{
-	{"primary", "accent"},
-	{"secondary", "blue"},
-	{"accent", "accent-strong"},
-	{"error", "error"},
-	{"warning", "warning"},
-	{"success", "success"},
-	{"info", "info"},
-	{"text", "fg"},
-	{"textMuted", "fg-muted"},
-	{"background", "bg"},
-	{"backgroundPanel", "bg-panel"},
-	{"backgroundElement", "bg-element"},
-	{"border", "border"},
-	{"borderActive", "border-active"},
-	{"borderSubtle", "bg-element"},
-	{"diffAdded", "diff-added"},
-	{"diffRemoved", "diff-removed"},
-	{"diffContext", "fg-muted"},
-	{"diffHunkHeader", "info"},
-	{"diffHighlightAdded", "bright-green"},
-	{"diffHighlightRemoved", "bright-red"},
-	{"diffAddedBg", "diff-added-bg"},
-	{"diffRemovedBg", "diff-removed-bg"},
-	{"diffContextBg", "bg-panel"},
-	{"diffLineNumber", "fg-faint"},
-	{"diffAddedLineNumberBg", "diff-added-gutter"},
-	{"diffRemovedLineNumberBg", "diff-removed-gutter"},
-	{"markdownText", "fg"},
-	{"markdownHeading", "fg-heading"},
-	{"markdownLink", "link"},
-	{"markdownLinkText", "accent"},
-	{"markdownCode", "string"},
-	{"markdownBlockQuote", "fg-muted"},
-	{"markdownEmph", "magenta"},
-	{"markdownStrong", "fg-heading"},
-	{"markdownHorizontalRule", "border"},
-	{"markdownListItem", "accent"},
-	{"markdownListEnumeration", "accent"},
-	{"markdownImage", "link"},
-	{"markdownImageText", "cyan"},
-	{"markdownCodeBlock", "fg"},
-	{"syntaxComment", "comment"},
-	{"syntaxKeyword", "keyword"},
-	{"syntaxFunction", "function"},
-	{"syntaxVariable", "variable"},
-	{"syntaxString", "string"},
-	{"syntaxNumber", "number"},
-	{"syntaxType", "type"},
-	{"syntaxOperator", "operator"},
-	{"syntaxPunctuation", "punctuation"},
-}
+var keys = format.MustTable[struct{ Keys [][2]string }](tableJSON).Keys
 
 // Exporter is the OpenCode theme format.
 type Exporter struct{}

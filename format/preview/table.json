@@ -1,0 +1,54 @@
+{
+  "ansi": [
+    "ansi-black",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "magenta",
+    "cyan",
+    "ansi-white"
+  ],
+  "ui": [
+    "bg",
+    "bg-panel",
+    "bg-element",
+    "bg-line",
+    "bg-selection",
+    "border",
+    "fg",
+    "fg-heading",
+    "fg-muted",
+    "fg-faint",
+    "accent",
+    "accent-strong",
+    "error",
+    "warning",
+    "success",
+    "info"
+  ],
+  "ls": [
+    ["src/", "01;34", "bright-blue", ""],
+    ["run.sh", "01;32", "bright-green", ""],
+    ["link -> target", "01;36", "bright-cyan", ""],
+    [".steampath -> missing", "40;31;01", "bright-red", "ansi-black"],
+    ["pipe|", "40;33", "yellow", "ansi-black"],
+    ["/dev/sda", "40;33;01", "bright-yellow", "ansi-black"],
+    ["setuid", "37;41", "ansi-white", "red"],
+    ["tmp/ (sticky, o+w)", "30;42", "ansi-black", "green"],
+    ["shared/ (o+w)", "34;42", "blue", "green"],
+    ["sticky/", "37;44", "ansi-white", "blue"]
+  ],
+  "code": [
+    [["decorator", "@dataclass"]],
+    [["keyword", "class "], ["type", "Augment"], ["punctuation", "("], ["type", "Base"], ["punctuation", "):"]],
+    [["comment", "    # Sarif Industries, Detroit 2027"]],
+    [["variable", "    "], ["field", "serial"], ["punctuation", ": "], ["builtin", "int"], ["operator", " = "], ["number", "0x2027"]],
+    [["variable", "    "], ["field", "model"], ["punctuation", ": "], ["builtin", "str"], ["operator", " = "], ["string", "\"Icarus"], ["escape", "\\n"], ["string", "\""]],
+    [],
+    [["keyword", "    def "], ["function", "activate"], ["punctuation", "("], ["keyword", "self"], ["punctuation", ", "], ["parameter", "energy"], ["punctuation", ": "], ["builtin", "float"], ["punctuation", ") -> "], ["builtin", "bool"], ["punctuation", ":"]],
+    [["keyword", "        if "], ["parameter", "energy"], ["operator", " < "], ["constant", "MIN_CHARGE"], ["punctuation", ":"]],
+    [["keyword", "            return "], ["constant", "False"]],
+    [["keyword", "        return "], ["function", "jensen"], ["punctuation", "("], ["parameter", "energy"], ["operator", "="], ["parameter", "energy"], ["punctuation", ")"]]
+  ]
+}

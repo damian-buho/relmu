@@ -52,7 +52,7 @@ func Golden(t testing.TB, files map[string][]byte, oldnew ...string) {
 		t.Fatal("exporter wrote no files")
 	}
 	for name, got := range files {
-		want, err := os.ReadFile(filepath.Join(Dir(), "dist", name))
+		want, err := os.ReadFile(filepath.Clean(filepath.Join(Dir(), "dist", name)))
 		if err != nil {
 			t.Errorf("%s: %v", name, err)
 			continue
