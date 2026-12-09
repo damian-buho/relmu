@@ -1,0 +1,152 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+// Package format holds the importer and exporter contracts, their registry and the marker-region writer.
+package format
+
+import (
+	"bytes"
+	"fmt"
+	"slices"
+	"strings"
+	"unicode"
+
+	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/palette"
+)
+
+// Exporter renders a resolved theme into files, keyed by file name.
+type Exporter interface {
+	Name() string
+	Export(t *palette.Theme) (map[string][]byte, error)
+}
+
+// Importer reads one app’s theme file into a palette.
+type Importer interface {
+	Name() string
+	Import(data []byte) (*palette.Palette, error)
+}
+
+// Registry finds importers and exporters by format name.
+type Registry struct {
+	exporters map[string]Exporter
+	importers map[string]Importer
+}
+
+// NewRegistry registers every exporter and importer; a name used twice is an error.
+func NewRegistry(exporters []Exporter, importers []Importer) (*Registry, error) {
+	r := &Registry{exporters: map[string]Exporter{}, importers: map[string]Importer{}}
+	for _, e := range exporters {
+		if _, dup := r.exporters[e.Name()]; dup {
+			return nil, fmt.Errorf("exporter %s is registered twice", e.Name())
+		}
+		r.exporters[e.Name()] = e
+	}
+	for _, i := range importers {
+		if _, dup := r.importers[i.Name()]; dup {
+			return nil, fmt.Errorf("importer %s is registered twice", i.Name())
+		}
+		r.importers[i.Name()] = i
+	}
+	return r, nil
+}
+
+// Exporter returns the exporter of a format, or an error listing the known ones.
+func (r *Registry) Exporter(name string) (Exporter, error) {
+	if e, ok := r.exporters[name]; ok {
+		return e, nil
+	}
+	return nil, fmt.Errorf("no exporter for format %q (known: %s)", name, strings.Join(r.ExporterNames(), ", "))
+}
+
+// Importer returns the importer of a format, or an error listing the known ones.
+func (r *Registry) Importer(name string) (Importer, error) {
+	if i, ok := r.importers[name]; ok {
+		return i, nil
+	}
+	return nil, fmt.Errorf("no importer for format %q (known: %s)", name, strings.Join(slices.Sorted(keys(r.importers)), ", "))
+}
+
+// ExporterNames lists the exporters by name, sorted.
+func (r *Registry) ExporterNames() []string { return slices.Sorted(keys(r.exporters)) }
+
+func keys[V any](m map[string]V) func(func(string) bool) {
+	return func(yield func(string) bool) {
+		for k := range m {
+			if !yield(k) {
+				return
+			}
+		}
+	}
+}
+
+// Picker answers tags of one variant and keeps the first error, so a template reads straight.
+type Picker struct {
+	V   *palette.Variant
+	Err error
+}
+
+// Pick is the tag’s colour; after an error it returns the zero colour.
+func (p *Picker) Pick(tag string) color.Color {
+	if p.Err != nil {
+		return color.Color{}
+	}
+	c, err := p.V.Pick(tag)
+	if err != nil {
+		p.Err = fmt.Errorf("variant %s: %w", p.V.Name, err)
+	}
+	return c
+}
+
+// Hex is the tag’s colour as lowercase #rrggbb.
+func (p *Picker) Hex(tag string) string { return p.Pick(tag).Hex() }
+
+// Title capitalises each word of a variant name, as Python’s str.title does for ASCII names.
+func Title(s string) string {
+	out, start := []rune(s), true
+	for i, r := range out {
+		if start {
+			out[i] = unicode.ToUpper(r)
+		} else {
+			out[i] = unicode.ToLower(r)
+		}
+		start = !unicode.IsLetter(r)
+	}
+	return string(out)
+}
+
+// WriteRegion replaces the lines between the start and end marker lines of existing with content; without markers it appends them.
+func WriteRegion(existing []byte, start, end string, content []byte) ([]byte, error) {
+	lines := bytes.SplitAfter(existing, []byte("\n"))
+	find := func(marker string, from int) []int {
+		var at []int
+		for i := from; i < len(lines); i++ {
+			if strings.TrimSpace(string(lines[i])) == marker {
+				at = append(at, i)
+			}
+		}
+		return at
+	}
+	region := append([]byte(start+"\n"), content...)
+	if len(content) > 0 && !bytes.HasSuffix(content, []byte("\n")) {
+		region = append(region, '\n')
+	}
+	region = append(region, end+"\n"...)
+	s, e := find(start, 0), find(end, 0)
+	switch {
+	case len(s) == 0 && len(e) == 0:
+		out := slices.Clone(existing)
+		if len(out) > 0 && !bytes.HasSuffix(out, []byte("\n")) {
+			out = append(out, '\n')
+		}
+		return append(out, region...), nil
+	case len(s) != 1 || len(e) != 1:
+		return nil, fmt.Errorf("markers %q and %q must each appear once, found %d and %d", start, end, len(s), len(e))
+	case e[0] < s[0]:
+		return nil, fmt.Errorf("end marker %q comes before start marker %q", end, start)
+	}
+	out := bytes.Join(lines[:s[0]], nil)
+	out = append(out, region...)
+	return append(out, bytes.Join(lines[e[0]+1:], nil)...), nil
+}

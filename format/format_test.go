@@ -1,0 +1,82 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package format
+
+import (
+	"strings"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/palette"
+)
+
+type stub string
+
+func (s stub) Name() string                                   { return string(s) }
+func (stub) Export(*palette.Theme) (map[string][]byte, error) { return nil, nil }
+func (stub) Import([]byte) (*palette.Palette, error)          { return nil, nil }
+
+func TestRegistry(t *testing.T) {
+	r, err := NewRegistry([]Exporter{stub("konsole"), stub("css")}, []Importer{stub("konsole")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(r.ExporterNames(), ","); got != "css,konsole" {
+		t.Errorf("names = %s", got)
+	}
+	if e, err := r.Exporter("css"); err != nil || e.Name() != "css" {
+		t.Errorf("Exporter(css) = %v, %v", e, err)
+	}
+	if _, err := r.Exporter("vim"); err == nil || !strings.Contains(err.Error(), "known: css, konsole") {
+		t.Errorf("unknown exporter error = %v", err)
+	}
+	if _, err := r.Importer("vim"); err == nil || !strings.Contains(err.Error(), "known: konsole") {
+		t.Errorf("unknown importer error = %v", err)
+	}
+	if _, err := NewRegistry([]Exporter{stub("css"), stub("css")}, nil); err == nil {
+		t.Error("duplicate exporter accepted")
+	}
+	if _, err := NewRegistry(nil, []Importer{stub("css"), stub("css")}); err == nil {
+		t.Error("duplicate importer accepted")
+	}
+}
+
+func TestTitle(t *testing.T) {
+	for in, want := range map[string]string{"dark": "Dark", "dark-high-contrast": "Dark-High-Contrast", "LIGHT": "Light", "": "", "2nd": "2Nd"} {
+		if got := Title(in); got != want {
+			t.Errorf("Title(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestWriteRegion(t *testing.T) {
+	const s, e = "# relmu start", "# relmu end"
+	cases := []struct{ name, in, content, want, err string }{
+		{"empty file", "", "a\n", s + "\na\n" + e + "\n", ""},
+		{"append", "x\n", "a\n", "x\n" + s + "\na\n" + e + "\n", ""},
+		{"append without final newline", "x", "a", "x\n" + s + "\na\n" + e + "\n", ""},
+		{"empty content", "x\n" + s + "\nold\n" + e + "\n", "", "x\n" + s + "\n" + e + "\n", ""},
+		{"replace keeps both sides", "x\n" + s + "\nold\n" + e + "\ny\n", "a\n", "x\n" + s + "\na\n" + e + "\ny\n", ""},
+		{"indented markers", "  " + s + "\nold\n  " + e + "\n", "a\n", s + "\na\n" + e + "\n", ""},
+		{"end missing", s + "\n", "a\n", "", "found 1 and 0"},
+		{"start twice", s + "\n" + s + "\n" + e + "\n", "a\n", "", "found 2 and 1"},
+		{"reversed", e + "\n" + s + "\n", "a\n", "", "comes before"},
+	}
+	for _, c := range cases {
+		got, err := WriteRegion([]byte(c.in), s, e, []byte(c.content))
+		switch {
+		case c.err != "" && (err == nil || !strings.Contains(err.Error(), c.err)):
+			t.Errorf("%s: error = %v, want %q", c.name, err, c.err)
+		case c.err == "" && err != nil:
+			t.Errorf("%s: %v", c.name, err)
+		case string(got) != c.want:
+			t.Errorf("%s:\n got %q\nwant %q", c.name, got, c.want)
+		}
+	}
+	once, _ := WriteRegion([]byte("x\n"), s, e, []byte("a\n"))
+	twice, _ := WriteRegion(once, s, e, []byte("a\n"))
+	if string(once) != string(twice) {
+		t.Errorf("second write changed the file:\n%q\n%q", once, twice)
+	}
+}
