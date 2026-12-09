@@ -57,3 +57,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   resolve beside the declaring file and must stay inside the directory; `.mustache` picks Mustache, else text/template.
   Declared Mustache is strict (`template.MustacheStrict` walks the tag tree; the Tinted runner keeps spec-empty misses);
   the name `relmu` is reserved. A host-config target rendering several files writes them under `output` as a directory
+- Packs (`pack`, `schema/pack-v1.json`) are directories with a `pack.yaml` (schema `version: 1`, the pack’s own
+  version is `release`) under `$XDG_CONFIG_HOME/relmu/packs`, `$XDG_DATA_HOME/relmu/packs` and `./.relmu/packs`; a pack
+  name, declared target or user rule pack found in two places is an error naming both. `targets/` and `rules/` join
+  the registry and the rule set beside `--targets`/`--rules` (`extends` stays inside one directory); `names/` and
+  `palettes/` are only counted until a command reads them. `RELMU_NO_PACKS` turns them off

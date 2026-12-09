@@ -23,6 +23,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/declarative"
 	"kiota.ch/damian-buho/relmu/hostconfig"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
+	"kiota.ch/damian-buho/relmu/pack"
 	"kiota.ch/damian-buho/relmu/palette"
 	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 	"kiota.ch/damian-buho/relmu/rules"
@@ -116,34 +117,57 @@ func (a *app) engine(vocabPath, rulesDir string) (palette.Options, error) {
 	if rulesDir == "" {
 		rulesDir = filepath.Join(filepath.Dir(hostconfig.DefaultPath(a.getenv)), "rules")
 	}
-	rs, err := rules.Load(rulesDir)
+	found, err := a.packs()
+	if err != nil {
+		return palette.Options{}, err
+	}
+	dirs := []string{rulesDir}
+	for _, p := range found {
+		dirs = append(dirs, p.Sub(pack.Rules))
+	}
+	rs, err := rules.Load(dirs...)
 	if err != nil {
 		return palette.Options{}, badInput(err)
 	}
-	a.log.Debug("engine", "vocabulary", vocabPath, "rules", rulesDir)
+	a.log.Debug("engine", "vocabulary", vocabPath, "rules", dirs)
 	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log}, nil
 }
 
-// registry is every built-in format plus the targets declared in targetsDir (default $XDG_CONFIG_HOME/relmu/targets).
+// registry is every built-in format plus the targets declared in targetsDir (default $XDG_CONFIG_HOME/relmu/targets) and in every pack.
 func (a *app) registry(targetsDir string) (*format.Registry, error) {
 	if targetsDir == "" {
 		targetsDir = filepath.Join(filepath.Dir(hostconfig.DefaultPath(a.getenv)), "targets")
 	}
-	declared, err := declarative.Load(os.DirFS(targetsDir), a.log)
+	found, err := a.packs()
 	if err != nil {
-		return nil, badInput(fmt.Errorf("%s: %w", targetsDir, err))
+		return nil, err
 	}
-	extra := make([]format.Exporter, 0, len(declared))
-	for _, e := range declared {
-		if e.Name() == relmuFormat {
-			return nil, badInput(fmt.Errorf("%s: target name %s is reserved for relmu palettes", targetsDir, relmuFormat))
+	dirs := []string{targetsDir}
+	for _, p := range found {
+		dirs = append(dirs, p.Sub(pack.Targets))
+	}
+	var extra []format.Exporter
+	from := map[string]string{}
+	for _, dir := range dirs {
+		declared, err := declarative.Load(os.DirFS(dir), a.log)
+		if err != nil {
+			return nil, badInput(fmt.Errorf("%s: %w", dir, err))
 		}
-		extra = append(extra, e)
+		for _, e := range declared {
+			switch prev, dup := from[e.Name()]; {
+			case e.Name() == relmuFormat:
+				return nil, badInput(fmt.Errorf("%s: target name %s is reserved for relmu palettes", dir, relmuFormat))
+			case dup:
+				return nil, badInput(fmt.Errorf("target %s is declared in both %s and %s", e.Name(), prev, dir))
+			}
+			from[e.Name()] = dir
+			extra = append(extra, e)
+		}
+		a.log.Debug("declared targets", "dir", dir, "targets", len(declared))
 	}
-	a.log.Debug("declared targets", "dir", targetsDir, "targets", len(extra))
 	reg, err := builtin.Registry(a.log, extra...)
 	if err != nil {
-		return nil, badInput(fmt.Errorf("%s: %w", targetsDir, err))
+		return nil, badInput(fmt.Errorf("%s: %w", strings.Join(dirs, ", "), err))
 	}
 	return reg, nil
 }

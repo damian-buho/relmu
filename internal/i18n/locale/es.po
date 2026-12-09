@@ -78,6 +78,9 @@ msgstr "--templates renderiza un repositorio de plantillas de Tinted Theming en 
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr "--tier admite body, text, dim o legible, no %q."
 
+msgid "A pack is a directory with a pack.yaml; its targets, rules, names and palettes subdirectories join build and convert. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs in the current directory; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets, rules, names y palettes se suman a build y convert. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs en el directorio actual; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
+
 msgid "Asking %s for the latest release…"
 msgstr "Consultando a %s la última versión…"
 
@@ -120,6 +123,12 @@ msgstr "Ejemplos:"
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr "Importa el archivo en el formato que indica su sufijo (o --from), conserva cada color tal como se declara y lo exporta con --to; --to relmu escribe una paleta de relmu. Un solo archivo de salida va a stdout; varios requieren --output. El informe de contraste va a stderr y nunca cambia el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin."
 
+msgid "List the packs relmu finds and where each comes from"
+msgstr "Lista los paquetes que relmu encuentra y de dónde viene cada uno"
+
+msgid "List the packs relmu finds and where each comes from."
+msgstr "Lista los paquetes que relmu encuentra y de dónde viene cada uno."
+
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo"
 
@@ -128,6 +137,9 @@ msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo."
 
 msgid "Mix two colours like CSS color-mix()"
 msgstr "Mezcla dos colores como color-mix() de CSS"
+
+msgid "No packs found."
+msgstr "No se encontró ningún paquete."
 
 msgid "Palette commands:"
 msgstr "Comandos de paleta:"

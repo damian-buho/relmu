@@ -77,6 +77,9 @@ msgstr ""
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr ""
 
+msgid "A pack is a directory with a pack.yaml; its targets, rules, names and palettes subdirectories join build and convert. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs in the current directory; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr ""
+
 msgid "Asking %s for the latest release…"
 msgstr ""
 
@@ -119,6 +122,12 @@ msgstr ""
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr ""
 
+msgid "List the packs relmu finds and where each comes from"
+msgstr ""
+
+msgid "List the packs relmu finds and where each comes from."
+msgstr ""
+
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr ""
 
@@ -126,6 +135,9 @@ msgid "Measure WCAG 2 and APCA contrast of a colour on a background."
 msgstr ""
 
 msgid "Mix two colours like CSS color-mix()"
+msgstr ""
+
+msgid "No packs found."
 msgstr ""
 
 msgid "Palette commands:"

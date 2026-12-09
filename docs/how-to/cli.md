@@ -29,6 +29,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
+| `relmu packs` | lists the packs relmu finds and where each comes from |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints a bash, zsh, fish or PowerShell completion script |
 
@@ -343,6 +344,31 @@ vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache).
 picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
 ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
 `relmu` is reserved for `convert --to relmu`.
+
+### Packs
+
+A pack bundles targets, their templates, rule packs, named sets and palettes in one directory, so they are shared and
+versioned together. relmu finds every directory holding a `pack.yaml` in `$XDG_CONFIG_HOME/relmu/packs/`,
+`$XDG_DATA_HOME/relmu/packs/` and `.relmu/packs/` in the current directory; a pack name found in two places is an error
+naming both. Content sits in fixed subdirectories: `targets/` (declared targets and their templates) and `rules/` (rule
+packs) join `build` and `convert` beside `--targets` and `--rules`, and a target or rule pack name declared twice is an
+error naming both directories; `names/` and `palettes/` are listed only for now. `RELMU_NO_PACKS=1` turns packs off.
+The schema is `schema/pack-v1.json`.
+
+```yaml
+# ~/.local/share/relmu/packs/kitty-extras/pack.yaml
+version: 1
+name: kitty-extras
+release: 1.0.0
+licence: MIT
+homepage: https://example.org/kitty-extras
+```
+
+```console
+$ relmu packs
+kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
+  /home/me/.local/share/relmu/packs/kitty-extras
+```
 
 ## Exit codes
 

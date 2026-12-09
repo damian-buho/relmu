@@ -31,6 +31,7 @@ La salida de los ejemplos de abajo está en inglés; el programa la imprime en e
 | `relmu build` | resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e imprime un informe |
 | `relmu fmt` | reescribe cada color de una paleta como `oklch()` canónico |
 | `relmu convert` | convierte el tema de una aplicación a otro formato, o a una paleta, color por color |
+| `relmu packs` | lista los paquetes que relmu encuentra y de dónde viene cada uno |
 | `relmu check-updates` | compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch) |
 | `relmu completion` | imprime un script de autocompletado para bash, zsh, fish o PowerShell |
 
@@ -358,6 +359,31 @@ además `tag`, que elige cualquier etiqueta a través de su cadena de respaldo, 
 `hex_no_hash`, `hex_upper`, `rgb`, `rgba ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`.
 Una plantilla nunca lee otro archivo, y una variable que no se resuelve hace fallar el renderizado en ambos motores. El
 nombre `relmu` está reservado para `convert --to relmu`.
+
+### Paquetes
+
+Un paquete reúne destinos, sus plantillas, paquetes de reglas, conjuntos con nombre y paletas en un directorio, para
+compartirlos y versionarlos juntos. relmu encuentra cada directorio que contiene un `pack.yaml` en
+`$XDG_CONFIG_HOME/relmu/packs/`, `$XDG_DATA_HOME/relmu/packs/` y `.relmu/packs/` en el directorio actual; un nombre de
+paquete que aparece en dos lugares es un error que nombra ambos. El contenido está en subdirectorios fijos: `targets/`
+(destinos declarados y sus plantillas) y `rules/` (paquetes de reglas) se suman a `build` y `convert` junto a `--targets`
+y `--rules`, y un destino o paquete de reglas declarado dos veces es un error que nombra ambos directorios; `names/` y
+`palettes/` solo se listan por ahora. `RELMU_NO_PACKS=1` desactiva los paquetes. El esquema es `schema/pack-v1.json`.
+
+```yaml
+# ~/.local/share/relmu/packs/kitty-extras/pack.yaml
+version: 1
+name: kitty-extras
+release: 1.0.0
+licence: MIT
+homepage: https://example.org/kitty-extras
+```
+
+```console
+$ relmu packs
+kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
+  /home/me/.local/share/relmu/packs/kitty-extras
+```
 
 ## Códigos de salida
 

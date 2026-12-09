@@ -31,6 +31,7 @@ relmu записує колір як `oklch(L% C H)`, округлений до 
 | `relmu build` | визначає кожен тег палітри, вимагає від кожного його рівня контрасту й виводить звіт |
 | `relmu fmt` | переписує кожен колір палітри як канонічний `oklch()` |
 | `relmu convert` | перетворює тему застосунку в інший формат або в палітру, колір за кольором |
+| `relmu packs` | показує пакети, які знаходить relmu, і звідки походить кожен |
 | `relmu check-updates` | порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch) |
 | `relmu completion` | виводить скрипт автодоповнення для bash, zsh, fish або PowerShell |
 
@@ -353,6 +354,31 @@ selection_background #bb5e30
 `rgba ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. Шаблон ніколи не читає інший файл,
 а змінна, що не розв’язується, спричиняє помилку рендерингу в обох рушіях. Назва `relmu` зарезервована для
 `convert --to relmu`.
+
+### Пакети
+
+Пакет збирає цілі, їхні шаблони, пакети правил, іменовані набори та палітри в одному каталозі, щоб ними можна було
+ділитися й версіонувати разом. relmu знаходить кожен каталог із `pack.yaml` у `$XDG_CONFIG_HOME/relmu/packs/`,
+`$XDG_DATA_HOME/relmu/packs/` і `.relmu/packs/` у поточному каталозі; назва пакета, що трапляється у двох місцях, є
+помилкою, яка називає обидва. Вміст лежить у фіксованих підкаталогах: `targets/` (оголошені цілі та їхні шаблони) і
+`rules/` (пакети правил) додаються до `build` і `convert` поряд із `--targets` і `--rules`, а ціль або пакет правил,
+оголошені двічі, є помилкою, яка називає обидва каталоги; `names/` і `palettes/` наразі лише перелічуються.
+`RELMU_NO_PACKS=1` вимикає пакети. Схема — `schema/pack-v1.json`.
+
+```yaml
+# ~/.local/share/relmu/packs/kitty-extras/pack.yaml
+version: 1
+name: kitty-extras
+release: 1.0.0
+licence: MIT
+homepage: https://example.org/kitty-extras
+```
+
+```console
+$ relmu packs
+kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
+  /home/me/.local/share/relmu/packs/kitty-extras
+```
 
 ## Коди завершення
 
