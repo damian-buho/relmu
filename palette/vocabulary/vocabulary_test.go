@@ -1,0 +1,142 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package vocabulary
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/color"
+)
+
+const eps = 1e-9
+
+func mustDefault(t *testing.T) *Vocabulary {
+	t.Helper()
+	v, err := Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return v
+}
+
+func TestDefault_Shape(t *testing.T) {
+	v := mustDefault(t)
+	var names []string
+	for _, h := range v.Hues {
+		names = append(names, h.Name)
+	}
+	want := []string{"red", "orange", "brown", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "magenta", "pink"}
+	if !slices.Equal(names, want) {
+		t.Errorf("hues = %v", names)
+	}
+	if n := len(v.Roles); n < 25 || n > 35 {
+		t.Errorf("%d syntax roles, want about 30", n)
+	}
+	tiers := map[string]bool{}
+	for _, r := range v.Roles {
+		tiers[r.Tier] = true
+		if v.Tiers[r.Name] != r.Tier || !slices.Equal(v.Fallback[r.Name], r.Fallback) {
+			t.Errorf("role %s not folded into tiers and fallback", r.Name)
+		}
+	}
+	for _, tier := range []string{"critical", "structural", "semantic", "contextual", "ambient"} {
+		if !tiers[tier] {
+			t.Errorf("no role uses tier %s", tier)
+		}
+	}
+	if v.Tiers["comment"] != "ambient" || v.Tiers["keyword"] != "structural" {
+		t.Errorf("comment %s, keyword %s", v.Tiers["comment"], v.Tiers["keyword"])
+	}
+	if slices.Contains(v.Order, "bright-brown") || !slices.Contains(v.Order, "bright-pink") {
+		t.Errorf("order generates brown or misses pink: %v", v.Order)
+	}
+}
+
+// Wheel bins flip 7.5° either side of each step, including the wrap at 352.5°.
+func TestWheelStep_BinEdges(t *testing.T) {
+	v := mustDefault(t)
+	cases := []struct {
+		h    float64
+		want string
+	}{
+		{0, "h000"}, {7.5 - eps, "h000"}, {7.5, "h015"}, {22.5 - eps, "h015"}, {22.5, "h030"},
+		{352.5 - eps, "h345"}, {352.5, "h000"}, {359.999, "h000"}, {180, "h180"},
+	}
+	for _, c := range cases {
+		if got := v.WheelStep(color.OKLCH(0.6, 0.1, c.h)); got != c.want {
+			t.Errorf("hue %v: %s, want %s", c.h, got, c.want)
+		}
+	}
+}
+
+// A hue name flips at the midpoint between neighbouring centres, both sides.
+func TestHueName_Midpoints(t *testing.T) {
+	v := mustDefault(t)
+	cases := []struct {
+		h    float64
+		want string
+	}{
+		{41 - eps, "red"}, {41 + eps, "orange"},
+		{70.5 - eps, "orange"}, {70.5 + eps, "yellow"},
+		{165 - eps, "green"}, {165 + eps, "teal"},
+		{342.5 - eps, "magenta"}, {342.5 + eps, "pink"},
+		{11 - eps, "pink"}, {11 + eps, "red"},
+	}
+	for _, c := range cases {
+		if got := v.HueName(color.OKLCH(0.7, 0.1, c.h)); got != c.want {
+			t.Errorf("hue %v: %s, want %s", c.h, got, c.want)
+		}
+	}
+}
+
+// Brown is orange’s hue under L 0.5; at 0.5 itself the colour is orange.
+func TestHueName_BrownBelow(t *testing.T) {
+	v := mustDefault(t)
+	for _, c := range []struct {
+		l    float64
+		want string
+	}{{0.5 - eps, "brown"}, {0.5, "orange"}} {
+		if got := v.HueName(color.OKLCH(c.l, 0.1, 55)); got != c.want {
+			t.Errorf("L %v: %s, want %s", c.l, got, c.want)
+		}
+	}
+}
+
+// Under 0.02 chroma a colour serves no hue name and no wheel step; at 0.02 it does.
+func TestAchromatic_Edge(t *testing.T) {
+	v := mustDefault(t)
+	under := color.OKLCH(0.6, 0.02-eps, 250)
+	if v.HueName(under) != "" || v.WheelStep(under) != "" {
+		t.Errorf("chroma under 0.02 serves %q %q", v.HueName(under), v.WheelStep(under))
+	}
+	at := color.OKLCH(0.6, 0.02, 250)
+	if v.HueName(at) != "blue" || v.WheelStep(at) != "h255" {
+		t.Errorf("chroma 0.02 serves %q %q", v.HueName(at), v.WheelStep(at))
+	}
+}
+
+func TestWheelHue(t *testing.T) {
+	v := mustDefault(t)
+	for tag, want := range map[string]bool{"h000": true, "h345": true, "h015": true, "h360": false, "h010": false, "hue1": false, "h00": false} {
+		if _, ok := v.WheelHue(tag); ok != want {
+			t.Errorf("%s: ok %v, want %v", tag, ok, want)
+		}
+	}
+}
+
+func TestParse_Errors(t *testing.T) {
+	cases := map[string]string{
+		"version: 2\n": "version 2",
+		"version: 1\nfallback: {keyword: [accent]}\nroles: [{name: keyword, tier: text, fallback: [x]}]\n": "also has a fallback",
+		"version: 1\nnope: 1\n": "field nope not found",
+	}
+	for in, want := range cases {
+		if _, err := Parse([]byte(in), "t.yaml"); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%q: %v, want %q", in, err, want)
+		}
+	}
+}
