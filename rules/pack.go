@@ -99,9 +99,9 @@ func ParsePack(data []byte, origin string) (*Pack, error) {
 	return &p, nil
 }
 
-// Load reads the embedded packs, then every `*.yaml` in userDir (missing is fine), and compiles all gates.
-func Load(userDir string) (*Set, error) {
-	packs := map[string]*Pack{}
+// Load reads the embedded packs, then every `*.yaml` in each dir (missing is fine), and compiles all gates; a name in two dirs is an error naming both.
+func Load(dirs ...string) (*Set, error) {
+	packs, from := map[string]*Pack{}, map[string]string{}
 	read := func(fsys fs.FS, dir, origin string) error {
 		names, err := fs.Glob(fsys, dir+"/*.yaml")
 		if err != nil {
@@ -117,16 +117,22 @@ func Load(userDir string) (*Set, error) {
 			if err != nil {
 				return err
 			}
-			packs[p.Name] = p
+			if prev, dup := from[p.Name]; dup && !strings.HasPrefix(prev, "embedded:") {
+				return fmt.Errorf("rule pack %s is declared in both %s and %s", p.Name, prev, origin+n)
+			}
+			packs[p.Name], from[p.Name] = p, origin+n
 		}
 		return nil
 	}
 	if err := read(builtin, "packs", "embedded:"); err != nil {
 		return nil, err
 	}
-	if userDir != "" {
-		if _, err := os.Stat(userDir); err == nil {
-			if err := read(os.DirFS(userDir), ".", filepath.Clean(userDir)+"/"); err != nil {
+	for _, d := range dirs {
+		if d == "" {
+			continue
+		}
+		if _, err := os.Stat(d); err == nil {
+			if err := read(os.DirFS(d), ".", filepath.Clean(d)+"/"); err != nil {
 				return nil, err
 			}
 		} else if !errors.Is(err, fs.ErrNotExist) {

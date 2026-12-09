@@ -23,9 +23,9 @@ const (
 	alwaysTrue = "true"
 )
 
-func mustLoad(t *testing.T, dir string) *Set {
+func mustLoad(t *testing.T, dirs ...string) *Set {
 	t.Helper()
-	s, err := Load(dir)
+	s, err := Load(dirs...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -212,6 +212,24 @@ func TestLoad_UserOverride(t *testing.T) {
 	}
 	if f := s.Floors(); len(f) != 1 || f["body"]["wcag"] != 8 {
 		t.Errorf("floors = %v", f)
+	}
+}
+
+// One name in two user directories is an error naming both; an empty directory argument is skipped.
+func TestLoad_ClashAcrossDirs(t *testing.T) {
+	pack := "version: 1\nname: mine\nsource: {citation: x}\nmetrics: {wcag: 'wcag(fg, bg)'}\n"
+	a, b := t.TempDir(), t.TempDir()
+	for _, d := range []string{a, b} {
+		if err := os.WriteFile(filepath.Join(d, "mine.yaml"), []byte(pack), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if s := mustLoad(t, "", a); s.Packs["mine"] == nil {
+		t.Error("pack in one dir not loaded")
+	}
+	_, err := Load(a, b)
+	if err == nil || !strings.Contains(err.Error(), "rule pack mine is declared in both "+a) || !strings.Contains(err.Error(), b) {
+		t.Errorf("clash: %v", err)
 	}
 }
 
