@@ -278,20 +278,27 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 
 | Формат | Читає | Суфікс |
 |---|---|---|
+| `alacritty` | кольори Alacritty у TOML; `0x`-hex читається, ключові слова на кшталт `CellForeground` лишаються резервному варіанту | `.toml` |
 | `base16` | схеми base16, base24 і Tinted8 (YAML) | `.yaml`, `.yml` |
 | `css` | користувацькі властивості: блоки `[data-theme]`, інакше `:root` і його двійник `prefers-color-scheme`; `var()` розкриваються | `.css` |
 | `dtcg` | один файл Design Tokens (2025.10): кожен токен `color`, аліаси розкриті, ім’я — його шлях без спільних груп | `.tokens.json`, `.tokens` |
+| `foot` | `[colors-dark]`, `[colors-light]` і старіший `[colors]` (темний) у foot | `.ini` |
+| `ghostty` | теми Ghostty; суфікса вони не мають, тож формат називають через `--from ghostty` | немає |
 | `iterm2` | пресети iTerm2, один режим або по одному `(Dark)` і `(Light)`; лише sRGB | `.itermcolors` |
 | `jetbrains` | схеми редактора; те, що схема пропускає, береться з вбудованих Default або Darcula | `.icls` |
+| `kitty` | теми kitty, названі рядком `## name:` | `.conf` |
 | `konsole` | кольорові схеми Konsole | `.colorscheme` |
 | `opencode` | теми OpenCode, V1 (`defs`/`theme`) і V2 (`base` зі сходинками відтінків) | `.json` |
 | `pywal` | `colors.json` від pywal | `.json` |
 | `terminal-sexy` | JSON-експорти terminal.sexy | `.json` |
 | `vscode` | кольорові теми VS Code: кольори workbench, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+| `warp` | теми Warp; `details` задає вид | `.yaml`, `.yml` |
+| `wezterm` | файли кольорових схем WezTerm, названі за `[metadata]` | `.toml` |
+| `windows-terminal` | кожна схема JSON-фрагмента чи `settings.json` (коментарі дозволені) або один об’єкт схеми | `.json` |
 
-Формати зі спільним `.json` розрізняються за ключами. Кожен слот обслуговує теги, які випливають із його призначення
-(тло `bg`, ANSI-колір 1 `red`, токен `keyword` — `keyword`), тож імпортована тема будується й експортується без ручних
-правок. Тема, що нічого не називає, отримує назву за своїм файлом.
+Формати зі спільним суфіксом (`.json`, `.toml`, `.yaml`) розрізняються за ключами. Кожен слот обслуговує теги, які
+випливають із його призначення (тло `bg`, ANSI-колір 1 `red`, токен `keyword` — `keyword`), тож імпортована тема
+будується й експортується без ручних правок. Тема, що нічого не називає, отримує назву за своїм файлом.
 
 ### Конфігурація хоста
 
@@ -305,7 +312,15 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 чи пара лишається нижче свого рівня, нічого не записується; `--dry-run` називає файли, які змінилися б. Формати:
 `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (інверсія кольорів для кольорових тл,
 відхиляється нижче `text`), `preview` (HTML), `base16` і `base24`
-(YAML зі схемами Tinted Theming), а також `css` і `dtcg`.
+(YAML зі схемами Tinted Theming), а також `css`, `dtcg` і термінали `alacritty`, `foot`, `ghostty`, `kitty`, `warp`,
+`wezterm` та `windows-terminal`.
+
+Термінали записують тло, колір тексту, курсор, виділення та 16 кольорів ANSI; текст курсора, виділений текст і приглушені
+кольори Alacritty та foot — лише коли палітра обслуговує `cursor-text`, `selected-text` або `faint-<ANSI tag>`.
+`alacritty`, `wezterm` (`<slug>-<variant>.toml`), `kitty` (`.conf`) і `warp` (`.yaml`) записують по одному файлу на
+варіант; `ghostty` так само, під назвою `<Name> <Variant>`, як її приймає `theme = light:…,dark:…`. `foot` записує
+`<slug>.ini` із `[colors-dark]` і `[colors-light]` для `include=`; `windows-terminal` записує `<slug>.json` —
+фрагмент з усіма варіантами під `schemes`.
 
 `css` записує `<slug>.css`, де кожен тег — це `--<prefix>-<tag>`: перший варіант у `:root`, перший варіант іншого виду в
 `@media (prefers-color-scheme: …)`, кожен варіант у `[data-theme="<variant>"]` (перемикач на сторінці переважає над ОС),
@@ -337,26 +352,28 @@ rings:
 артефакти іншої цілі, а артефакт із тим самим `file` замінює успадкований. Схема — `schema/target-v1.json`.
 
 ```yaml
-# ~/.config/relmu/targets/kitty.yaml
+# ~/.config/relmu/targets/fuzzel.yaml
 version: 1
-name: kitty
+name: fuzzel
 artifacts:
-  - {file: kitty.conf, template: kitty.conf.tmpl}
+  - {file: fuzzel.ini, template: fuzzel.ini.tmpl}
 ```
 
 ```text
-background {{.colors.bg.hex}}
-foreground {{tag "fg" | hex}}
-selection_background {{tag "accent" | darken 0.2 | hex}}
+[colors]
+background={{.colors.bg.hex_no_hash}}ff
+text={{tag "fg" | hex_no_hash}}ff
+selection={{tag "accent" | darken 0.2 | hex_no_hash}}ff
 ```
 
-Із `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` у конфігурації
+Із `{name: fuzzel, palette: ember, variant: dark, format: fuzzel, output: ~/.config/fuzzel/ember.ini}` у конфігурації
 хоста `relmu build ember.yaml` записує:
 
 ```text
-background #1b1b1f
-foreground #f7f3ea
-selection_background #bb5e30
+[colors]
+background=1b1b1fff
+text=f7f3eaff
+selection=bb5e30ff
 ```
 
 Шаблони бачать `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` і `colors`, кожен тег

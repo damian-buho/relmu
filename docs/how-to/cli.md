@@ -271,18 +271,25 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 
 | Format | Reads | Suffix |
 |---|---|---|
+| `alacritty` | Alacritty TOML colours; `0x` hex read, `CellForeground`-style keywords left to fallback | `.toml` |
 | `base16` | base16, base24 and Tinted8 schemes (YAML) | `.yaml`, `.yml` |
 | `css` | custom properties: `[data-theme]` blocks, else `:root` and its `prefers-color-scheme` twin; `var()` followed | `.css` |
 | `dtcg` | one Design Tokens (2025.10) file: every `color` token, aliases followed, named by its path less shared groups | `.tokens.json`, `.tokens` |
+| `foot` | foot `[colors-dark]`, `[colors-light]` and the older `[colors]` (dark) | `.ini` |
+| `ghostty` | Ghostty themes; they have no suffix, so name the format with `--from ghostty` | none |
 | `iterm2` | iTerm2 presets, one mode or a `(Dark)` and a `(Light)` one; sRGB only | `.itermcolors` |
 | `jetbrains` | editor schemes; what a scheme leaves out comes from the bundled Default or Darcula | `.icls` |
+| `kitty` | kitty themes, named by their `## name:` line | `.conf` |
 | `konsole` | Konsole colour schemes | `.colorscheme` |
 | `opencode` | OpenCode themes, V1 (`defs`/`theme`) and V2 (`base` with hue ramps) | `.json` |
 | `pywal` | pywal’s `colors.json` | `.json` |
 | `terminal-sexy` | terminal.sexy JSON exports | `.json` |
 | `vscode` | VS Code colour themes: workbench colours, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+| `warp` | Warp themes; `details` gives the kind | `.yaml`, `.yml` |
+| `wezterm` | WezTerm colour scheme files, named by `[metadata]` | `.toml` |
+| `windows-terminal` | every scheme of a JSON fragment or `settings.json` (comments allowed), or one scheme object | `.json` |
 
-The formats sharing `.json` are told apart by their keys. Each slot serves the tags its use implies (a background `bg`,
+The formats sharing a suffix (`.json`, `.toml`, `.yaml`) are told apart by their keys. Each slot serves the tags its use implies (a background `bg`,
 ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds and exports without hand edits. A theme
 that names nothing is named after its file.
 
@@ -297,7 +304,14 @@ the lines between `markers` inside it. A target rendering several files (JetBrai
 variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), `base16` and `base24` (Tinted Theming scheme YAML),
-`css` and `dtcg`.
+`css`, `dtcg` and the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`.
+
+Terminals write the background, foreground, cursor, selection and the 16 ANSI colours; cursor text, selected text and
+the dim colours of Alacritty and foot only when the palette serves `cursor-text`, `selected-text` or `faint-<ANSI tag>`.
+`alacritty`, `wezterm` (`<slug>-<variant>.toml`), `kitty` (`.conf`) and `warp` (`.yaml`) write one file per variant;
+`ghostty` too, named `<Name> <Variant>` as `theme = light:…,dark:…` takes it. `foot` writes `<slug>.ini` with
+`[colors-dark]` and `[colors-light]` for `include=`; `windows-terminal` writes `<slug>.json`, a fragment holding every
+variant under `schemes`.
 
 `css` writes `<slug>.css` with every tag as `--<prefix>-<tag>`: the first variant on `:root`, the first of the other
 kind under `@media (prefers-color-scheme: …)`, every variant under `[data-theme="<variant>"]` (a page toggle beats the
@@ -329,26 +343,28 @@ dark` or `light` limits it to those variants. `extends` inherits another target�
 same `file` replaces the inherited one. The schema is `schema/target-v1.json`.
 
 ```yaml
-# ~/.config/relmu/targets/kitty.yaml
+# ~/.config/relmu/targets/fuzzel.yaml
 version: 1
-name: kitty
+name: fuzzel
 artifacts:
-  - {file: kitty.conf, template: kitty.conf.tmpl}
+  - {file: fuzzel.ini, template: fuzzel.ini.tmpl}
 ```
 
 ```text
-background {{.colors.bg.hex}}
-foreground {{tag "fg" | hex}}
-selection_background {{tag "accent" | darken 0.2 | hex}}
+[colors]
+background={{.colors.bg.hex_no_hash}}ff
+text={{tag "fg" | hex_no_hash}}ff
+selection={{tag "accent" | darken 0.2 | hex_no_hash}}ff
 ```
 
-With `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` in the host
+With `{name: fuzzel, palette: ember, variant: dark, format: fuzzel, output: ~/.config/fuzzel/ember.ini}` in the host
 config, `relmu build ember.yaml` writes:
 
 ```text
-background #1b1b1f
-foreground #f7f3ea
-selection_background #bb5e30
+[colors]
+background=1b1b1fff
+text=f7f3eaff
+selection=bb5e30ff
 ```
 
 Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every

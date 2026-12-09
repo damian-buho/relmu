@@ -282,20 +282,27 @@ recurren a `bg`.
 
 | Formato | Lee | Sufijo |
 |---|---|---|
+| `alacritty` | colores TOML de Alacritty; se lee el hex `0x`, las palabras clave tipo `CellForeground` se dejan al respaldo | `.toml` |
 | `base16` | esquemas base16, base24 y Tinted8 (YAML) | `.yaml`, `.yml` |
 | `css` | propiedades personalizadas: bloques `[data-theme]`, o si no `:root` y su gemelo `prefers-color-scheme`; se siguen los `var()` | `.css` |
 | `dtcg` | un archivo Design Tokens (2025.10): cada token `color`, con alias resueltos, nombrado por su ruta sin los grupos comunes | `.tokens.json`, `.tokens` |
+| `foot` | `[colors-dark]`, `[colors-light]` y el antiguo `[colors]` (oscuro) de foot | `.ini` |
+| `ghostty` | temas de Ghostty; no tienen sufijo, así que se nombra el formato con `--from ghostty` | ninguno |
 | `iterm2` | preajustes de iTerm2, un modo o uno `(Dark)` y otro `(Light)`; solo sRGB | `.itermcolors` |
 | `jetbrains` | esquemas del editor; lo que un esquema omite sale de los esquemas incluidos Default o Darcula | `.icls` |
+| `kitty` | temas de kitty, nombrados por su línea `## name:` | `.conf` |
 | `konsole` | esquemas de color de Konsole | `.colorscheme` |
 | `opencode` | temas de OpenCode, V1 (`defs`/`theme`) y V2 (`base` con rampas de tono) | `.json` |
 | `pywal` | el `colors.json` de pywal | `.json` |
 | `terminal-sexy` | exportaciones JSON de terminal.sexy | `.json` |
 | `vscode` | temas de color de VS Code: colores del workbench, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+| `warp` | temas de Warp; `details` da el tipo | `.yaml`, `.yml` |
+| `wezterm` | archivos de esquema de color de WezTerm, nombrados por `[metadata]` | `.toml` |
+| `windows-terminal` | cada esquema de un fragmento JSON o de `settings.json` (se admiten comentarios), o un solo objeto de esquema | `.json` |
 
-Los formatos que comparten `.json` se distinguen por sus claves. Cada slot sirve las etiquetas que implica su uso (un
-fondo `bg`, el color ANSI 1 `red`, un token `keyword`, `keyword`), así que un tema importado se genera y se exporta sin
-retoques a mano. Un tema que no nombra nada toma el nombre de su archivo.
+Los formatos que comparten un sufijo (`.json`, `.toml`, `.yaml`) se distinguen por sus claves. Cada slot sirve las
+etiquetas que implica su uso (un fondo `bg`, el color ANSI 1 `red`, un token `keyword`, `keyword`), así que un tema
+importado se genera y se exporta sin retoques a mano. Un tema que no nombra nada toma el nombre de su archivo.
 
 ### Configuración del equipo
 
@@ -309,7 +316,15 @@ completo, o solo las líneas entre `markers` dentro de él. Un destino que gener
 `variant`, un `.icls` por variante) trata `output` como un directorio y escribe cada archivo con su propio nombre
 dentro; `markers` exige un solo archivo. No se escribe nada mientras una etiqueta o un par siga por debajo de su nivel;
 `--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), `base16` y `base24`
-(YAML de esquemas de Tinted Theming), `css` y `dtcg`.
+(YAML de esquemas de Tinted Theming), `css`, `dtcg` y los terminales `alacritty`, `foot`, `ghostty`, `kitty`, `warp`,
+`wezterm` y `windows-terminal`.
+
+Los terminales escriben el fondo, el primer plano, el cursor, la selección y los 16 colores ANSI; el texto del cursor, el
+texto seleccionado y los colores atenuados de Alacritty y foot solo cuando la paleta sirve `cursor-text`,
+`selected-text` o `faint-<ANSI tag>`. `alacritty`, `wezterm` (`<slug>-<variant>.toml`), `kitty` (`.conf`) y `warp`
+(`.yaml`) escriben un archivo por variante; `ghostty` también, con el nombre `<Name> <Variant>` como lo toma
+`theme = light:…,dark:…`. `foot` escribe `<slug>.ini` con `[colors-dark]` y `[colors-light]` para `include=`;
+`windows-terminal` escribe `<slug>.json`, un fragmento con todas las variantes bajo `schemes`.
 
 `css` escribe `<slug>.css` con cada etiqueta como `--<prefix>-<tag>`: la primera variante en `:root`, la primera del otro
 tipo bajo `@media (prefers-color-scheme: …)`, cada variante bajo `[data-theme="<variant>"]` (un selector de la página
@@ -342,26 +357,28 @@ variante; `kind: dark` o `light` lo limita a esas variantes. `extends` hereda lo
 artefacto con el mismo `file` reemplaza al heredado. El esquema es `schema/target-v1.json`.
 
 ```yaml
-# ~/.config/relmu/targets/kitty.yaml
+# ~/.config/relmu/targets/fuzzel.yaml
 version: 1
-name: kitty
+name: fuzzel
 artifacts:
-  - {file: kitty.conf, template: kitty.conf.tmpl}
+  - {file: fuzzel.ini, template: fuzzel.ini.tmpl}
 ```
 
 ```text
-background {{.colors.bg.hex}}
-foreground {{tag "fg" | hex}}
-selection_background {{tag "accent" | darken 0.2 | hex}}
+[colors]
+background={{.colors.bg.hex_no_hash}}ff
+text={{tag "fg" | hex_no_hash}}ff
+selection={{tag "accent" | darken 0.2 | hex_no_hash}}ff
 ```
 
-Con `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` en la
+Con `{name: fuzzel, palette: ember, variant: dark, format: fuzzel, output: ~/.config/fuzzel/ember.ini}` en la
 configuración del equipo, `relmu build ember.yaml` escribe:
 
 ```text
-background #1b1b1f
-foreground #f7f3ea
-selection_background #bb5e30
+[colors]
+background=1b1b1fff
+text=f7f3eaff
+selection=bb5e30ff
 ```
 
 Las plantillas ven `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` y `colors`, con cada
