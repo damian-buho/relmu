@@ -1,0 +1,133 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+$schema: https://projectfile.org/schema/v1.json
+identity:
+  created: "2026-12-08"
+  name: relmu
+  namespace: me.dbuho
+  summary:
+    en: Colour maths for Go and the command line, with OKLCH, CSS gamut mapping, WCAG 2 and APCA contrast
+    es: Matemática del color para Go y la línea de órdenes, con OKLCH, mapeo de gama de CSS y contraste WCAG 2 y APCA
+    uk: Математика кольору для Go і командного рядка з OKLCH, відображенням гами CSS і контрастом WCAG 2 та APCA
+  title: relmu
+  description:
+    en: relmu (Mapudungun for “rainbow”) is a colour toolkit written in Go. Its packages parse and format CSS colours, convert between OKLCH, OKLab and sRGB, mix like CSS color-mix(), bring colours into sRGB by the CSS Color 4 gamut mapping, measure WCAG 2 and APCA contrast against named tiers, and build lightness ramps, contrast-targeted ramps and gradients. The relmu command puts the same maths on the command line.
+    es: relmu (“arcoíris” en mapudungun) es un conjunto de herramientas de color escrito en Go. Sus paquetes analizan y formatean colores de CSS, convierten entre OKLCH, OKLab y sRGB, mezclan como color-mix() de CSS, llevan los colores a sRGB con el mapeo de gama de CSS Color 4, miden el contraste WCAG 2 y APCA frente a niveles con nombre y construyen rampas de luminosidad, rampas por contraste objetivo y degradados. La orden relmu ofrece la misma matemática en la línea de órdenes.
+    uk: relmu (“веселка” мовою мапудунгун) — набір інструментів для роботи з кольором, написаний на Go. Його пакети розбирають і форматують кольори CSS, перетворюють між OKLCH, OKLab і sRGB, змішують як color-mix() у CSS, приводять кольори до sRGB за відображенням гами CSS Color 4, вимірюють контраст WCAG 2 і APCA щодо іменованих рівнів і будують шкали світлоти, шкали з цільовим контрастом і градієнти. Команда relmu надає ту саму математику в командному рядку.
+  version: 0.0.0
+  visibility: public
+includes:
+  - .makefile/core/ci.yaml
+  - .makefile/library/languages/go.yaml
+  - .makefile/library/traits/go/binary.yaml
+  - .makefile/library/traits/go/module.yaml
+  - https://kiota.ch/damian-buho/metadata/raw/branch/main/forge/codeberg.yaml
+  - https://kiota.ch/damian-buho/metadata/raw/branch/main/forge/github.yaml
+  - https://kiota.ch/damian-buho/metadata/raw/branch/main/include.yaml
+keywords:
+  - accessibility
+  - apca
+  - cli
+  - color
+  - colour
+  - contrast
+  - css-color-4
+  - gamut-mapping
+  - go-module
+  - oklab
+  - oklch
+  - wcag
+kind: SoftwareSourceCode
+license:
+  covers: project
+  spdx: MIT OR Apache-2.0
+links:
+  - label:
+      en: Repository on kiota.ch
+      es: Repositorio en kiota.ch
+      uk: Репозиторій на kiota.ch
+    preferred: true
+    priority: 10
+    type: source-code
+    url: https://kiota.ch/damian-buho/relmu
+  - label:
+      en: Repository on GitHub
+      es: Repositorio en GitHub
+      uk: Репозиторій на GitHub
+    priority: 80
+    tags:
+      - public
+      - badges
+      - badges-github
+    type: source-code
+    url: https://github.com/damian-buho/relmu
+  - label:
+      en: Issues on GitHub
+      es: Incidencias en GitHub
+      uk: Задачі на GitHub
+    priority: 80
+    tags:
+      - support
+    type: bugs
+    url: https://github.com/damian-buho/relmu/issues
+  - label:
+      en: Repository on Codeberg
+      es: Repositorio en Codeberg
+      uk: Репозиторій на Codeberg
+    priority: 90
+    tags:
+      - public
+      - badges
+      - badges-gitea
+    type: source-code
+    url: https://codeberg.org/damian-buho/relmu
+  - label:
+      en: Issues on Codeberg
+      es: Incidencias en Codeberg
+      uk: Задачі на Codeberg
+    priority: 90
+    tags:
+      - support
+    type: bugs
+    url: https://codeberg.org/damian-buho/relmu/issues
+org:
+  projectfile:
+    artifacts:
+      go-binary:
+        command: relmu
+        kind: binary
+        module: kiota.ch/damian-buho/relmu/cmd/relmu
+        path: dist/relmu
+        architecture: [amd64, arm64, riscv64]
+    ci:
+      nodes:
+        binaries-are-built:
+          matrix: {artifact: go-binary}
+        gsa:
+          matrix: {artifact: go-binary}
+    operating-system:
+      - linux
+    release:
+      tag-prefix: v
+    status: experimental
+repositories:
+  - branch: main
+    role: origin
+    type: git
+    url: ssh://git@kiota.ch/damian-buho/relmu.git
+  - role: mirror
+    type: git
+    url: git@github.com:damian-buho/relmu.git
+  - role: mirror
+    type: git
+    url: git@codeberg.org:damian-buho/relmu.git
+  - role: mirror
+    type: git
+    url: ssh://git@codeberg.org/damian-buho/relmu.git
+requirements:
+  runtime:
+    go: '>= 1.27.2'
+technologies:
+  - go
