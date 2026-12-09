@@ -86,9 +86,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		return nil, fmt.Errorf("konsole: %w", err)
 	}
 	kind := p.Variants[0].Key
-	if base, ok := strings.CutSuffix(name, " "+format.Title(kind)); ok && base != "" {
-		p.Name = base
-	}
+	p.Name = format.BaseName(name, kind)
 	log.Debug("konsole scheme read", "name", p.Name, "kind", kind, "colours", len(p.Colors))
 	return p, nil
 }

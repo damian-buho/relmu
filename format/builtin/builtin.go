@@ -29,6 +29,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 	}, []format.Importer{
 		base16.Importer{Log: log},
 		iterm2.Importer{Log: log},
+		jetbrains.Importer{Log: log},
 		opencode.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})

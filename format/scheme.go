@@ -112,3 +112,11 @@ func ParseHex(s string) (color.Color, error) {
 	}
 	return color.Parse("#" + s)
 }
+
+// BaseName drops a trailing kind word the exporters append (“Deus Dark” of a dark variant is “Deus”); a bare kind stays.
+func BaseName(name, kind string) string {
+	if base, ok := strings.CutSuffix(name, " "+Title(kind)); ok && base != "" {
+		return base
+	}
+	return name
+}
