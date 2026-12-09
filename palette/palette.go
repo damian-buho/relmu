@@ -50,6 +50,19 @@ func (o *Ordered[V]) UnmarshalYAML(n *yaml.Node) error {
 	return nil
 }
 
+// MarshalYAML encodes the mapping in its key order.
+func (o Ordered[V]) MarshalYAML() (any, error) {
+	n := &yaml.Node{Kind: yaml.MappingNode}
+	for _, e := range o {
+		var v yaml.Node
+		if err := v.Encode(e.Value); err != nil {
+			return nil, fmt.Errorf("key %q: %w", e.Key, err)
+		}
+		n.Content = append(n.Content, &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: e.Key}, &v)
+	}
+	return n, nil
+}
+
 // Get returns the value of key.
 func (o Ordered[V]) Get(key string) (V, bool) {
 	for _, e := range o {

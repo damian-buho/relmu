@@ -6,8 +6,11 @@ package palette
 
 import (
 	"os"
+	"reflect"
 	"strings"
 	"testing"
+
+	"go.yaml.in/yaml/v3"
 )
 
 const unformatted = `# my palette
@@ -80,5 +83,27 @@ func TestFormat_Errors(t *testing.T) {
 	}
 	if _, _, err := Format([]byte("version: 2\n"), "t"); err == nil {
 		t.Error("version 2 accepted")
+	}
+}
+
+// Marshal keeps key order, so a palette survives Parse → Marshal → Parse unchanged.
+func TestOrdered_MarshalRoundTrip(t *testing.T) {
+	p, err := Parse([]byte(unformatted), "t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := yaml.Marshal(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, err := Parse(out, "t")
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if !reflect.DeepEqual(p, q) {
+		t.Errorf("round trip differs:\n%s", out)
+	}
+	if !strings.Contains(string(out), "white: '#ffffff'\n    amber:") {
+		t.Errorf("key order lost:\n%s", out)
 	}
 }
