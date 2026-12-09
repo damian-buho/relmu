@@ -9,9 +9,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"unicode"
-
-	"golang.org/x/text/unicode/norm"
 
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/format"
@@ -113,20 +110,8 @@ func first(v *palette.Variant, tags []string) string {
 	return tags[len(tags)-1]
 }
 
-// Slug is the Tinted Theming slugify of the name: ASCII by NFD minus combining marks, lowercase, spaces to dashes,
-// then only letters, digits and dashes.
-func (s Scheme) Slug() string {
-	var b strings.Builder
-	for _, r := range norm.NFD.String(s.Name) {
-		switch {
-		case r == ' ':
-			b.WriteByte('-')
-		case r < unicode.MaxASCII && (unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-'):
-			b.WriteRune(unicode.ToLower(r))
-		}
-	}
-	return b.String()
-}
+// Slug is the Tinted Theming slugify of the scheme name.
+func (s Scheme) Slug() string { return template.Slug(s.Name) }
 
 // Context is the builder 0.11.2 template variables: scheme-* metadata and, per slot, -hex, -hex-bgr, -hex-r/g/b,
 // -rgb-r/g/b, -rgb16-r/g/b and -dec-r/g/b.

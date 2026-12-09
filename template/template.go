@@ -12,8 +12,10 @@ import (
 	"strconv"
 	"strings"
 	gotemplate "text/template"
+	"unicode"
 
 	"github.com/cbroglie/mustache"
+	"golang.org/x/text/unicode/norm"
 
 	"kiota.ch/damian-buho/relmu/color"
 )
@@ -66,6 +68,21 @@ func shiftL(name string, d float64, c color.Color) (color.Color, error) {
 	out := c
 	out.L = min(1, max(0, c.L+d))
 	return out, nil
+}
+
+// Slug is the Tinted Theming slugify of a name: ASCII by NFD minus combining marks, lowercase, spaces to dashes,
+// then only letters, digits and dashes.
+func Slug(name string) string {
+	var b strings.Builder
+	for _, r := range norm.NFD.String(name) {
+		switch {
+		case r == ' ':
+			b.WriteByte('-')
+		case r < unicode.MaxASCII && (unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-'):
+			b.WriteRune(unicode.ToLower(r))
+		}
+	}
+	return b.String()
 }
 
 // Dec is an 8-bit channel as a 0…1 fraction with 8 decimals, the Tinted Theming `dec` form.
@@ -138,9 +155,13 @@ func Mustache(text string, ctx any) (string, error) {
 	return out, nil
 }
 
-// Go renders a text/template over data with every filter as a function; a missing key is an error.
-func Go(name, text string, data any) (string, error) {
-	t, err := gotemplate.New(name).Option("missingkey=error").Funcs(Filters).Parse(text)
+// Go renders a text/template over data with every filter and each extra as a function; a missing key is an error.
+func Go(name, text string, data any, extra ...gotemplate.FuncMap) (string, error) {
+	t := gotemplate.New(name).Option("missingkey=error").Funcs(Filters)
+	for _, f := range extra {
+		t = t.Funcs(f)
+	}
+	t, err := t.Parse(text)
 	if err != nil {
 		return "", err
 	}
