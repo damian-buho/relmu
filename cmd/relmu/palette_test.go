@@ -47,7 +47,7 @@ func TestBuild_Deus(t *testing.T) {
 // palette-lab’s vocabulary through the CLI reproduces its report, up to nudge order and the spelled-out mix space.
 func TestBuild_LabVocabulary(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir())
-	want, err := os.ReadFile("../../testdata/palette-lab/report.md")
+	want, err := os.ReadFile("../../testdata/palette-lab/dist/report.md")
 	if err != nil {
 		t.Fatal(err)
 	}

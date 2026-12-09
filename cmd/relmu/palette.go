@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -153,65 +154,94 @@ func (a *app) readInput(path string) ([]byte, string, error) {
 	return data, path, err
 }
 
-// formatFile rewrites path atomically under an exclusive lock, re-locking if another writer replaced it first.
+// formatFile rewrites a palette as canonical oklch() in place.
 func formatFile(path string, dryRun bool) (rewritten bool, colours int, err error) {
-	for range lockTries {
-		f, err := os.Open(filepath.Clean(path))
+	rewritten, err = updateFile(path, false, dryRun, func(data []byte) ([]byte, error) {
+		out, n, err := palette.Format(data, path)
+		colours = n
 		if err != nil {
-			return false, 0, err
+			return nil, badInput(err)
 		}
-		done, rewritten, colours, err := formatLocked(f, path, dryRun)
-		err = errors.Join(err, f.Close())
-		if done || err != nil {
-			return rewritten, colours, err
-		}
-	}
-	return false, 0, fmt.Errorf("%s: replaced by another writer %d times, giving up", path, lockTries)
+		return out, nil
+	})
+	return rewritten, colours, err
 }
 
-func formatLocked(f *os.File, path string, dryRun bool) (done, rewritten bool, colours int, err error) {
+// updateFile replaces path with transform of its content, atomically under an exclusive lock, re-locking if another writer replaced it first; create makes a missing file and its directories.
+func updateFile(path string, create, dryRun bool, transform func([]byte) ([]byte, error)) (bool, error) {
+	path = filepath.Clean(path)
+	for range lockTries {
+		flag := os.O_RDONLY
+		_, statErr := os.Stat(path)
+		if create && !dryRun {
+			if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+				return false, err
+			}
+			flag = os.O_RDWR | os.O_CREATE
+		}
+		f, err := os.OpenFile(path, flag, 0o644)
+		if create && dryRun && errors.Is(err, fs.ErrNotExist) {
+			_, err = transform(nil)
+			return true, err
+		}
+		if err != nil {
+			return false, err
+		}
+		done, changed, err := updateLocked(f, path, dryRun, transform)
+		err = errors.Join(err, f.Close())
+		if err != nil && errors.Is(statErr, fs.ErrNotExist) {
+			err = errors.Join(err, os.Remove(path))
+		}
+		if done || err != nil {
+			return changed, err
+		}
+	}
+	return false, fmt.Errorf("%s: replaced by another writer %d times, giving up", path, lockTries)
+}
+
+func updateLocked(f *os.File, path string, dryRun bool, transform func([]byte) ([]byte, error)) (done, changed bool, err error) {
 	unlock, err := lockFile(f)
 	if err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
 	defer unlock()
 	held, err := f.Stat()
 	if err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
 	now, err := os.Stat(path)
 	if err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
 	if !os.SameFile(held, now) {
-		return false, false, 0, nil
+		return false, false, nil
 	}
 	data, err := io.ReadAll(f)
 	if err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
-	out, colours, err := palette.Format(data, path)
+	out, err := transform(data)
 	if err != nil {
-		return false, false, 0, badInput(err)
+		return false, false, err
 	}
 	if bytes.Equal(out, data) || dryRun {
-		return true, !bytes.Equal(out, data), colours, nil
+		return true, !bytes.Equal(out, data), nil
 	}
 	tmp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*")
 	if err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
 	defer os.Remove(tmp.Name())
 	if _, err := tmp.Write(out); err != nil {
-		return false, false, 0, errors.Join(err, tmp.Close())
+		return false, false, errors.Join(err, tmp.Close())
 	}
 	if err := tmp.Chmod(held.Mode().Perm()); err != nil {
-		return false, false, 0, errors.Join(err, tmp.Close())
+		return false, false, errors.Join(err, tmp.Close())
 	}
 	if err := tmp.Close(); err != nil {
-		return false, false, 0, err
+		return false, false, err
 	}
-	return true, true, colours, os.Rename(tmp.Name(), path)
+	return true, true, os.Rename(tmp.Name(), path)
 }
 
 // badInput maps an unreadable palette, vocabulary or rule pack to the usage exit code.
