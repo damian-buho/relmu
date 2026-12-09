@@ -49,56 +49,80 @@ type artifact struct {
 
 // Exporter renders a declared target’s artifacts for every variant they apply to.
 type Exporter struct {
-	name      string
-	artifacts []artifact
-	log       *slog.Logger
+	name, origin string
+	artifacts    []artifact
+	log          *slog.Logger
 }
+
+// Origin is the file that declared the target.
+func (e Exporter) Origin() string { return e.origin }
 
 // Name is the target name.
 func (e Exporter) Name() string { return e.name }
 
+// Dir is a directory of target files and the name its files are reported under.
+type Dir struct {
+	Name string
+	FS   fs.FS
+}
+
+// source is where a target was declared.
+type source struct {
+	fsys        fs.FS
+	file, shown string
+}
+
 // Load reads every `*.yaml` target at the top of dir, resolves `extends` and returns one exporter per target, by name; a missing dir has none.
 func Load(dir fs.FS, log *slog.Logger) ([]Exporter, error) {
+	return LoadDirs(log, Dir{FS: dir})
+}
+
+// LoadDirs reads the targets of every dir as one set, so `extends` crosses dirs; a name declared twice is an error naming both files.
+func LoadDirs(log *slog.Logger, dirs ...Dir) ([]Exporter, error) {
 	if log == nil {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
-	files, err := fs.Glob(dir, "*.yaml")
-	if err != nil || len(files) == 0 {
-		log.Debug("no declarative targets", "err", err)
-		return nil, nil
-	}
-	defs, from := map[string]Target{}, map[string]string{}
-	for _, f := range files {
-		t, err := parse(dir, f)
-		if err != nil {
-			return nil, err
+	defs, from := map[string]Target{}, map[string]source{}
+	for _, d := range dirs {
+		files, err := fs.Glob(d.FS, "*.yaml")
+		if err != nil || len(files) == 0 {
+			log.Debug("no declarative targets", "dir", d.Name, "err", err)
+			continue
 		}
-		if prev, dup := from[t.Name]; dup {
-			return nil, fmt.Errorf("target %s is declared in both %s and %s", t.Name, prev, f)
+		for _, f := range files {
+			shown := path.Join(d.Name, f)
+			t, err := parse(d.FS, f, shown)
+			if err != nil {
+				return nil, err
+			}
+			if prev, dup := from[t.Name]; dup {
+				return nil, fmt.Errorf("target %s is declared in both %s and %s", t.Name, prev.shown, shown)
+			}
+			defs[t.Name], from[t.Name] = t, source{d.FS, f, shown}
+			log.Debug("target declared", "target", t.Name, "file", shown, "extends", t.Extends, "artifacts", len(t.Artifacts))
 		}
-		defs[t.Name], from[t.Name] = t, f
-		log.Debug("target declared", "target", t.Name, "file", f, "extends", t.Extends, "artifacts", len(t.Artifacts))
 	}
 	var out []Exporter
 	for _, name := range slices.Sorted(maps.Keys(defs)) {
-		arts, err := resolve(dir, name, defs, from, nil)
+		arts, err := resolve(name, defs, from, nil)
 		if err != nil {
 			return nil, err
 		}
 		if len(arts) == 0 {
-			return nil, fmt.Errorf("target %s (%s) has no artifacts", name, from[name])
+			return nil, fmt.Errorf("target %s (%s) has no artifacts", name, from[name].shown)
 		}
-		out = append(out, Exporter{name: name, artifacts: arts, log: log})
+		out = append(out, Exporter{name: name, origin: from[name].shown, artifacts: arts, log: log})
 	}
 	return out, nil
 }
 
 // parse decodes one target file strictly and checks its fields.
-func parse(dir fs.FS, file string) (Target, error) {
+func parse(dir fs.FS, file, shown string) (Target, error) {
 	data, err := fs.ReadFile(dir, file)
 	if err != nil {
 		return Target{}, err
 	}
+	file = shown
 	dec := yaml.NewDecoder(bytes.NewReader(data))
 	dec.KnownFields(true)
 	var t Target
@@ -123,7 +147,7 @@ func parse(dir fs.FS, file string) (Target, error) {
 }
 
 // resolve is the target’s artifacts after its parents’: one with the same file replaces the inherited one in place.
-func resolve(dir fs.FS, name string, defs map[string]Target, from map[string]string, chain []string) ([]artifact, error) {
+func resolve(name string, defs map[string]Target, from map[string]source, chain []string) ([]artifact, error) {
 	if slices.Contains(chain, name) {
 		return nil, fmt.Errorf("targets extend in a cycle: %s", strings.Join(append(chain, name), " → "))
 	}
@@ -134,20 +158,22 @@ func resolve(dir fs.FS, name string, defs map[string]Target, from map[string]str
 	var out []artifact
 	if t.Extends != "" {
 		var err error
-		if out, err = resolve(dir, t.Extends, defs, from, append(chain, name)); err != nil {
+		if out, err = resolve(t.Extends, defs, from, append(chain, name)); err != nil {
 			return nil, err
 		}
 	}
 	for _, a := range t.Artifacts {
-		p := path.Join(path.Dir(from[name]), a.Template)
+		src := from[name]
+		p := path.Join(path.Dir(src.file), a.Template)
 		if !fs.ValidPath(p) {
 			return nil, fmt.Errorf("target %s: template %q is outside the targets directory", name, a.Template)
 		}
-		text, err := fs.ReadFile(dir, p)
+		text, err := fs.ReadFile(src.fsys, p)
 		if err != nil {
 			return nil, fmt.Errorf("target %s: %w", name, err)
 		}
-		own := artifact{a, string(text), p, strings.HasSuffix(p, ".mustache")}
+		origin := path.Join(path.Dir(src.shown), a.Template)
+		own := artifact{a, string(text), origin, strings.HasSuffix(p, ".mustache")}
 		if i := slices.IndexFunc(out, func(o artifact) bool { return o.File == a.File }); i >= 0 {
 			out[i] = own
 			continue

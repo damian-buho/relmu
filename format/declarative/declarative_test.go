@@ -161,6 +161,24 @@ func TestLoad_ExtendsReplacesSameFile(t *testing.T) {
 	}
 }
 
+// extends crosses directories, each template read from its own; one name in two directories names both files.
+func TestLoadDirs_AcrossDirs(t *testing.T) {
+	user := Dir{"user", files("base.yaml", "version: 1\nname: base\nartifacts:\n  - {file: a.txt, template: a.tmpl, kind: dark}\n", "a.tmpl", "user a")}
+	pk := Dir{"pack", files("mine.yaml", "version: 1\nname: mine\nextends: base\nartifacts:\n  - {file: b.txt, template: b.tmpl, kind: dark}\n", "b.tmpl", "pack b")}
+	es, err := LoadDirs(nil, user, pk)
+	if err != nil || len(es) != 2 || es[1].Name() != "mine" || es[1].Origin() != "pack/mine.yaml" {
+		t.Fatalf("%v %v", es, err)
+	}
+	out, err := es[1].Export(labtest.Theme(t))
+	if err != nil || string(out["a.txt"]) != "user a" || string(out["b.txt"]) != "pack b" {
+		t.Errorf("%q %v", out, err)
+	}
+	clash := Dir{"other", files("x.yaml", "version: 1\nname: base\nartifacts:\n  - {file: x, template: a.tmpl}\n", "a.tmpl", "x")}
+	if _, err := LoadDirs(nil, user, clash); err == nil || err.Error() != "target base is declared in both user/base.yaml and other/x.yaml" {
+		t.Errorf("clash: %v", err)
+	}
+}
+
 func TestLoad_Errors(t *testing.T) {
 	const art = "artifacts:\n  - {file: a, template: t.tmpl}\n"
 	for name, c := range map[string]struct {
