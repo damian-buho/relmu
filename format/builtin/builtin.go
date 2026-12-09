@@ -11,6 +11,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/ansi16"
 	"kiota.ch/damian-buho/relmu/format/base16"
+	"kiota.ch/damian-buho/relmu/format/css"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
 	"kiota.ch/damian-buho/relmu/format/iterm2"
 	"kiota.ch/damian-buho/relmu/format/jetbrains"
@@ -25,6 +26,7 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 	return format.NewRegistry(append([]format.Exporter{
 		base16.Exporter{System: "base16"},
 		base16.Exporter{System: "base24"},
+		css.Exporter{},
 		dircolors.Exporter{Log: log},
 		jetbrains.Exporter{},
 		konsole.Exporter{},
@@ -32,6 +34,7 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		preview.Exporter{},
 	}, extra...), []format.Importer{
 		base16.Importer{Log: log},
+		css.Importer{Log: log},
 		iterm2.Importer{Log: log},
 		jetbrains.Importer{Log: log},
 		opencode.Importer{Log: log},

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/gamut"
 	"kiota.ch/damian-buho/relmu/palette"
 	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
@@ -46,7 +47,7 @@ func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 			if _, dup := p.Colors.Get(key); dup {
 				return nil, fmt.Errorf("%s: colour %s is named twice", name, sl.Name)
 			}
-			p.Colors = append(p.Colors, palette.Entry[string]{Key: key, Value: sl.Color.Hex()})
+			p.Colors = append(p.Colors, palette.Entry[string]{Key: key, Value: spell(sl.Color)})
 			colorOf[key] = sl.Color
 			colors = append(colors, palette.Entry[palette.ColorSpec]{Key: sl.Name, Value: palette.ColorSpec{Value: key, Serves: sl.Serves}})
 			for _, tag := range append([]string{sl.Name}, sl.Serves...) {
@@ -125,4 +126,12 @@ func BaseName(name, kind string) string {
 		return base
 	}
 	return name
+}
+
+// spell is the colour as hex when hex holds it exactly (8-bit sources), else canonical oklch(), so nothing is clipped or rounded to 8 bits.
+func spell(c color.Color) string {
+	if h, err := color.Parse(c.Hex()); err == nil && gamut.DeltaEOK(h, c) < 1e-6 {
+		return c.Hex()
+	}
+	return c.String()
 }

@@ -183,3 +183,20 @@ func TestConvert_OptionNotForTemplates(t *testing.T) {
 		t.Errorf("%d %q", code, errb)
 	}
 }
+
+// CSS → CSS through convert is byte for byte; --option prefix renames the properties.
+func TestConvert_CSSRoundTrip(t *testing.T) {
+	const deusCSS = "../../testdata/css/deus.css"
+	want, err := os.ReadFile(deusCSS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, out, errb := runCLI(t, env(), "convert", deusCSS, "--to", "css", "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || out != string(want) {
+		t.Errorf("%d %q", code, errb)
+	}
+	code, out, _ = runCLI(t, env(), "convert", deusCSS, "--to", "css", "--option", "prefix=ui", "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || !strings.Contains(out, "\n  --ui-bg: ") {
+		t.Errorf("prefix: %d", code)
+	}
+}
