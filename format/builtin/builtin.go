@@ -9,6 +9,7 @@ import (
 	"log/slog"
 
 	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/ansi16"
 	"kiota.ch/damian-buho/relmu/format/base16"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
 	"kiota.ch/damian-buho/relmu/format/iterm2"
@@ -32,6 +33,8 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		iterm2.Importer{Log: log},
 		jetbrains.Importer{Log: log},
 		opencode.Importer{Log: log},
+		ansi16.Pywal{Log: log},
+		ansi16.TerminalSexy{Log: log},
 		vscode.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})

@@ -83,3 +83,29 @@ func TestConvert_BadInput(t *testing.T) {
 		}
 	}
 }
+
+// Every .json format is told apart by its content; an unnamed theme is named after its file.
+func TestConvert_JSONSniffing(t *testing.T) {
+	dir := t.TempDir()
+	for file, doc := range map[string]string{
+		"wal.json":  `{"special": {"background": "#000000", "foreground": "#ffffff"}, "colors": {"color0": "#000000", "color1": "#ff0000"}}`,
+		"sexy.json": `{"name": "Sexy", "color": ["#000000","#ff0000","#00ff00","#ffff00","#0000ff","#ff00ff","#00ffff","#ffffff","#000000","#ff0000","#00ff00","#ffff00","#0000ff","#ff00ff","#00ffff","#ffffff"], "foreground": "#ffffff", "background": "#000000"}`,
+		"oc.json":   `{"theme": {"background": "#000000", "text": "#ffffff", "error": "#ff0000"}}`,
+		"code.json": `{"name": "Code", "colors": {"editor.background": "#000000", "editor.foreground": "#ffffff"}}`,
+	} {
+		path := filepath.Join(dir, file)
+		if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		code, out, errb := runCLI(t, env(), "convert", path, "--to", "relmu", "--rules", t.TempDir(), "--quiet")
+		p, err := palette.Parse([]byte(out), file)
+		if code != exitOK || err != nil {
+			t.Errorf("%s: %d %v %s", file, code, err, errb)
+			continue
+		}
+		want := map[string]string{"wal.json": "wal", "sexy.json": "Sexy", "oc.json": "oc", "code.json": "Code"}[file]
+		if p.Name != want {
+			t.Errorf("%s: name %q, want %q", file, p.Name, want)
+		}
+	}
+}
