@@ -256,3 +256,21 @@ func TestTiersPack_MatchesContrastTiers(t *testing.T) {
 		}
 	}
 }
+
+// CEL colour functions fail evaluation, not silently, on a bad space or share.
+func TestEnv_FunctionErrors(t *testing.T) {
+	for _, expr := range []string{"mix(fg, bg, 2.0).oklch.l", "mix(fg, bg, 0.5, 'lab').oklch.l", "inGamut(fg, 'p3') ? 1.0 : 0.0"} {
+		s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: map[string]string{"x": expr}, Gates: map[string]GateSpec{
+			"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x > 0.0"},
+		}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, _, err := s.Gates(AppliesHues)[0].Eval(color.MustParse("gold"), color.MustParse("navy"), nil); err == nil {
+			t.Errorf("%s: no error", expr)
+		}
+	}
+	if c := color.MustParse("gold"); NewColour(c).Color() != c {
+		t.Error("Colour.Color lost the colour")
+	}
+}

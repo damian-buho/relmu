@@ -157,3 +157,17 @@ func TestSchema_MatchesConfig(t *testing.T) {
 		}
 	}
 }
+
+func TestLoad_File(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "config.yaml")
+	if err := os.WriteFile(path, []byte(good), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if c, err := Load(path, env(map[string]string{homeVar: "/h"})); err != nil || len(c.Targets) != 2 {
+		t.Errorf("%+v %v", c, err)
+	}
+	if _, err := Load(dir, env(nil)); err == nil {
+		t.Error("a directory loaded as a config")
+	}
+}

@@ -156,3 +156,13 @@ func TestParse_Errors(t *testing.T) {
 		}
 	}
 }
+
+func TestLoad_File(t *testing.T) {
+	v, err := Load("../../testdata/palette-lab/vocabulary.yaml")
+	if err != nil || v.Wheel != 0 || len(v.Hues) != 6 || len(v.Roles) != 0 {
+		t.Fatalf("%+v %v", v, err)
+	}
+	if _, err := Load("/nonexistent/v.yaml"); err == nil {
+		t.Error("missing file loaded")
+	}
+}
