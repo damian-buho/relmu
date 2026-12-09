@@ -238,10 +238,31 @@ func TestBuild_WritesTargets(t *testing.T) {
 	}
 }
 
+// A target rendering several files writes each under output as a directory, byte-identical to palette-lab’s dist.
+func TestBuild_MultiFileTargetIsDirectory(t *testing.T) {
+	getenv, out := hostConfig(t, "  - {name: both, palette: deus, format: jetbrains, output: OUT/icls}\n")
+	code, _, errb := runCLI(t, getenv, "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir())
+	if code != exitOK || strings.Count(errb, ": wrote ") != 2 {
+		t.Fatalf("%d %s", code, errb)
+	}
+	entries, err := os.ReadDir(filepath.Join(out, "icls"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		if got, want := readFile(t, filepath.Join(out, "icls", e.Name())), readFile(t, "../../testdata/palette-lab/dist/"+e.Name()); got != want {
+			t.Errorf("%s differs from palette-lab", e.Name())
+		}
+	}
+	if len(entries) != 2 {
+		t.Errorf("%d files", len(entries))
+	}
+}
+
 func TestBuild_TargetErrors(t *testing.T) {
 	cases := map[string]string{
-		"  - {name: both, palette: deus, format: jetbrains, output: OUT/x.icls}\n": "renders 2 files",
-		"  - {name: nope, palette: deus, format: vim, output: OUT/x}\n":            `no exporter for format "vim"`,
+		"  - {name: both, palette: deus, format: jetbrains, output: OUT/x, markers: {start: a, end: b}}\n": "renders 2 files, so output is a directory",
+		"  - {name: nope, palette: deus, format: vim, output: OUT/x}\n":                                    `no exporter for format "vim"`,
 	}
 	for targets, want := range cases {
 		getenv, out := hostConfig(t, targets)
@@ -300,5 +321,27 @@ func TestBuild_DeclaredTarget(t *testing.T) {
 	}
 	if got, want := readFile(t, filepath.Join(out, "ember.conf")), "background #1b1b1f\nforeground #f7f3ea\nselection_background #bb5e30\n"; got != want {
 		t.Errorf("ember.conf = %q, want %q", got, want)
+	}
+}
+
+// A target rendering no file for its variants is a usage error, not a silent no-op.
+func TestBuild_TargetRendersNoFile(t *testing.T) {
+	getenv, out := hostConfig(t, "  - {name: none, palette: deus, variant: dark, format: light-only, output: OUT/x}\n")
+	dir := filepath.Join(getenv("XDG_CONFIG_HOME"), "relmu", "targets")
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	for name, body := range map[string]string{
+		"l.yaml": "version: 1\nname: light-only\nartifacts:\n  - {file: l.txt, template: l.tmpl, kind: light}\n",
+		"l.tmpl": "x",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
+	entries, _ := os.ReadDir(out)
+	if code != exitUsage || !strings.Contains(errb, "renders no file for variants") || len(entries) != 0 {
+		t.Errorf("%d %q, %d files", code, errb, len(entries))
 	}
 }

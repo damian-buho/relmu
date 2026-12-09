@@ -54,4 +54,6 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   renders), which every base16 and base24 template must match byte for byte
 - Declared targets (`format/declarative`, `schema/target-v1.json`) load from `$XDG_CONFIG_HOME/relmu/targets/*.yaml` or
   `--targets` and join the registry as exporters; a name clashing with a built-in format is a usage error. Templates
-  resolve beside the declaring file and must stay inside the directory; `.mustache` picks Mustache, else text/template
+  resolve beside the declaring file and must stay inside the directory; `.mustache` picks Mustache, else text/template.
+  Declared Mustache is strict (`template.MustacheStrict` walks the tag tree; the Tinted runner keeps spec-empty misses);
+  the name `relmu` is reserved. A host-config target rendering several files writes them under `output` as a directory

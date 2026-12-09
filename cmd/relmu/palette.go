@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -134,6 +135,9 @@ func (a *app) registry(targetsDir string) (*format.Registry, error) {
 	}
 	extra := make([]format.Exporter, 0, len(declared))
 	for _, e := range declared {
+		if e.Name() == relmuFormat {
+			return nil, badInput(fmt.Errorf("%s: target name %s is reserved for relmu palettes", targetsDir, relmuFormat))
+		}
 		extra = append(extra, e)
 	}
 	a.log.Debug("declared targets", "dir", targetsDir, "targets", len(extra))
@@ -144,13 +148,14 @@ func (a *app) registry(targetsDir string) (*format.Registry, error) {
 	return reg, nil
 }
 
-// rendered is one target’s file content, ready to write.
+// rendered is one file of a target, ready to write at path.
 type rendered struct {
 	target hostconfig.Target
+	path   string
 	data   []byte
 }
 
-// renderTargets exports every host-config target of the palette at origin, in config order.
+// renderTargets exports every host-config target of the palette at origin, in config order; a target rendering several files writes them under output as a directory.
 func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
 	cfgPath := hostconfig.DefaultPath(a.getenv)
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
@@ -190,11 +195,23 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 		if err != nil {
 			return nil, fmt.Errorf("target %s: %w", t.Name, err)
 		}
-		if len(files) != 1 {
-			return nil, badInput(fmt.Errorf("target %s: format %s renders %d files for variants %s; give the target one variant", t.Name, t.Format, len(files), strings.Join(names, ", ")))
+		if len(files) == 0 {
+			return nil, badInput(fmt.Errorf("target %s: format %s renders no file for variants %s", t.Name, t.Format, strings.Join(names, ", ")))
 		}
-		for _, data := range files {
-			outs = append(outs, rendered{t, data})
+		if len(files) == 1 {
+			for _, data := range files {
+				outs = append(outs, rendered{t, t.Output, data})
+			}
+		} else {
+			if t.Markers != nil {
+				return nil, badInput(fmt.Errorf("target %s: format %s renders %d files, so output is a directory and markers cannot apply", t.Name, t.Format, len(files)))
+			}
+			for _, name := range slices.Sorted(maps.Keys(files)) {
+				if !filepath.IsLocal(filepath.FromSlash(name)) {
+					return nil, fmt.Errorf("target %s: format %s renders %q, outside the output directory", t.Name, t.Format, name)
+				}
+				outs = append(outs, rendered{t, filepath.Join(t.Output, filepath.FromSlash(name)), files[name]})
+			}
 		}
 		a.log.Debug("target rendered", "target", t.Name, "format", t.Format, "variants", names, "output", t.Output)
 	}
@@ -204,7 +221,7 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 // writeTargets writes each rendered target, whole or into its marker region.
 func (a *app) writeTargets(outs []rendered, dryRun bool) error {
 	for _, r := range outs {
-		changed, err := updateFile(r.target.Output, true, dryRun, func(old []byte) ([]byte, error) {
+		changed, err := updateFile(r.path, true, dryRun, func(old []byte) ([]byte, error) {
 			if m := r.target.Markers; m != nil {
 				return format.WriteRegion(old, m.Start, m.End, r.data)
 			}
@@ -213,15 +230,15 @@ func (a *app) writeTargets(outs []rendered, dryRun bool) error {
 		if err != nil {
 			return fmt.Errorf("target %s: %w", r.target.Name, err)
 		}
-		a.log.Debug("target", "target", r.target.Name, "output", r.target.Output, "changed", changed, "dryRun", dryRun)
+		a.log.Debug("target", "target", r.target.Name, "path", r.path, "changed", changed, "dryRun", dryRun)
 		switch {
 		case a.quiet:
 		case !changed:
-			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s unchanged", r.target.Name, r.target.Output))
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s unchanged", r.target.Name, r.path))
 		case dryRun:
-			fmt.Fprintln(a.stderr, i18n.Tf("%s: would write %s", r.target.Name, r.target.Output))
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: would write %s", r.target.Name, r.path))
 		default:
-			fmt.Fprintln(a.stderr, i18n.Tf("%s: wrote %s", r.target.Name, r.target.Output))
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: wrote %s", r.target.Name, r.path))
 		}
 	}
 	return nil

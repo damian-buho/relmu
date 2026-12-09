@@ -289,7 +289,8 @@ none. A target asking for `dark` takes the variant the palette entry marks as `d
 target without `variant` renders the dark and the light variant into one file (OpenCode holds both).
 
 `relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
-the lines between `markers` inside it. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
+the lines between `markers` inside it. A target rendering several files (JetBrains without `variant`, one `.icls` per
+variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), and `base16` and `base24` (Tinted Theming scheme YAML).
 
@@ -340,7 +341,8 @@ selection_background #bb5e30
 Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every
 vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which
 picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
-ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file.
+ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
+`relmu` is reserved for `convert --to relmu`.
 
 ## Exit codes
 

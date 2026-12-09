@@ -26,13 +26,13 @@
         "palette": { "type": "string", "description": "A key of palettes." },
         "variant": { "type": "string", "description": "A variant name, or dark or light; omitted, the target renders the palette’s dark and light variants together." },
         "format": { "type": "string", "minLength": 1 },
-        "output": { "type": "string", "description": "File written; a leading ~/ is the home directory." },
+        "output": { "type": "string", "description": "File written; a directory when the format renders several files, each at its own name inside. A leading ~/ is the home directory." },
         "markers": {
           "type": "object",
           "additionalProperties": false,
           "required": ["start", "end"],
           "properties": { "start": { "type": "string", "minLength": 1 }, "end": { "type": "string", "minLength": 1 } },
-          "description": "Write only between these lines of output, leaving the rest of the file alone."
+          "description": "Write only between these lines of output, leaving the rest of the file alone; only for a target rendering one file."
         },
         "hooks": { "type": "array", "items": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "description": "Commands (argv) run after the target is written." }
       }

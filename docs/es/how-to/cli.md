@@ -301,9 +301,10 @@ archivo falta, no hay ninguno. Un destino que pide `dark` toma la variante que l
 archivo (OpenCode contiene ambas).
 
 `relmu build` sobre una paleta de la lista escribe cada uno de sus destinos cuando el informe pasa: el archivo `output`
-completo, o solo las líneas entre `markers` dentro de él. No se escribe nada mientras una etiqueta o un par siga por
-debajo de su nivel; `--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`),
-`opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), y `base16` y `base24`
+completo, o solo las líneas entre `markers` dentro de él. Un destino que genera varios archivos (JetBrains sin
+`variant`, un `.icls` por variante) trata `output` como un directorio y escribe cada archivo con su propio nombre
+dentro; `markers` exige un solo archivo. No se escribe nada mientras una etiqueta o un par siga por debajo de su nivel;
+`--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), y `base16` y `base24`
 (YAML de esquemas de Tinted Theming).
 
 ```yaml
@@ -355,7 +356,8 @@ Las plantillas ven `name`, `slug`, `description`, `author`, `variant`, `variant_
 etiqueta del vocabulario y sus filtros sin parámetros (`{{colors.bg.hex}}` en Mustache). Las plantillas de Go reciben
 además `tag`, que elige cualquier etiqueta a través de su cadena de respaldo, y todos los filtros de color: `hex`,
 `hex_no_hash`, `hex_upper`, `rgb`, `rgba ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`.
-Una plantilla nunca lee otro archivo.
+Una plantilla nunca lee otro archivo, y una variable que no se resuelve hace fallar el renderizado en ambos motores. El
+nombre `relmu` está reservado para `convert --to relmu`.
 
 ## Códigos de salida
 

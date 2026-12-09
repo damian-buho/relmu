@@ -160,6 +160,14 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	if code != exitOK || out != "Deus dark #0d0d0d\n" || errb != "" {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
+	write("reserved.yaml", "version: 1\nname: relmu\nartifacts:\n  - {file: r, template: bg.mustache}\n")
+	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "target name relmu is reserved") {
+		t.Errorf("reserved: %d %q", code, errb)
+	}
+	if err := os.Remove(filepath.Join(dir, "reserved.yaml")); err != nil {
+		t.Fatal(err)
+	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
 	if code != exitUsage || !strings.Contains(errb, "exporter konsole is registered twice") || !strings.Contains(errb, dir) {
