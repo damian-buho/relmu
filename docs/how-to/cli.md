@@ -238,7 +238,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> --to <format|relmu> [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -260,6 +260,12 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout, several need
 `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4.
+
+`--templates DIR` renders a [Tinted Theming](https://github.com/tinted-theming/home) template repository instead of
+`--to` (builder 0.11.2: `templates/config.yaml` and its `.mustache` files), such as `tinted-terminal` or `tinted-vim`.
+Every base16 and base24 template renders once per variant, each file at the path its `filename` (or the legacy `output`
+and `extension`) names under `--output`; Tinted8 templates are skipped. A base16 scheme fills the base24 bright slots
+from its own colours, and `base10`/`base11` (the darker backgrounds) fall back to `bg`.
 
 | Format | Reads | Suffix |
 |---|---|---|
@@ -285,7 +291,7 @@ target without `variant` renders the dark and the light variant into one file (O
 `relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
 the lines between `markers` inside it. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
-coloured backgrounds, refused below `text`) and `preview` (HTML).
+coloured backgrounds, refused below `text`), `preview` (HTML), and `base16` and `base24` (Tinted Theming scheme YAML).
 
 ```yaml
 version: 1

@@ -244,7 +244,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> --to <format|relmu> [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -267,6 +267,12 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 stdout, кілька потребують `--output DIR`. Звіт про контраст іде в stderr (JSON із `--json`, нічого з `--quiet`) і ніколи
 не змінює код завершення; лише експортер, що відмовляється від кольору, як `dircolors` нижче за `text`, завершується з
 кодом 4.
+
+`--templates DIR` рендерить репозиторій шаблонів [Tinted Theming](https://github.com/tinted-theming/home) замість `--to`
+(builder 0.11.2: `templates/config.yaml` і його файли `.mustache`), наприклад `tinted-terminal` або `tinted-vim`.
+Кожен шаблон base16 і base24 рендериться один раз для кожного варіанта, кожен файл — за шляхом, який називає його
+`filename` (або застарілі `output` і `extension`), у `--output`; шаблони Tinted8 пропускаються. Схема base16 заповнює
+яскраві слоти base24 власними кольорами, а `base10`/`base11` (темніші тла) без власних значень беруть `bg`.
 
 | Формат | Читає | Суфікс |
 |---|---|---|
@@ -292,7 +298,8 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 `relmu build` для палітри зі списку записує кожну з її цілей, коли звіт пройдено: увесь файл `output` або лише рядки між
 `markers` у ньому. Доки тег чи пара лишається нижче свого рівня, нічого не записується; `--dry-run` називає файли, які
 змінилися б. Формати: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (інверсія кольорів для кольорових тл,
-відхиляється нижче `text`) і `preview` (HTML).
+відхиляється нижче `text`), `preview` (HTML), а також `base16` і `base24`
+(YAML зі схемами Tinted Theming).
 
 ```yaml
 version: 1

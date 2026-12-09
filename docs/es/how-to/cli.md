@@ -247,7 +247,7 @@ Una segunda ejecución no cambia nada.
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> --to <format|relmu> [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -270,6 +270,13 @@ archivo (`.colorscheme` es `konsole`) o de `--from`, que la lectura de stdin req
 varios requieren `--output DIR`. El informe de contraste va a stderr (JSON con `--json`, ninguno con `--quiet`) y nunca
 cambia el código de salida; solo un exportador que rechaza un color, como hace `dircolors` por debajo de `text`, sale con
 4.
+
+`--templates DIR` renderiza un repositorio de plantillas de [Tinted Theming](https://github.com/tinted-theming/home) en
+lugar de `--to` (builder 0.11.2: `templates/config.yaml` y sus archivos `.mustache`), como `tinted-terminal` o
+`tinted-vim`. Cada plantilla base16 y base24 se renderiza una vez por variante, cada archivo en la ruta que indica su
+`filename` (o `output` y `extension`, en su forma antigua) bajo `--output`; las plantillas Tinted8 se omiten. Un esquema
+base16 rellena los espacios brillantes de base24 con sus propios colores, y `base10`/`base11` (los fondos más oscuros)
+recurren a `bg`.
 
 | Formato | Lee | Sufijo |
 |---|---|---|
@@ -296,7 +303,8 @@ archivo (OpenCode contiene ambas).
 `relmu build` sobre una paleta de la lista escribe cada uno de sus destinos cuando el informe pasa: el archivo `output`
 completo, o solo las líneas entre `markers` dentro de él. No se escribe nada mientras una etiqueta o un par siga por
 debajo de su nivel; `--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`),
-`opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`) y `preview` (HTML).
+`opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), y `base16` y `base24`
+(YAML de esquemas de Tinted Theming).
 
 ```yaml
 version: 1

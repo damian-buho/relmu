@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -18,6 +19,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/base16"
 	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
@@ -27,18 +29,22 @@ import (
 const relmuFormat = "relmu"
 
 func (a *app) convertCmd() *cobra.Command {
-	var from, to, outDir, vocabPath, rulesDir string
+	var from, to, templates, outDir, vocabPath, rulesDir string
 	cmd := &cobra.Command{
 		Use:   "convert <theme-file>",
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
-			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."),
-		Example: "  relmu convert 'Deus Dark.colorscheme' --to opencode\n  relmu convert 'Deus Dark.colorscheme' --to relmu > deus.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < 'Deus Dark.colorscheme'",
+			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
+			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
+		Example: "  relmu convert 'Deus Dark.colorscheme' --to opencode\n  relmu convert 'Deus Dark.colorscheme' --to relmu > deus.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < 'Deus Dark.colorscheme'\n  relmu convert 'Deus Dark.colorscheme' --templates ~/src/tinted-terminal --output out/",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			reg, err := builtin.Registry(a.log)
 			if err != nil {
 				return err
+			}
+			if (to == "") == (templates == "") {
+				return badInput(errors.New(i18n.T("name exactly one of --to and --templates")))
 			}
 			if args[0] == "-" && from == "" {
 				return badInput(errors.New(i18n.T("reading stdin needs --from")))
@@ -68,11 +74,11 @@ func (a *app) convertCmd() *cobra.Command {
 			if err != nil {
 				return badInput(fmt.Errorf("%s: %w", origin, err))
 			}
-			files, err := a.convertTo(reg, to, p, theme)
+			files, err := a.convertTo(reg, to, templates, p, theme)
 			if err != nil {
 				return err
 			}
-			a.log.Debug("converted", "input", origin, "from", im.Name(), "to", to, "files", len(files), "output", outDir)
+			a.log.Debug("converted", "input", origin, "from", im.Name(), "to", to, "templates", templates, "files", len(files), "output", outDir)
 			if err := a.convertReport(theme); err != nil {
 				return err
 			}
@@ -81,10 +87,10 @@ func (a *app) convertCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input format (default: the one claiming the file suffix)"))
 	cmd.Flags().StringVar(&to, "to", "", i18n.T("output format, or relmu for a palette"))
+	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template repository to render instead of --to (base16 and base24 templates)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("directory to write the output files into instead of stdout"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
-	_ = cmd.MarkFlagRequired("to")
 	return cmd
 }
 
@@ -104,8 +110,16 @@ func (a *app) importer(reg *format.Registry, input, from string, data []byte) (f
 	return im, nil
 }
 
-// convertTo renders the palette as relmu YAML or the theme through an exporter.
-func (a *app) convertTo(reg *format.Registry, to string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
+// convertTo renders the palette as relmu YAML, the theme through a template repository or through an exporter.
+func (a *app) convertTo(reg *format.Registry, to, templates string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
+	if templates != "" {
+		a.log.Debug("rendering template repository", "templates", templates)
+		files, err := base16.Templates{Repo: os.DirFS(templates), Log: a.log}.Export(theme)
+		if err != nil {
+			return nil, badInput(err)
+		}
+		return files, nil
+	}
 	if to == relmuFormat {
 		var out bytes.Buffer
 		enc := yaml.NewEncoder(&out)
@@ -148,7 +162,7 @@ func (a *app) convertReport(theme *palette.Theme) error {
 	return err
 }
 
-// writeConverted prints a single file to stdout, or writes every file into dir.
+// writeConverted prints a single file to stdout, or writes every file into dir at its relative path.
 func (a *app) writeConverted(files map[string][]byte, dir string) error {
 	if dir == "" {
 		if len(files) != 1 {
@@ -160,7 +174,10 @@ func (a *app) writeConverted(files map[string][]byte, dir string) error {
 		}
 	}
 	for _, name := range slices.Sorted(maps.Keys(files)) {
-		path := filepath.Join(dir, filepath.Base(name))
+		if !filepath.IsLocal(filepath.FromSlash(name)) {
+			return fmt.Errorf("output %q leaves %s", name, dir)
+		}
+		path := filepath.Join(dir, filepath.FromSlash(name))
 		changed, err := updateFile(path, true, false, func([]byte) ([]byte, error) { return files[name], nil })
 		if err != nil {
 			return err

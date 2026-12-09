@@ -72,6 +72,9 @@ msgstr "--space приймає srgb, oklab або oklch, а не %q."
 msgid "--steps takes 2 or more, not %d."
 msgstr "--steps приймає 2 або більше, а не %d."
 
+msgid "--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."
+msgstr "--templates рендерить репозиторій шаблонів Tinted Theming замість --to: кожен шаблон base16 і base24, кожен файл за власним шляхом у --output."
+
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr "--tier приймає body, text, dim або legible, а не %q."
 
@@ -159,6 +162,9 @@ msgstr "Показує колір в усіх нотаціях, його гам�
 msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
 msgstr "Рівні (співвідношення WCAG / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. З --tier пара нижче за рівень завершується з кодом 4."
 
+msgid "Tinted Theming template repository to render instead of --to (base16 and base24 templates)"
+msgstr "репозиторій шаблонів Tinted Theming, який рендериться замість --to (шаблони base16 і base24)"
+
 msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "співвідношення WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
 
@@ -188,6 +194,9 @@ msgstr "простір інтерполяції: srgb, oklab або oklch"
 
 msgid "log each decision to stderr"
 msgstr "записувати кожне рішення в stderr"
+
+msgid "name exactly one of --to and --templates"
+msgstr "вкажіть рівно одну з --to і --templates"
 
 msgid "number of stops, 2 or more"
 msgstr "кількість точок, 2 або більше"

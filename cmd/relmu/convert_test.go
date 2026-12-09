@@ -109,3 +109,39 @@ func TestConvert_JSONSniffing(t *testing.T) {
 		}
 	}
 }
+
+// --templates renders a Tinted Theming repository into --output, keeping each file’s relative path.
+func TestConvert_Templates(t *testing.T) {
+	repo := t.TempDir()
+	for name, data := range map[string]string{
+		"templates/config.yaml": "a:\n  filename: themes/a/{{ scheme-system }}-{{ scheme-slug }}.txt\n  supported-systems: [base16, base24]\n",
+		"templates/a.mustache":  "{{scheme-name}} {{base00-hex}} {{base11-hex}}\n",
+	} {
+		if err := os.MkdirAll(filepath.Join(repo, filepath.Dir(name)), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(repo, name), []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	dir := t.TempDir()
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--templates", repo, "--output", dir, "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || out != "" || errb != "" {
+		t.Fatalf("%d %q %q", code, out, errb)
+	}
+	for file, want := range map[string]string{"base16-deus.txt": "Deus 0d0d0d \n", "base24-deus.txt": "Deus 0d0d0d 0d0d0d\n"} {
+		if got, err := os.ReadFile(filepath.Join(dir, "themes", "a", file)); err != nil || string(got) != want {
+			t.Errorf("%s: %q %v, want %q", file, got, err, want)
+		}
+	}
+	for _, args := range [][]string{{"--to", "base16", "--templates", repo}, {}} {
+		code, _, errb := runCLI(t, env(), append([]string{"convert", deusDark, "--rules", t.TempDir()}, args...)...)
+		if code != exitUsage || !strings.Contains(errb, "exactly one of --to and --templates") {
+			t.Errorf("%v: %d %q", args, code, errb)
+		}
+	}
+	code, _, errb = runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--output", dir, "--rules", t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "templates/config.yaml") {
+		t.Errorf("empty repository: %d %q", code, errb)
+	}
+}

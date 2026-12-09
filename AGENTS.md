@@ -35,9 +35,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   (`testdata/palette-lab/pick-order.json`) and must match its `report.md` byte for byte, up to the `, srgb)` spelling;
   pick order changes only the nudge order, never a colour
 - Exporters live in `format/<name>`, registered in `format/builtin`; each has a `_LabParity` test against palette-lab’s
-  `testdata/palette-lab/dist/`, and `TestBuild_LabParityAllTargets` runs them in name order (palette-lab’s glob order),
-  which reproduces `report.md` with no pick-order replay. dircolors reads its database through `Exporter.Database`; tests
-  pin uutils 0.10.0’s (`testdata/dircolors/`)
+  `testdata/palette-lab/dist/`, and `TestBuild_LabParityAllTargets` runs palette-lab’s five (`labTargets`) in name
+  order (palette-lab’s glob order), which reproduces `report.md` with no pick-order replay. dircolors reads its
+  database through `Exporter.Database`; tests pin uutils 0.10.0’s (`testdata/dircolors/`)
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
@@ -46,3 +46,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges)
 - Third-party fixtures and bundled data record source and licence in a `.license` sidecar: Tinted Theming schemes
   (MIT), OpenCode themes (MIT), IntelliJ’s `DefaultColorSchemesManager.xml` (Apache-2.0, embedded as JetBrains parents)
+- Colour filters (`hex`, `rgba`, `lighten`, …) are one table, `template.Filters`, shared by text/template and Mustache
+  (parameterless ones as `{{tag.hex}}` fields); Mustache is `github.com/cbroglie/mustache` with partials refused, so a
+  template never reads a file
+- `base16.Templates` renders Tinted Theming template repositories (`convert --templates`); its golden is
+  `testdata/tinted-terminal/catppuccin-mocha.txtar` (tinted-terminal `04fabf3`: templates plus the builder’s own
+  renders), which every base16 and base24 template must match byte for byte
