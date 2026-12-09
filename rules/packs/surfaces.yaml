@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+version: 1
+name: surfaces
+source:
+  citation: palette-lab 13f5252, lab/vocabulary.yaml `surfaces`
+  note: Every tiered tag must pass on each of these backgrounds; code lines sit on bg-line.
+lookups:
+  surfaces:
+    - { tag: bg }
+    - { tag: bg-line }

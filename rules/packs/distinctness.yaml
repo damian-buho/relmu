@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+version: 1
+name: distinctness
+source:
+  citation: "CSS Color Module Level 4, §13.2 gamut mapping: deltaEOK just-noticeable difference 0.02"
+  url: https://www.w3.org/TR/css-color-4/
+  year: 2024
+metrics:
+  de: deltaE(fg, bg)
+gates:
+  distinct:
+    level: soft
+    applies: hues
+    doc: Two different hue names stay at least one just-noticeable difference apart in OKLab.
+    pass: m.de >= 0.02
+    margin: m.de / 0.02

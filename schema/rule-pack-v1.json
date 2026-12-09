@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiota.ch/damian-buho/relmu/schema/rule-pack-v1.json",
+  "title": "relmu rule pack v1",
+  "description": "CEL metrics and hard or soft gates over colours, with cited lookup data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "source"],
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "description": "A user pack of the same name replaces the embedded one." },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation"],
+      "properties": {
+        "citation": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "licence": { "type": "string" },
+        "population": { "type": "string" },
+        "year": { "type": "integer" },
+        "note": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Name to CEL double expression over `fg` and `bg`; gates read them as `m.<name>`.",
+      "additionalProperties": { "type": "string" }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "applies", "pass"],
+        "properties": {
+          "level": { "enum": ["hard", "soft"] },
+          "applies": { "enum": ["tiered", "hues"] },
+          "pass": { "type": "string", "description": "CEL bool expression." },
+          "margin": { "type": "string", "description": "CEL double expression, 1 or more passes; ranks best-effort candidates." },
+          "doc": { "type": "string" }
+        }
+      }
+    },
+    "lookups": {
+      "type": "object",
+      "description": "Rows of cited data; `floors` rows bind `floor.<column>`, `surfaces` rows list surface tags.",
+      "additionalProperties": { "type": "array", "items": { "type": "object" } }
+    }
+  }
+}

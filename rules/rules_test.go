@@ -1,0 +1,241 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package rules
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/color"
+)
+
+func mustLoad(t *testing.T, dir string) *Set {
+	t.Helper()
+	s, err := Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+func tierGate(t *testing.T, s *Set) *Gate {
+	t.Helper()
+	g := s.Gates(AppliesTiered)
+	if len(g) != 1 || g[0].String() != "tiers/tier" {
+		t.Fatalf("tiered gates = %v, want [tiers/tier]", g)
+	}
+	return g[0]
+}
+
+func TestLoad_Builtin(t *testing.T) {
+	s := mustLoad(t, filepath.Join(t.TempDir(), "missing"))
+	if got := strings.Join(s.Names(), ","); got != "distinctness,surfaces,tiers" {
+		t.Errorf("packs = %s", got)
+	}
+	tierGate(t, s)
+	if h := s.Gates(AppliesHues); len(h) != 1 || h[0].Level != Soft {
+		t.Errorf("hue gates = %v, want one soft gate", h)
+	}
+	if got := strings.Join(s.Strings("surfaces", "tag"), ","); got != "bg,bg-line" {
+		t.Errorf("surfaces = %s", got)
+	}
+}
+
+// Every floor passes at its own value and fails just under it, on each axis alone.
+func TestTierGate_FloorEdges(t *testing.T) {
+	s := mustLoad(t, "")
+	g := tierGate(t, s)
+	want := map[string][2]float64{
+		"body": {7, 75}, "text": {4.5, 60}, "dim": {3, 45}, "legible": {3, 30},
+		"critical": {7, 75}, "structural": {5.5, 65}, "semantic": {4.5, 60}, "contextual": {3.5, 50}, "ambient": {3, 38},
+	}
+	floors := s.Floors()
+	if len(floors) != len(want) {
+		t.Fatalf("floors = %v", floors)
+	}
+	for name, w := range want {
+		f := floors[name]
+		if f["wcag"] != w[0] || f["apca"] != w[1] {
+			t.Errorf("%s floor = %v, want %v", name, f, w)
+		}
+		cases := []struct {
+			wcag, lc float64
+			pass     bool
+		}{
+			{w[0], w[1], true},
+			{w[0] - 0.01, w[1], false},
+			{w[0], w[1] - 0.1, false},
+			{w[0] + 0.01, w[1] + 0.1, true},
+		}
+		for _, c := range cases {
+			pass, margin, err := g.EvalMetrics(map[string]float64{"wcag": c.wcag, "lc": c.lc}, f)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if pass != c.pass || (margin >= 1) != c.pass {
+				t.Errorf("%s at WCAG %v Lc %v: pass %v margin %v, want %v", name, c.wcag, c.lc, pass, margin, c.pass)
+			}
+		}
+	}
+}
+
+func TestTierGate_Colours(t *testing.T) {
+	s := mustLoad(t, "")
+	g := tierGate(t, s)
+	body := s.Floors()["body"]
+	if pass, _, err := g.Eval(color.MustParse("#d9cca4"), color.MustParse("#0d0d0d"), body); err != nil || !pass {
+		t.Errorf("gold on black body: pass %v err %v", pass, err)
+	}
+	if pass, m, err := g.Eval(color.MustParse("#403014"), color.MustParse("#0d0d0d"), body); err != nil || pass || m >= 1 {
+		t.Errorf("brown on black body: pass %v margin %v err %v", pass, m, err)
+	}
+}
+
+func TestDistinctGate_JND(t *testing.T) {
+	g := mustLoad(t, "").Gates(AppliesHues)[0]
+	for _, c := range []struct {
+		de   float64
+		pass bool
+	}{{0.02, true}, {0.0199, false}} {
+		if pass, _, err := g.EvalMetrics(map[string]float64{"de": c.de}, nil); err != nil || pass != c.pass {
+			t.Errorf("ΔE %v: pass %v err %v, want %v", c.de, pass, err, c.pass)
+		}
+	}
+}
+
+// Every colour field and function type-checks and evaluates.
+func TestEnv_FieldsAndFunctions(t *testing.T) {
+	exprs := map[string]string{
+		"l":     "fg.oklch.l + fg.oklab.a + fg.lab.b + fg.lch.c + fg.rgb.r + fg.y",
+		"mix":   "mix(fg, bg, 0.5, 'srgb').oklch.l + mix(fg, bg, 0.5).oklch.l",
+		"de":    "deltaE(fg, bg) + deltaE00(fg, bg) + apca(fg, bg) + wcag(fg, bg)",
+		"gamut": "inGamut(fg, 'srgb') && size(fg.hex) == 7 ? 1.0 : 0.0",
+	}
+	s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: exprs, Gates: map[string]GateSpec{
+		"g": {Level: Hard, Applies: AppliesTiered, Pass: "m.l > 0.0 && m.mix > 0.0 && m.de > 0.0 && m.gamut == 1.0"},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	pass, _, err := s.Gates(AppliesTiered)[0].Eval(color.MustParse("gold"), color.MustParse("navy"), nil)
+	if err != nil || !pass {
+		t.Errorf("pass %v err %v", pass, err)
+	}
+}
+
+// Compile errors name the pack, the rule and the position.
+func TestCompile_Errors(t *testing.T) {
+	gate := func(g GateSpec) map[string]*Pack {
+		return map[string]*Pack{"bad": {Version: 1, Name: "bad", Gates: map[string]GateSpec{"g": g}}}
+	}
+	deep := strings.Repeat("(", NestingLimit+1) + "1.0" + strings.Repeat(")", NestingLimit+1)
+	cases := []struct {
+		name  string
+		packs map[string]*Pack
+		want  []string
+	}{
+		{"field", map[string]*Pack{"bad": {Version: 1, Name: "bad", Metrics: map[string]string{"x": "fg.oklch.x"}}}, []string{"rule pack bad, metric x", "1:"}},
+		{"metric", gate(GateSpec{Level: Hard, Applies: AppliesTiered, Pass: "m.nope > 1.0"}), []string{"rule pack bad, gate g, pass", "m.nope"}},
+		{"type", gate(GateSpec{Level: Hard, Applies: AppliesTiered, Pass: "1.0"}), []string{"gate g, pass", "expected bool"}},
+		{"level", gate(GateSpec{Level: "firm", Applies: AppliesTiered, Pass: "true"}), []string{"level \"firm\""}},
+		{"applies", gate(GateSpec{Level: Soft, Applies: "tags", Pass: "true"}), []string{"applies \"tags\""}},
+		{"margin", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: "true", Margin: "'x'"}), []string{"gate g, margin"}},
+		{"nesting", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: "true", Margin: deep}), []string{"gate g, margin", "recursion"}},
+	}
+	for _, c := range cases {
+		_, err := Compile(c.packs)
+		if err == nil {
+			t.Errorf("%s: no error", c.name)
+			continue
+		}
+		for _, w := range c.want {
+			if !strings.Contains(err.Error(), w) {
+				t.Errorf("%s: %q lacks %q", c.name, err, w)
+			}
+		}
+	}
+}
+
+func TestEval_CostLimit(t *testing.T) {
+	list := "[" + strings.TrimSuffix(strings.Repeat("1,", 100), ",") + "]"
+	expr := "double(size(" + list + ".map(a, " + list + ".map(b, " + list + ".map(c, a + b + c)))))"
+	s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: map[string]string{"x": expr}, Gates: map[string]GateSpec{
+		"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x > 0.0"},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := s.Gates(AppliesHues)[0].Eval(color.Color{}, color.Color{}, nil); err == nil || !strings.Contains(err.Error(), "cost") {
+		t.Errorf("err = %v, want a cost limit error", err)
+	}
+}
+
+func TestParsePack_Strict(t *testing.T) {
+	cases := map[string]string{
+		"version: 2\nname: x\nsource: {citation: c}\n":     "version 2",
+		"version: 1\nname: x\nsource: {citation: c}\nx: 1": "field x not found",
+		"version: 1\nname: x\n":                            "citation are required",
+	}
+	for in, want := range cases {
+		if _, err := ParsePack([]byte(in), "t.yaml"); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%q: err %v, want %q", in, err, want)
+		}
+	}
+}
+
+// A user pack replaces the embedded pack of the same name.
+func TestLoad_UserOverride(t *testing.T) {
+	dir := t.TempDir()
+	pack := "version: 1\nname: tiers\nsource: {citation: mine}\nmetrics: {wcag: 'wcag(fg, bg)'}\n" +
+		"gates: {tier: {level: hard, applies: tiered, pass: 'm.wcag >= floor.wcag'}}\n" +
+		"lookups: {floors: [{name: body, wcag: 8.0}]}\n"
+	if err := os.WriteFile(filepath.Join(dir, "tiers.yaml"), []byte(pack), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := mustLoad(t, dir)
+	if got := s.Packs["tiers"].Source.Citation; got != "mine" {
+		t.Errorf("tiers citation = %q", got)
+	}
+	if f := s.Floors(); len(f) != 1 || f["body"]["wcag"] != 8 {
+		t.Errorf("floors = %v", f)
+	}
+}
+
+// The published schema lists exactly the fields Pack decodes.
+func TestSchema_MatchesPack(t *testing.T) {
+	data, err := os.ReadFile("../schema/rule-pack-v1.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Properties map[string]json.RawMessage `json:"properties"`
+	}
+	if err := json.Unmarshal(data, &doc); err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for k := range doc.Properties {
+		got = append(got, k)
+	}
+	slices.Sort(got)
+	want := yamlFields(reflect.TypeFor[Pack]())
+	if !slices.Equal(got, want) {
+		t.Errorf("schema properties %v, Pack fields %v", got, want)
+	}
+}
+
+func yamlFields(t reflect.Type) []string {
+	var out []string
+	for f := range t.Fields() {
+		out = append(out, strings.Split(f.Tag.Get("yaml"), ",")[0])
+	}
+	slices.Sort(out)
+	return out
+}
