@@ -20,11 +20,11 @@
     "target": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "palette", "variant", "format", "output"],
+      "required": ["name", "palette", "format", "output"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "palette": { "type": "string", "description": "A key of palettes." },
-        "variant": { "type": "string", "description": "A variant name, or dark or light." },
+        "variant": { "type": "string", "description": "A variant name, or dark or light; omitted, the target renders the palette’s dark and light variants together." },
         "format": { "type": "string", "minLength": 1 },
         "output": { "type": "string", "description": "File written; a leading ~/ is the home directory." },
         "markers": {

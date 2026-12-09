@@ -66,7 +66,7 @@ func TestParse_Good(t *testing.T) {
 func TestParse_Errors(t *testing.T) {
 	cases := map[string]string{
 		"version: 2\n": "version 2",
-		"version: 1\ntargets: [{name: a, palette: p, variant: dark, format: f}]\n":                                                                                            "needs name, variant, format and output",
+		"version: 1\ntargets: [{name: a, palette: p, variant: dark, format: f}]\n":                                                                                            "needs name, format and output",
 		"version: 1\ntargets: [{name: a, palette: p, variant: dark, format: f, output: o}]\n":                                                                                 "names palette \"p\"",
 		"version: 1\npalettes: {p: {path: x}}\ntargets: [{name: a, palette: p, variant: d, format: f, output: o}, {name: a, palette: p, variant: d, format: f, output: o}]\n": "used twice",
 		"version: 1\npalettes: {p: {path: x}}\ntargets: [{name: a, palette: p, variant: d, format: f, output: o, markers: {start: m, end: m}}]\n":                             "two different markers",
@@ -116,6 +116,65 @@ variants:
 			t.Errorf("%s: %q %v, want %q", c.want, got, err, c.got)
 		case c.err != "" && (err == nil || !strings.Contains(err.Error(), c.err)):
 			t.Errorf("%s: %v, want %q", c.want, err, c.err)
+		}
+	}
+}
+
+// A target without a variant renders the marked or first dark variant, then the light one; a dark-only palette gives one.
+func TestVariants(t *testing.T) {
+	p, err := palette.Parse([]byte(`version: 1
+name: deus
+colors: {s: "#808080"}
+variants:
+  dark: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+  light: { kind: light, soul: {normal: s, bright: s}, colors: {} }
+  dark-high-contrast: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+`), "t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	darkOnly, err := palette.Parse([]byte(`version: 1
+name: deus
+colors: {s: "#808080"}
+variants:
+  night: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+`), "t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	marked := &Config{Palettes: map[string]PaletteRef{deus: {Path: "x", Dark: highContrast}}}
+	wrong := &Config{Palettes: map[string]PaletteRef{deus: {Path: "x", Dark: palette.KindLight}}}
+	cases := []struct {
+		c       *Config
+		p       *palette.Palette
+		variant string
+		want    string
+		err     string
+	}{
+		{marked, p, "", highContrast + ",light", ""},
+		{marked, p, palette.KindDark, highContrast, ""},
+		{marked, p, palette.KindLight, "light", ""},
+		{&Config{Palettes: map[string]PaletteRef{deus: {Path: "x"}}}, darkOnly, "", "night", ""},
+		{wrong, p, "", "", "no dark variant of the palette"},
+		{marked, p, "dim", "", `no variant "dim"`},
+	}
+	for _, c := range cases {
+		got, err := c.c.Variants(Target{Palette: deus, Variant: c.variant}, c.p)
+		switch {
+		case c.err == "" && (err != nil || strings.Join(got, ",") != c.want):
+			t.Errorf("%q: %v %v, want %s", c.variant, got, err, c.want)
+		case c.err != "" && (err == nil || !strings.Contains(err.Error(), c.err)):
+			t.Errorf("%q: %v, want %q", c.variant, err, c.err)
+		}
+	}
+}
+
+func TestPaletteNamed(t *testing.T) {
+	dir := t.TempDir()
+	c := &Config{Palettes: map[string]PaletteRef{"a": {Path: dir + "/a.yaml"}, "b": {Path: dir + "/sub/../b.yaml"}}}
+	for path, want := range map[string]string{dir + "/a.yaml": "a", dir + "/b.yaml": "b", dir + "/c.yaml": ""} {
+		if got, ok := c.PaletteNamed(path); got != want || ok != (want != "") {
+			t.Errorf("PaletteNamed(%s) = %q, %v; want %q", path, got, ok, want)
 		}
 	}
 }

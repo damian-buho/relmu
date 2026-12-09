@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -37,7 +38,7 @@ type Markers struct {
 type Target struct {
 	Name    string     `yaml:"name" json:"name"`
 	Palette string     `yaml:"palette" json:"palette"`
-	Variant string     `yaml:"variant" json:"variant"`
+	Variant string     `yaml:"variant,omitempty" json:"variant,omitempty"`
 	Format  string     `yaml:"format" json:"format"`
 	Output  string     `yaml:"output" json:"output"`
 	Markers *Markers   `yaml:"markers,omitempty" json:"markers,omitempty"`
@@ -100,8 +101,8 @@ func Parse(data []byte, origin string, getenv func(string) string) (*Config, err
 		t := &c.Targets[i]
 		t.Output = expand(t.Output)
 		switch {
-		case t.Name == "" || t.Format == "" || t.Output == "" || t.Variant == "":
-			return nil, fmt.Errorf("host config %s: target %d needs name, variant, format and output", origin, i+1)
+		case t.Name == "" || t.Format == "" || t.Output == "":
+			return nil, fmt.Errorf("host config %s: target %d needs name, format and output", origin, i+1)
 		case names[t.Name]:
 			return nil, fmt.Errorf("host config %s: target name %s is used twice", origin, t.Name)
 		case c.Palettes[t.Palette].Path == "":
@@ -136,6 +137,39 @@ func (c *Config) ForPalette(name string) []Target {
 		}
 	}
 	return out
+}
+
+// PaletteNamed is the name of the palettes entry whose path is path, compared as absolute paths.
+func (c *Config) PaletteNamed(path string) (string, bool) {
+	want, err := filepath.Abs(path)
+	if err != nil {
+		return "", false
+	}
+	for _, n := range slices.Sorted(maps.Keys(c.Palettes)) {
+		if got, err := filepath.Abs(c.Palettes[n].Path); err == nil && got == want {
+			return n, true
+		}
+	}
+	return "", false
+}
+
+// Variants are what target t renders of p: its named variant, or without one the dark and the light variant the palette has.
+func (c *Config) Variants(t Target, p *palette.Palette) ([]string, error) {
+	if t.Variant != "" {
+		v, err := c.VariantName(t.Palette, t.Variant, p)
+		return []string{v}, err
+	}
+	var out []string
+	for _, kind := range []string{palette.KindDark, palette.KindLight} {
+		v, err := c.VariantName(t.Palette, kind, p)
+		if err != nil && slices.ContainsFunc(p.Variants, func(e palette.Entry[palette.VariantSpec]) bool { return e.Value.Kind == kind }) {
+			return nil, err
+		}
+		if err == nil {
+			out = append(out, v)
+		}
+	}
+	return out, nil
 }
 
 // VariantName picks a variant of p: for dark or light the one the palette entry marks first; else the named variant; else the first of that kind.
