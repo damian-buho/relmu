@@ -14,6 +14,7 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/contrast"
 )
 
 func mustLoad(t *testing.T, dir string) *Set {
@@ -238,4 +239,14 @@ func yamlFields(t reflect.Type) []string {
 	}
 	slices.Sort(out)
 	return out
+}
+
+// The tiers pack and contrast.Tiers (used by `relmu contrast --tier`) hold the same floors.
+func TestTiersPack_MatchesContrastTiers(t *testing.T) {
+	floors := mustLoad(t, "").Floors()
+	for _, tier := range contrast.Tiers {
+		if f := floors[tier.Name]; f["wcag"] != tier.WCAG || f["apca"] != tier.APCA {
+			t.Errorf("%s: pack %v, contrast %v/%v", tier.Name, f, tier.WCAG, tier.APCA)
+		}
+	}
 }

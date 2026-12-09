@@ -147,3 +147,30 @@ func TestFmt_Concurrent(t *testing.T) {
 		t.Errorf("after: %d %q", code, out)
 	}
 }
+
+// The Ember examples in docs/how-to/cli.md are this output.
+func TestDocs_EmberExamples(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", "--rules", t.TempDir())
+	for _, want := range []string{
+		"| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |\n| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |\n| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |\n",
+		"Lightness nudges:\n\n- accent: L 68.0% → 78.5% for text\n- comment: L 60.9% → 64.2% for ambient\n",
+	} {
+		if code != exitOK || !strings.Contains(out, want) {
+			t.Errorf("%d: build lacks %q", code, want)
+		}
+	}
+	data, err := os.ReadFile("../../testdata/ember.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "ember.yaml")
+	if err := os.WriteFile(path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, out, _ := runCLI(t, env(), "fmt", "--dry-run", path); out != path+": would rewrite (3 colours)\n" {
+		t.Errorf("fmt dry run: %q", out)
+	}
+	if _, out, _ := runStdin(t, env(), string(data), "fmt", "-"); !strings.Contains(out, "  ash: \"oklch(60.85% 0.0173 67.49)\"\n  ember: \"oklch(68% 0.16 45)\"\n") {
+		t.Errorf("fmt stdin: %q", out)
+	}
+}

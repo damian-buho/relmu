@@ -23,4 +23,17 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)
 - Exit codes 0 ok, 1 internal, 2 usage, 3 unreadable colour, 4 below tier or unreachable ratio, 5 network
-- Docs examples in `docs/how-to/cli.md` are real output; rerun them when output changes
+- Docs examples in `docs/how-to/cli.md` are real output; rerun them when output changes (`TestDocs_EmberExamples` pins the
+  palette ones on `testdata/ember.yaml`)
+- CEL is `cel.dev/cel-go` (the repo moved to `github.com/cel-expr/cel-go`; the old `github.com/google/cel-go` path is
+  frozen); YAML is `go.yaml.in/yaml/v3`, strict (`KnownFields`) everywhere
+- Contrast floors, surfaces and distinctness are CEL rule packs in `rules/packs/`, never thresholds in Go; the gate
+  reads metrics as `m.<name>` and the floor row as `floor.<column>`, declared per pack so typos fail at load.
+  `contrast.Tiers` still serves `relmu contrast --tier`; `TestTiersPack_MatchesContrastTiers` keeps the two equal
+- `palette` is the palette-lab engine: explicit server, then fallback chain, raw value cached before solving, solver
+  scanning L in 1/400 steps. `TestBuild_LabParity` replays palette-lab’s target pick order
+  (`testdata/palette-lab/pick-order.json`) and must match its `report.md` byte for byte, up to the `, srgb)` spelling;
+  pick order changes only the nudge order, never a colour
+- Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
+  served, so `error` never silently becomes `red`
+- `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
