@@ -35,6 +35,7 @@
     ["base16", "bright-blue"],
     ["base17", "bright-magenta"]
   ],
+  "export": {"base0F": ["brown", "orange", "red"], "base10": ["bg"], "base11": ["bg"]},
   "tinted8Anchors": {
     "dark": [["black", "bg", "ansi-black"], ["white", "fg", "ansi-white"]],
     "light": [["white", "bg", "ansi-white"], ["black", "fg", "ansi-black"]]

@@ -14,6 +14,9 @@ import (
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 )
 
+// labTargets are the formats palette-lab renders, in its name order.
+var labTargets = []string{"dircolors", "jetbrains", "konsole", "opencode", "preview"}
+
 // palette-lab build.py main: every target in name order, then report.md, all byte for byte without replaying a pick order.
 func TestBuild_LabParityAllTargets(t *testing.T) {
 	r, err := Registry(nil)
@@ -22,7 +25,7 @@ func TestBuild_LabParityAllTargets(t *testing.T) {
 	}
 	theme := labtest.Theme(t)
 	all := map[string][]byte{}
-	for _, name := range r.ExporterNames() {
+	for _, name := range labTargets {
 		e, err := r.Exporter(name)
 		if err != nil {
 			t.Fatal(err)

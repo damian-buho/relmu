@@ -23,6 +23,8 @@ import (
 // Registry holds every compiled-in format; log receives exporter diagnostics.
 func Registry(log *slog.Logger) (*format.Registry, error) {
 	return format.NewRegistry([]format.Exporter{
+		base16.Exporter{System: "base16"},
+		base16.Exporter{System: "base24"},
 		dircolors.Exporter{Log: log},
 		jetbrains.Exporter{},
 		konsole.Exporter{},

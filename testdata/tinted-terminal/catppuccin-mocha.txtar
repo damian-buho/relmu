@@ -1,0 +1,6550 @@
+tinted-theming/tinted-terminal 04fabf362fcee067ddf9dac1788178e398769738: templates/config.yaml, its base16 and base24 templates, and what
+the Tinted Theming builder rendered from them for Catppuccin Mocha (base16 and base24).
+-- templates/config.yaml --
+# Alacritty
+# ----------------------------------------------------------------------
+alacritty-base16:
+  filename: themes/alacritty/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base16]
+
+alacritty-base24:
+  filename: themes/alacritty/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base24]
+
+alacritty-tinted8:
+  filename: themes/alacritty/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# ConEmu
+# ----------------------------------------------------------------------
+conemu-base16:
+  filename: themes/conemu/{{ scheme-system }}-{{ scheme-slug }}.xml
+  supported-systems: [base16]
+
+conemu-base24:
+  filename: themes/conemu/{{ scheme-system }}-{{ scheme-slug }}.xml
+  supported-systems: [base24]
+conemu-tinted8:
+  filename: themes/conemu/{{ scheme-system }}-{{ scheme-slug }}.xml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Foot
+# ----------------------------------------------------------------------
+foot-base16:
+  filename: themes/foot/{{ scheme-system }}-{{ scheme-slug }}.ini
+  supported-systems: [base16]
+
+foot-base24:
+  filename: themes/foot/{{ scheme-system }}-{{ scheme-slug }}.ini
+  supported-systems: [base24]
+foot-tinted8:
+  filename: themes/foot/{{ scheme-system }}-{{ scheme-slug }}.ini
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Ghostty
+# ----------------------------------------------------------------------
+ghostty-base16:
+  filename: themes/ghostty/{{ scheme-system }}-{{ scheme-slug }}
+  supported-systems: [base16]
+
+ghostty-base24:
+  filename: themes/ghostty/{{ scheme-system }}-{{ scheme-slug }}
+  supported-systems: [base24]
+
+ghostty-tinted8:
+  filename: themes/ghostty/{{ scheme-system }}-{{ scheme-slug }}
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+ghostty-script-base16:
+  filename: themes/ghostty-scripts/{{ scheme-system }}-{{ scheme-slug }}.sh
+  supported-systems: [base16]
+
+ghostty-script-base24:
+  filename: themes/ghostty-scripts/{{ scheme-system }}-{{ scheme-slug }}.sh
+  supported-systems: [base24]
+
+ghostty-script-tinted8:
+  filename: themes/ghostty-scripts/{{ scheme-system }}-{{ scheme-slug }}.sh
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# iTerm2
+# ----------------------------------------------------------------------
+iterm2-base16:
+  filename: themes/iterm2/{{ scheme-system }}-{{ scheme-slug }}.itermcolors
+  supported-systems: [base16]
+
+iterm2-base24:
+  filename: themes/iterm2/{{ scheme-system }}-{{ scheme-slug }}.itermcolors
+  supported-systems: [base24]
+
+iterm2-tinted8:
+  filename: themes/iterm2/{{ scheme-system }}-{{ scheme-slug }}.itermcolors
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+iterm2-scripts-migration-notice:
+  filename: themes-16/iterm2-scripts/{{ scheme-system }}-{{ scheme-slug }}.sh
+  supported-systems: [base16, base24]
+
+iterm2-applescript-base16-16:
+  filename: themes-16/iterm2-applescripts/{{ scheme-system }}-{{ scheme-slug }}.scpt
+  supported-systems: [base16]
+
+iterm2-applescript-base24-16:
+  filename: themes-16/iterm2-applescripts/{{ scheme-system }}-{{ scheme-slug }}.scpt
+  supported-systems: [base24]
+
+iterm2-applescript-tinted8-16:
+  filename: themes-16/iterm2-applescripts/{{ scheme-system }}-{{ scheme-slug }}.scpt
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Kermit
+# ----------------------------------------------------------------------
+kermit-base16-16:
+  filename: themes-16/kermit/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [base16]
+
+kermit-base24-16:
+  filename: themes-16/kermit/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [base24]
+
+kermit-tinted8-16:
+  filename: themes-16/kermit/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Kitty
+# ----------------------------------------------------------------------
+kitty-base16:
+  filename: themes/kitty/{{ scheme-system }}-{{ scheme-slug }}.conf
+  supported-systems: [base16]
+
+kitty-base24:
+  filename: themes/kitty/{{ scheme-system }}-{{ scheme-slug }}.conf
+  supported-systems: [base24]
+
+kitty-tinted8:
+  filename: themes/kitty/{{ scheme-system }}-{{ scheme-slug }}.conf
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Konsole
+# ----------------------------------------------------------------------
+konsole-base16:
+  filename: themes/konsole/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+  supported-systems: [base16]
+
+konsole-base24:
+  filename: themes/konsole/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+  supported-systems: [base24]
+
+konsole-tinted8:
+  filename: themes/konsole/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Mintty
+# ----------------------------------------------------------------------
+mintty-base16:
+  filename: themes/mintty/{{ scheme-system }}-{{ scheme-slug }}.mintheme
+  supported-systems: [base16]
+
+mintty-base24:
+  filename: themes/mintty/{{ scheme-system }}-{{ scheme-slug }}.mintheme
+  supported-systems: [base24]
+
+mintty-tinted8:
+  filename: themes/mintty/{{ scheme-system }}-{{ scheme-slug }}.mintheme
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Putty
+# ----------------------------------------------------------------------
+putty-base16:
+  filename: themes/putty/{{ scheme-system }}-{{ scheme-slug }}.reg
+  supported-systems: [base16]
+
+putty-base24:
+  filename: themes/putty/{{ scheme-system }}-{{ scheme-slug }}.reg
+  supported-systems: [base24]
+
+putty-tinted8:
+  filename: themes/putty/{{ scheme-system }}-{{ scheme-slug }}.reg
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# QTerminal
+# ----------------------------------------------------------------------
+qterminal-base16:
+    filename: themes/qterminal/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+    supported-systems: [base16]
+
+qterminal-base24:
+    filename: themes/qterminal/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+    supported-systems: [base24]
+
+qterminal-tinted8:
+    filename: themes/qterminal/{{ scheme-system }}-{{ scheme-slug }}.colorscheme
+    supported-systems: [tinted8]
+    supports:
+      tinted8-builder: ~0.2.0
+      tinted8-styling: ~0.2.0
+
+# Rex
+# ----------------------------------------------------------------------
+rex-base16:
+  filename: themes/rex/{{ scheme-system }}-{{ scheme-slug }}.lua
+  supported-systems: [base16]
+
+rex-base24:
+  filename: themes/rex/{{ scheme-system }}-{{ scheme-slug }}.lua
+  supported-systems: [base24]
+
+rex-tinted8:
+  filename: themes/rex/{{ scheme-system }}-{{ scheme-slug }}.lua
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Rio
+# ----------------------------------------------------------------------
+rio-base16-16:
+  filename: themes-16/rio/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base16]
+
+rio-base24-16:
+  filename: themes-16/rio/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base24]
+
+rio-tinted8-16:
+  filename: themes-16/rio/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# st
+# ----------------------------------------------------------------------
+st-base16:
+  filename: themes/st/st-{{ scheme-system }}-{{ scheme-slug }}-0.9.3.diff
+  supported-systems: [base16]
+
+st-base24:
+  filename: themes/st/st-{{ scheme-system }}-{{ scheme-slug }}-0.9.3.diff
+  supported-systems: [base24]
+
+st-tinted8:
+  filename: themes/st/st-{{ scheme-system }}-{{ scheme-slug }}-0.9.3.diff
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Termite
+# ----------------------------------------------------------------------
+termite-base16:
+  filename: themes/termite/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [base16]
+
+termite-base24:
+  filename: themes/termite/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [base24]
+
+termite-tinted8:
+  filename: themes/termite/{{ scheme-system }}-{{ scheme-slug }}.config
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# Windows Terminal
+# ----------------------------------------------------------------------
+windows-terminal-base16:
+  filename: themes/windows-terminal/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [base16]
+
+windows-terminal-base24:
+  filename: themes/windows-terminal/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [base24]
+
+windows-terminal-tinted8:
+  filename: themes/windows-terminal/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# xfce4
+# ----------------------------------------------------------------------
+xfce4-base16:
+  filename: themes/xfce4/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [base16]
+
+xfce4-base24:
+  filename: themes/xfce4/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [base24]
+
+xfce4-tinted8:
+  filename: themes/xfce4/{{ scheme-system }}-{{ scheme-slug }}.theme
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# warp
+# ----------------------------------------------------------------------
+warp-base16:
+  filename: themes/warp/{{ scheme-system }}-{{ scheme-slug }}.yaml
+  supported-systems: [base16]
+
+warp-base24:
+  filename: themes/warp/{{ scheme-system }}-{{ scheme-slug }}.yaml
+  supported-systems: [base24]
+
+warp-tinted8:
+  filename: themes/warp/{{ scheme.system }}-{{ scheme.slug }}.yaml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+
+# weterm
+# ----------------------------------------------------------------------
+wezterm-base16:
+  filename: themes/wezterm/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base16]
+
+wezterm-base24:
+  filename: themes/wezterm/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [base24]
+
+wezterm-tinted8:
+  filename: themes/wezterm/{{ scheme-system }}-{{ scheme-slug }}.toml
+  supported-systems: [tinted8]
+  supports:
+    tinted8-builder: ~0.2.0
+    tinted8-styling: ~0.2.0
+-- templates/alacritty-base16.mustache --
+# {{scheme-system}} {{scheme-name}} 256 - alacritty color config
+# {{scheme-author}}
+
+# Default colors
+[colors.primary]
+background = '0x{{base00-hex}}'
+foreground = '0x{{base05-hex}}'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x{{base00-hex}}'
+cursor = '0x{{base05-hex}}'
+
+# Normal colors
+[colors.normal]
+black = '0x{{base00-hex}}'
+red = '0x{{base08-hex}}'
+green = '0x{{base0B-hex}}'
+yellow = '0x{{base0A-hex}}'
+blue = '0x{{base0D-hex}}'
+magenta = '0x{{base0E-hex}}'
+cyan = '0x{{base0C-hex}}'
+white = '0x{{base05-hex}}'
+
+# Bright colors
+[colors.bright]
+black = '0x{{base03-hex}}'
+red = '0x{{base08-hex}}'
+green = '0x{{base0B-hex}}'
+yellow = '0x{{base0A-hex}}'
+blue = '0x{{base0D-hex}}'
+magenta = '0x{{base0E-hex}}'
+cyan = '0x{{base0C-hex}}'
+white = '0x{{base07-hex}}'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0x{{base09-hex}}"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0x{{base0F-hex}}"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x{{base01-hex}}"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x{{base02-hex}}"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x{{base04-hex}}"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0x{{base06-hex}}"
+-- templates/alacritty-base24.mustache --
+# {{scheme-system}} {{scheme-name}} 256 - alacritty color config
+# {{scheme-author}}
+
+# Default colors
+[colors.primary]
+background = '0x{{base00-hex}}'
+foreground = '0x{{base05-hex}}'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x{{base00-hex}}'
+cursor = '0x{{base05-hex}}'
+
+# Normal colors
+[colors.normal]
+black = '0x{{base00-hex}}'
+red = '0x{{base08-hex}}'
+green = '0x{{base0B-hex}}'
+yellow = '0x{{base0A-hex}}'
+blue = '0x{{base0D-hex}}'
+magenta = '0x{{base0E-hex}}'
+cyan = '0x{{base0C-hex}}'
+white = '0x{{base05-hex}}'
+
+# Bright colors
+[colors.bright]
+black = '0x{{base03-hex}}'
+red = '0x{{base12-hex}}'
+green = '0x{{base14-hex}}'
+yellow = '0x{{base13-hex}}'
+blue = '0x{{base16-hex}}'
+magenta = '0x{{base17-hex}}'
+cyan = '0x{{base15-hex}}'
+white = '0x{{base07-hex}}'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0x{{base09-hex}}"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0x{{base0F-hex}}"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x{{base01-hex}}"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x{{base02-hex}}"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x{{base04-hex}}"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0x{{base06-hex}}"
+-- templates/conemu-base16.mustache --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    {{scheme-system}} {{scheme-name}}
+    Scheme author: {{scheme-author}}
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.{{scheme-system}}.{{scheme-slug}}
+-->
+<key name="Palette1">
+    <value name="Name" type="string" data="{{scheme-system}}-{{scheme-slug}}"/>
+    <value name="ExtendColors" type="hex" data="00"/>
+    <value name="ExtendColorIdx" type="hex" data="0e"/>
+    <value name="TextColorIdx" type="hex" data="07"/>
+    <value name="BackColorIdx" type="hex" data="00"/>
+    <value name="PopTextColorIdx" type="hex" data="07"/>
+    <value name="PopBackColorIdx" type="hex" data="00"/>
+    <value name="ColorTable00" type="dword" data="00{{base00-hex-b}}{{base00-hex-g}}{{base00-hex-r}}"/> <!-- base00 - Black -->
+    <value name="ColorTable01" type="dword" data="00{{base08-hex-b}}{{base08-hex-g}}{{base08-hex-r}}"/> <!-- base08 - Red -->
+    <value name="ColorTable02" type="dword" data="00{{base0B-hex-b}}{{base0B-hex-g}}{{base0B-hex-r}}"/> <!-- base0B - Green -->
+    <value name="ColorTable03" type="dword" data="00{{base0A-hex-b}}{{base0A-hex-g}}{{base0A-hex-r}}"/> <!-- base0A - Yellow -->
+    <value name="ColorTable04" type="dword" data="00{{base0D-hex-b}}{{base0D-hex-g}}{{base0D-hex-r}}"/> <!-- base0D - Blue -->
+    <value name="ColorTable05" type="dword" data="00{{base0E-hex-b}}{{base0E-hex-g}}{{base0E-hex-r}}"/> <!-- base0E - Magenta -->
+    <value name="ColorTable06" type="dword" data="00{{base0C-hex-b}}{{base0C-hex-g}}{{base0C-hex-r}}"/> <!-- base0C - Cyan -->
+    <value name="ColorTable07" type="dword" data="00{{base05-hex-b}}{{base05-hex-g}}{{base05-hex-r}}"/> <!-- base05 - White -->
+    <value name="ColorTable08" type="dword" data="00{{base03-hex-b}}{{base03-hex-g}}{{base03-hex-r}}"/> <!-- base03 - Bright Black -->
+    <value name="ColorTable09" type="dword" data="00{{base08-hex-b}}{{base08-hex-g}}{{base08-hex-r}}"/> <!-- base08 - Bright Red -->
+    <value name="ColorTable10" type="dword" data="00{{base0B-hex-b}}{{base0B-hex-g}}{{base0B-hex-r}}"/> <!-- base0B - Bright Green -->
+    <value name="ColorTable11" type="dword" data="00{{base0A-hex-b}}{{base0A-hex-g}}{{base0A-hex-r}}"/> <!-- base0A - Bright Yellow -->
+    <value name="ColorTable12" type="dword" data="00{{base0D-hex-b}}{{base0D-hex-g}}{{base0D-hex-r}}"/> <!-- base0D - Bright Blue -->
+    <value name="ColorTable13" type="dword" data="00{{base0E-hex-b}}{{base0E-hex-g}}{{base0E-hex-r}}"/> <!-- base0E - Bright Magenta -->
+    <value name="ColorTable14" type="dword" data="00{{base0C-hex-b}}{{base0C-hex-g}}{{base0C-hex-r}}"/> <!-- base0C - Bright Cyan -->
+    <value name="ColorTable15" type="dword" data="00{{base07-hex-b}}{{base07-hex-g}}{{base07-hex-r}}"/> <!-- base07 - Bright White -->
+    <value name="ColorTable16" type="dword" data="00{{base09-hex-b}}{{base09-hex-g}}{{base09-hex-r}}"/> <!-- base09 -->
+    <value name="ColorTable17" type="dword" data="00{{base0F-hex-b}}{{base0F-hex-g}}{{base0F-hex-r}}"/> <!-- base0F -->
+    <value name="ColorTable18" type="dword" data="00{{base01-hex-b}}{{base01-hex-g}}{{base01-hex-r}}"/> <!-- base01 -->
+    <value name="ColorTable19" type="dword" data="00{{base02-hex-b}}{{base02-hex-g}}{{base02-hex-r}}"/> <!-- base02 -->
+    <value name="ColorTable20" type="dword" data="00{{base04-hex-b}}{{base04-hex-g}}{{base04-hex-r}}"/> <!-- base04 -->
+    <value name="ColorTable21" type="dword" data="00{{base06-hex-b}}{{base06-hex-g}}{{base06-hex-r}}"/> <!-- base06 -->
+</key>
+-- templates/conemu-base24.mustache --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    {{scheme-system}} {{scheme-name}}
+    Scheme author: {{scheme-author}}
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.{{scheme-system}}.{{scheme-slug}}
+-->
+<key name="Palette1">
+    <value name="Name" type="string" data="{{scheme-system}}-{{scheme-slug}}"/>
+    <value name="ExtendColors" type="hex" data="00"/>
+    <value name="ExtendColorIdx" type="hex" data="0e"/>
+    <value name="TextColorIdx" type="hex" data="07"/>
+    <value name="BackColorIdx" type="hex" data="00"/>
+    <value name="PopTextColorIdx" type="hex" data="07"/>
+    <value name="PopBackColorIdx" type="hex" data="00"/>
+    <value name="ColorTable00" type="dword" data="00{{base00-hex-b}}{{base00-hex-g}}{{base00-hex-r}}"/> <!-- base00 - Black -->
+    <value name="ColorTable01" type="dword" data="00{{base08-hex-b}}{{base08-hex-g}}{{base08-hex-r}}"/> <!-- base08 - Red -->
+    <value name="ColorTable02" type="dword" data="00{{base0B-hex-b}}{{base0B-hex-g}}{{base0B-hex-r}}"/> <!-- base0B - Green -->
+    <value name="ColorTable03" type="dword" data="00{{base0A-hex-b}}{{base0A-hex-g}}{{base0A-hex-r}}"/> <!-- base0A - Yellow -->
+    <value name="ColorTable04" type="dword" data="00{{base0D-hex-b}}{{base0D-hex-g}}{{base0D-hex-r}}"/> <!-- base0D - Blue -->
+    <value name="ColorTable05" type="dword" data="00{{base0E-hex-b}}{{base0E-hex-g}}{{base0E-hex-r}}"/> <!-- base0E - Magenta -->
+    <value name="ColorTable06" type="dword" data="00{{base0C-hex-b}}{{base0C-hex-g}}{{base0C-hex-r}}"/> <!-- base0C - Cyan -->
+    <value name="ColorTable07" type="dword" data="00{{base05-hex-b}}{{base05-hex-g}}{{base05-hex-r}}"/> <!-- base05 - White -->
+    <value name="ColorTable08" type="dword" data="00{{base03-hex-b}}{{base03-hex-g}}{{base03-hex-r}}"/> <!-- base03 - Bright Black -->
+    <value name="ColorTable09" type="dword" data="00{{base12-hex-b}}{{base12-hex-g}}{{base12-hex-r}}"/> <!-- base12 - Bright Red -->
+    <value name="ColorTable10" type="dword" data="00{{base14-hex-b}}{{base14-hex-g}}{{base14-hex-r}}"/> <!-- base14 - Bright Green -->
+    <value name="ColorTable11" type="dword" data="00{{base13-hex-b}}{{base13-hex-g}}{{base13-hex-r}}"/> <!-- base13 - Bright Yellow -->
+    <value name="ColorTable12" type="dword" data="00{{base16-hex-b}}{{base16-hex-g}}{{base16-hex-r}}"/> <!-- base16 - Bright Blue -->
+    <value name="ColorTable13" type="dword" data="00{{base17-hex-b}}{{base17-hex-g}}{{base17-hex-r}}"/> <!-- base17 - Bright Magenta -->
+    <value name="ColorTable14" type="dword" data="00{{base15-hex-b}}{{base15-hex-g}}{{base15-hex-r}}"/> <!-- base15 - Bright Cyan -->
+    <value name="ColorTable15" type="dword" data="00{{base07-hex-b}}{{base07-hex-g}}{{base07-hex-r}}"/> <!-- base07 - Bright White -->
+    <value name="ColorTable16" type="dword" data="00{{base09-hex-b}}{{base09-hex-g}}{{base09-hex-r}}"/> <!-- base09 -->
+    <value name="ColorTable17" type="dword" data="00{{base0F-hex-b}}{{base0F-hex-g}}{{base0F-hex-r}}"/> <!-- base0F -->
+    <value name="ColorTable18" type="dword" data="00{{base01-hex-b}}{{base01-hex-g}}{{base01-hex-r}}"/> <!-- base01 -->
+    <value name="ColorTable19" type="dword" data="00{{base02-hex-b}}{{base02-hex-g}}{{base02-hex-r}}"/> <!-- base02 -->
+    <value name="ColorTable20" type="dword" data="00{{base04-hex-b}}{{base04-hex-g}}{{base04-hex-r}}"/> <!-- base04 -->
+    <value name="ColorTable21" type="dword" data="00{{base06-hex-b}}{{base06-hex-g}}{{base06-hex-r}}"/> <!-- base06 -->
+</key>
+-- templates/foot-base16.mustache --
+# tinted-foot
+# Scheme name: {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming)
+
+initial-color-theme={{scheme-variant}}
+
+[colors-{{scheme-variant}}]
+foreground={{base05-hex}}
+background={{base00-hex}}
+regular0={{base00-hex}} # black
+regular1={{base08-hex}} # red
+regular2={{base0B-hex}} # green
+regular3={{base0A-hex}} # yellow
+regular4={{base0D-hex}} # blue
+regular5={{base0E-hex}} # magenta
+regular6={{base0C-hex}} # cyan
+regular7={{base05-hex}} # white
+bright0={{base03-hex}} # bright black
+bright1={{base08-hex}} # bright red
+bright2={{base0B-hex}} # bright green
+bright3={{base0A-hex}} # bright yellow
+bright4={{base0D-hex}} # bright blue
+bright5={{base0E-hex}} # bright magenta
+bright6={{base0C-hex}} # bright cyan
+bright7={{base07-hex}} # bright white
+16={{base09-hex}}
+17={{base0F-hex}}
+18={{base01-hex}}
+19={{base02-hex}}
+20={{base04-hex}}
+21={{base06-hex}}
+-- templates/foot-base24.mustache --
+# tinted-foot
+# Scheme name: {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming)
+
+initial-color-theme={{scheme-variant}}
+
+[colors-{{scheme-variant}}]
+foreground={{base05-hex}}
+background={{base00-hex}}
+regular0={{base00-hex}} # black
+regular1={{base08-hex}} # red
+regular2={{base0B-hex}} # green
+regular3={{base0A-hex}} # yellow
+regular4={{base0D-hex}} # blue
+regular5={{base0E-hex}} # magenta
+regular6={{base0C-hex}} # cyan
+regular7={{base05-hex}} # white
+bright0={{base03-hex}} # bright black
+bright1={{base12-hex}} # bright red
+bright2={{base14-hex}} # bright green
+bright3={{base13-hex}} # bright yellow
+bright4={{base16-hex}} # bright blue
+bright5={{base17-hex}} # bright magenta
+bright6={{base15-hex}} # bright cyan
+bright7={{base07-hex}} # bright white
+16={{base09-hex}}
+17={{base0F-hex}}
+18={{base01-hex}}
+19={{base02-hex}}
+20={{base04-hex}}
+21={{base06-hex}}
+-- templates/ghostty-base16.mustache --
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#{{ base00-hex }}
+palette = 1=#{{ base08-hex }}
+palette = 2=#{{ base0B-hex }}
+palette = 3=#{{ base0A-hex }}
+palette = 4=#{{ base0D-hex }}
+palette = 5=#{{ base0E-hex }}
+palette = 6=#{{ base0C-hex }}
+palette = 7=#{{ base05-hex }}
+palette = 8=#{{ base03-hex }}
+palette = 9=#{{ base08-hex }}
+palette = 10=#{{ base0B-hex }}
+palette = 11=#{{ base0A-hex }}
+palette = 12=#{{ base0D-hex }}
+palette = 13=#{{ base0E-hex }}
+palette = 14=#{{ base0C-hex }}
+palette = 15=#{{ base07-hex }}
+palette = 16=#{{ base09-hex }}
+palette = 17=#{{ base0F-hex }}
+palette = 18=#{{ base01-hex }}
+palette = 19=#{{ base02-hex }}
+palette = 20=#{{ base04-hex }}
+palette = 21=#{{ base06-hex }}
+
+# Foreground & background colors
+background = #{{ base00-hex }}
+foreground = #{{ base05-hex }}
+cursor-color = #{{ base05-hex }}
+selection-background = #{{ base05-hex }}
+selection-foreground = #{{ base02-hex }}
+search-background = #{{ base0A-hex }}
+search-foreground = #{{#scheme-is-dark-variant}}{{ base01-hex }}{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}{{ base07-hex }}{{/scheme-is-dark-variant}}
+search-selected-background = #{{ base09-hex }}
+search-selected-foreground = #{{#scheme-is-dark-variant}}{{ base01-hex }}{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}{{ base07-hex }}{{/scheme-is-dark-variant}}
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #{{ base07-hex }}
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #{{ base0D-hex }}
+-- templates/ghostty-base24.mustache --
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#{{ base00-hex }}
+palette = 1=#{{ base08-hex }}
+palette = 2=#{{ base0B-hex }}
+palette = 3=#{{ base0A-hex }}
+palette = 4=#{{ base0D-hex }}
+palette = 5=#{{ base0E-hex }}
+palette = 6=#{{ base0C-hex }}
+palette = 7=#{{ base05-hex }}
+palette = 8=#{{ base03-hex }}
+palette = 9=#{{ base12-hex }}
+palette = 10=#{{ base14-hex }}
+palette = 11=#{{ base13-hex }}
+palette = 12=#{{ base16-hex }}
+palette = 13=#{{ base17-hex }}
+palette = 14=#{{ base15-hex }}
+palette = 15=#{{ base07-hex }}
+palette = 16=#{{ base09-hex }}
+palette = 17=#{{ base0F-hex }}
+palette = 18=#{{ base01-hex }}
+palette = 19=#{{ base02-hex }}
+palette = 20=#{{ base04-hex }}
+palette = 21=#{{ base06-hex }}
+
+# Foreground & background colors
+background = #{{ base00-hex }}
+foreground = #{{ base05-hex }}
+cursor-color = #{{ base05-hex }}
+selection-background = #{{ base05-hex }}
+selection-foreground = #{{ base02-hex }}
+search-background = #{{ base0A-hex }}
+search-foreground = #{{ base01-hex }}
+search-selected-background = #{{ base09-hex }}
+search-selected-foreground = #{{ base01-hex }}
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #{{ base07-hex }}
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #{{ base16-hex }}
+-- templates/ghostty-script-base16.mustache --
+#!/usr/bin/env sh
+# vim: ft=sh
+
+_help() {
+    2>&1 cat <<EOF
+Generates a Ghostty theme file with macos-icon-ghost-color and macos-icon-screen-color directives
+based on an existing theme. This script is mainly designed to be used with tinted-theming/tinty.
+
+OPTIONS:
+
+    -g palette_index
+    	Use palette[palette_index] as macos-icon-ghost-color
+
+    -s palette_index|palette_indices
+
+        Use palette[palette_index] as macos-icon-screen-color. 
+        If you wish the screen color to be a gradient, specify a comma-separated list of 
+        indices e.g. -s 12,6,2
+EOF
+}
+
+
+ghostty_palette_color_0="#{{ base00-hex }}"
+ghostty_palette_color_1="#{{ base08-hex }}"
+ghostty_palette_color_2="#{{ base0B-hex }}"
+ghostty_palette_color_3="#{{ base0A-hex }}"
+ghostty_palette_color_4="#{{ base0D-hex }}"
+ghostty_palette_color_5="#{{ base0E-hex }}"
+ghostty_palette_color_6="#{{ base0C-hex }}"
+ghostty_palette_color_7="#{{ base05-hex }}"
+ghostty_palette_color_8="#{{ base03-hex }}"
+ghostty_palette_color_9="#{{ base08-hex }}"
+ghostty_palette_color_10="#{{ base0B-hex }}"
+ghostty_palette_color_11="#{{ base0A-hex }}"
+ghostty_palette_color_12="#{{ base0D-hex }}"
+ghostty_palette_color_13="#{{ base0E-hex }}"
+ghostty_palette_color_14="#{{ base0C-hex }}"
+ghostty_palette_color_15="#{{ base07-hex }}"
+ghostty_palette_color_16="#{{ base09-hex }}"
+ghostty_palette_color_17="#{{ base0F-hex }}"
+ghostty_palette_color_18="#{{ base01-hex }}"
+ghostty_palette_color_19="#{{ base02-hex }}"
+ghostty_palette_color_20="#{{ base04-hex }}"
+ghostty_palette_color_21="#{{ base06-hex }}"
+ghostty_search_foreground={{#scheme-is-dark-variant}}$ghostty_palette_color_18{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}$ghostty_palette_color_15{{/scheme-is-dark-variant}}
+
+_theme_file() {
+cat <<EOF
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=$ghostty_palette_color_0
+palette = 1=$ghostty_palette_color_1
+palette = 2=$ghostty_palette_color_2
+palette = 3=$ghostty_palette_color_3
+palette = 4=$ghostty_palette_color_4
+palette = 5=$ghostty_palette_color_5
+palette = 6=$ghostty_palette_color_6
+palette = 7=$ghostty_palette_color_7
+palette = 8=$ghostty_palette_color_8
+palette = 9=$ghostty_palette_color_9
+palette = 10=$ghostty_palette_color_10
+palette = 11=$ghostty_palette_color_11
+palette = 12=$ghostty_palette_color_12
+palette = 13=$ghostty_palette_color_13
+palette = 14=$ghostty_palette_color_14
+palette = 15=$ghostty_palette_color_15
+palette = 16=$ghostty_palette_color_16
+palette = 17=$ghostty_palette_color_17
+palette = 18=$ghostty_palette_color_18
+palette = 19=$ghostty_palette_color_19
+palette = 20=$ghostty_palette_color_20
+palette = 21=$ghostty_palette_color_21
+
+# Foreground & background colors
+background = $ghostty_palette_color_0
+foreground = $ghostty_palette_color_7
+cursor-color = $ghostty_palette_color_7
+selection-background = $ghostty_palette_color_7
+selection-foreground = $ghostty_palette_color_19
+search-background = $ghostty_palette_color_11
+search-foreground = $ghostty_search_foreground
+search-selected-background = $ghostty_palette_color_16
+search-selected-foreground = $ghostty_search_foreground
+
+
+# Set \`macos-icon\` = custom-style in your main configuration file to enable theming of the app icon.
+EOF
+}
+
+_palette_value() {
+    # Indirect expansion is not POSIX-compliant. Writing this as a switch-case avoids using eval and injection risks that
+    # comes with it.
+    case "$1" in
+        "0") echo $ghostty_palette_color_0
+            break
+            ;;
+        "1") echo $ghostty_palette_color_1
+            break
+            ;;
+        "2") echo $ghostty_palette_color_2
+            break
+            ;;
+        "3") echo $ghostty_palette_color_3
+            break
+            ;;
+        "4") echo $ghostty_palette_color_4
+            break
+            ;;
+        "5") echo $ghostty_palette_color_5
+            break
+            ;;
+        "6") echo $ghostty_palette_color_6
+            break
+            ;;
+        "7") echo $ghostty_palette_color_7
+            break
+            ;;
+        "8") echo $ghostty_palette_color_8
+            break
+            ;;
+        "9") echo $ghostty_palette_color_9
+            break
+            ;;
+        "10") echo $ghostty_palette_color_10
+            break
+            ;;
+        "11") echo $ghostty_palette_color_11
+            break
+            ;;
+        "12") echo $ghostty_palette_color_12
+            break
+            ;;
+        "13") echo $ghostty_palette_color_13
+            break
+            ;;
+        "14") echo $ghostty_palette_color_14
+            break
+            ;;
+        "15") echo $ghostty_palette_color_15
+            break
+            ;;
+        "16") echo $ghostty_palette_color_16
+            break
+            ;;
+        "17") echo $ghostty_palette_color_17
+            break
+            ;;
+        "18") echo $ghostty_palette_color_18
+            break
+            ;;
+        "19") echo $ghostty_palette_color_19
+            break
+            ;;
+        "20") echo $ghostty_palette_color_20
+            break
+            ;;
+        "21") echo $ghostty_palette_color_21
+            break
+            ;;
+    esac
+}
+
+
+
+OPTIND=1
+
+OPTS=$(getopt g:s:h $*) || exit 2
+
+eval set -- "$OPTS"
+
+ghost_color_arg=15 # Default ghost color to Bright White
+screen_colors_arg=12 # Default screen color to Bright Blue
+
+while [ -n "$1" ]; do
+    case "$1" in
+        -g)
+            ghost_color_arg="$2"
+            shift 2
+            ;;
+        -s)
+            screen_colors_arg="$2"
+            shift 2
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -h)
+            shift
+            _help
+            exit 0
+            ;;
+        -h)
+            _help
+            exit 1
+            ;;
+    esac
+done
+
+screen_color_values=
+ghost_color_value=$(_palette_value $ghost_color_arg)
+
+_theme_file
+
+if [ -n "$ghost_color_value" ]; then
+    echo "# Extracted palette color $ghost_color_arg:"
+    echo "macos-icon-ghost-color = $ghost_color_value"
+fi
+
+# Parse comma-separated string in POSIX-compliant way
+# TODO: There has to be a better way to do this.
+screen_color_values=$(
+    o=
+    echo $screen_colors_arg | tr ',' "\n" | while read c; do
+        color_value=$(_palette_value $c)
+        if [ -n "$color_value" ]; then
+            if [ -n "$o" ]; then
+                color_value=",$color_value"
+            fi
+            o="$o$color_value"
+            echo "$o"
+        fi
+    done | tail -n 1
+)
+
+if [ -n "$screen_color_values" ]; then
+    echo "# Extracted palette colors $screen_colors_arg:"
+    echo "macos-icon-screen-color = $screen_color_values"
+fi
+-- templates/ghostty-script-base24.mustache --
+#!/usr/bin/env sh
+# vim: ft=sh
+
+_help() {
+    2>&1 cat <<EOF
+Generates a Ghostty theme file with macos-icon-ghost-color and macos-icon-screen-color directives
+based on an existing theme. This script is mainly designed to be used with tinted-theming/tinty.
+
+OPTIONS:
+
+    -g palette_index
+    	Use palette[palette_index] as macos-icon-ghost-color
+
+    -s palette_index|palette_indices
+
+        Use palette[palette_index] as macos-icon-screen-color. 
+        If you wish the screen color to be a gradient, specify a comma-separated list of 
+        indices e.g. -s 12,6,2
+EOF
+}
+
+
+ghostty_palette_color_0="#{{ base00-hex }}"
+ghostty_palette_color_1="#{{ base08-hex }}"
+ghostty_palette_color_2="#{{ base0B-hex }}"
+ghostty_palette_color_3="#{{ base0A-hex }}"
+ghostty_palette_color_4="#{{ base0D-hex }}"
+ghostty_palette_color_5="#{{ base0E-hex }}"
+ghostty_palette_color_6="#{{ base0C-hex }}"
+ghostty_palette_color_7="#{{ base05-hex }}"
+ghostty_palette_color_8="#{{ base03-hex }}"
+ghostty_palette_color_9="#{{ base12-hex }}"
+ghostty_palette_color_10="#{{ base14-hex }}"
+ghostty_palette_color_11="#{{ base13-hex }}"
+ghostty_palette_color_12="#{{ base16-hex }}"
+ghostty_palette_color_13="#{{ base17-hex }}"
+ghostty_palette_color_14="#{{ base15-hex }}"
+ghostty_palette_color_15="#{{ base07-hex }}"
+ghostty_palette_color_16="#{{ base09-hex }}"
+ghostty_palette_color_17="#{{ base0F-hex }}"
+ghostty_palette_color_18="#{{ base01-hex }}"
+ghostty_palette_color_19="#{{ base02-hex }}"
+ghostty_palette_color_20="#{{ base04-hex }}"
+ghostty_palette_color_21="#{{ base06-hex }}"
+
+_theme_file() {
+cat <<EOF
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=$ghostty_palette_color_0
+palette = 1=$ghostty_palette_color_1
+palette = 2=$ghostty_palette_color_2
+palette = 3=$ghostty_palette_color_3
+palette = 4=$ghostty_palette_color_4
+palette = 5=$ghostty_palette_color_5
+palette = 6=$ghostty_palette_color_6
+palette = 7=$ghostty_palette_color_7
+palette = 8=$ghostty_palette_color_8
+palette = 9=$ghostty_palette_color_9
+palette = 10=$ghostty_palette_color_10
+palette = 11=$ghostty_palette_color_11
+palette = 12=$ghostty_palette_color_12
+palette = 13=$ghostty_palette_color_13
+palette = 14=$ghostty_palette_color_14
+palette = 15=$ghostty_palette_color_15
+palette = 16=$ghostty_palette_color_16
+palette = 17=$ghostty_palette_color_17
+palette = 18=$ghostty_palette_color_18
+palette = 19=$ghostty_palette_color_19
+palette = 20=$ghostty_palette_color_20
+palette = 21=$ghostty_palette_color_21
+
+# Foreground & background colors
+background = $ghostty_palette_color_0
+foreground = $ghostty_palette_color_7
+cursor-color = $ghostty_palette_color_7
+selection-background = $ghostty_palette_color_7
+selection-foreground = $ghostty_palette_color_19
+search-background = $ghostty_palette_color_3
+search-foreground = $ghostty_palette_color_18
+search-selected-background = $ghostty_palette_color_16
+search-selected-foreground = $ghostty_palette_color_18
+
+# Set \`macos-icon\` = custom-style in your main configuration file to enable theming of the app icon.
+EOF
+}
+
+_palette_value() {
+    # Indirect expansion is not POSIX-compliant. Writing this as a switch-case avoids using eval and injection risks that
+    # comes with it.
+    case "$1" in
+        "0") echo $ghostty_palette_color_0
+            break
+            ;;
+        "1") echo $ghostty_palette_color_1
+            break
+            ;;
+        "2") echo $ghostty_palette_color_2
+            break
+            ;;
+        "3") echo $ghostty_palette_color_3
+            break
+            ;;
+        "4") echo $ghostty_palette_color_4
+            break
+            ;;
+        "5") echo $ghostty_palette_color_5
+            break
+            ;;
+        "6") echo $ghostty_palette_color_6
+            break
+            ;;
+        "7") echo $ghostty_palette_color_7
+            break
+            ;;
+        "8") echo $ghostty_palette_color_8
+            break
+            ;;
+        "9") echo $ghostty_palette_color_9
+            break
+            ;;
+        "10") echo $ghostty_palette_color_10
+            break
+            ;;
+        "11") echo $ghostty_palette_color_11
+            break
+            ;;
+        "12") echo $ghostty_palette_color_12
+            break
+            ;;
+        "13") echo $ghostty_palette_color_13
+            break
+            ;;
+        "14") echo $ghostty_palette_color_14
+            break
+            ;;
+        "15") echo $ghostty_palette_color_15
+            break
+            ;;
+        "16") echo $ghostty_palette_color_16
+            break
+            ;;
+        "17") echo $ghostty_palette_color_17
+            break
+            ;;
+        "18") echo $ghostty_palette_color_18
+            break
+            ;;
+        "19") echo $ghostty_palette_color_19
+            break
+            ;;
+        "20") echo $ghostty_palette_color_20
+            break
+            ;;
+        "21") echo $ghostty_palette_color_21
+            break
+            ;;
+    esac
+}
+
+
+
+OPTIND=1
+
+OPTS=$(getopt g:s:h $*) || exit 2
+
+eval set -- "$OPTS"
+
+ghost_color_arg=15 # Default ghost color to Bright White
+screen_colors_arg=12 # Default screen color to Bright Blue
+
+while [ -n "$1" ]; do
+    case "$1" in
+        -g)
+            ghost_color_arg="$2"
+            shift 2
+            ;;
+        -s)
+            screen_colors_arg="$2"
+            shift 2
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -h)
+            shift
+            _help
+            exit 0
+            ;;
+        -h)
+            _help
+            exit 1
+            ;;
+    esac
+done
+
+screen_color_values=
+ghost_color_value=$(_palette_value $ghost_color_arg)
+
+_theme_file
+
+if [ -n "$ghost_color_value" ]; then
+    echo "# Extracted palette color $ghost_color_arg:"
+    echo "macos-icon-ghost-color = $ghost_color_value"
+fi
+
+# Parse comma-separated string in POSIX-compliant way
+# TODO: There has to be a better way to do this.
+screen_color_values=$(
+    o=
+    echo $screen_colors_arg | tr ',' "\n" | while read c; do
+        color_value=$(_palette_value $c)
+        if [ -n "$color_value" ]; then
+            if [ -n "$o" ]; then
+                color_value=",$color_value"
+            fi
+            o="$o$color_value"
+            echo "$o"
+        fi
+    done | tail -n 1
+)
+
+if [ -n "$screen_color_values" ]; then
+    echo "# Extracted palette colors $screen_colors_arg:"
+    echo "macos-icon-screen-color = $screen_color_values"
+fi
+-- templates/iterm2-applescript-base16-16.mustache --
+{{=<% %>=}}
+(*
+    <%scheme-system%> <%scheme-name%>
+    Scheme author: <%scheme-author%>
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+*)
+tell application "iTerm2"
+    tell current session of current window
+        set background color to {<%base00-rgb16-r%>, <%base00-rgb16-g%>, <%base00-rgb16-b%>}
+        set foreground color to {<%base05-rgb16-r%>, <%base05-rgb16-g%>, <%base05-rgb16-b%>}
+
+        -- Set ANSI Colors
+        set ANSI black color to {<%base00-rgb16-r%>, <%base00-rgb16-g%>, <%base00-rgb16-b%>}
+        set ANSI red color to {<%base08-rgb16-r%>, <%base08-rgb16-g%>, <%base08-rgb16-b%>}
+        set ANSI green color to {<%base0B-rgb16-r%>, <%base0B-rgb16-g%>, <%base0B-rgb16-b%>}
+        set ANSI yellow color to {<%base0A-rgb16-r%>, <%base0A-rgb16-g%>, <%base0A-rgb16-b%>}
+        set ANSI blue color to {<%base0D-rgb16-r%>, <%base0D-rgb16-g%>, <%base0D-rgb16-b%>}
+        set ANSI magenta color to {<%base0E-rgb16-r%>, <%base0E-rgb16-g%>, <%base0E-rgb16-b%>}
+        set ANSI cyan color to {<%base0C-rgb16-r%>, <%base0C-rgb16-g%>, <%base0C-rgb16-b%>}
+        set ANSI white color to {<%base05-rgb16-r%>, <%base05-rgb16-g%>, <%base05-rgb16-b%>}
+
+        -- Set Bright ANSI Colors
+        set ANSI bright black color to {<%base03-rgb16-r%>, <%base03-rgb16-g%>, <%base03-rgb16-b%>}
+        set ANSI bright red color to {<%base08-rgb16-r%>, <%base08-rgb16-g%>, <%base08-rgb16-b%>}
+        set ANSI bright green color to {<%base0B-rgb16-r%>, <%base0B-rgb16-g%>, <%base0B-rgb16-b%>}
+        set ANSI bright yellow color to {<%base0A-rgb16-r%>, <%base0A-rgb16-g%>, <%base0A-rgb16-b%>}
+        set ANSI bright blue color to {<%base0D-rgb16-r%>, <%base0D-rgb16-g%>, <%base0D-rgb16-b%>}
+        set ANSI bright magenta color to {<%base0E-rgb16-r%>, <%base0E-rgb16-g%>, <%base0E-rgb16-b%>}
+        set ANSI bright cyan color to {<%base0C-rgb16-r%>, <%base0C-rgb16-g%>, <%base0C-rgb16-b%>}
+        set ANSI bright white color to {<%base07-rgb16-r%>, <%base07-rgb16-g%>, <%base07-rgb16-b%>}
+    end tell
+end tell
+-- templates/iterm2-applescript-base24-16.mustache --
+{{=<% %>=}}
+(*
+    <%scheme-system%> <%scheme-name%>
+    Scheme author: <%scheme-author%>
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+*)
+tell application "iTerm2"
+    tell current session of current window
+        set background color to {<%base00-rgb16-r%>, <%base00-rgb16-g%>, <%base00-rgb16-b%>}
+        set foreground color to {<%base05-rgb16-r%>, <%base05-rgb16-g%>, <%base05-rgb16-b%>}
+
+        -- Set ANSI Colors
+        set ANSI black color to {<%base00-rgb16-r%>, <%base00-rgb16-g%>, <%base00-rgb16-b%>}
+        set ANSI red color to {<%base08-rgb16-r%>, <%base08-rgb16-g%>, <%base08-rgb16-b%>}
+        set ANSI green color to {<%base0B-rgb16-r%>, <%base0B-rgb16-g%>, <%base0B-rgb16-b%>}
+        set ANSI yellow color to {<%base0A-rgb16-r%>, <%base0A-rgb16-g%>, <%base0A-rgb16-b%>}
+        set ANSI blue color to {<%base0D-rgb16-r%>, <%base0D-rgb16-g%>, <%base0D-rgb16-b%>}
+        set ANSI magenta color to {<%base0E-rgb16-r%>, <%base0E-rgb16-g%>, <%base0E-rgb16-b%>}
+        set ANSI cyan color to {<%base0C-rgb16-r%>, <%base0C-rgb16-g%>, <%base0C-rgb16-b%>}
+        set ANSI white color to {<%base05-rgb16-r%>, <%base05-rgb16-g%>, <%base05-rgb16-b%>}
+
+        -- Set Bright ANSI Colors
+        set ANSI bright black color to {<%base03-rgb16-r%>, <%base03-rgb16-g%>, <%base03-rgb16-b%>}
+        set ANSI bright red color to {<%base12-rgb16-r%>, <%base12-rgb16-g%>, <%base12-rgb16-b%>}
+        set ANSI bright green color to {<%base14-rgb16-r%>, <%base14-rgb16-g%>, <%base14-rgb16-b%>}
+        set ANSI bright yellow color to {<%base13-rgb16-r%>, <%base13-rgb16-g%>, <%base13-rgb16-b%>}
+        set ANSI bright blue color to {<%base16-rgb16-r%>, <%base16-rgb16-g%>, <%base16-rgb16-b%>}
+        set ANSI bright magenta color to {<%base17-rgb16-r%>, <%base17-rgb16-g%>, <%base17-rgb16-b%>}
+        set ANSI bright cyan color to {<%base15-rgb16-r%>, <%base15-rgb16-g%>, <%base15-rgb16-b%>}
+        set ANSI bright white color to {<%base07-rgb16-r%>, <%base07-rgb16-g%>, <%base07-rgb16-b%>}
+    end tell
+end tell
+-- templates/iterm2-base16.mustache --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    {{scheme-system}} {{scheme-name}}
+    Scheme author: {{scheme-author}}
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.{{scheme-system}}.{{scheme-slug}}
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Ansi 0 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Ansi 1 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base08-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base08-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base08-dec-r}}</real>
+	</dict>
+	<key>Ansi 2 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0B-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0B-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0B-dec-r}}</real>
+	</dict>
+	<key>Ansi 3 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0A-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0A-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0A-dec-r}}</real>
+	</dict>
+	<key>Ansi 4 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0D-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0D-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0D-dec-r}}</real>
+	</dict>
+	<key>Ansi 5 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0E-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0E-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0E-dec-r}}</real>
+	</dict>
+	<key>Ansi 6 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0C-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0C-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0C-dec-r}}</real>
+	</dict>
+	<key>Ansi 7 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Ansi 8 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base03-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base03-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base03-dec-r}}</real>
+	</dict>
+	<key>Ansi 9 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base08-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base08-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base08-dec-r}}</real>
+	</dict>
+	<key>Ansi 10 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0B-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0B-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0B-dec-r}}</real>
+	</dict>
+	<key>Ansi 11 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0A-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0A-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0A-dec-r}}</real>
+	</dict>
+	<key>Ansi 12 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0D-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0D-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0D-dec-r}}</real>
+	</dict>
+	<key>Ansi 13 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0E-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0E-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0E-dec-r}}</real>
+	</dict>
+	<key>Ansi 14 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0C-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0C-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0C-dec-r}}</real>
+	</dict>
+	<key>Ansi 15 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base07-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base07-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base07-dec-r}}</real>
+	</dict>
+	<key>Background Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Bold Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Cursor Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Cursor Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Foreground Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Selected Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base02-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base02-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base02-dec-r}}</real>
+	</dict>
+	<key>Selection Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+</dict>
+</plist>
+-- templates/iterm2-base24.mustache --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    {{scheme-system}} {{scheme-name}}
+    Scheme author: {{scheme-author}}
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.{{scheme-system}}.{{scheme-slug}}
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Ansi 0 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Ansi 1 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base08-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base08-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base08-dec-r}}</real>
+	</dict>
+	<key>Ansi 2 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0B-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0B-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0B-dec-r}}</real>
+	</dict>
+	<key>Ansi 3 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0A-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0A-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0A-dec-r}}</real>
+	</dict>
+	<key>Ansi 4 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0D-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0D-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0D-dec-r}}</real>
+	</dict>
+	<key>Ansi 5 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0E-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0E-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0E-dec-r}}</real>
+	</dict>
+	<key>Ansi 6 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base0C-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base0C-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base0C-dec-r}}</real>
+	</dict>
+	<key>Ansi 7 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Ansi 8 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base03-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base03-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base03-dec-r}}</real>
+	</dict>
+	<key>Ansi 9 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base12-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base12-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base12-dec-r}}</real>
+	</dict>
+	<key>Ansi 10 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base14-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base14-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base14-dec-r}}</real>
+	</dict>
+	<key>Ansi 11 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base13-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base13-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base13-dec-r}}</real>
+	</dict>
+	<key>Ansi 12 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base16-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base16-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base16-dec-r}}</real>
+	</dict>
+	<key>Ansi 13 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base17-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base17-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base17-dec-r}}</real>
+	</dict>
+	<key>Ansi 14 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base15-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base15-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base15-dec-r}}</real>
+	</dict>
+	<key>Ansi 15 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base07-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base07-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base07-dec-r}}</real>
+	</dict>
+	<key>Background Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Bold Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Cursor Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Cursor Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base00-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base00-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base00-dec-r}}</real>
+	</dict>
+	<key>Foreground Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+	<key>Selected Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base02-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base02-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base02-dec-r}}</real>
+	</dict>
+	<key>Selection Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>{{base05-dec-b}}</real>
+		<key>Green Component</key>
+		<real>{{base05-dec-g}}</real>
+		<key>Red Component</key>
+		<real>{{base05-dec-r}}</real>
+	</dict>
+</dict>
+</plist>
+-- templates/iterm2-scripts-migration-notice.mustache --
+#!/bin/sh
+
+green_color=$(tput setaf 2)
+red_color=$(tput setaf 1)
+reset_color=$(tput sgr0)
+
+1>&2 cat <<EOF
+
+╔═══════════════════════════════════════════════════╗
+║ IMPORTANT NOTICE:                                 ║
+║                                                   ║
+║ You are using an out-of-date template for iTerm2! ║
+╚═══════════════════════════════════════════════════╝
+
+To migrate, update the ${red_color}themes-dir${reset_color} & ${red_color}hook${reset_color} in the tinted-terminal entry in
+$HOME/.config/tinted-theming/tinty/config.toml:
+
+${red_color}themes-dir${reset_color} = ${green_color}"themes-16/iterm2-applescripts"${reset_color}
+${red_color}hook${reset_color} = ${green_color}'''
+command cp -f %f ~/Library/Application\\ Support/iTerm2/Scripts/AutoLaunch.scpt \\
+    && osascript %f
+'''${reset_color}
+
+For more info: https://github.com/tinted-theming/tinted-terminal#iterm2
+
+EOF
+-- templates/kermit-base16-16.mustache --
+# Scheme name: {{scheme-name}}
+# Scheme system: {{scheme-system}}
+# Scheme author: {{scheme-author}}
+# Template author: https://github.com/tinted-theming/tinted-kermit-terminal
+
+# Foreground color
+foreground         0x{{base05-hex}}
+foreground_bold    0x{{base06-hex}}
+
+# Cursor color
+cursor             0x{{base05-hex}}
+cursor_foreground  0x{{base00-hex}}
+
+# Background color
+background         0x{{base00-hex}}
+
+color0 0x{{base00-hex}} # base00 - Black
+color1 0x{{base08-hex}} # base08 - Red
+color2 0x{{base0B-hex}} # base0B - Green
+color3 0x{{base0A-hex}} # base0A - Yellow
+color4 0x{{base0D-hex}} # base0D - Blue
+color5 0x{{base0E-hex}} # base0E - Magenta
+color6 0x{{base0C-hex}} # base0C - Cyan
+color7 0x{{base05-hex}} # base05 - White
+color8 0x{{base03-hex}} # base03 - Bright Black
+color9 0x{{base08-hex}} # base08 - Bright Red
+color10 0x{{base0B-hex}} # base0B - Bright Green
+color11 0x{{base0A-hex}} # base0A - Bright Yellow
+color12 0x{{base0D-hex}} # base0D - Bright Blue
+color13 0x{{base0E-hex}} # base0E - Bright Magenta
+color14 0x{{base0C-hex}} # base0C - Bright Cyan
+color15 0x{{base07-hex}} # base07 - Bright White
+-- templates/kermit-base24-16.mustache --
+# Scheme name: {{scheme-name}}
+# Scheme system: {{scheme-system}}
+# Scheme author: {{scheme-author}}
+# Template author: https://github.com/tinted-theming/tinted-kermit-terminal
+
+# Foreground color
+foreground         0x{{base05-hex}}
+foreground_bold    0x{{base06-hex}}
+
+# Cursor color
+cursor             0x{{base05-hex}}
+cursor_foreground  0x{{base00-hex}}
+
+# Background color
+background         0x{{base00-hex}}
+
+color0 0x{{base00-hex}} # base00 - Black
+color1 0x{{base08-hex}} # base08 - Red
+color2 0x{{base0B-hex}} # base0B - Green
+color3 0x{{base0A-hex}} # base0A - Yellow
+color4 0x{{base0D-hex}} # base0D - Blue
+color5 0x{{base0E-hex}} # base0E - Magenta
+color6 0x{{base0C-hex}} # base0C - Cyan
+color7 0x{{base05-hex}} # base05 - White
+color8 0x{{base03-hex}} # base03 - Bright Black
+color9 0x{{base12-hex}} # base12 - Bright Red
+color10 0x{{base14-hex}} # base14 - Bright Green
+color11 0x{{base13-hex}} # base13 - Bright Yellow
+color12 0x{{base16-hex}} # base16 - Bright Blue
+color13 0x{{base17-hex}} # base17 - Bright Magenta
+color14 0x{{base15-hex}} # base15 - Bright Cyan
+color15 0x{{base07-hex}} # base07 - Bright White
+-- templates/kitty-base16.mustache --
+# vim:ft=kitty
+
+## name:     {{scheme-system}} {{scheme-name}}
+## author:   {{scheme-author}}
+## license:  MIT
+## upstream: https://github.com/tinted-theming/tinted-terminal
+## blurb:    {{scheme-description}}
+
+# Scheme name: {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-terminal)
+
+# The basic colors
+background #{{base00-hex}}
+foreground #{{base05-hex}}
+selection_background #{{base05-hex}}
+selection_foreground #{{base02-hex}}
+
+# Cursor colors
+cursor #{{base05-hex}}
+cursor_text_color #{{base00-hex}}
+
+# URL underline color when hovering with mouse
+url_color #{{base04-hex}}
+
+# Kitty window border colors
+active_border_color #{{base03-hex}}
+inactive_border_color #{{base01-hex}}
+
+# OS Window titlebar colors
+wayland_titlebar_color #{{base00-hex}}
+macos_titlebar_color #{{base00-hex}}
+
+# Tab bar colors
+active_tab_background #{{base00-hex}}
+active_tab_foreground #{{base05-hex}}
+inactive_tab_background #{{base01-hex}}
+inactive_tab_foreground #{{base04-hex}}
+tab_bar_background #{{base01-hex}}
+
+# The 16 terminal colors
+# normal
+color0 #{{base00-hex}}
+color1 #{{base08-hex}}
+color2 #{{base0B-hex}}
+color3 #{{base0A-hex}}
+color4 #{{base0D-hex}}
+color5 #{{base0E-hex}}
+color6 #{{base0C-hex}}
+color7 #{{base05-hex}}
+
+# bright
+color8 #{{base03-hex}}
+color9 #{{base08-hex}}
+color10 #{{base0B-hex}}
+color11 #{{base0A-hex}}
+color12 #{{base0D-hex}}
+color13 #{{base0E-hex}}
+color14 #{{base0C-hex}}
+color15 #{{base07-hex}}
+
+# extended base16 colors
+color16 #{{base09-hex}}
+color17 #{{base0F-hex}}
+color18 #{{base01-hex}}
+color19 #{{base02-hex}}
+color20 #{{base04-hex}}
+color21 #{{base06-hex}}
+-- templates/kitty-base24.mustache --
+# vim:ft=kitty
+
+## name:     {{scheme-system}} {{scheme-name}}
+## author:   {{scheme-author}}
+## license:  MIT
+## upstream: https://github.com/tinted-theming/tinted-terminal
+## blurb:    {{scheme-description}}
+
+# Scheme name: {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-terminal)
+
+# The basic colors
+background #{{base00-hex}}
+foreground #{{base05-hex}}
+selection_background #{{base05-hex}}
+selection_foreground #{{base02-hex}}
+
+# Cursor colors
+cursor #{{base05-hex}}
+cursor_text_color #{{base00-hex}}
+
+# URL underline color when hovering with mouse
+url_color #{{base04-hex}}
+
+# Kitty window border colors
+active_border_color #{{base03-hex}}
+inactive_border_color #{{base01-hex}}
+
+# OS Window titlebar colors
+wayland_titlebar_color #{{base00-hex}}
+macos_titlebar_color #{{base00-hex}}
+
+# Tab bar colors
+active_tab_background #{{base00-hex}}
+active_tab_foreground #{{base05-hex}}
+inactive_tab_background #{{base01-hex}}
+inactive_tab_foreground #{{base04-hex}}
+tab_bar_background #{{base01-hex}}
+
+# The 16 terminal colors
+# normal
+color0 #{{base00-hex}}
+color1 #{{base08-hex}}
+color2 #{{base0B-hex}}
+color3 #{{base0A-hex}}
+color4 #{{base0D-hex}}
+color5 #{{base0E-hex}}
+color6 #{{base0C-hex}}
+color7 #{{base05-hex}}
+
+# bright
+color8 #{{base03-hex}}
+color9 #{{base12-hex}}
+color10 #{{base14-hex}}
+color11 #{{base13-hex}}
+color12 #{{base16-hex}}
+color13 #{{base17-hex}}
+color14 #{{base15-hex}}
+color15 #{{base07-hex}}
+
+# extended base16 colors
+color16 #{{base09-hex}}
+color17 #{{base0F-hex}}
+color18 #{{base01-hex}}
+color19 #{{base02-hex}}
+color20 #{{base04-hex}}
+color21 #{{base06-hex}}
+-- templates/konsole-base16.mustache --
+[Background]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[BackgroundFaint]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[BackgroundIntense]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Faint]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Intense]
+Color={{ base03-rgb-r }},{{ base03-rgb-g }},{{ base03-rgb-b }}
+
+[Color1]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Faint]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Intense]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color2]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Faint]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Intense]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color3]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Faint]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Intense]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color4]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Faint]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Intense]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color5]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Faint]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Intense]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color6]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Faint]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Intense]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color7]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Faint]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Intense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[Foreground]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[ForegroundFaint]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[ForegroundIntense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[General]
+Description={{ scheme-name }}
+Opacity=1
+Wallpaper=
+-- templates/konsole-base24.mustache --
+[Background]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[BackgroundFaint]
+Color={{ base10-rgb-r }},{{ base10-rgb-g }},{{ base10-rgb-b }}
+
+[BackgroundIntense]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Faint]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Intense]
+Color={{ base03-rgb-r }},{{ base03-rgb-g }},{{ base03-rgb-b }}
+
+[Color1]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Faint]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Intense]
+Color={{ base12-rgb-r }},{{ base12-rgb-g }},{{ base12-rgb-b }}
+
+[Color2]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Faint]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Intense]
+Color={{ base14-rgb-r }},{{ base14-rgb-g }},{{ base14-rgb-b }}
+
+[Color3]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Faint]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Intense]
+Color={{ base13-rgb-r }},{{ base13-rgb-g }},{{ base13-rgb-b }}
+
+[Color4]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Faint]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Intense]
+Color={{ base16-rgb-r }},{{ base16-rgb-g }},{{ base16-rgb-b }}
+
+[Color5]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Faint]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Intense]
+Color={{ base17-rgb-r }},{{ base17-rgb-g }},{{ base17-rgb-b }}
+
+[Color6]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Faint]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Intense]
+Color={{ base15-rgb-r }},{{ base15-rgb-g }},{{ base15-rgb-b }}
+
+[Color7]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Faint]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Intense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[Foreground]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[ForegroundFaint]
+Color={{ base04-rgb-r }},{{ base04-rgb-g }},{{ base04-rgb-b }}
+
+[ForegroundIntense]
+Color={{ base06-rgb-r }},{{ base06-rgb-g }},{{ base06-rgb-b }}
+
+[General]
+Description={{ scheme-name }}
+Opacity=1
+Wallpaper=
+-- templates/mintty-base16.mustache --
+# {{ scheme-name }} theme for Mintty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #{{ base00-hex }}
+Red         = #{{ base08-hex }}
+Green       = #{{ base0B-hex }}
+Yellow      = #{{ base0A-hex }}
+Blue        = #{{ base0D-hex }}
+Magenta     = #{{ base0E-hex }}
+Cyan        = #{{ base0C-hex }}
+White       = #{{ base05-hex }}
+BoldBlack   = #{{ base03-hex }}
+BoldRed     = #{{ base08-hex }}
+BoldGreen   = #{{ base0B-hex }}
+BoldYellow  = #{{ base0A-hex }}
+BoldBlue    = #{{ base0D-hex }}
+BoldMagenta = #{{ base0E-hex }}
+BoldCyan    = #{{ base0C-hex }}
+BoldWhite   = #{{ base07-hex }}
+
+# Background & foreground colors
+BackgroundColour = #{{base00-hex}}
+ForegroundColour = #{{base05-hex}}
+CursorColour     = #{{base05-hex}}
+-- templates/mintty-base24.mustache --
+# {{ scheme-name }} theme for Mintty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #{{ base00-hex }}
+Red         = #{{ base08-hex }}
+Green       = #{{ base0B-hex }}
+Yellow      = #{{ base0A-hex }}
+Blue        = #{{ base0D-hex }}
+Magenta     = #{{ base0E-hex }}
+Cyan        = #{{ base0C-hex }}
+White       = #{{ base05-hex }}
+BoldBlack   = #{{ base03-hex }}
+BoldRed     = #{{ base12-hex }}
+BoldGreen   = #{{ base14-hex }}
+BoldYellow  = #{{ base13-hex }}
+BoldBlue    = #{{ base16-hex }}
+BoldMagenta = #{{ base17-hex }}
+BoldCyan    = #{{ base15-hex }}
+BoldWhite   = #{{ base07-hex }}
+
+# Background & foreground colors
+BackgroundColour = #{{base00-hex}}
+ForegroundColour = #{{base05-hex}}
+CursorColour     = #{{base05-hex}}
+-- templates/putty-base16.mustache --
+Windows Registry Editor Version 5.00
+
+; Scheme name: {{scheme-name}}
+; Scheme system: {{scheme-system}}
+; Scheme description: {{scheme-description}}
+; Scheme author: {{scheme-author}}
+; Template author: Tinted Theming (https://github.com/tinted-theming)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\{{scheme-system}}-{{scheme-slug}}]
+
+; Default Foreground
+; base05 #{{base05-hex}}
+"Colour0"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; Default Bold Foreground  -- equals to non-bold
+; base05 #{{base05-hex}}
+"Colour1"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; Default Background
+; base00 #{{base00-hex}}
+"Colour2"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Default Bold Background  -- equals to non-bold
+; base00 #{{base00-hex}}
+"Colour3"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Cursor Text -- equals to default background
+; base00 #{{base00-hex}}
+"Colour4"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Cursor Colour -- equals to default foreground
+; base05 #{{base05-hex}}
+"Colour5"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; ANSI Black
+; 30m
+; base00 #{{base00-hex}}
+"Colour6"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; ANSI Black Bright
+; 1;30m
+; base03 #{{base03-hex}}
+"Colour7"="{{base03-rgb-r}},{{base03-rgb-g}},{{base03-rgb-b}}"
+
+; ANSI Red
+; 31m
+; base08 #{{base08-hex}}
+"Colour8"="{{base08-rgb-r}},{{base08-rgb-g}},{{base08-rgb-b}}"
+
+; ANSI Red Bright
+; 1;31m
+; base08 #{{base08-hex}}
+"Colour9"="{{base08-rgb-r}},{{base08-rgb-g}},{{base08-rgb-b}}"
+
+; ANSI Green
+; 32m
+; base0B #{{base0B-hex}}
+"Colour10"="{{base0B-rgb-r}},{{base0B-rgb-g}},{{base0B-rgb-b}}"
+
+; ANSI Green Bright
+; 1;32m
+; base0B #{{base0B-hex}}
+"Colour11"="{{base0B-rgb-r}},{{base0B-rgb-g}},{{base0B-rgb-b}}"
+
+; ANSI Yellow
+; 33m
+; base0A #{{base0A-hex}}
+"Colour12"="{{base0A-rgb-r}},{{base0A-rgb-g}},{{base0A-rgb-b}}"
+
+; ANSI Yellow Bright
+; 1;33m
+; base0A #{{base0A-hex}}
+"Colour13"="{{base0A-rgb-r}},{{base0A-rgb-g}},{{base0A-rgb-b}}"
+
+; ANSI Blue
+; 34m
+; base0D #{{base0D-hex}}
+"Colour14"="{{base0D-rgb-r}},{{base0D-rgb-g}},{{base0D-rgb-b}}"
+
+; ANSI Blue Bright
+; 1;34m
+; base0D #{{base0D-hex}}
+"Colour15"="{{base0D-rgb-r}},{{base0D-rgb-g}},{{base0D-rgb-b}}"
+
+; ANSI Magenta
+; 35m
+; base0E #{{base0E-hex}}
+"Colour16"="{{base0E-rgb-r}},{{base0E-rgb-g}},{{base0E-rgb-b}}"
+
+; ANSI Magenta Bright
+; 1;35m
+; base0E #{{base0E-hex}}
+"Colour17"="{{base0E-rgb-r}},{{base0E-rgb-g}},{{base0E-rgb-b}}"
+
+; ANSI Cyan
+; 36m
+; base0C #{{base0C-hex}}
+"Colour18"="{{base0C-rgb-r}},{{base0C-rgb-g}},{{base0C-rgb-b}}"
+
+; ANSI Cyan Bright
+; 1;36m
+; base0C #{{base0C-hex}}
+"Colour19"="{{base0C-rgb-r}},{{base0C-rgb-g}},{{base0C-rgb-b}}"
+
+; ANSI White
+; 37m
+; base05 #{{base05-hex}}
+"Colour20"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; ANSI White Bright
+; 1;37m
+; base07 {{base07-hex}}
+"Colour21"="{{base07-rgb-r}},{{base07-rgb-g}},{{base07-rgb-b}}"
+-- templates/putty-base24.mustache --
+Windows Registry Editor Version 5.00
+
+; Scheme name: {{scheme-name}}
+; Scheme system: {{scheme-system}}
+; Scheme description: {{scheme-description}}
+; Scheme author: {{scheme-author}}
+; Template author: Tinted Theming (https://github.com/tinted-theming)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\{{scheme-system}}-{{scheme-slug}}]
+
+; Default Foreground
+; base05 #{{base05-hex}}
+"Colour0"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; Default Bold Foreground  -- equals to non-bold
+; base05 #{{base05-hex}}
+"Colour1"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; Default Background
+; base00 #{{base00-hex}}
+"Colour2"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Default Bold Background  -- equals to non-bold
+; base00 #{{base00-hex}}
+"Colour3"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Cursor Text -- equals to default background
+; base00 #{{base00-hex}}
+"Colour4"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; Cursor Colour -- equals to default foreground
+; base05 #{{base05-hex}}
+"Colour5"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; ANSI Black
+; 30m
+; base00 #{{base00-hex}}
+"Colour6"="{{base00-rgb-r}},{{base00-rgb-g}},{{base00-rgb-b}}"
+
+; ANSI Black Bright
+; 1;30m
+; base03 #{{base03-hex}}
+"Colour7"="{{base03-rgb-r}},{{base03-rgb-g}},{{base03-rgb-b}}"
+
+; ANSI Red
+; 31m
+; base08 #{{base08-hex}}
+"Colour8"="{{base08-rgb-r}},{{base08-rgb-g}},{{base08-rgb-b}}"
+
+; ANSI Red Bright
+; 1;31m
+; base12 #{{base12-hex}}
+"Colour9"="{{base12-rgb-r}},{{base12-rgb-g}},{{base12-rgb-b}}"
+
+; ANSI Green
+; 32m
+; base0B #{{base0B-hex}}
+"Colour10"="{{base0B-rgb-r}},{{base0B-rgb-g}},{{base0B-rgb-b}}"
+
+; ANSI Green Bright
+; 1;32m
+; base14 #{{base14-hex}}
+"Colour11"="{{base14-rgb-r}},{{base14-rgb-g}},{{base14-rgb-b}}"
+
+; ANSI Yellow
+; 33m
+; base0A #{{base0A-hex}}
+"Colour12"="{{base0A-rgb-r}},{{base0A-rgb-g}},{{base0A-rgb-b}}"
+
+; ANSI Yellow Bright
+; 1;33m
+; base13 #{{base13-hex}}
+"Colour13"="{{base13-rgb-r}},{{base13-rgb-g}},{{base13-rgb-b}}"
+
+; ANSI Blue
+; 34m
+; base0D #{{base0D-hex}}
+"Colour14"="{{base0D-rgb-r}},{{base0D-rgb-g}},{{base0D-rgb-b}}"
+
+; ANSI Blue Bright
+; 1;34m
+; base16 #{{base16-hex}}
+"Colour15"="{{base16-rgb-r}},{{base16-rgb-g}},{{base16-rgb-b}}"
+
+; ANSI Magenta
+; 35m
+; base0E #{{base0E-hex}}
+"Colour16"="{{base0E-rgb-r}},{{base0E-rgb-g}},{{base0E-rgb-b}}"
+
+; ANSI Magenta Bright
+; 1;35m
+; base17 #{{base17-hex}}
+"Colour17"="{{base17-rgb-r}},{{base17-rgb-g}},{{base17-rgb-b}}"
+
+; ANSI Cyan
+; 36m
+; base0C #{{base0C-hex}}
+"Colour18"="{{base0C-rgb-r}},{{base0C-rgb-g}},{{base0C-rgb-b}}"
+
+; ANSI Cyan Bright
+; 1;36m
+; base15 #{{base15-hex}}
+"Colour19"="{{base15-rgb-r}},{{base15-rgb-g}},{{base15-rgb-b}}"
+
+; ANSI White
+; 37m
+; base05 #{{base05-hex}}
+"Colour20"="{{base05-rgb-r}},{{base05-rgb-g}},{{base05-rgb-b}}"
+
+; ANSI White Bright
+; 1;37m
+; base07 {{base07-hex}}
+"Colour21"="{{base07-rgb-r}},{{base07-rgb-g}},{{base07-rgb-b}}"
+-- templates/qterminal-base16.mustache --
+[Background]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[BackgroundIntense]
+Color={{ base03-rgb-r }},{{ base03-rgb-g }},{{ base03-rgb-b }}
+
+[Color0]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Intense]
+Color={{ base03-rgb-r }},{{ base03-rgb-g }},{{ base03-rgb-b }}
+
+[Color1]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Intense]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color2]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Intense]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color3]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Intense]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color4]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Intense]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color5]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Intense]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color6]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Intense]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color7]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Intense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[Foreground]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[ForegroundIntense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[General]
+Blur=true
+Description={{ scheme-name }}
+Opacity=0.95
+
+-- templates/qterminal-base24.mustache --
+[Background]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[BackgroundFaint]
+Color={{ base10-rgb-r }},{{ base10-rgb-g }},{{ base10-rgb-b }}
+
+[BackgroundIntense]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Faint]
+Color={{ base00-rgb-r }},{{ base00-rgb-g }},{{ base00-rgb-b }}
+
+[Color0Intense]
+Color={{ base03-rgb-r }},{{ base03-rgb-g }},{{ base03-rgb-b }}
+
+[Color1]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Faint]
+Color={{ base08-rgb-r }},{{ base08-rgb-g }},{{ base08-rgb-b }}
+
+[Color1Intense]
+Color={{ base12-rgb-r }},{{ base12-rgb-g }},{{ base12-rgb-b }}
+
+[Color2]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Faint]
+Color={{ base0B-rgb-r }},{{ base0B-rgb-g }},{{ base0B-rgb-b }}
+
+[Color2Intense]
+Color={{ base14-rgb-r }},{{ base14-rgb-g }},{{ base14-rgb-b }}
+
+[Color3]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Faint]
+Color={{ base0A-rgb-r }},{{ base0A-rgb-g }},{{ base0A-rgb-b }}
+
+[Color3Intense]
+Color={{ base13-rgb-r }},{{ base13-rgb-g }},{{ base13-rgb-b }}
+
+[Color4]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Faint]
+Color={{ base0D-rgb-r }},{{ base0D-rgb-g }},{{ base0D-rgb-b }}
+
+[Color4Intense]
+Color={{ base16-rgb-r }},{{ base16-rgb-g }},{{ base16-rgb-b }}
+
+[Color5]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Faint]
+Color={{ base0E-rgb-r }},{{ base0E-rgb-g }},{{ base0E-rgb-b }}
+
+[Color5Intense]
+Color={{ base17-rgb-r }},{{ base17-rgb-g }},{{ base17-rgb-b }}
+
+[Color6]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Faint]
+Color={{ base0C-rgb-r }},{{ base0C-rgb-g }},{{ base0C-rgb-b }}
+
+[Color6Intense]
+Color={{ base15-rgb-r }},{{ base15-rgb-g }},{{ base15-rgb-b }}
+
+[Color7]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Faint]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[Color7Intense]
+Color={{ base07-rgb-r }},{{ base07-rgb-g }},{{ base07-rgb-b }}
+
+[Foreground]
+Color={{ base05-rgb-r }},{{ base05-rgb-g }},{{ base05-rgb-b }}
+
+[ForegroundFaint]
+Color={{ base04-rgb-r }},{{ base04-rgb-g }},{{ base04-rgb-b }}
+
+[ForegroundIntense]
+Color={{ base06-rgb-r }},{{ base06-rgb-g }},{{ base06-rgb-b }}
+
+[General]
+Blur=true
+Description={{ scheme-name }}
+Opacity=0.95
+-- templates/rex-base16.mustache --
+-- vim: ft=lua
+-- {{ scheme-name }} theme for Rex
+-- Scheme Author: {{ scheme-author }}
+-- Scheme System: {{ scheme-system }}
+-- Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+--
+-- Imports this scheme into every Rex app running on this machine and switches
+-- the app to the scheme's appearance. Run it with the Rex CLI, for example as a
+-- tinty hook:
+--
+--     hook = "rex --autostart=false do %f"
+--
+-- Rex can only import theme files from the app's own machine, so apps connected
+-- to the Rex server from another machine are skipped. Run tinty there too.
+
+local name = "{{ scheme-system }}-{{ scheme-slug }}"
+local variant = "{{#scheme-is-dark-variant}}dark{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}light{{/scheme-is-dark-variant}}"
+
+-- This must match themes/ghostty/{{ scheme-system }}-{{ scheme-slug }} exactly. CI checks that it does.
+local theme = [==[
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#{{ base00-hex }}
+palette = 1=#{{ base08-hex }}
+palette = 2=#{{ base0B-hex }}
+palette = 3=#{{ base0A-hex }}
+palette = 4=#{{ base0D-hex }}
+palette = 5=#{{ base0E-hex }}
+palette = 6=#{{ base0C-hex }}
+palette = 7=#{{ base05-hex }}
+palette = 8=#{{ base03-hex }}
+palette = 9=#{{ base08-hex }}
+palette = 10=#{{ base0B-hex }}
+palette = 11=#{{ base0A-hex }}
+palette = 12=#{{ base0D-hex }}
+palette = 13=#{{ base0E-hex }}
+palette = 14=#{{ base0C-hex }}
+palette = 15=#{{ base07-hex }}
+palette = 16=#{{ base09-hex }}
+palette = 17=#{{ base0F-hex }}
+palette = 18=#{{ base01-hex }}
+palette = 19=#{{ base02-hex }}
+palette = 20=#{{ base04-hex }}
+palette = 21=#{{ base06-hex }}
+
+# Foreground & background colors
+background = #{{ base00-hex }}
+foreground = #{{ base05-hex }}
+cursor-color = #{{ base05-hex }}
+selection-background = #{{ base05-hex }}
+selection-foreground = #{{ base02-hex }}
+search-background = #{{ base0A-hex }}
+search-foreground = #{{#scheme-is-dark-variant}}{{ base01-hex }}{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}{{ base07-hex }}{{/scheme-is-dark-variant}}
+search-selected-background = #{{ base09-hex }}
+search-selected-foreground = #{{#scheme-is-dark-variant}}{{ base01-hex }}{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}{{ base07-hex }}{{/scheme-is-dark-variant}}
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #{{ base07-hex }}
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #{{ base0D-hex }}
+]==]
+
+local me = assert(rex.call("server.whoami")).principal
+if me.transport ~= "unix" then
+    io.stderr:write("rex: not connected to a local Rex server, skipping\n")
+    return
+end
+
+-- Rex names an imported theme after its file, and re-importing a name
+-- replaces that theme's colors.
+local home = os.getenv("HOME")
+local dir = (os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")) .. "/tinted-theming/rex"
+rex.exec({ "mkdir", "-p", dir })
+local file = dir .. "/" .. name
+local out = assert(io.open(file, "w"))
+out:write(theme)
+out:close()
+
+local function perform(client, action, args)
+    local _, err = rex.call("client.perform", {
+        client_id = client.client_id, action = action, args = args,
+    })
+    return err
+end
+
+-- Apps connected over the server's local socket as the same user are the
+-- apps on this machine.
+local list = assert(rex.call("client.list", { kinds = { "app" } }))
+local failures = {}
+for _, client in ipairs(list.clients or {}) do
+    local peer = client.principal or {}
+    local label = (client.info or {}).label or client.client_id
+    if peer.transport == "unix" and peer.uid == me.uid then
+        -- Rex guesses a theme's appearance from its colors when importing.
+        -- Switch to the scheme's own variant in case it guessed wrong.
+        local err = perform(client, "client.theme.import", { path = file })
+            or perform(client, "client.appearance.switch_mode", { mode = variant })
+        if err then
+            table.insert(failures, label .. ": " .. tostring(err))
+        end
+    else
+        io.stderr:write("rex: skipped " .. label .. ", which is connected from another machine or user\n")
+    end
+end
+
+if #failures > 0 then
+    error(table.concat(failures, "\n"))
+end
+-- templates/rex-base24.mustache --
+-- vim: ft=lua
+-- {{ scheme-name }} theme for Rex
+-- Scheme Author: {{ scheme-author }}
+-- Scheme System: {{ scheme-system }}
+-- Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+--
+-- Imports this scheme into every Rex app running on this machine and switches
+-- the app to the scheme's appearance. Run it with the Rex CLI, for example as a
+-- tinty hook:
+--
+--     hook = "rex --autostart=false do %f"
+--
+-- Rex can only import theme files from the app's own machine, so apps connected
+-- to the Rex server from another machine are skipped. Run tinty there too.
+
+local name = "{{ scheme-system }}-{{ scheme-slug }}"
+local variant = "{{#scheme-is-dark-variant}}dark{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}light{{/scheme-is-dark-variant}}"
+
+-- This must match themes/ghostty/{{ scheme-system }}-{{ scheme-slug }} exactly. CI checks that it does.
+local theme = [==[
+# vim: ft=ghostty
+# {{ scheme-name }} theme for Ghostty
+# Scheme Author: {{ scheme-author }}
+# Scheme System: {{ scheme-system }}
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#{{ base00-hex }}
+palette = 1=#{{ base08-hex }}
+palette = 2=#{{ base0B-hex }}
+palette = 3=#{{ base0A-hex }}
+palette = 4=#{{ base0D-hex }}
+palette = 5=#{{ base0E-hex }}
+palette = 6=#{{ base0C-hex }}
+palette = 7=#{{ base05-hex }}
+palette = 8=#{{ base03-hex }}
+palette = 9=#{{ base12-hex }}
+palette = 10=#{{ base14-hex }}
+palette = 11=#{{ base13-hex }}
+palette = 12=#{{ base16-hex }}
+palette = 13=#{{ base17-hex }}
+palette = 14=#{{ base15-hex }}
+palette = 15=#{{ base07-hex }}
+palette = 16=#{{ base09-hex }}
+palette = 17=#{{ base0F-hex }}
+palette = 18=#{{ base01-hex }}
+palette = 19=#{{ base02-hex }}
+palette = 20=#{{ base04-hex }}
+palette = 21=#{{ base06-hex }}
+
+# Foreground & background colors
+background = #{{ base00-hex }}
+foreground = #{{ base05-hex }}
+cursor-color = #{{ base05-hex }}
+selection-background = #{{ base05-hex }}
+selection-foreground = #{{ base02-hex }}
+search-background = #{{ base0A-hex }}
+search-foreground = #{{ base01-hex }}
+search-selected-background = #{{ base09-hex }}
+search-selected-foreground = #{{ base01-hex }}
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #{{ base07-hex }}
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #{{ base16-hex }}
+]==]
+
+local me = assert(rex.call("server.whoami")).principal
+if me.transport ~= "unix" then
+    io.stderr:write("rex: not connected to a local Rex server, skipping\n")
+    return
+end
+
+-- Rex names an imported theme after its file, and re-importing a name
+-- replaces that theme's colors.
+local home = os.getenv("HOME")
+local dir = (os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")) .. "/tinted-theming/rex"
+rex.exec({ "mkdir", "-p", dir })
+local file = dir .. "/" .. name
+local out = assert(io.open(file, "w"))
+out:write(theme)
+out:close()
+
+local function perform(client, action, args)
+    local _, err = rex.call("client.perform", {
+        client_id = client.client_id, action = action, args = args,
+    })
+    return err
+end
+
+-- Apps connected over the server's local socket as the same user are the
+-- apps on this machine.
+local list = assert(rex.call("client.list", { kinds = { "app" } }))
+local failures = {}
+for _, client in ipairs(list.clients or {}) do
+    local peer = client.principal or {}
+    local label = (client.info or {}).label or client.client_id
+    if peer.transport == "unix" and peer.uid == me.uid then
+        -- Rex guesses a theme's appearance from its colors when importing.
+        -- Switch to the scheme's own variant in case it guessed wrong.
+        local err = perform(client, "client.theme.import", { path = file })
+            or perform(client, "client.appearance.switch_mode", { mode = variant })
+        if err then
+            table.insert(failures, label .. ": " .. tostring(err))
+        end
+    else
+        io.stderr:write("rex: skipped " .. label .. ", which is connected from another machine or user\n")
+    end
+end
+
+if #failures > 0 then
+    error(table.concat(failures, "\n"))
+end
+-- templates/rio-base16-16.mustache --
+# Rio Terminal {{scheme-system}} color theme (https://github.com/tinted-theming)
+# Color scheme: {{scheme-name}} by {{scheme-author}}
+
+[colors]
+selection-background = '#{{base05-hex}}' # base05
+selection-foreground = '#{{base02-hex}}' # base02
+
+cursor         = '#{{base05-hex}}' # base05
+tabs           = '#{{base01-hex}}' # base01
+tabs-active    = '#{{base02-hex}}' # base02
+
+background     = '#{{base00-hex}}' # base00
+foreground     = '#{{base05-hex}}' # base05
+black          = '#{{base00-hex}}' # base00
+red            = '#{{base08-hex}}' # base08
+yellow         = '#{{base0A-hex}}' # base0A
+green          = '#{{base0B-hex}}' # base0B
+cyan           = '#{{base0C-hex}}' # base0C
+blue           = '#{{base0D-hex}}' # base0D
+magenta        = '#{{base0E-hex}}' # base0E
+white          = '#{{base05-hex}}' # base05
+
+dim-foreground   = '#{{base05-hex}}' # base05
+dim-black        = '#{{base01-hex}}' # base01
+dim-red          = '#{{base08-hex}}' # base08
+dim-yellow       = '#{{base0A-hex}}' # base0A
+dim-green        = '#{{base0B-hex}}' # base0B
+dim-cyan         = '#{{base0C-hex}}' # base0C
+dim-blue         = '#{{base0D-hex}}' # base0D
+dim-magenta      = '#{{base0E-hex}}' # base0E
+dim-white        = '#{{base04-hex}}' # base04
+
+light-foreground = '#{{base05-hex}}' # base05
+light-black      = '#{{base03-hex}}' # base03
+light-red        = '#{{base08-hex}}' # base08
+light-yellow     = '#{{base0A-hex}}' # base0A
+light-green      = '#{{base0B-hex}}' # base0B
+light-cyan       = '#{{base0C-hex}}' # base0C
+light-blue       = '#{{base0D-hex}}' # base0D
+light-magenta    = '#{{base0E-hex}}' # base0E
+light-white      = '#{{base07-hex}}' # base07
+-- templates/rio-base24-16.mustache --
+# Rio Terminal {{scheme-system}} color theme (https://github.com/tinted-theming)
+# Color scheme: {{scheme-name}} by {{scheme-author}}
+
+[colors]
+selection-background = '#{{base05-hex}}' # base05
+selection-foreground = '#{{base02-hex}}' # base02
+
+cursor         = '#{{base05-hex}}' # base05
+tabs           = '#{{base01-hex}}' # base01
+tabs-active    = '#{{base02-hex}}' # base02
+
+background     = '#{{base00-hex}}' # base00
+foreground     = '#{{base05-hex}}' # base05
+black          = '#{{base00-hex}}' # base00
+red            = '#{{base08-hex}}' # base08
+yellow         = '#{{base0A-hex}}' # base0A
+green          = '#{{base0B-hex}}' # base0B
+cyan           = '#{{base0C-hex}}' # base0C
+blue           = '#{{base0D-hex}}' # base0D
+magenta        = '#{{base0E-hex}}' # base0E
+white          = '#{{base05-hex}}' # base05
+
+dim-foreground   = '#{{base05-hex}}' # base05
+dim-black        = '#{{base01-hex}}' # base01
+dim-red          = '#{{base08-hex}}' # base08
+dim-yellow       = '#{{base0A-hex}}' # base0A
+dim-green        = '#{{base0B-hex}}' # base0B
+dim-cyan         = '#{{base0C-hex}}' # base0C
+dim-blue         = '#{{base0D-hex}}' # base0D
+dim-magenta      = '#{{base0E-hex}}' # base0E
+dim-white        = '#{{base04-hex}}' # base04
+
+light-foreground = '#{{base05-hex}}' # base05
+light-black      = '#{{base03-hex}}' # base03
+light-red        = '#{{base12-hex}}' # base12
+light-yellow     = '#{{base13-hex}}' # base13
+light-green      = '#{{base14-hex}}' # base14
+light-cyan       = '#{{base15-hex}}' # base15
+light-blue       = '#{{base16-hex}}' # base16
+light-magenta    = '#{{base17-hex}}' # base17
+light-white      = '#{{base07-hex}}' # base07
+-- templates/st-base16.mustache --
+diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
+--- st-0.9.3/config.def.h	2025-08-09 15:00:58.350298234 +0200
++++ st-0.9.3-mod/config.def.h	2025-09-01 00:13:44.845756640 +0200
+@@ -94,34 +94,36 @@
+ unsigned int tabspaces = 8;
+
+ /* Terminal colors (16 first used in escape sequence) */
++/*
++ * Scheme name: {{scheme-name}}
++ * Scheme author: {{scheme-author}}
++ * Template author: Tinted Theming (https://github.com/tinted-theming)
++ */
+ static const char *colorname[] = {
+ 	/* 8 normal colors */
+-	"black",
+-	"red3",
+-	"green3",
+-	"yellow3",
+-	"blue2",
+-	"magenta3",
+-	"cyan3",
+-	"gray90",
++	[0] = "#{{base00-hex}}",   /* black  */
++	[1] = "#{{base08-hex}}",   /* red    */
++	[2] = "#{{base0B-hex}}",   /* green  */
++	[3] = "#{{base0A-hex}}",   /* yellow */
++	[4] = "#{{base0D-hex}}",   /* blue   */
++	[5] = "#{{base0E-hex}}",   /* magenta*/
++	[6] = "#{{base0C-hex}}",   /* cyan   */
++	[7] = "#{{base05-hex}}",   /* white  */
+
+ 	/* 8 bright colors */
+-	"gray50",
+-	"red",
+-	"green",
+-	"yellow",
+-	"#5c5cff",
+-	"magenta",
+-	"cyan",
+-	"white",
++	[8] = "#{{base03-hex}}",   /* black  */
++	[9] = "#{{base08-hex}}",   /* red    */
++	[10] = "#{{base0B-hex}}",  /* green  */
++	[11] = "#{{base0A-hex}}",  /* yellow */
++	[12] = "#{{base0D-hex}}",  /* blue   */
++	[13] = "#{{base0E-hex}}",  /* magenta*/
++	[14] = "#{{base0C-hex}}",  /* cyan   */
++	[15] = "#{{base07-hex}}",  /* white  */
+
+ 	[255] = 0,
+
+-	/* more colors can be added after 255 to use with DefaultXX */
+-	"#cccccc",
+-	"#555555",
+-	"gray90", /* default foreground colour */
+-	"black", /* default background colour */
++	[256] = "#{{base05-hex}}",  /* foreground */
++	[257] = "#{{base00-hex}}",  /* background */
+ };
+
+
+@@ -129,8 +131,8 @@
+  * Default colors (colorname index)
+  * foreground, background, cursor, reverse cursor
+  */
+-unsigned int defaultfg = 258;
+-unsigned int defaultbg = 259;
++unsigned int defaultfg = 256;
++unsigned int defaultbg = 257;
+ unsigned int defaultcs = 256;
+ static unsigned int defaultrcs = 257;
+
+-- templates/st-base24.mustache --
+diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
+--- st-0.9.3/config.def.h	2025-08-09 15:00:58.350298234 +0200
++++ st-0.9.3-mod/config.def.h	2025-09-01 00:13:44.845756640 +0200
+@@ -94,34 +94,36 @@
+ unsigned int tabspaces = 8;
+
+ /* Terminal colors (16 first used in escape sequence) */
++/*
++ * Scheme name: {{scheme-name}}
++ * Scheme author: {{scheme-author}}
++ * Template author: Tinted Theming (https://github.com/tinted-theming)
++ */
+ static const char *colorname[] = {
+ 	/* 8 normal colors */
+-	"black",
+-	"red3",
+-	"green3",
+-	"yellow3",
+-	"blue2",
+-	"magenta3",
+-	"cyan3",
+-	"gray90",
++	[0] = "#{{base00-hex}}",   /* black  */
++	[1] = "#{{base08-hex}}",   /* red    */
++	[2] = "#{{base0B-hex}}",   /* green  */
++	[3] = "#{{base0A-hex}}",   /* yellow */
++	[4] = "#{{base0D-hex}}",   /* blue   */
++	[5] = "#{{base0E-hex}}",   /* magenta*/
++	[6] = "#{{base0C-hex}}",   /* cyan   */
++	[7] = "#{{base05-hex}}",   /* white  */
+
+ 	/* 8 bright colors */
+-	"gray50",
+-	"red",
+-	"green",
+-	"yellow",
+-	"#5c5cff",
+-	"magenta",
+-	"cyan",
+-	"white",
++	[8] = "#{{base03-hex}}",   /* black  */
++	[9] = "#{{base12-hex}}",   /* red    */
++	[10] = "#{{base14-hex}}",  /* green  */
++	[11] = "#{{base13-hex}}",  /* yellow */
++	[12] = "#{{base16-hex}}",  /* blue   */
++	[13] = "#{{base17-hex}}",  /* magenta*/
++	[14] = "#{{base15-hex}}",  /* cyan   */
++	[15] = "#{{base07-hex}}",  /* white  */
+
+ 	[255] = 0,
+
+-	/* more colors can be added after 255 to use with DefaultXX */
+-	"#cccccc",
+-	"#555555",
+-	"gray90", /* default foreground colour */
+-	"black", /* default background colour */
++	[256] = "#{{base05-hex}}",  /* foreground */
++	[257] = "#{{base00-hex}}",  /* background */
+ };
+
+
+@@ -129,8 +131,8 @@
+  * Default colors (colorname index)
+  * foreground, background, cursor, reverse cursor
+  */
+-unsigned int defaultfg = 258;
+-unsigned int defaultbg = 259;
++unsigned int defaultfg = 256;
++unsigned int defaultbg = 257;
+ unsigned int defaultcs = 256;
+ static unsigned int defaultrcs = 257;
+
+-- templates/termite-base16.mustache --
+[colors]
+# {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termite)
+
+foreground          = #{{base05-hex}}
+foreground_bold     = #{{base05-hex}}
+cursor              = #{{base05-hex}}
+cursor_foreground   = #{{base00-hex}}
+background          = #{{base00-hex}}
+
+# base00 - Black
+color0  = #{{base00-hex}}
+# base08 - Red
+color1  = #{{base08-hex}}
+# base0B - Green
+color2  = #{{base0B-hex}}
+# base0A - Yellow
+color3  = #{{base0A-hex}}
+# base0D - Blue
+color4  = #{{base0D-hex}}
+# base0E - Magenta
+color5  = #{{base0E-hex}}
+# base0C - Cyan
+color6  = #{{base0C-hex}}
+# base05 - White
+color7  = #{{base05-hex}}
+# base03 - Bright Black
+color8  = #{{base03-hex}}
+# base08 - Bright Red
+color9  = #{{base08-hex}}
+# base0B - Bright Green
+color10 = #{{base0B-hex}}
+# base0A - Bright Yellow
+color11 = #{{base0A-hex}}
+# base0D - Bright Blue
+color12 = #{{base0D-hex}}
+# base0E - Bright Magenta
+color13 = #{{base0E-hex}}
+# base0C - Bright Cyan
+color14 = #{{base0C-hex}}
+# base07 - Bright White
+color15 = #{{base07-hex}}
+# base09
+color16 = #{{base09-hex}}
+# base0F
+color17 = #{{base0F-hex}}
+# base01
+color18 = #{{base01-hex}}
+# base02
+color19 = #{{base02-hex}}
+# base04
+color20 = #{{base04-hex}}
+# base06
+color21 = #{{base06-hex}}
+-- templates/termite-base24.mustache --
+[colors]
+# {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termite)
+
+foreground          = #{{base05-hex}}
+foreground_bold     = #{{base05-hex}}
+cursor              = #{{base05-hex}}
+cursor_foreground   = #{{base00-hex}}
+background          = #{{base00-hex}}
+
+# base00 - Black
+color0  = #{{base00-hex}}
+# base08 - Red
+color1  = #{{base08-hex}}
+# base0B - Green
+color2  = #{{base0B-hex}}
+# base0A - Yellow
+color3  = #{{base0A-hex}}
+# base0D - Blue
+color4  = #{{base0D-hex}}
+# base0E - Magenta
+color5  = #{{base0E-hex}}
+# base0C - Cyan
+color6  = #{{base0C-hex}}
+# base05 - White
+color7  = #{{base05-hex}}
+# base03 - Bright Black
+color8  = #{{base03-hex}}
+# base12 - Bright Red
+color9  = #{{base12-hex}}
+# base14 - Bright Green
+color10 = #{{base14-hex}}
+# base13 - Bright Yellow
+color11 = #{{base13-hex}}
+# base16 - Bright Blue
+color12 = #{{base16-hex}}
+# base17 - Bright Magenta
+color13 = #{{base17-hex}}
+# base15 - Bright Cyan
+color14 = #{{base15-hex}}
+# base07 - Bright White
+color15 = #{{base07-hex}}
+# base09
+color16 = #{{base09-hex}}
+# base0F
+color17 = #{{base0F-hex}}
+# base01
+color18 = #{{base01-hex}}
+# base02
+color19 = #{{base02-hex}}
+# base04
+color20 = #{{base04-hex}}
+# base06
+color21 = #{{base06-hex}}
+-- templates/warp-base16.mustache --
+# Tinted Terminal {{scheme-system}} color theme (https://github.com/tinted-theming)
+# Color scheme: {{scheme-name}} by {{scheme-author}}
+
+name: Base16 {{scheme-name}}
+accent: "#{{base0D-hex}}" # base0D
+cursor: "#{{base05-hex}}" # base05
+background: "#{{base00-hex}}" # base00
+foreground: "#{{base05-hex}}" # base05
+details: {{#scheme-is-dark-variant}}darker{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}lighter{{/scheme-is-dark-variant}}
+
+terminal_colors:
+  normal:
+    black: "#{{base00-hex}}" # base00
+    red: "#{{base08-hex}}" # base08
+    yellow: "#{{base0A-hex}}" # base0A
+    green: "#{{base0B-hex}}" # base0B
+    cyan: "#{{base0C-hex}}" # base0C
+    blue: "#{{base0D-hex}}" # base0D
+    magenta: "#{{base0E-hex}}" # base0E
+    white: "#{{base05-hex}}" # base05
+
+  bright:
+    black: "#{{base03-hex}}" # base03
+    red: "#{{base08-hex}}" # base08
+    yellow: "#{{base0A-hex}}" # base0A
+    green: "#{{base0B-hex}}" # base0B
+    cyan: "#{{base0C-hex}}" # base0C
+    blue: "#{{base0D-hex}}" # base0D
+    magenta: "#{{base0E-hex}}" # base0E
+    white: "#{{base07-hex}}" # base07
+-- templates/warp-base24.mustache --
+# Tinted Terminal {{scheme-system}} color theme (https://github.com/tinted-theming)
+# Color scheme: {{scheme-name}} by {{scheme-author}}
+
+name: Base24 {{scheme-name}}
+accent: "#{{base0D-hex}}" # base0D
+cursor: "#{{base05-hex}}" # base05
+background: "#{{base00-hex}}" # base00
+foreground: "#{{base05-hex}}" # base05
+details: {{#scheme-is-dark-variant}}darker{{/scheme-is-dark-variant}}{{^scheme-is-dark-variant}}lighter{{/scheme-is-dark-variant}}
+
+terminal_colors:
+  normal:
+    black: "#{{base00-hex}}" # base00
+    red: "#{{base08-hex}}" # base08
+    yellow: "#{{base0A-hex}}" # base0A
+    green: "#{{base0B-hex}}" # base0B
+    cyan: "#{{base0C-hex}}" # base0C
+    blue: "#{{base0D-hex}}" # base0D
+    magenta: "#{{base0E-hex}}" # base0E
+    white: "#{{base05-hex}}" # base05
+
+  bright:
+    black: "#{{base03-hex}}" # base03
+    red: "#{{base12-hex}}" # base12
+    yellow: "#{{base13-hex}}" # base13
+    green: "#{{base14-hex}}" # base14
+    cyan: "#{{base15-hex}}" # base15
+    blue: "#{{base16-hex}}" # base16
+    magenta: "#{{base17-hex}}" # base17
+    white: "#{{base07-hex}}" # base07
+-- templates/wezterm-base16.mustache --
+# {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#{{base00-hex}}"
+foreground = "#{{base05-hex}}"
+
+cursor_bg = "#{{base05-hex}}"
+cursor_border = "#{{base05-hex}}"
+cursor_fg = "#{{base00-hex}}"
+
+selection_bg = "#{{base05-hex}}"
+selection_fg = "#{{base02-hex}}"
+
+ansi = [
+  "#{{base00-hex}}",
+  "#{{base08-hex}}",
+  "#{{base0B-hex}}",
+  "#{{base0A-hex}}",
+  "#{{base0D-hex}}",
+  "#{{base0E-hex}}",
+  "#{{base0C-hex}}",
+  "#{{base05-hex}}"
+]
+brights = [
+  "#{{base03-hex}}",
+  "#{{base08-hex}}",
+  "#{{base0B-hex}}",
+  "#{{base0A-hex}}",
+  "#{{base0D-hex}}",
+  "#{{base0E-hex}}",
+  "#{{base0C-hex}}",
+  "#{{base07-hex}}"
+]
+
+[colors.indexed]
+16 = "#{{base09-hex}}"
+17 = "#{{base0F-hex}}"
+18 = "#{{base01-hex}}"
+19 = "#{{base02-hex}}"
+20 = "#{{base04-hex}}"
+21 = "#{{base06-hex}}"
+-- templates/wezterm-base24.mustache --
+# {{scheme-system}} {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#{{base00-hex}}"
+foreground = "#{{base05-hex}}"
+
+cursor_bg = "#{{base05-hex}}"
+cursor_border = "#{{base05-hex}}"
+cursor_fg = "#{{base00-hex}}"
+
+selection_bg = "#{{base05-hex}}"
+selection_fg = "#{{base02-hex}}"
+
+ansi = [
+  "#{{base00-hex}}",
+  "#{{base08-hex}}",
+  "#{{base0B-hex}}",
+  "#{{base0A-hex}}",
+  "#{{base0D-hex}}",
+  "#{{base0E-hex}}",
+  "#{{base0C-hex}}",
+  "#{{base05-hex}}"
+]
+brights = [
+  "#{{base03-hex}}",
+  "#{{base12-hex}}",
+  "#{{base14-hex}}",
+  "#{{base13-hex}}",
+  "#{{base16-hex}}",
+  "#{{base17-hex}}",
+  "#{{base15-hex}}",
+  "#{{base07-hex}}"
+]
+
+[colors.indexed]
+16 = "#{{base09-hex}}"
+17 = "#{{base0F-hex}}"
+18 = "#{{base01-hex}}"
+19 = "#{{base02-hex}}"
+20 = "#{{base04-hex}}"
+21 = "#{{base06-hex}}"
+-- templates/windows-terminal-base16.mustache --
+// Add custom color schemes to the "schemes" array
+{
+	"name": "{{scheme-name}}",
+	"foreground": "#{{base05-hex}}",
+	"background": "#{{base00-hex}}",
+	"cursorColor": "#{{base05-hex}}",
+	"selectionBackground": "#{{base05-hex}}",
+	"black": "#{{base00-hex}}",
+	"blue": "#{{base0D-hex}}",
+	"brightBlack": "#{{base03-hex}}",
+	"brightBlue": "#{{base0D-hex}}",
+	"brightCyan": "#{{base0C-hex}}",
+	"brightGreen": "#{{base0B-hex}}",
+	"brightPurple": "#{{base0E-hex}}",
+	"brightRed": "#{{base08-hex}}",
+	"brightWhite": "#{{base07-hex}}",
+	"brightYellow": "#{{base0A-hex}}",
+	"cyan": "#{{base0C-hex}}",
+	"green": "#{{base0B-hex}}",
+	"purple": "#{{base0E-hex}}",
+	"red": "#{{base08-hex}}",
+	"white": "#{{base05-hex}}",
+	"yellow": "#{{base0A-hex}}"
+},
+-- templates/windows-terminal-base24.mustache --
+// Add custom color schemes to the "schemes" array
+{
+	"name": "{{scheme-name}}",
+	"foreground": "#{{base05-hex}}",
+	"background": "#{{base00-hex}}",
+	"cursorColor": "#{{base05-hex}}",
+	"selectionBackground": "#{{base05-hex}}",
+	"black": "#{{base00-hex}}",
+	"blue": "#{{base0D-hex}}",
+	"brightBlack": "#{{base03-hex}}",
+	"brightBlue": "#{{base16-hex}}",
+	"brightCyan": "#{{base15-hex}}",
+	"brightGreen": "#{{base14-hex}}",
+	"brightPurple": "#{{base17-hex}}",
+	"brightRed": "#{{base12-hex}}",
+	"brightWhite": "#{{base07-hex}}",
+	"brightYellow": "#{{base13-hex}}",
+	"cyan": "#{{base0C-hex}}",
+	"green": "#{{base0B-hex}}",
+	"purple": "#{{base0E-hex}}",
+	"red": "#{{base08-hex}}",
+	"white": "#{{base05-hex}}",
+	"yellow": "#{{base0A-hex}}"
+},
+-- templates/xfce4-base16.mustache --
+# Scheme name: {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name={{scheme-system}}-{{scheme-slug}}
+ColorForeground=#{{base05-hex}}
+ColorBackground=#{{base00-hex}}
+ColorCursor=#{{base05-hex}}
+ColorBoldIsBright=FALSE
+ColorPalette=#{{base00-hex}};#{{base08-hex}};#{{base0B-hex}};#{{base0A-hex}};#{{base0D-hex}};#{{base0E-hex}};#{{base0C-hex}};#{{base05-hex}};#{{base03-hex}};#{{base08-hex}};#{{base0B-hex}};#{{base0A-hex}};#{{base0D-hex}};#{{base0E-hex}};#{{base0C-hex}};#{{base07-hex}}
+-- templates/xfce4-base24.mustache --
+# Scheme name: {{scheme-name}}
+# Scheme author: {{scheme-author}}
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name={{scheme-system}}-{{scheme-slug}}
+ColorForeground=#{{base05-hex}}
+ColorBackground=#{{base00-hex}}
+ColorCursor=#{{base05-hex}}
+ColorBoldIsBright=FALSE
+ColorPalette=#{{base00-hex}};#{{base08-hex}};#{{base0B-hex}};#{{base0A-hex}};#{{base0D-hex}};#{{base0E-hex}};#{{base0C-hex}};#{{base05-hex}};#{{base03-hex}};#{{base12-hex}};#{{base14-hex}};#{{base13-hex}};#{{base16-hex}};#{{base17-hex}};#{{base15-hex}};#{{base07-hex}}
+-- themes-16/iterm2-applescripts/base16-catppuccin-mocha.scpt --
+(*
+    base16 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+*)
+tell application "iTerm2"
+    tell current session of current window
+        set background color to {7710, 7710, 11822}
+        set foreground color to {52685, 54998, 62708}
+
+        -- Set ANSI Colors
+        set ANSI black color to {7710, 7710, 11822}
+        set ANSI red color to {62451, 35723, 43176}
+        set ANSI green color to {42662, 58339, 41377}
+        set ANSI yellow color to {63993, 58082, 44975}
+        set ANSI blue color to {35209, 46260, 64250}
+        set ANSI magenta color to {52171, 42662, 63479}
+        set ANSI cyan color to {38036, 58082, 54741}
+        set ANSI white color to {52685, 54998, 62708}
+
+        -- Set Bright ANSI Colors
+        set ANSI bright black color to {17733, 18247, 23130}
+        set ANSI bright red color to {62451, 35723, 43176}
+        set ANSI bright green color to {42662, 58339, 41377}
+        set ANSI bright yellow color to {63993, 58082, 44975}
+        set ANSI bright blue color to {35209, 46260, 64250}
+        set ANSI bright magenta color to {52171, 42662, 63479}
+        set ANSI bright cyan color to {38036, 58082, 54741}
+        set ANSI bright white color to {46260, 48830, 65278}
+    end tell
+end tell
+-- themes-16/iterm2-applescripts/base24-catppuccin-mocha.scpt --
+(*
+    base24 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+*)
+tell application "iTerm2"
+    tell current session of current window
+        set background color to {7710, 7710, 11822}
+        set foreground color to {52685, 54998, 62708}
+
+        -- Set ANSI Colors
+        set ANSI black color to {7710, 7710, 11822}
+        set ANSI red color to {62451, 35723, 43176}
+        set ANSI green color to {42662, 58339, 41377}
+        set ANSI yellow color to {63993, 58082, 44975}
+        set ANSI blue color to {35209, 46260, 64250}
+        set ANSI magenta color to {52171, 42662, 63479}
+        set ANSI cyan color to {38036, 58082, 54741}
+        set ANSI white color to {52685, 54998, 62708}
+
+        -- Set Bright ANSI Colors
+        set ANSI bright black color to {17733, 18247, 23130}
+        set ANSI bright red color to {60395, 41120, 44204}
+        set ANSI bright green color to {42662, 58339, 41377}
+        set ANSI bright yellow color to {62965, 57568, 56540}
+        set ANSI bright blue color to {29812, 51143, 60652}
+        set ANSI bright magenta color to {62965, 49858, 59367}
+        set ANSI bright cyan color to {35209, 56540, 60395}
+        set ANSI bright white color to {46260, 48830, 65278}
+    end tell
+end tell
+-- themes-16/iterm2-scripts/base16-catppuccin-mocha.sh --
+#!/bin/sh
+
+green_color=$(tput setaf 2)
+red_color=$(tput setaf 1)
+reset_color=$(tput sgr0)
+
+1>&2 cat <<EOF
+
+╔═══════════════════════════════════════════════════╗
+║ IMPORTANT NOTICE:                                 ║
+║                                                   ║
+║ You are using an out-of-date template for iTerm2! ║
+╚═══════════════════════════════════════════════════╝
+
+To migrate, update the ${red_color}themes-dir${reset_color} & ${red_color}hook${reset_color} in the tinted-terminal entry in
+$HOME/.config/tinted-theming/tinty/config.toml:
+
+${red_color}themes-dir${reset_color} = ${green_color}"themes-16/iterm2-applescripts"${reset_color}
+${red_color}hook${reset_color} = ${green_color}'''
+command cp -f %f ~/Library/Application\\ Support/iTerm2/Scripts/AutoLaunch.scpt \\
+    && osascript %f
+'''${reset_color}
+
+For more info: https://github.com/tinted-theming/tinted-terminal#iterm2
+
+EOF
+-- themes-16/iterm2-scripts/base24-catppuccin-mocha.sh --
+#!/bin/sh
+
+green_color=$(tput setaf 2)
+red_color=$(tput setaf 1)
+reset_color=$(tput sgr0)
+
+1>&2 cat <<EOF
+
+╔═══════════════════════════════════════════════════╗
+║ IMPORTANT NOTICE:                                 ║
+║                                                   ║
+║ You are using an out-of-date template for iTerm2! ║
+╚═══════════════════════════════════════════════════╝
+
+To migrate, update the ${red_color}themes-dir${reset_color} & ${red_color}hook${reset_color} in the tinted-terminal entry in
+$HOME/.config/tinted-theming/tinty/config.toml:
+
+${red_color}themes-dir${reset_color} = ${green_color}"themes-16/iterm2-applescripts"${reset_color}
+${red_color}hook${reset_color} = ${green_color}'''
+command cp -f %f ~/Library/Application\\ Support/iTerm2/Scripts/AutoLaunch.scpt \\
+    && osascript %f
+'''${reset_color}
+
+For more info: https://github.com/tinted-theming/tinted-terminal#iterm2
+
+EOF
+-- themes-16/kermit/base16-catppuccin-mocha.config --
+# Scheme name: Catppuccin Mocha
+# Scheme system: base16
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: https://github.com/tinted-theming/tinted-kermit-terminal
+
+# Foreground color
+foreground         0xcdd6f4
+foreground_bold    0xf5e0dc
+
+# Cursor color
+cursor             0xcdd6f4
+cursor_foreground  0x1e1e2e
+
+# Background color
+background         0x1e1e2e
+
+color0 0x1e1e2e # base00 - Black
+color1 0xf38ba8 # base08 - Red
+color2 0xa6e3a1 # base0B - Green
+color3 0xf9e2af # base0A - Yellow
+color4 0x89b4fa # base0D - Blue
+color5 0xcba6f7 # base0E - Magenta
+color6 0x94e2d5 # base0C - Cyan
+color7 0xcdd6f4 # base05 - White
+color8 0x45475a # base03 - Bright Black
+color9 0xf38ba8 # base08 - Bright Red
+color10 0xa6e3a1 # base0B - Bright Green
+color11 0xf9e2af # base0A - Bright Yellow
+color12 0x89b4fa # base0D - Bright Blue
+color13 0xcba6f7 # base0E - Bright Magenta
+color14 0x94e2d5 # base0C - Bright Cyan
+color15 0xb4befe # base07 - Bright White
+-- themes-16/kermit/base24-catppuccin-mocha.config --
+# Scheme name: Catppuccin Mocha
+# Scheme system: base24
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: https://github.com/tinted-theming/tinted-kermit-terminal
+
+# Foreground color
+foreground         0xcdd6f4
+foreground_bold    0xf5e0dc
+
+# Cursor color
+cursor             0xcdd6f4
+cursor_foreground  0x1e1e2e
+
+# Background color
+background         0x1e1e2e
+
+color0 0x1e1e2e # base00 - Black
+color1 0xf38ba8 # base08 - Red
+color2 0xa6e3a1 # base0B - Green
+color3 0xf9e2af # base0A - Yellow
+color4 0x89b4fa # base0D - Blue
+color5 0xcba6f7 # base0E - Magenta
+color6 0x94e2d5 # base0C - Cyan
+color7 0xcdd6f4 # base05 - White
+color8 0x45475a # base03 - Bright Black
+color9 0xeba0ac # base12 - Bright Red
+color10 0xa6e3a1 # base14 - Bright Green
+color11 0xf5e0dc # base13 - Bright Yellow
+color12 0x74c7ec # base16 - Bright Blue
+color13 0xf5c2e7 # base17 - Bright Magenta
+color14 0x89dceb # base15 - Bright Cyan
+color15 0xb4befe # base07 - Bright White
+-- themes-16/rio/base16-catppuccin-mocha.toml --
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Catppuccin Mocha by https://github.com/catppuccin/catppuccin
+
+[colors]
+selection-background = '#cdd6f4' # base05
+selection-foreground = '#313244' # base02
+
+cursor         = '#cdd6f4' # base05
+tabs           = '#181825' # base01
+tabs-active    = '#313244' # base02
+
+background     = '#1e1e2e' # base00
+foreground     = '#cdd6f4' # base05
+black          = '#1e1e2e' # base00
+red            = '#f38ba8' # base08
+yellow         = '#f9e2af' # base0A
+green          = '#a6e3a1' # base0B
+cyan           = '#94e2d5' # base0C
+blue           = '#89b4fa' # base0D
+magenta        = '#cba6f7' # base0E
+white          = '#cdd6f4' # base05
+
+dim-foreground   = '#cdd6f4' # base05
+dim-black        = '#181825' # base01
+dim-red          = '#f38ba8' # base08
+dim-yellow       = '#f9e2af' # base0A
+dim-green        = '#a6e3a1' # base0B
+dim-cyan         = '#94e2d5' # base0C
+dim-blue         = '#89b4fa' # base0D
+dim-magenta      = '#cba6f7' # base0E
+dim-white        = '#585b70' # base04
+
+light-foreground = '#cdd6f4' # base05
+light-black      = '#45475a' # base03
+light-red        = '#f38ba8' # base08
+light-yellow     = '#f9e2af' # base0A
+light-green      = '#a6e3a1' # base0B
+light-cyan       = '#94e2d5' # base0C
+light-blue       = '#89b4fa' # base0D
+light-magenta    = '#cba6f7' # base0E
+light-white      = '#b4befe' # base07
+-- themes-16/rio/base24-catppuccin-mocha.toml --
+# Rio Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Catppuccin Mocha by https://github.com/catppuccin/catppuccin
+
+[colors]
+selection-background = '#cdd6f4' # base05
+selection-foreground = '#313244' # base02
+
+cursor         = '#cdd6f4' # base05
+tabs           = '#181825' # base01
+tabs-active    = '#313244' # base02
+
+background     = '#1e1e2e' # base00
+foreground     = '#cdd6f4' # base05
+black          = '#1e1e2e' # base00
+red            = '#f38ba8' # base08
+yellow         = '#f9e2af' # base0A
+green          = '#a6e3a1' # base0B
+cyan           = '#94e2d5' # base0C
+blue           = '#89b4fa' # base0D
+magenta        = '#cba6f7' # base0E
+white          = '#cdd6f4' # base05
+
+dim-foreground   = '#cdd6f4' # base05
+dim-black        = '#181825' # base01
+dim-red          = '#f38ba8' # base08
+dim-yellow       = '#f9e2af' # base0A
+dim-green        = '#a6e3a1' # base0B
+dim-cyan         = '#94e2d5' # base0C
+dim-blue         = '#89b4fa' # base0D
+dim-magenta      = '#cba6f7' # base0E
+dim-white        = '#585b70' # base04
+
+light-foreground = '#cdd6f4' # base05
+light-black      = '#45475a' # base03
+light-red        = '#eba0ac' # base12
+light-yellow     = '#f5e0dc' # base13
+light-green      = '#a6e3a1' # base14
+light-cyan       = '#89dceb' # base15
+light-blue       = '#74c7ec' # base16
+light-magenta    = '#f5c2e7' # base17
+light-white      = '#b4befe' # base07
+-- themes/alacritty/base16-catppuccin-mocha.toml --
+# base16 Catppuccin Mocha 256 - alacritty color config
+# https://github.com/catppuccin/catppuccin
+
+# Default colors
+[colors.primary]
+background = '0x1e1e2e'
+foreground = '0xcdd6f4'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x1e1e2e'
+cursor = '0xcdd6f4'
+
+# Normal colors
+[colors.normal]
+black = '0x1e1e2e'
+red = '0xf38ba8'
+green = '0xa6e3a1'
+yellow = '0xf9e2af'
+blue = '0x89b4fa'
+magenta = '0xcba6f7'
+cyan = '0x94e2d5'
+white = '0xcdd6f4'
+
+# Bright colors
+[colors.bright]
+black = '0x45475a'
+red = '0xf38ba8'
+green = '0xa6e3a1'
+yellow = '0xf9e2af'
+blue = '0x89b4fa'
+magenta = '0xcba6f7'
+cyan = '0x94e2d5'
+white = '0xb4befe'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xfab387"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xf2cdcd"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x181825"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x313244"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x585b70"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xf5e0dc"
+-- themes/alacritty/base24-catppuccin-mocha.toml --
+# base24 Catppuccin Mocha 256 - alacritty color config
+# https://github.com/catppuccin/catppuccin
+
+# Default colors
+[colors.primary]
+background = '0x1e1e2e'
+foreground = '0xcdd6f4'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x1e1e2e'
+cursor = '0xcdd6f4'
+
+# Normal colors
+[colors.normal]
+black = '0x1e1e2e'
+red = '0xf38ba8'
+green = '0xa6e3a1'
+yellow = '0xf9e2af'
+blue = '0x89b4fa'
+magenta = '0xcba6f7'
+cyan = '0x94e2d5'
+white = '0xcdd6f4'
+
+# Bright colors
+[colors.bright]
+black = '0x45475a'
+red = '0xeba0ac'
+green = '0xa6e3a1'
+yellow = '0xf5e0dc'
+blue = '0x74c7ec'
+magenta = '0xf5c2e7'
+cyan = '0x89dceb'
+white = '0xb4befe'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xfab387"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xf2cdcd"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x181825"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x313244"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x585b70"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xf5e0dc"
+-- themes/conemu/base16-catppuccin-mocha.xml --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    base16 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.base16.catppuccin-mocha
+-->
+<key name="Palette1">
+    <value name="Name" type="string" data="base16-catppuccin-mocha"/>
+    <value name="ExtendColors" type="hex" data="00"/>
+    <value name="ExtendColorIdx" type="hex" data="0e"/>
+    <value name="TextColorIdx" type="hex" data="07"/>
+    <value name="BackColorIdx" type="hex" data="00"/>
+    <value name="PopTextColorIdx" type="hex" data="07"/>
+    <value name="PopBackColorIdx" type="hex" data="00"/>
+    <value name="ColorTable00" type="dword" data="002e1e1e"/> <!-- base00 - Black -->
+    <value name="ColorTable01" type="dword" data="00a88bf3"/> <!-- base08 - Red -->
+    <value name="ColorTable02" type="dword" data="00a1e3a6"/> <!-- base0B - Green -->
+    <value name="ColorTable03" type="dword" data="00afe2f9"/> <!-- base0A - Yellow -->
+    <value name="ColorTable04" type="dword" data="00fab489"/> <!-- base0D - Blue -->
+    <value name="ColorTable05" type="dword" data="00f7a6cb"/> <!-- base0E - Magenta -->
+    <value name="ColorTable06" type="dword" data="00d5e294"/> <!-- base0C - Cyan -->
+    <value name="ColorTable07" type="dword" data="00f4d6cd"/> <!-- base05 - White -->
+    <value name="ColorTable08" type="dword" data="005a4745"/> <!-- base03 - Bright Black -->
+    <value name="ColorTable09" type="dword" data="00a88bf3"/> <!-- base08 - Bright Red -->
+    <value name="ColorTable10" type="dword" data="00a1e3a6"/> <!-- base0B - Bright Green -->
+    <value name="ColorTable11" type="dword" data="00afe2f9"/> <!-- base0A - Bright Yellow -->
+    <value name="ColorTable12" type="dword" data="00fab489"/> <!-- base0D - Bright Blue -->
+    <value name="ColorTable13" type="dword" data="00f7a6cb"/> <!-- base0E - Bright Magenta -->
+    <value name="ColorTable14" type="dword" data="00d5e294"/> <!-- base0C - Bright Cyan -->
+    <value name="ColorTable15" type="dword" data="00febeb4"/> <!-- base07 - Bright White -->
+    <value name="ColorTable16" type="dword" data="0087b3fa"/> <!-- base09 -->
+    <value name="ColorTable17" type="dword" data="00cdcdf2"/> <!-- base0F -->
+    <value name="ColorTable18" type="dword" data="00251818"/> <!-- base01 -->
+    <value name="ColorTable19" type="dword" data="00443231"/> <!-- base02 -->
+    <value name="ColorTable20" type="dword" data="00705b58"/> <!-- base04 -->
+    <value name="ColorTable21" type="dword" data="00dce0f5"/> <!-- base06 -->
+</key>
+-- themes/conemu/base24-catppuccin-mocha.xml --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    base24 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.base24.catppuccin-mocha
+-->
+<key name="Palette1">
+    <value name="Name" type="string" data="base24-catppuccin-mocha"/>
+    <value name="ExtendColors" type="hex" data="00"/>
+    <value name="ExtendColorIdx" type="hex" data="0e"/>
+    <value name="TextColorIdx" type="hex" data="07"/>
+    <value name="BackColorIdx" type="hex" data="00"/>
+    <value name="PopTextColorIdx" type="hex" data="07"/>
+    <value name="PopBackColorIdx" type="hex" data="00"/>
+    <value name="ColorTable00" type="dword" data="002e1e1e"/> <!-- base00 - Black -->
+    <value name="ColorTable01" type="dword" data="00a88bf3"/> <!-- base08 - Red -->
+    <value name="ColorTable02" type="dword" data="00a1e3a6"/> <!-- base0B - Green -->
+    <value name="ColorTable03" type="dword" data="00afe2f9"/> <!-- base0A - Yellow -->
+    <value name="ColorTable04" type="dword" data="00fab489"/> <!-- base0D - Blue -->
+    <value name="ColorTable05" type="dword" data="00f7a6cb"/> <!-- base0E - Magenta -->
+    <value name="ColorTable06" type="dword" data="00d5e294"/> <!-- base0C - Cyan -->
+    <value name="ColorTable07" type="dword" data="00f4d6cd"/> <!-- base05 - White -->
+    <value name="ColorTable08" type="dword" data="005a4745"/> <!-- base03 - Bright Black -->
+    <value name="ColorTable09" type="dword" data="00aca0eb"/> <!-- base12 - Bright Red -->
+    <value name="ColorTable10" type="dword" data="00a1e3a6"/> <!-- base14 - Bright Green -->
+    <value name="ColorTable11" type="dword" data="00dce0f5"/> <!-- base13 - Bright Yellow -->
+    <value name="ColorTable12" type="dword" data="00ecc774"/> <!-- base16 - Bright Blue -->
+    <value name="ColorTable13" type="dword" data="00e7c2f5"/> <!-- base17 - Bright Magenta -->
+    <value name="ColorTable14" type="dword" data="00ebdc89"/> <!-- base15 - Bright Cyan -->
+    <value name="ColorTable15" type="dword" data="00febeb4"/> <!-- base07 - Bright White -->
+    <value name="ColorTable16" type="dword" data="0087b3fa"/> <!-- base09 -->
+    <value name="ColorTable17" type="dword" data="00cdcdf2"/> <!-- base0F -->
+    <value name="ColorTable18" type="dword" data="00251818"/> <!-- base01 -->
+    <value name="ColorTable19" type="dword" data="00443231"/> <!-- base02 -->
+    <value name="ColorTable20" type="dword" data="00705b58"/> <!-- base04 -->
+    <value name="ColorTable21" type="dword" data="00dce0f5"/> <!-- base06 -->
+</key>
+-- themes/foot/base16-catppuccin-mocha.ini --
+# tinted-foot
+# Scheme name: Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming)
+
+initial-color-theme=dark
+
+[colors-dark]
+foreground=cdd6f4
+background=1e1e2e
+regular0=1e1e2e # black
+regular1=f38ba8 # red
+regular2=a6e3a1 # green
+regular3=f9e2af # yellow
+regular4=89b4fa # blue
+regular5=cba6f7 # magenta
+regular6=94e2d5 # cyan
+regular7=cdd6f4 # white
+bright0=45475a # bright black
+bright1=f38ba8 # bright red
+bright2=a6e3a1 # bright green
+bright3=f9e2af # bright yellow
+bright4=89b4fa # bright blue
+bright5=cba6f7 # bright magenta
+bright6=94e2d5 # bright cyan
+bright7=b4befe # bright white
+16=fab387
+17=f2cdcd
+18=181825
+19=313244
+20=585b70
+21=f5e0dc
+-- themes/foot/base24-catppuccin-mocha.ini --
+# tinted-foot
+# Scheme name: Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming)
+
+initial-color-theme=dark
+
+[colors-dark]
+foreground=cdd6f4
+background=1e1e2e
+regular0=1e1e2e # black
+regular1=f38ba8 # red
+regular2=a6e3a1 # green
+regular3=f9e2af # yellow
+regular4=89b4fa # blue
+regular5=cba6f7 # magenta
+regular6=94e2d5 # cyan
+regular7=cdd6f4 # white
+bright0=45475a # bright black
+bright1=eba0ac # bright red
+bright2=a6e3a1 # bright green
+bright3=f5e0dc # bright yellow
+bright4=74c7ec # bright blue
+bright5=f5c2e7 # bright magenta
+bright6=89dceb # bright cyan
+bright7=b4befe # bright white
+16=fab387
+17=f2cdcd
+18=181825
+19=313244
+20=585b70
+21=f5e0dc
+-- themes/ghostty/base16-catppuccin-mocha --
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#1e1e2e
+palette = 1=#f38ba8
+palette = 2=#a6e3a1
+palette = 3=#f9e2af
+palette = 4=#89b4fa
+palette = 5=#cba6f7
+palette = 6=#94e2d5
+palette = 7=#cdd6f4
+palette = 8=#45475a
+palette = 9=#f38ba8
+palette = 10=#a6e3a1
+palette = 11=#f9e2af
+palette = 12=#89b4fa
+palette = 13=#cba6f7
+palette = 14=#94e2d5
+palette = 15=#b4befe
+palette = 16=#fab387
+palette = 17=#f2cdcd
+palette = 18=#181825
+palette = 19=#313244
+palette = 20=#585b70
+palette = 21=#f5e0dc
+
+# Foreground & background colors
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #cdd6f4
+selection-background = #cdd6f4
+selection-foreground = #313244
+search-background = #f9e2af
+search-foreground = #181825
+search-selected-background = #fab387
+search-selected-foreground = #181825
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #b4befe
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #89b4fa
+-- themes/ghostty/base24-catppuccin-mocha --
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#1e1e2e
+palette = 1=#f38ba8
+palette = 2=#a6e3a1
+palette = 3=#f9e2af
+palette = 4=#89b4fa
+palette = 5=#cba6f7
+palette = 6=#94e2d5
+palette = 7=#cdd6f4
+palette = 8=#45475a
+palette = 9=#eba0ac
+palette = 10=#a6e3a1
+palette = 11=#f5e0dc
+palette = 12=#74c7ec
+palette = 13=#f5c2e7
+palette = 14=#89dceb
+palette = 15=#b4befe
+palette = 16=#fab387
+palette = 17=#f2cdcd
+palette = 18=#181825
+palette = 19=#313244
+palette = 20=#585b70
+palette = 21=#f5e0dc
+
+# Foreground & background colors
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #cdd6f4
+selection-background = #cdd6f4
+selection-foreground = #313244
+search-background = #f9e2af
+search-foreground = #181825
+search-selected-background = #fab387
+search-selected-foreground = #181825
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #b4befe
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #74c7ec
+-- themes/ghostty-scripts/base16-catppuccin-mocha.sh --
+#!/usr/bin/env sh
+# vim: ft=sh
+
+_help() {
+    2>&1 cat <<EOF
+Generates a Ghostty theme file with macos-icon-ghost-color and macos-icon-screen-color directives
+based on an existing theme. This script is mainly designed to be used with tinted-theming/tinty.
+
+OPTIONS:
+
+    -g palette_index
+    	Use palette[palette_index] as macos-icon-ghost-color
+
+    -s palette_index|palette_indices
+
+        Use palette[palette_index] as macos-icon-screen-color. 
+        If you wish the screen color to be a gradient, specify a comma-separated list of 
+        indices e.g. -s 12,6,2
+EOF
+}
+
+
+ghostty_palette_color_0="#1e1e2e"
+ghostty_palette_color_1="#f38ba8"
+ghostty_palette_color_2="#a6e3a1"
+ghostty_palette_color_3="#f9e2af"
+ghostty_palette_color_4="#89b4fa"
+ghostty_palette_color_5="#cba6f7"
+ghostty_palette_color_6="#94e2d5"
+ghostty_palette_color_7="#cdd6f4"
+ghostty_palette_color_8="#45475a"
+ghostty_palette_color_9="#f38ba8"
+ghostty_palette_color_10="#a6e3a1"
+ghostty_palette_color_11="#f9e2af"
+ghostty_palette_color_12="#89b4fa"
+ghostty_palette_color_13="#cba6f7"
+ghostty_palette_color_14="#94e2d5"
+ghostty_palette_color_15="#b4befe"
+ghostty_palette_color_16="#fab387"
+ghostty_palette_color_17="#f2cdcd"
+ghostty_palette_color_18="#181825"
+ghostty_palette_color_19="#313244"
+ghostty_palette_color_20="#585b70"
+ghostty_palette_color_21="#f5e0dc"
+ghostty_search_foreground=$ghostty_palette_color_18
+
+_theme_file() {
+cat <<EOF
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=$ghostty_palette_color_0
+palette = 1=$ghostty_palette_color_1
+palette = 2=$ghostty_palette_color_2
+palette = 3=$ghostty_palette_color_3
+palette = 4=$ghostty_palette_color_4
+palette = 5=$ghostty_palette_color_5
+palette = 6=$ghostty_palette_color_6
+palette = 7=$ghostty_palette_color_7
+palette = 8=$ghostty_palette_color_8
+palette = 9=$ghostty_palette_color_9
+palette = 10=$ghostty_palette_color_10
+palette = 11=$ghostty_palette_color_11
+palette = 12=$ghostty_palette_color_12
+palette = 13=$ghostty_palette_color_13
+palette = 14=$ghostty_palette_color_14
+palette = 15=$ghostty_palette_color_15
+palette = 16=$ghostty_palette_color_16
+palette = 17=$ghostty_palette_color_17
+palette = 18=$ghostty_palette_color_18
+palette = 19=$ghostty_palette_color_19
+palette = 20=$ghostty_palette_color_20
+palette = 21=$ghostty_palette_color_21
+
+# Foreground & background colors
+background = $ghostty_palette_color_0
+foreground = $ghostty_palette_color_7
+cursor-color = $ghostty_palette_color_7
+selection-background = $ghostty_palette_color_7
+selection-foreground = $ghostty_palette_color_19
+search-background = $ghostty_palette_color_11
+search-foreground = $ghostty_search_foreground
+search-selected-background = $ghostty_palette_color_16
+search-selected-foreground = $ghostty_search_foreground
+
+
+# Set \`macos-icon\` = custom-style in your main configuration file to enable theming of the app icon.
+EOF
+}
+
+_palette_value() {
+    # Indirect expansion is not POSIX-compliant. Writing this as a switch-case avoids using eval and injection risks that
+    # comes with it.
+    case "$1" in
+        "0") echo $ghostty_palette_color_0
+            break
+            ;;
+        "1") echo $ghostty_palette_color_1
+            break
+            ;;
+        "2") echo $ghostty_palette_color_2
+            break
+            ;;
+        "3") echo $ghostty_palette_color_3
+            break
+            ;;
+        "4") echo $ghostty_palette_color_4
+            break
+            ;;
+        "5") echo $ghostty_palette_color_5
+            break
+            ;;
+        "6") echo $ghostty_palette_color_6
+            break
+            ;;
+        "7") echo $ghostty_palette_color_7
+            break
+            ;;
+        "8") echo $ghostty_palette_color_8
+            break
+            ;;
+        "9") echo $ghostty_palette_color_9
+            break
+            ;;
+        "10") echo $ghostty_palette_color_10
+            break
+            ;;
+        "11") echo $ghostty_palette_color_11
+            break
+            ;;
+        "12") echo $ghostty_palette_color_12
+            break
+            ;;
+        "13") echo $ghostty_palette_color_13
+            break
+            ;;
+        "14") echo $ghostty_palette_color_14
+            break
+            ;;
+        "15") echo $ghostty_palette_color_15
+            break
+            ;;
+        "16") echo $ghostty_palette_color_16
+            break
+            ;;
+        "17") echo $ghostty_palette_color_17
+            break
+            ;;
+        "18") echo $ghostty_palette_color_18
+            break
+            ;;
+        "19") echo $ghostty_palette_color_19
+            break
+            ;;
+        "20") echo $ghostty_palette_color_20
+            break
+            ;;
+        "21") echo $ghostty_palette_color_21
+            break
+            ;;
+    esac
+}
+
+
+
+OPTIND=1
+
+OPTS=$(getopt g:s:h $*) || exit 2
+
+eval set -- "$OPTS"
+
+ghost_color_arg=15 # Default ghost color to Bright White
+screen_colors_arg=12 # Default screen color to Bright Blue
+
+while [ -n "$1" ]; do
+    case "$1" in
+        -g)
+            ghost_color_arg="$2"
+            shift 2
+            ;;
+        -s)
+            screen_colors_arg="$2"
+            shift 2
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -h)
+            shift
+            _help
+            exit 0
+            ;;
+        -h)
+            _help
+            exit 1
+            ;;
+    esac
+done
+
+screen_color_values=
+ghost_color_value=$(_palette_value $ghost_color_arg)
+
+_theme_file
+
+if [ -n "$ghost_color_value" ]; then
+    echo "# Extracted palette color $ghost_color_arg:"
+    echo "macos-icon-ghost-color = $ghost_color_value"
+fi
+
+# Parse comma-separated string in POSIX-compliant way
+# TODO: There has to be a better way to do this.
+screen_color_values=$(
+    o=
+    echo $screen_colors_arg | tr ',' "\n" | while read c; do
+        color_value=$(_palette_value $c)
+        if [ -n "$color_value" ]; then
+            if [ -n "$o" ]; then
+                color_value=",$color_value"
+            fi
+            o="$o$color_value"
+            echo "$o"
+        fi
+    done | tail -n 1
+)
+
+if [ -n "$screen_color_values" ]; then
+    echo "# Extracted palette colors $screen_colors_arg:"
+    echo "macos-icon-screen-color = $screen_color_values"
+fi
+-- themes/ghostty-scripts/base24-catppuccin-mocha.sh --
+#!/usr/bin/env sh
+# vim: ft=sh
+
+_help() {
+    2>&1 cat <<EOF
+Generates a Ghostty theme file with macos-icon-ghost-color and macos-icon-screen-color directives
+based on an existing theme. This script is mainly designed to be used with tinted-theming/tinty.
+
+OPTIONS:
+
+    -g palette_index
+    	Use palette[palette_index] as macos-icon-ghost-color
+
+    -s palette_index|palette_indices
+
+        Use palette[palette_index] as macos-icon-screen-color. 
+        If you wish the screen color to be a gradient, specify a comma-separated list of 
+        indices e.g. -s 12,6,2
+EOF
+}
+
+
+ghostty_palette_color_0="#1e1e2e"
+ghostty_palette_color_1="#f38ba8"
+ghostty_palette_color_2="#a6e3a1"
+ghostty_palette_color_3="#f9e2af"
+ghostty_palette_color_4="#89b4fa"
+ghostty_palette_color_5="#cba6f7"
+ghostty_palette_color_6="#94e2d5"
+ghostty_palette_color_7="#cdd6f4"
+ghostty_palette_color_8="#45475a"
+ghostty_palette_color_9="#eba0ac"
+ghostty_palette_color_10="#a6e3a1"
+ghostty_palette_color_11="#f5e0dc"
+ghostty_palette_color_12="#74c7ec"
+ghostty_palette_color_13="#f5c2e7"
+ghostty_palette_color_14="#89dceb"
+ghostty_palette_color_15="#b4befe"
+ghostty_palette_color_16="#fab387"
+ghostty_palette_color_17="#f2cdcd"
+ghostty_palette_color_18="#181825"
+ghostty_palette_color_19="#313244"
+ghostty_palette_color_20="#585b70"
+ghostty_palette_color_21="#f5e0dc"
+
+_theme_file() {
+cat <<EOF
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=$ghostty_palette_color_0
+palette = 1=$ghostty_palette_color_1
+palette = 2=$ghostty_palette_color_2
+palette = 3=$ghostty_palette_color_3
+palette = 4=$ghostty_palette_color_4
+palette = 5=$ghostty_palette_color_5
+palette = 6=$ghostty_palette_color_6
+palette = 7=$ghostty_palette_color_7
+palette = 8=$ghostty_palette_color_8
+palette = 9=$ghostty_palette_color_9
+palette = 10=$ghostty_palette_color_10
+palette = 11=$ghostty_palette_color_11
+palette = 12=$ghostty_palette_color_12
+palette = 13=$ghostty_palette_color_13
+palette = 14=$ghostty_palette_color_14
+palette = 15=$ghostty_palette_color_15
+palette = 16=$ghostty_palette_color_16
+palette = 17=$ghostty_palette_color_17
+palette = 18=$ghostty_palette_color_18
+palette = 19=$ghostty_palette_color_19
+palette = 20=$ghostty_palette_color_20
+palette = 21=$ghostty_palette_color_21
+
+# Foreground & background colors
+background = $ghostty_palette_color_0
+foreground = $ghostty_palette_color_7
+cursor-color = $ghostty_palette_color_7
+selection-background = $ghostty_palette_color_7
+selection-foreground = $ghostty_palette_color_19
+search-background = $ghostty_palette_color_3
+search-foreground = $ghostty_palette_color_18
+search-selected-background = $ghostty_palette_color_16
+search-selected-foreground = $ghostty_palette_color_18
+
+# Set \`macos-icon\` = custom-style in your main configuration file to enable theming of the app icon.
+EOF
+}
+
+_palette_value() {
+    # Indirect expansion is not POSIX-compliant. Writing this as a switch-case avoids using eval and injection risks that
+    # comes with it.
+    case "$1" in
+        "0") echo $ghostty_palette_color_0
+            break
+            ;;
+        "1") echo $ghostty_palette_color_1
+            break
+            ;;
+        "2") echo $ghostty_palette_color_2
+            break
+            ;;
+        "3") echo $ghostty_palette_color_3
+            break
+            ;;
+        "4") echo $ghostty_palette_color_4
+            break
+            ;;
+        "5") echo $ghostty_palette_color_5
+            break
+            ;;
+        "6") echo $ghostty_palette_color_6
+            break
+            ;;
+        "7") echo $ghostty_palette_color_7
+            break
+            ;;
+        "8") echo $ghostty_palette_color_8
+            break
+            ;;
+        "9") echo $ghostty_palette_color_9
+            break
+            ;;
+        "10") echo $ghostty_palette_color_10
+            break
+            ;;
+        "11") echo $ghostty_palette_color_11
+            break
+            ;;
+        "12") echo $ghostty_palette_color_12
+            break
+            ;;
+        "13") echo $ghostty_palette_color_13
+            break
+            ;;
+        "14") echo $ghostty_palette_color_14
+            break
+            ;;
+        "15") echo $ghostty_palette_color_15
+            break
+            ;;
+        "16") echo $ghostty_palette_color_16
+            break
+            ;;
+        "17") echo $ghostty_palette_color_17
+            break
+            ;;
+        "18") echo $ghostty_palette_color_18
+            break
+            ;;
+        "19") echo $ghostty_palette_color_19
+            break
+            ;;
+        "20") echo $ghostty_palette_color_20
+            break
+            ;;
+        "21") echo $ghostty_palette_color_21
+            break
+            ;;
+    esac
+}
+
+
+
+OPTIND=1
+
+OPTS=$(getopt g:s:h $*) || exit 2
+
+eval set -- "$OPTS"
+
+ghost_color_arg=15 # Default ghost color to Bright White
+screen_colors_arg=12 # Default screen color to Bright Blue
+
+while [ -n "$1" ]; do
+    case "$1" in
+        -g)
+            ghost_color_arg="$2"
+            shift 2
+            ;;
+        -s)
+            screen_colors_arg="$2"
+            shift 2
+            ;;
+        --)
+            shift
+            break
+            ;;
+        -h)
+            shift
+            _help
+            exit 0
+            ;;
+        -h)
+            _help
+            exit 1
+            ;;
+    esac
+done
+
+screen_color_values=
+ghost_color_value=$(_palette_value $ghost_color_arg)
+
+_theme_file
+
+if [ -n "$ghost_color_value" ]; then
+    echo "# Extracted palette color $ghost_color_arg:"
+    echo "macos-icon-ghost-color = $ghost_color_value"
+fi
+
+# Parse comma-separated string in POSIX-compliant way
+# TODO: There has to be a better way to do this.
+screen_color_values=$(
+    o=
+    echo $screen_colors_arg | tr ',' "\n" | while read c; do
+        color_value=$(_palette_value $c)
+        if [ -n "$color_value" ]; then
+            if [ -n "$o" ]; then
+                color_value=",$color_value"
+            fi
+            o="$o$color_value"
+            echo "$o"
+        fi
+    done | tail -n 1
+)
+
+if [ -n "$screen_color_values" ]; then
+    echo "# Extracted palette colors $screen_colors_arg:"
+    echo "macos-icon-screen-color = $screen_color_values"
+fi
+-- themes/iterm2/base16-catppuccin-mocha.itermcolors --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    base16 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.base16.catppuccin-mocha
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Ansi 0 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Ansi 1 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.65882353</real>
+		<key>Green Component</key>
+		<real>0.54509804</real>
+		<key>Red Component</key>
+		<real>0.95294118</real>
+	</dict>
+	<key>Ansi 2 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.63137255</real>
+		<key>Green Component</key>
+		<real>0.89019608</real>
+		<key>Red Component</key>
+		<real>0.65098039</real>
+	</dict>
+	<key>Ansi 3 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.68627451</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.97647059</real>
+	</dict>
+	<key>Ansi 4 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.98039216</real>
+		<key>Green Component</key>
+		<real>0.70588235</real>
+		<key>Red Component</key>
+		<real>0.53725490</real>
+	</dict>
+	<key>Ansi 5 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.96862745</real>
+		<key>Green Component</key>
+		<real>0.65098039</real>
+		<key>Red Component</key>
+		<real>0.79607843</real>
+	</dict>
+	<key>Ansi 6 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.83529412</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.58039216</real>
+	</dict>
+	<key>Ansi 7 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Ansi 8 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.35294118</real>
+		<key>Green Component</key>
+		<real>0.27843137</real>
+		<key>Red Component</key>
+		<real>0.27058824</real>
+	</dict>
+	<key>Ansi 9 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.65882353</real>
+		<key>Green Component</key>
+		<real>0.54509804</real>
+		<key>Red Component</key>
+		<real>0.95294118</real>
+	</dict>
+	<key>Ansi 10 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.63137255</real>
+		<key>Green Component</key>
+		<real>0.89019608</real>
+		<key>Red Component</key>
+		<real>0.65098039</real>
+	</dict>
+	<key>Ansi 11 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.68627451</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.97647059</real>
+	</dict>
+	<key>Ansi 12 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.98039216</real>
+		<key>Green Component</key>
+		<real>0.70588235</real>
+		<key>Red Component</key>
+		<real>0.53725490</real>
+	</dict>
+	<key>Ansi 13 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.96862745</real>
+		<key>Green Component</key>
+		<real>0.65098039</real>
+		<key>Red Component</key>
+		<real>0.79607843</real>
+	</dict>
+	<key>Ansi 14 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.83529412</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.58039216</real>
+	</dict>
+	<key>Ansi 15 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.99607843</real>
+		<key>Green Component</key>
+		<real>0.74509804</real>
+		<key>Red Component</key>
+		<real>0.70588235</real>
+	</dict>
+	<key>Background Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Bold Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Cursor Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Cursor Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Foreground Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Selected Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.26666667</real>
+		<key>Green Component</key>
+		<real>0.19607843</real>
+		<key>Red Component</key>
+		<real>0.19215686</real>
+	</dict>
+	<key>Selection Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+</dict>
+</plist>
+-- themes/iterm2/base24-catppuccin-mocha.itermcolors --
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    base24 Catppuccin Mocha
+    Scheme author: https://github.com/catppuccin/catppuccin
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.base24.catppuccin-mocha
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Ansi 0 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Ansi 1 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.65882353</real>
+		<key>Green Component</key>
+		<real>0.54509804</real>
+		<key>Red Component</key>
+		<real>0.95294118</real>
+	</dict>
+	<key>Ansi 2 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.63137255</real>
+		<key>Green Component</key>
+		<real>0.89019608</real>
+		<key>Red Component</key>
+		<real>0.65098039</real>
+	</dict>
+	<key>Ansi 3 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.68627451</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.97647059</real>
+	</dict>
+	<key>Ansi 4 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.98039216</real>
+		<key>Green Component</key>
+		<real>0.70588235</real>
+		<key>Red Component</key>
+		<real>0.53725490</real>
+	</dict>
+	<key>Ansi 5 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.96862745</real>
+		<key>Green Component</key>
+		<real>0.65098039</real>
+		<key>Red Component</key>
+		<real>0.79607843</real>
+	</dict>
+	<key>Ansi 6 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.83529412</real>
+		<key>Green Component</key>
+		<real>0.88627451</real>
+		<key>Red Component</key>
+		<real>0.58039216</real>
+	</dict>
+	<key>Ansi 7 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Ansi 8 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.35294118</real>
+		<key>Green Component</key>
+		<real>0.27843137</real>
+		<key>Red Component</key>
+		<real>0.27058824</real>
+	</dict>
+	<key>Ansi 9 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.67450980</real>
+		<key>Green Component</key>
+		<real>0.62745098</real>
+		<key>Red Component</key>
+		<real>0.92156863</real>
+	</dict>
+	<key>Ansi 10 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.63137255</real>
+		<key>Green Component</key>
+		<real>0.89019608</real>
+		<key>Red Component</key>
+		<real>0.65098039</real>
+	</dict>
+	<key>Ansi 11 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.86274510</real>
+		<key>Green Component</key>
+		<real>0.87843137</real>
+		<key>Red Component</key>
+		<real>0.96078431</real>
+	</dict>
+	<key>Ansi 12 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.92549020</real>
+		<key>Green Component</key>
+		<real>0.78039216</real>
+		<key>Red Component</key>
+		<real>0.45490196</real>
+	</dict>
+	<key>Ansi 13 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.90588235</real>
+		<key>Green Component</key>
+		<real>0.76078431</real>
+		<key>Red Component</key>
+		<real>0.96078431</real>
+	</dict>
+	<key>Ansi 14 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.92156863</real>
+		<key>Green Component</key>
+		<real>0.86274510</real>
+		<key>Red Component</key>
+		<real>0.53725490</real>
+	</dict>
+	<key>Ansi 15 Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.99607843</real>
+		<key>Green Component</key>
+		<real>0.74509804</real>
+		<key>Red Component</key>
+		<real>0.70588235</real>
+	</dict>
+	<key>Background Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Bold Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Cursor Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Cursor Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.18039216</real>
+		<key>Green Component</key>
+		<real>0.11764706</real>
+		<key>Red Component</key>
+		<real>0.11764706</real>
+	</dict>
+	<key>Foreground Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+	<key>Selected Text Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.26666667</real>
+		<key>Green Component</key>
+		<real>0.19607843</real>
+		<key>Red Component</key>
+		<real>0.19215686</real>
+	</dict>
+	<key>Selection Color</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Blue Component</key>
+		<real>0.95686275</real>
+		<key>Green Component</key>
+		<real>0.83921569</real>
+		<key>Red Component</key>
+		<real>0.80392157</real>
+	</dict>
+</dict>
+</plist>
+-- themes/kitty/base16-catppuccin-mocha.conf --
+# vim:ft=kitty
+
+## name:     base16 Catppuccin Mocha
+## author:   https://github.com/catppuccin/catppuccin
+## license:  MIT
+## upstream: https://github.com/tinted-theming/tinted-terminal
+## blurb:    
+
+# Scheme name: base16 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-terminal)
+
+# The basic colors
+background #1e1e2e
+foreground #cdd6f4
+selection_background #cdd6f4
+selection_foreground #313244
+
+# Cursor colors
+cursor #cdd6f4
+cursor_text_color #1e1e2e
+
+# URL underline color when hovering with mouse
+url_color #585b70
+
+# Kitty window border colors
+active_border_color #45475a
+inactive_border_color #181825
+
+# OS Window titlebar colors
+wayland_titlebar_color #1e1e2e
+macos_titlebar_color #1e1e2e
+
+# Tab bar colors
+active_tab_background #1e1e2e
+active_tab_foreground #cdd6f4
+inactive_tab_background #181825
+inactive_tab_foreground #585b70
+tab_bar_background #181825
+
+# The 16 terminal colors
+# normal
+color0 #1e1e2e
+color1 #f38ba8
+color2 #a6e3a1
+color3 #f9e2af
+color4 #89b4fa
+color5 #cba6f7
+color6 #94e2d5
+color7 #cdd6f4
+
+# bright
+color8 #45475a
+color9 #f38ba8
+color10 #a6e3a1
+color11 #f9e2af
+color12 #89b4fa
+color13 #cba6f7
+color14 #94e2d5
+color15 #b4befe
+
+# extended base16 colors
+color16 #fab387
+color17 #f2cdcd
+color18 #181825
+color19 #313244
+color20 #585b70
+color21 #f5e0dc
+-- themes/kitty/base24-catppuccin-mocha.conf --
+# vim:ft=kitty
+
+## name:     base24 Catppuccin Mocha
+## author:   https://github.com/catppuccin/catppuccin
+## license:  MIT
+## upstream: https://github.com/tinted-theming/tinted-terminal
+## blurb:    
+
+# Scheme name: base24 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-terminal)
+
+# The basic colors
+background #1e1e2e
+foreground #cdd6f4
+selection_background #cdd6f4
+selection_foreground #313244
+
+# Cursor colors
+cursor #cdd6f4
+cursor_text_color #1e1e2e
+
+# URL underline color when hovering with mouse
+url_color #585b70
+
+# Kitty window border colors
+active_border_color #45475a
+inactive_border_color #181825
+
+# OS Window titlebar colors
+wayland_titlebar_color #1e1e2e
+macos_titlebar_color #1e1e2e
+
+# Tab bar colors
+active_tab_background #1e1e2e
+active_tab_foreground #cdd6f4
+inactive_tab_background #181825
+inactive_tab_foreground #585b70
+tab_bar_background #181825
+
+# The 16 terminal colors
+# normal
+color0 #1e1e2e
+color1 #f38ba8
+color2 #a6e3a1
+color3 #f9e2af
+color4 #89b4fa
+color5 #cba6f7
+color6 #94e2d5
+color7 #cdd6f4
+
+# bright
+color8 #45475a
+color9 #eba0ac
+color10 #a6e3a1
+color11 #f5e0dc
+color12 #74c7ec
+color13 #f5c2e7
+color14 #89dceb
+color15 #b4befe
+
+# extended base16 colors
+color16 #fab387
+color17 #f2cdcd
+color18 #181825
+color19 #313244
+color20 #585b70
+color21 #f5e0dc
+-- themes/konsole/base16-catppuccin-mocha.colorscheme --
+[Background]
+Color=30,30,46
+
+[BackgroundFaint]
+Color=30,30,46
+
+[BackgroundIntense]
+Color=30,30,46
+
+[Color0]
+Color=30,30,46
+
+[Color0Faint]
+Color=30,30,46
+
+[Color0Intense]
+Color=69,71,90
+
+[Color1]
+Color=243,139,168
+
+[Color1Faint]
+Color=243,139,168
+
+[Color1Intense]
+Color=243,139,168
+
+[Color2]
+Color=166,227,161
+
+[Color2Faint]
+Color=166,227,161
+
+[Color2Intense]
+Color=166,227,161
+
+[Color3]
+Color=249,226,175
+
+[Color3Faint]
+Color=249,226,175
+
+[Color3Intense]
+Color=249,226,175
+
+[Color4]
+Color=137,180,250
+
+[Color4Faint]
+Color=137,180,250
+
+[Color4Intense]
+Color=137,180,250
+
+[Color5]
+Color=203,166,247
+
+[Color5Faint]
+Color=203,166,247
+
+[Color5Intense]
+Color=203,166,247
+
+[Color6]
+Color=148,226,213
+
+[Color6Faint]
+Color=148,226,213
+
+[Color6Intense]
+Color=148,226,213
+
+[Color7]
+Color=205,214,244
+
+[Color7Faint]
+Color=205,214,244
+
+[Color7Intense]
+Color=180,190,254
+
+[Foreground]
+Color=205,214,244
+
+[ForegroundFaint]
+Color=205,214,244
+
+[ForegroundIntense]
+Color=180,190,254
+
+[General]
+Description=Catppuccin Mocha
+Opacity=1
+Wallpaper=
+-- themes/konsole/base24-catppuccin-mocha.colorscheme --
+[Background]
+Color=30,30,46
+
+[BackgroundFaint]
+Color=24,24,37
+
+[BackgroundIntense]
+Color=30,30,46
+
+[Color0]
+Color=30,30,46
+
+[Color0Faint]
+Color=30,30,46
+
+[Color0Intense]
+Color=69,71,90
+
+[Color1]
+Color=243,139,168
+
+[Color1Faint]
+Color=243,139,168
+
+[Color1Intense]
+Color=235,160,172
+
+[Color2]
+Color=166,227,161
+
+[Color2Faint]
+Color=166,227,161
+
+[Color2Intense]
+Color=166,227,161
+
+[Color3]
+Color=249,226,175
+
+[Color3Faint]
+Color=249,226,175
+
+[Color3Intense]
+Color=245,224,220
+
+[Color4]
+Color=137,180,250
+
+[Color4Faint]
+Color=137,180,250
+
+[Color4Intense]
+Color=116,199,236
+
+[Color5]
+Color=203,166,247
+
+[Color5Faint]
+Color=203,166,247
+
+[Color5Intense]
+Color=245,194,231
+
+[Color6]
+Color=148,226,213
+
+[Color6Faint]
+Color=148,226,213
+
+[Color6Intense]
+Color=137,220,235
+
+[Color7]
+Color=205,214,244
+
+[Color7Faint]
+Color=205,214,244
+
+[Color7Intense]
+Color=180,190,254
+
+[Foreground]
+Color=205,214,244
+
+[ForegroundFaint]
+Color=88,91,112
+
+[ForegroundIntense]
+Color=245,224,220
+
+[General]
+Description=Catppuccin Mocha
+Opacity=1
+Wallpaper=
+-- themes/mintty/base16-catppuccin-mocha.mintheme --
+# Catppuccin Mocha theme for Mintty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #1e1e2e
+Red         = #f38ba8
+Green       = #a6e3a1
+Yellow      = #f9e2af
+Blue        = #89b4fa
+Magenta     = #cba6f7
+Cyan        = #94e2d5
+White       = #cdd6f4
+BoldBlack   = #45475a
+BoldRed     = #f38ba8
+BoldGreen   = #a6e3a1
+BoldYellow  = #f9e2af
+BoldBlue    = #89b4fa
+BoldMagenta = #cba6f7
+BoldCyan    = #94e2d5
+BoldWhite   = #b4befe
+
+# Background & foreground colors
+BackgroundColour = #1e1e2e
+ForegroundColour = #cdd6f4
+CursorColour     = #cdd6f4
+-- themes/mintty/base24-catppuccin-mocha.mintheme --
+# Catppuccin Mocha theme for Mintty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #1e1e2e
+Red         = #f38ba8
+Green       = #a6e3a1
+Yellow      = #f9e2af
+Blue        = #89b4fa
+Magenta     = #cba6f7
+Cyan        = #94e2d5
+White       = #cdd6f4
+BoldBlack   = #45475a
+BoldRed     = #eba0ac
+BoldGreen   = #a6e3a1
+BoldYellow  = #f5e0dc
+BoldBlue    = #74c7ec
+BoldMagenta = #f5c2e7
+BoldCyan    = #89dceb
+BoldWhite   = #b4befe
+
+# Background & foreground colors
+BackgroundColour = #1e1e2e
+ForegroundColour = #cdd6f4
+CursorColour     = #cdd6f4
+-- themes/putty/base16-catppuccin-mocha.reg --
+Windows Registry Editor Version 5.00
+
+; Scheme name: Catppuccin Mocha
+; Scheme system: base16
+; Scheme description: 
+; Scheme author: https://github.com/catppuccin/catppuccin
+; Template author: Tinted Theming (https://github.com/tinted-theming)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\base16-catppuccin-mocha]
+
+; Default Foreground
+; base05 #cdd6f4
+"Colour0"="205,214,244"
+
+; Default Bold Foreground  -- equals to non-bold
+; base05 #cdd6f4
+"Colour1"="205,214,244"
+
+; Default Background
+; base00 #1e1e2e
+"Colour2"="30,30,46"
+
+; Default Bold Background  -- equals to non-bold
+; base00 #1e1e2e
+"Colour3"="30,30,46"
+
+; Cursor Text -- equals to default background
+; base00 #1e1e2e
+"Colour4"="30,30,46"
+
+; Cursor Colour -- equals to default foreground
+; base05 #cdd6f4
+"Colour5"="205,214,244"
+
+; ANSI Black
+; 30m
+; base00 #1e1e2e
+"Colour6"="30,30,46"
+
+; ANSI Black Bright
+; 1;30m
+; base03 #45475a
+"Colour7"="69,71,90"
+
+; ANSI Red
+; 31m
+; base08 #f38ba8
+"Colour8"="243,139,168"
+
+; ANSI Red Bright
+; 1;31m
+; base08 #f38ba8
+"Colour9"="243,139,168"
+
+; ANSI Green
+; 32m
+; base0B #a6e3a1
+"Colour10"="166,227,161"
+
+; ANSI Green Bright
+; 1;32m
+; base0B #a6e3a1
+"Colour11"="166,227,161"
+
+; ANSI Yellow
+; 33m
+; base0A #f9e2af
+"Colour12"="249,226,175"
+
+; ANSI Yellow Bright
+; 1;33m
+; base0A #f9e2af
+"Colour13"="249,226,175"
+
+; ANSI Blue
+; 34m
+; base0D #89b4fa
+"Colour14"="137,180,250"
+
+; ANSI Blue Bright
+; 1;34m
+; base0D #89b4fa
+"Colour15"="137,180,250"
+
+; ANSI Magenta
+; 35m
+; base0E #cba6f7
+"Colour16"="203,166,247"
+
+; ANSI Magenta Bright
+; 1;35m
+; base0E #cba6f7
+"Colour17"="203,166,247"
+
+; ANSI Cyan
+; 36m
+; base0C #94e2d5
+"Colour18"="148,226,213"
+
+; ANSI Cyan Bright
+; 1;36m
+; base0C #94e2d5
+"Colour19"="148,226,213"
+
+; ANSI White
+; 37m
+; base05 #cdd6f4
+"Colour20"="205,214,244"
+
+; ANSI White Bright
+; 1;37m
+; base07 b4befe
+"Colour21"="180,190,254"
+-- themes/putty/base24-catppuccin-mocha.reg --
+Windows Registry Editor Version 5.00
+
+; Scheme name: Catppuccin Mocha
+; Scheme system: base24
+; Scheme description: 
+; Scheme author: https://github.com/catppuccin/catppuccin
+; Template author: Tinted Theming (https://github.com/tinted-theming)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\base24-catppuccin-mocha]
+
+; Default Foreground
+; base05 #cdd6f4
+"Colour0"="205,214,244"
+
+; Default Bold Foreground  -- equals to non-bold
+; base05 #cdd6f4
+"Colour1"="205,214,244"
+
+; Default Background
+; base00 #1e1e2e
+"Colour2"="30,30,46"
+
+; Default Bold Background  -- equals to non-bold
+; base00 #1e1e2e
+"Colour3"="30,30,46"
+
+; Cursor Text -- equals to default background
+; base00 #1e1e2e
+"Colour4"="30,30,46"
+
+; Cursor Colour -- equals to default foreground
+; base05 #cdd6f4
+"Colour5"="205,214,244"
+
+; ANSI Black
+; 30m
+; base00 #1e1e2e
+"Colour6"="30,30,46"
+
+; ANSI Black Bright
+; 1;30m
+; base03 #45475a
+"Colour7"="69,71,90"
+
+; ANSI Red
+; 31m
+; base08 #f38ba8
+"Colour8"="243,139,168"
+
+; ANSI Red Bright
+; 1;31m
+; base12 #eba0ac
+"Colour9"="235,160,172"
+
+; ANSI Green
+; 32m
+; base0B #a6e3a1
+"Colour10"="166,227,161"
+
+; ANSI Green Bright
+; 1;32m
+; base14 #a6e3a1
+"Colour11"="166,227,161"
+
+; ANSI Yellow
+; 33m
+; base0A #f9e2af
+"Colour12"="249,226,175"
+
+; ANSI Yellow Bright
+; 1;33m
+; base13 #f5e0dc
+"Colour13"="245,224,220"
+
+; ANSI Blue
+; 34m
+; base0D #89b4fa
+"Colour14"="137,180,250"
+
+; ANSI Blue Bright
+; 1;34m
+; base16 #74c7ec
+"Colour15"="116,199,236"
+
+; ANSI Magenta
+; 35m
+; base0E #cba6f7
+"Colour16"="203,166,247"
+
+; ANSI Magenta Bright
+; 1;35m
+; base17 #f5c2e7
+"Colour17"="245,194,231"
+
+; ANSI Cyan
+; 36m
+; base0C #94e2d5
+"Colour18"="148,226,213"
+
+; ANSI Cyan Bright
+; 1;36m
+; base15 #89dceb
+"Colour19"="137,220,235"
+
+; ANSI White
+; 37m
+; base05 #cdd6f4
+"Colour20"="205,214,244"
+
+; ANSI White Bright
+; 1;37m
+; base07 b4befe
+"Colour21"="180,190,254"
+-- themes/qterminal/base16-catppuccin-mocha.colorscheme --
+[Background]
+Color=30,30,46
+
+[BackgroundIntense]
+Color=69,71,90
+
+[Color0]
+Color=30,30,46
+
+[Color0Intense]
+Color=69,71,90
+
+[Color1]
+Color=243,139,168
+
+[Color1Intense]
+Color=243,139,168
+
+[Color2]
+Color=166,227,161
+
+[Color2Intense]
+Color=166,227,161
+
+[Color3]
+Color=249,226,175
+
+[Color3Intense]
+Color=249,226,175
+
+[Color4]
+Color=137,180,250
+
+[Color4Intense]
+Color=137,180,250
+
+[Color5]
+Color=203,166,247
+
+[Color5Intense]
+Color=203,166,247
+
+[Color6]
+Color=148,226,213
+
+[Color6Intense]
+Color=148,226,213
+
+[Color7]
+Color=205,214,244
+
+[Color7Intense]
+Color=180,190,254
+
+[Foreground]
+Color=205,214,244
+
+[ForegroundIntense]
+Color=180,190,254
+
+[General]
+Blur=true
+Description=Catppuccin Mocha
+Opacity=0.95
+
+-- themes/qterminal/base24-catppuccin-mocha.colorscheme --
+[Background]
+Color=30,30,46
+
+[BackgroundFaint]
+Color=24,24,37
+
+[BackgroundIntense]
+Color=30,30,46
+
+[Color0]
+Color=30,30,46
+
+[Color0Faint]
+Color=30,30,46
+
+[Color0Intense]
+Color=69,71,90
+
+[Color1]
+Color=243,139,168
+
+[Color1Faint]
+Color=243,139,168
+
+[Color1Intense]
+Color=235,160,172
+
+[Color2]
+Color=166,227,161
+
+[Color2Faint]
+Color=166,227,161
+
+[Color2Intense]
+Color=166,227,161
+
+[Color3]
+Color=249,226,175
+
+[Color3Faint]
+Color=249,226,175
+
+[Color3Intense]
+Color=245,224,220
+
+[Color4]
+Color=137,180,250
+
+[Color4Faint]
+Color=137,180,250
+
+[Color4Intense]
+Color=116,199,236
+
+[Color5]
+Color=203,166,247
+
+[Color5Faint]
+Color=203,166,247
+
+[Color5Intense]
+Color=245,194,231
+
+[Color6]
+Color=148,226,213
+
+[Color6Faint]
+Color=148,226,213
+
+[Color6Intense]
+Color=137,220,235
+
+[Color7]
+Color=205,214,244
+
+[Color7Faint]
+Color=205,214,244
+
+[Color7Intense]
+Color=180,190,254
+
+[Foreground]
+Color=205,214,244
+
+[ForegroundFaint]
+Color=88,91,112
+
+[ForegroundIntense]
+Color=245,224,220
+
+[General]
+Blur=true
+Description=Catppuccin Mocha
+Opacity=0.95
+-- themes/rex/base16-catppuccin-mocha.lua --
+-- vim: ft=lua
+-- Catppuccin Mocha theme for Rex
+-- Scheme Author: https://github.com/catppuccin/catppuccin
+-- Scheme System: base16
+-- Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+--
+-- Imports this scheme into every Rex app running on this machine and switches
+-- the app to the scheme's appearance. Run it with the Rex CLI, for example as a
+-- tinty hook:
+--
+--     hook = "rex --autostart=false do %f"
+--
+-- Rex can only import theme files from the app's own machine, so apps connected
+-- to the Rex server from another machine are skipped. Run tinty there too.
+
+local name = "base16-catppuccin-mocha"
+local variant = "dark"
+
+-- This must match themes/ghostty/base16-catppuccin-mocha exactly. CI checks that it does.
+local theme = [==[
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#1e1e2e
+palette = 1=#f38ba8
+palette = 2=#a6e3a1
+palette = 3=#f9e2af
+palette = 4=#89b4fa
+palette = 5=#cba6f7
+palette = 6=#94e2d5
+palette = 7=#cdd6f4
+palette = 8=#45475a
+palette = 9=#f38ba8
+palette = 10=#a6e3a1
+palette = 11=#f9e2af
+palette = 12=#89b4fa
+palette = 13=#cba6f7
+palette = 14=#94e2d5
+palette = 15=#b4befe
+palette = 16=#fab387
+palette = 17=#f2cdcd
+palette = 18=#181825
+palette = 19=#313244
+palette = 20=#585b70
+palette = 21=#f5e0dc
+
+# Foreground & background colors
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #cdd6f4
+selection-background = #cdd6f4
+selection-foreground = #313244
+search-background = #f9e2af
+search-foreground = #181825
+search-selected-background = #fab387
+search-selected-foreground = #181825
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #b4befe
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #89b4fa
+]==]
+
+local me = assert(rex.call("server.whoami")).principal
+if me.transport ~= "unix" then
+    io.stderr:write("rex: not connected to a local Rex server, skipping\n")
+    return
+end
+
+-- Rex names an imported theme after its file, and re-importing a name
+-- replaces that theme's colors.
+local home = os.getenv("HOME")
+local dir = (os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")) .. "/tinted-theming/rex"
+rex.exec({ "mkdir", "-p", dir })
+local file = dir .. "/" .. name
+local out = assert(io.open(file, "w"))
+out:write(theme)
+out:close()
+
+local function perform(client, action, args)
+    local _, err = rex.call("client.perform", {
+        client_id = client.client_id, action = action, args = args,
+    })
+    return err
+end
+
+-- Apps connected over the server's local socket as the same user are the
+-- apps on this machine.
+local list = assert(rex.call("client.list", { kinds = { "app" } }))
+local failures = {}
+for _, client in ipairs(list.clients or {}) do
+    local peer = client.principal or {}
+    local label = (client.info or {}).label or client.client_id
+    if peer.transport == "unix" and peer.uid == me.uid then
+        -- Rex guesses a theme's appearance from its colors when importing.
+        -- Switch to the scheme's own variant in case it guessed wrong.
+        local err = perform(client, "client.theme.import", { path = file })
+            or perform(client, "client.appearance.switch_mode", { mode = variant })
+        if err then
+            table.insert(failures, label .. ": " .. tostring(err))
+        end
+    else
+        io.stderr:write("rex: skipped " .. label .. ", which is connected from another machine or user\n")
+    end
+end
+
+if #failures > 0 then
+    error(table.concat(failures, "\n"))
+end
+-- themes/rex/base24-catppuccin-mocha.lua --
+-- vim: ft=lua
+-- Catppuccin Mocha theme for Rex
+-- Scheme Author: https://github.com/catppuccin/catppuccin
+-- Scheme System: base24
+-- Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+--
+-- Imports this scheme into every Rex app running on this machine and switches
+-- the app to the scheme's appearance. Run it with the Rex CLI, for example as a
+-- tinty hook:
+--
+--     hook = "rex --autostart=false do %f"
+--
+-- Rex can only import theme files from the app's own machine, so apps connected
+-- to the Rex server from another machine are skipped. Run tinty there too.
+
+local name = "base24-catppuccin-mocha"
+local variant = "dark"
+
+-- This must match themes/ghostty/base24-catppuccin-mocha exactly. CI checks that it does.
+local theme = [==[
+# vim: ft=ghostty
+# Catppuccin Mocha theme for Ghostty
+# Scheme Author: https://github.com/catppuccin/catppuccin
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#1e1e2e
+palette = 1=#f38ba8
+palette = 2=#a6e3a1
+palette = 3=#f9e2af
+palette = 4=#89b4fa
+palette = 5=#cba6f7
+palette = 6=#94e2d5
+palette = 7=#cdd6f4
+palette = 8=#45475a
+palette = 9=#eba0ac
+palette = 10=#a6e3a1
+palette = 11=#f5e0dc
+palette = 12=#74c7ec
+palette = 13=#f5c2e7
+palette = 14=#89dceb
+palette = 15=#b4befe
+palette = 16=#fab387
+palette = 17=#f2cdcd
+palette = 18=#181825
+palette = 19=#313244
+palette = 20=#585b70
+palette = 21=#f5e0dc
+
+# Foreground & background colors
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #cdd6f4
+selection-background = #cdd6f4
+selection-foreground = #313244
+search-background = #f9e2af
+search-foreground = #181825
+search-selected-background = #fab387
+search-selected-foreground = #181825
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #b4befe
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #74c7ec
+]==]
+
+local me = assert(rex.call("server.whoami")).principal
+if me.transport ~= "unix" then
+    io.stderr:write("rex: not connected to a local Rex server, skipping\n")
+    return
+end
+
+-- Rex names an imported theme after its file, and re-importing a name
+-- replaces that theme's colors.
+local home = os.getenv("HOME")
+local dir = (os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")) .. "/tinted-theming/rex"
+rex.exec({ "mkdir", "-p", dir })
+local file = dir .. "/" .. name
+local out = assert(io.open(file, "w"))
+out:write(theme)
+out:close()
+
+local function perform(client, action, args)
+    local _, err = rex.call("client.perform", {
+        client_id = client.client_id, action = action, args = args,
+    })
+    return err
+end
+
+-- Apps connected over the server's local socket as the same user are the
+-- apps on this machine.
+local list = assert(rex.call("client.list", { kinds = { "app" } }))
+local failures = {}
+for _, client in ipairs(list.clients or {}) do
+    local peer = client.principal or {}
+    local label = (client.info or {}).label or client.client_id
+    if peer.transport == "unix" and peer.uid == me.uid then
+        -- Rex guesses a theme's appearance from its colors when importing.
+        -- Switch to the scheme's own variant in case it guessed wrong.
+        local err = perform(client, "client.theme.import", { path = file })
+            or perform(client, "client.appearance.switch_mode", { mode = variant })
+        if err then
+            table.insert(failures, label .. ": " .. tostring(err))
+        end
+    else
+        io.stderr:write("rex: skipped " .. label .. ", which is connected from another machine or user\n")
+    end
+end
+
+if #failures > 0 then
+    error(table.concat(failures, "\n"))
+end
+-- themes/termite/base16-catppuccin-mocha.config --
+[colors]
+# base16 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termite)
+
+foreground          = #cdd6f4
+foreground_bold     = #cdd6f4
+cursor              = #cdd6f4
+cursor_foreground   = #1e1e2e
+background          = #1e1e2e
+
+# base00 - Black
+color0  = #1e1e2e
+# base08 - Red
+color1  = #f38ba8
+# base0B - Green
+color2  = #a6e3a1
+# base0A - Yellow
+color3  = #f9e2af
+# base0D - Blue
+color4  = #89b4fa
+# base0E - Magenta
+color5  = #cba6f7
+# base0C - Cyan
+color6  = #94e2d5
+# base05 - White
+color7  = #cdd6f4
+# base03 - Bright Black
+color8  = #45475a
+# base08 - Bright Red
+color9  = #f38ba8
+# base0B - Bright Green
+color10 = #a6e3a1
+# base0A - Bright Yellow
+color11 = #f9e2af
+# base0D - Bright Blue
+color12 = #89b4fa
+# base0E - Bright Magenta
+color13 = #cba6f7
+# base0C - Bright Cyan
+color14 = #94e2d5
+# base07 - Bright White
+color15 = #b4befe
+# base09
+color16 = #fab387
+# base0F
+color17 = #f2cdcd
+# base01
+color18 = #181825
+# base02
+color19 = #313244
+# base04
+color20 = #585b70
+# base06
+color21 = #f5e0dc
+-- themes/termite/base24-catppuccin-mocha.config --
+[colors]
+# base24 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termite)
+
+foreground          = #cdd6f4
+foreground_bold     = #cdd6f4
+cursor              = #cdd6f4
+cursor_foreground   = #1e1e2e
+background          = #1e1e2e
+
+# base00 - Black
+color0  = #1e1e2e
+# base08 - Red
+color1  = #f38ba8
+# base0B - Green
+color2  = #a6e3a1
+# base0A - Yellow
+color3  = #f9e2af
+# base0D - Blue
+color4  = #89b4fa
+# base0E - Magenta
+color5  = #cba6f7
+# base0C - Cyan
+color6  = #94e2d5
+# base05 - White
+color7  = #cdd6f4
+# base03 - Bright Black
+color8  = #45475a
+# base12 - Bright Red
+color9  = #eba0ac
+# base14 - Bright Green
+color10 = #a6e3a1
+# base13 - Bright Yellow
+color11 = #f5e0dc
+# base16 - Bright Blue
+color12 = #74c7ec
+# base17 - Bright Magenta
+color13 = #f5c2e7
+# base15 - Bright Cyan
+color14 = #89dceb
+# base07 - Bright White
+color15 = #b4befe
+# base09
+color16 = #fab387
+# base0F
+color17 = #f2cdcd
+# base01
+color18 = #181825
+# base02
+color19 = #313244
+# base04
+color20 = #585b70
+# base06
+color21 = #f5e0dc
+-- themes/warp/base16-catppuccin-mocha.yaml --
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Catppuccin Mocha by https://github.com/catppuccin/catppuccin
+
+name: Base16 Catppuccin Mocha
+accent: "#89b4fa" # base0D
+cursor: "#cdd6f4" # base05
+background: "#1e1e2e" # base00
+foreground: "#cdd6f4" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#1e1e2e" # base00
+    red: "#f38ba8" # base08
+    yellow: "#f9e2af" # base0A
+    green: "#a6e3a1" # base0B
+    cyan: "#94e2d5" # base0C
+    blue: "#89b4fa" # base0D
+    magenta: "#cba6f7" # base0E
+    white: "#cdd6f4" # base05
+
+  bright:
+    black: "#45475a" # base03
+    red: "#f38ba8" # base08
+    yellow: "#f9e2af" # base0A
+    green: "#a6e3a1" # base0B
+    cyan: "#94e2d5" # base0C
+    blue: "#89b4fa" # base0D
+    magenta: "#cba6f7" # base0E
+    white: "#b4befe" # base07
+-- themes/warp/base24-catppuccin-mocha.yaml --
+# Tinted Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Catppuccin Mocha by https://github.com/catppuccin/catppuccin
+
+name: Base24 Catppuccin Mocha
+accent: "#89b4fa" # base0D
+cursor: "#cdd6f4" # base05
+background: "#1e1e2e" # base00
+foreground: "#cdd6f4" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#1e1e2e" # base00
+    red: "#f38ba8" # base08
+    yellow: "#f9e2af" # base0A
+    green: "#a6e3a1" # base0B
+    cyan: "#94e2d5" # base0C
+    blue: "#89b4fa" # base0D
+    magenta: "#cba6f7" # base0E
+    white: "#cdd6f4" # base05
+
+  bright:
+    black: "#45475a" # base03
+    red: "#eba0ac" # base12
+    yellow: "#f5e0dc" # base13
+    green: "#a6e3a1" # base14
+    cyan: "#89dceb" # base15
+    blue: "#74c7ec" # base16
+    magenta: "#f5c2e7" # base17
+    white: "#b4befe" # base07
+-- themes/wezterm/base16-catppuccin-mocha.toml --
+# base16 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+cursor_bg = "#cdd6f4"
+cursor_border = "#cdd6f4"
+cursor_fg = "#1e1e2e"
+
+selection_bg = "#cdd6f4"
+selection_fg = "#313244"
+
+ansi = [
+  "#1e1e2e",
+  "#f38ba8",
+  "#a6e3a1",
+  "#f9e2af",
+  "#89b4fa",
+  "#cba6f7",
+  "#94e2d5",
+  "#cdd6f4"
+]
+brights = [
+  "#45475a",
+  "#f38ba8",
+  "#a6e3a1",
+  "#f9e2af",
+  "#89b4fa",
+  "#cba6f7",
+  "#94e2d5",
+  "#b4befe"
+]
+
+[colors.indexed]
+16 = "#fab387"
+17 = "#f2cdcd"
+18 = "#181825"
+19 = "#313244"
+20 = "#585b70"
+21 = "#f5e0dc"
+-- themes/wezterm/base24-catppuccin-mocha.toml --
+# base24 Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+cursor_bg = "#cdd6f4"
+cursor_border = "#cdd6f4"
+cursor_fg = "#1e1e2e"
+
+selection_bg = "#cdd6f4"
+selection_fg = "#313244"
+
+ansi = [
+  "#1e1e2e",
+  "#f38ba8",
+  "#a6e3a1",
+  "#f9e2af",
+  "#89b4fa",
+  "#cba6f7",
+  "#94e2d5",
+  "#cdd6f4"
+]
+brights = [
+  "#45475a",
+  "#eba0ac",
+  "#a6e3a1",
+  "#f5e0dc",
+  "#74c7ec",
+  "#f5c2e7",
+  "#89dceb",
+  "#b4befe"
+]
+
+[colors.indexed]
+16 = "#fab387"
+17 = "#f2cdcd"
+18 = "#181825"
+19 = "#313244"
+20 = "#585b70"
+21 = "#f5e0dc"
+-- themes/windows-terminal/base16-catppuccin-mocha.theme --
+// Add custom color schemes to the "schemes" array
+{
+	"name": "Catppuccin Mocha",
+	"foreground": "#cdd6f4",
+	"background": "#1e1e2e",
+	"cursorColor": "#cdd6f4",
+	"selectionBackground": "#cdd6f4",
+	"black": "#1e1e2e",
+	"blue": "#89b4fa",
+	"brightBlack": "#45475a",
+	"brightBlue": "#89b4fa",
+	"brightCyan": "#94e2d5",
+	"brightGreen": "#a6e3a1",
+	"brightPurple": "#cba6f7",
+	"brightRed": "#f38ba8",
+	"brightWhite": "#b4befe",
+	"brightYellow": "#f9e2af",
+	"cyan": "#94e2d5",
+	"green": "#a6e3a1",
+	"purple": "#cba6f7",
+	"red": "#f38ba8",
+	"white": "#cdd6f4",
+	"yellow": "#f9e2af"
+},
+-- themes/windows-terminal/base24-catppuccin-mocha.theme --
+// Add custom color schemes to the "schemes" array
+{
+	"name": "Catppuccin Mocha",
+	"foreground": "#cdd6f4",
+	"background": "#1e1e2e",
+	"cursorColor": "#cdd6f4",
+	"selectionBackground": "#cdd6f4",
+	"black": "#1e1e2e",
+	"blue": "#89b4fa",
+	"brightBlack": "#45475a",
+	"brightBlue": "#74c7ec",
+	"brightCyan": "#89dceb",
+	"brightGreen": "#a6e3a1",
+	"brightPurple": "#f5c2e7",
+	"brightRed": "#eba0ac",
+	"brightWhite": "#b4befe",
+	"brightYellow": "#f5e0dc",
+	"cyan": "#94e2d5",
+	"green": "#a6e3a1",
+	"purple": "#cba6f7",
+	"red": "#f38ba8",
+	"white": "#cdd6f4",
+	"yellow": "#f9e2af"
+},
+-- themes/xfce4/base16-catppuccin-mocha.theme --
+# Scheme name: Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-catppuccin-mocha
+ColorForeground=#cdd6f4
+ColorBackground=#1e1e2e
+ColorCursor=#cdd6f4
+ColorBoldIsBright=FALSE
+ColorPalette=#1e1e2e;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#cba6f7;#94e2d5;#cdd6f4;#45475a;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#cba6f7;#94e2d5;#b4befe
+-- themes/xfce4/base24-catppuccin-mocha.theme --
+# Scheme name: Catppuccin Mocha
+# Scheme author: https://github.com/catppuccin/catppuccin
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base24-catppuccin-mocha
+ColorForeground=#cdd6f4
+ColorBackground=#1e1e2e
+ColorCursor=#cdd6f4
+ColorBoldIsBright=FALSE
+ColorPalette=#1e1e2e;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#cba6f7;#94e2d5;#cdd6f4;#45475a;#eba0ac;#a6e3a1;#f5e0dc;#74c7ec;#f5c2e7;#89dceb;#b4befe
+-- themes/st/st-base16-catppuccin-mocha-0.9.3.diff --
+diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
+--- st-0.9.3/config.def.h	2025-08-09 15:00:58.350298234 +0200
++++ st-0.9.3-mod/config.def.h	2025-09-01 00:13:44.845756640 +0200
+@@ -94,34 +94,36 @@
+ unsigned int tabspaces = 8;
+
+ /* Terminal colors (16 first used in escape sequence) */
++/*
++ * Scheme name: Catppuccin Mocha
++ * Scheme author: https://github.com/catppuccin/catppuccin
++ * Template author: Tinted Theming (https://github.com/tinted-theming)
++ */
+ static const char *colorname[] = {
+ 	/* 8 normal colors */
+-	"black",
+-	"red3",
+-	"green3",
+-	"yellow3",
+-	"blue2",
+-	"magenta3",
+-	"cyan3",
+-	"gray90",
++	[0] = "#1e1e2e",   /* black  */
++	[1] = "#f38ba8",   /* red    */
++	[2] = "#a6e3a1",   /* green  */
++	[3] = "#f9e2af",   /* yellow */
++	[4] = "#89b4fa",   /* blue   */
++	[5] = "#cba6f7",   /* magenta*/
++	[6] = "#94e2d5",   /* cyan   */
++	[7] = "#cdd6f4",   /* white  */
+
+ 	/* 8 bright colors */
+-	"gray50",
+-	"red",
+-	"green",
+-	"yellow",
+-	"#5c5cff",
+-	"magenta",
+-	"cyan",
+-	"white",
++	[8] = "#45475a",   /* black  */
++	[9] = "#f38ba8",   /* red    */
++	[10] = "#a6e3a1",  /* green  */
++	[11] = "#f9e2af",  /* yellow */
++	[12] = "#89b4fa",  /* blue   */
++	[13] = "#cba6f7",  /* magenta*/
++	[14] = "#94e2d5",  /* cyan   */
++	[15] = "#b4befe",  /* white  */
+
+ 	[255] = 0,
+
+-	/* more colors can be added after 255 to use with DefaultXX */
+-	"#cccccc",
+-	"#555555",
+-	"gray90", /* default foreground colour */
+-	"black", /* default background colour */
++	[256] = "#cdd6f4",  /* foreground */
++	[257] = "#1e1e2e",  /* background */
+ };
+
+
+@@ -129,8 +131,8 @@
+  * Default colors (colorname index)
+  * foreground, background, cursor, reverse cursor
+  */
+-unsigned int defaultfg = 258;
+-unsigned int defaultbg = 259;
++unsigned int defaultfg = 256;
++unsigned int defaultbg = 257;
+ unsigned int defaultcs = 256;
+ static unsigned int defaultrcs = 257;
+
+-- themes/st/st-base24-catppuccin-mocha-0.9.3.diff --
+diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
+--- st-0.9.3/config.def.h	2025-08-09 15:00:58.350298234 +0200
++++ st-0.9.3-mod/config.def.h	2025-09-01 00:13:44.845756640 +0200
+@@ -94,34 +94,36 @@
+ unsigned int tabspaces = 8;
+
+ /* Terminal colors (16 first used in escape sequence) */
++/*
++ * Scheme name: Catppuccin Mocha
++ * Scheme author: https://github.com/catppuccin/catppuccin
++ * Template author: Tinted Theming (https://github.com/tinted-theming)
++ */
+ static const char *colorname[] = {
+ 	/* 8 normal colors */
+-	"black",
+-	"red3",
+-	"green3",
+-	"yellow3",
+-	"blue2",
+-	"magenta3",
+-	"cyan3",
+-	"gray90",
++	[0] = "#1e1e2e",   /* black  */
++	[1] = "#f38ba8",   /* red    */
++	[2] = "#a6e3a1",   /* green  */
++	[3] = "#f9e2af",   /* yellow */
++	[4] = "#89b4fa",   /* blue   */
++	[5] = "#cba6f7",   /* magenta*/
++	[6] = "#94e2d5",   /* cyan   */
++	[7] = "#cdd6f4",   /* white  */
+
+ 	/* 8 bright colors */
+-	"gray50",
+-	"red",
+-	"green",
+-	"yellow",
+-	"#5c5cff",
+-	"magenta",
+-	"cyan",
+-	"white",
++	[8] = "#45475a",   /* black  */
++	[9] = "#eba0ac",   /* red    */
++	[10] = "#a6e3a1",  /* green  */
++	[11] = "#f5e0dc",  /* yellow */
++	[12] = "#74c7ec",  /* blue   */
++	[13] = "#f5c2e7",  /* magenta*/
++	[14] = "#89dceb",  /* cyan   */
++	[15] = "#b4befe",  /* white  */
+
+ 	[255] = 0,
+
+-	/* more colors can be added after 255 to use with DefaultXX */
+-	"#cccccc",
+-	"#555555",
+-	"gray90", /* default foreground colour */
+-	"black", /* default background colour */
++	[256] = "#cdd6f4",  /* foreground */
++	[257] = "#1e1e2e",  /* background */
+ };
+
+
+@@ -129,8 +131,8 @@
+  * Default colors (colorname index)
+  * foreground, background, cursor, reverse cursor
+  */
+-unsigned int defaultfg = 258;
+-unsigned int defaultbg = 259;
++unsigned int defaultfg = 256;
++unsigned int defaultbg = 257;
+ unsigned int defaultcs = 256;
+ static unsigned int defaultrcs = 257;
+

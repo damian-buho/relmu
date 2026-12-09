@@ -27,11 +27,12 @@ const systemBase16 = "base16"
 //go:embed table.json
 var tableJSON []byte
 
-// table maps every scheme slot to the tags it serves, in claim order.
+// table maps every scheme slot to the tags it serves, in claim order; Export lists the tags a roleless slot exports, best first.
 var table = format.MustTable[struct {
 	Base16         [][]string
 	Brights        [][]string
 	Base24         [][]string
+	Export         map[string][]string
 	Tinted8Anchors map[string][][]string
 	Tinted8Palette [][]string
 	Tinted8UI      [][]string
@@ -135,7 +136,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	}
 	s.Kind = kind(doc.Variant)
 	log.Debug("base16 scheme read", "system", system, "name", name, "variant", doc.Variant, "slots", len(s.Slots))
-	return newPalette(name, doc.Description, s)
+	return newPalette(name, doc.Description, doc.Author, s)
 }
 
 // tinted8 reads a Tinted8 scheme: the ui and syntax colours it sets first, then its palette.
@@ -210,15 +211,15 @@ func (im Importer) tinted8(doc *document, log *slog.Logger) (*palette.Palette, e
 		}
 	}
 	log.Debug("tinted8 scheme read", "name", name, "variant", k, "slots", len(s.Slots), "ui", len(ui), "syntax", len(syntax))
-	return newPalette(name, head.Description, s)
+	return newPalette(name, head.Description, head.Author, s)
 }
 
-func newPalette(name, description string, s format.Scheme) (*palette.Palette, error) {
+func newPalette(name, description, author string, s format.Scheme) (*palette.Palette, error) {
 	p, err := format.NewPalette(name, s)
 	if err != nil {
 		return nil, fmt.Errorf("base16: %w", err)
 	}
-	p.Description = description
+	p.Description, p.Author = description, author
 	return p, nil
 }
 
