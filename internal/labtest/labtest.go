@@ -45,8 +45,8 @@ func Theme(t testing.TB) *palette.Theme {
 	return theme
 }
 
-// Golden fails on every file that differs from dist/, naming the first differing line.
-func Golden(t testing.TB, files map[string][]byte) {
+// Golden fails on every file that differs from dist/ after the old, new replacements, naming the first differing line.
+func Golden(t testing.TB, files map[string][]byte, oldnew ...string) {
 	t.Helper()
 	if len(files) == 0 {
 		t.Fatal("exporter wrote no files")
@@ -57,6 +57,7 @@ func Golden(t testing.TB, files map[string][]byte) {
 			t.Errorf("%s: %v", name, err)
 			continue
 		}
+		want = []byte(strings.NewReplacer(oldnew...).Replace(string(want)))
 		if string(got) == string(want) {
 			continue
 		}
