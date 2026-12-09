@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiota.ch/damian-buho/relmu/schema/target-v1.json",
+  "title": "relmu target v1",
+  "description": "A declared target in $XDG_CONFIG_HOME/relmu/targets/*.yaml: the files one app needs, each rendered from a template, so the app needs no Go code. Its name works as a format in --to and in host-config targets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name"],
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "template"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1, "description": "Output file name, itself a template in the artifact’s engine; it must stay a relative path." },
+        "template": { "type": "string", "minLength": 1, "description": "Template path relative to the target file; a .mustache suffix selects Mustache, any other Go text/template." },
+        "kind": { "enum": ["dark", "light"], "description": "Render only for variants of this kind; omitted, for every variant." }
+      }
+    }
+  },
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "description": "Format name; unique across target files and built-in formats." },
+    "description": { "type": "string" },
+    "extends": { "type": "string", "description": "Target whose artifacts this one inherits; an artifact with the same file replaces the inherited one." },
+    "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
+  }
+}

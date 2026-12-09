@@ -318,6 +318,45 @@ rings:
   daynight: [ember/dark, ember/light]
 ```
 
+### Destinos declarados
+
+Una aplicación para la que relmu no tiene formato no necesita código Go: un archivo de destino en
+`$XDG_CONFIG_HOME/relmu/targets/` (o `--targets DIR` en `build` y `convert`) nombra los archivos que genera, y su
+`name` sirve entonces como formato en los destinos de la configuración del equipo y en `convert --to`. La `template` de
+cada artefacto está junto al archivo de destino; el sufijo `.mustache` selecciona Mustache, cualquier otro, Go
+`text/template`. El nombre `file` también es una plantilla, así que un artefacto puede escribir un archivo por
+variante; `kind: dark` o `light` lo limita a esas variantes. `extends` hereda los artefactos de otro destino, y un
+artefacto con el mismo `file` reemplaza al heredado. El esquema es `schema/target-v1.json`.
+
+```yaml
+# ~/.config/relmu/targets/kitty.yaml
+version: 1
+name: kitty
+artifacts:
+  - {file: kitty.conf, template: kitty.conf.tmpl}
+```
+
+```text
+background {{.colors.bg.hex}}
+foreground {{tag "fg" | hex}}
+selection_background {{tag "accent" | darken 0.2 | hex}}
+```
+
+Con `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` en la
+configuración del equipo, `relmu build ember.yaml` escribe:
+
+```text
+background #1b1b1f
+foreground #f7f3ea
+selection_background #bb5e30
+```
+
+Las plantillas ven `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` y `colors`, con cada
+etiqueta del vocabulario y sus filtros sin parámetros (`{{colors.bg.hex}}` en Mustache). Las plantillas de Go reciben
+además `tag`, que elige cualquier etiqueta a través de su cadena de respaldo, y todos los filtros de color: `hex`,
+`hex_no_hash`, `hex_upper`, `rgb`, `rgba ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`.
+Una plantilla nunca lee otro archivo.
+
 ## Códigos de salida
 
 | Código | Significado | Solución |

@@ -20,9 +20,9 @@ import (
 	"kiota.ch/damian-buho/relmu/format/vscode"
 )
 
-// Registry holds every compiled-in format; log receives exporter diagnostics.
-func Registry(log *slog.Logger) (*format.Registry, error) {
-	return format.NewRegistry([]format.Exporter{
+// Registry holds every compiled-in format plus extra exporters; log receives exporter diagnostics.
+func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, error) {
+	return format.NewRegistry(append([]format.Exporter{
 		base16.Exporter{System: "base16"},
 		base16.Exporter{System: "base24"},
 		dircolors.Exporter{Log: log},
@@ -30,7 +30,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		konsole.Exporter{},
 		opencode.Exporter{},
 		preview.Exporter{},
-	}, []format.Importer{
+	}, extra...), []format.Importer{
 		base16.Importer{Log: log},
 		iterm2.Importer{Log: log},
 		jetbrains.Importer{Log: log},

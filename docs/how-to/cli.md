@@ -305,6 +305,43 @@ rings:
   daynight: [ember/dark, ember/light]
 ```
 
+### Declared targets
+
+An app relmu has no format for needs no Go code: a target file in `$XDG_CONFIG_HOME/relmu/targets/` (or `--targets
+DIR` on `build` and `convert`) names the files it renders, and its `name` then works as a format in host-config targets
+and in `convert --to`. Each artifact’s `template` sits beside the target file; a `.mustache` suffix selects Mustache,
+any other Go `text/template`. The `file` name is a template too, so one artifact can write a file per variant; `kind:
+dark` or `light` limits it to those variants. `extends` inherits another target’s artifacts, and an artifact with the
+same `file` replaces the inherited one. The schema is `schema/target-v1.json`.
+
+```yaml
+# ~/.config/relmu/targets/kitty.yaml
+version: 1
+name: kitty
+artifacts:
+  - {file: kitty.conf, template: kitty.conf.tmpl}
+```
+
+```text
+background {{.colors.bg.hex}}
+foreground {{tag "fg" | hex}}
+selection_background {{tag "accent" | darken 0.2 | hex}}
+```
+
+With `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` in the host
+config, `relmu build ember.yaml` writes:
+
+```text
+background #1b1b1f
+foreground #f7f3ea
+selection_background #bb5e30
+```
+
+Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every
+vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which
+picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
+ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file.
+
 ## Exit codes
 
 | Code | Meaning | Fix |

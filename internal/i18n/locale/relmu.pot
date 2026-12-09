@@ -179,6 +179,9 @@ msgstr ""
 msgid "colour swatches: auto, always or never"
 msgstr ""
 
+msgid "declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"
+msgstr ""
+
 msgid "directory to write the output files into instead of stdout"
 msgstr ""
 

@@ -313,6 +313,43 @@ rings:
   daynight: [ember/dark, ember/light]
 ```
 
+### Оголошені цілі
+
+Застосунок, для якого в relmu немає формату, не потребує коду на Go: файл цілі в `$XDG_CONFIG_HOME/relmu/targets/`
+(або `--targets DIR` для `build` і `convert`) називає файли, які він створює, а його `name` відтоді працює як формат у
+цілях конфігурації хоста та в `convert --to`. `template` кожного артефакту лежить поруч із файлом цілі; суфікс
+`.mustache` вибирає Mustache, будь-який інший — Go `text/template`. Назва `file` теж є шаблоном, тож один артефакт може
+записувати файл для кожного варіанта; `kind: dark` або `light` обмежує його цими варіантами. `extends` успадковує
+артефакти іншої цілі, а артефакт із тим самим `file` замінює успадкований. Схема — `schema/target-v1.json`.
+
+```yaml
+# ~/.config/relmu/targets/kitty.yaml
+version: 1
+name: kitty
+artifacts:
+  - {file: kitty.conf, template: kitty.conf.tmpl}
+```
+
+```text
+background {{.colors.bg.hex}}
+foreground {{tag "fg" | hex}}
+selection_background {{tag "accent" | darken 0.2 | hex}}
+```
+
+Із `{name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/ember.conf}` у конфігурації
+хоста `relmu build ember.yaml` записує:
+
+```text
+background #1b1b1f
+foreground #f7f3ea
+selection_background #bb5e30
+```
+
+Шаблони бачать `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` і `colors`, кожен тег
+словника з його фільтрами без параметрів (`{{colors.bg.hex}}` у Mustache). Шаблони Go отримують ще `tag`, що вибирає
+будь-який тег через його ланцюжок підстановки, і всі кольорові фільтри: `hex`, `hex_no_hash`, `hex_upper`, `rgb`,
+`rgba ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. Шаблон ніколи не читає інший файл.
+
 ## Коди завершення
 
 | Код | Значення | Що робити |

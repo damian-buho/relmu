@@ -20,7 +20,6 @@ import (
 
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/base16"
-	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
 )
@@ -29,7 +28,7 @@ import (
 const relmuFormat = "relmu"
 
 func (a *app) convertCmd() *cobra.Command {
-	var from, to, templates, outDir, vocabPath, rulesDir string
+	var from, to, templates, outDir, vocabPath, rulesDir, targetsDir string
 	cmd := &cobra.Command{
 		Use:   "convert <theme-file>",
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
@@ -39,7 +38,7 @@ func (a *app) convertCmd() *cobra.Command {
 		Example: "  relmu convert 'Deus Dark.colorscheme' --to opencode\n  relmu convert 'Deus Dark.colorscheme' --to relmu > deus.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < 'Deus Dark.colorscheme'\n  relmu convert 'Deus Dark.colorscheme' --templates ~/src/tinted-terminal --output out/",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
-			reg, err := builtin.Registry(a.log)
+			reg, err := a.registry(targetsDir)
 			if err != nil {
 				return err
 			}
@@ -91,6 +90,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("directory to write the output files into instead of stdout"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
+	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"))
 	return cmd
 }
 

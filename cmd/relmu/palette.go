@@ -19,6 +19,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/builtin"
+	"kiota.ch/damian-buho/relmu/format/declarative"
 	"kiota.ch/damian-buho/relmu/hostconfig"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
@@ -33,7 +34,7 @@ const paletteGroup = "palette"
 const lockTries = 5
 
 func (a *app) buildCmd() *cobra.Command {
-	var vocabPath, rulesDir string
+	var vocabPath, rulesDir, targetsDir string
 	var dryRun bool
 	cmd := &cobra.Command{
 		Use:   "build <palette.yaml>",
@@ -63,7 +64,7 @@ func (a *app) buildCmd() *cobra.Command {
 			}
 			var outs []rendered
 			if args[0] != "-" {
-				if outs, err = a.renderTargets(origin, p, theme); err != nil {
+				if outs, err = a.renderTargets(origin, targetsDir, p, theme); err != nil {
 					return err
 				}
 			}
@@ -98,6 +99,7 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, i18n.T("render the targets and say which files would change, without writing"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
+	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"))
 	return cmd
 }
 
@@ -121,6 +123,27 @@ func (a *app) engine(vocabPath, rulesDir string) (palette.Options, error) {
 	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log}, nil
 }
 
+// registry is every built-in format plus the targets declared in targetsDir (default $XDG_CONFIG_HOME/relmu/targets).
+func (a *app) registry(targetsDir string) (*format.Registry, error) {
+	if targetsDir == "" {
+		targetsDir = filepath.Join(filepath.Dir(hostconfig.DefaultPath(a.getenv)), "targets")
+	}
+	declared, err := declarative.Load(os.DirFS(targetsDir), a.log)
+	if err != nil {
+		return nil, badInput(fmt.Errorf("%s: %w", targetsDir, err))
+	}
+	extra := make([]format.Exporter, 0, len(declared))
+	for _, e := range declared {
+		extra = append(extra, e)
+	}
+	a.log.Debug("declared targets", "dir", targetsDir, "targets", len(extra))
+	reg, err := builtin.Registry(a.log, extra...)
+	if err != nil {
+		return nil, badInput(fmt.Errorf("%s: %w", targetsDir, err))
+	}
+	return reg, nil
+}
+
 // rendered is one target’s file content, ready to write.
 type rendered struct {
 	target hostconfig.Target
@@ -128,7 +151,7 @@ type rendered struct {
 }
 
 // renderTargets exports every host-config target of the palette at origin, in config order.
-func (a *app) renderTargets(origin string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
+func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
 	cfgPath := hostconfig.DefaultPath(a.getenv)
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
 	if err != nil {
@@ -139,7 +162,7 @@ func (a *app) renderTargets(origin string, p *palette.Palette, theme *palette.Th
 		a.log.Debug("palette not in host config, no targets", "palette", origin, "config", cfgPath)
 		return nil, nil
 	}
-	reg, err := builtin.Registry(a.log)
+	reg, err := a.registry(targetsDir)
 	if err != nil {
 		return nil, err
 	}

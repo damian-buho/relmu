@@ -145,3 +145,24 @@ func TestConvert_Templates(t *testing.T) {
 		t.Errorf("empty repository: %d %q", code, errb)
 	}
 }
+
+// --to names a declared target from --targets; one clashing with a built-in format is a usage error.
+func TestConvert_DeclaredTarget(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: bg.txt, template: bg.mustache}\n")
+	write("bg.mustache", "{{name}} {{kind}} {{colors.bg.hex}}\n")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || out != "Deus dark #0d0d0d\n" || errb != "" {
+		t.Errorf("%d %q %q", code, out, errb)
+	}
+	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
+	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "exporter konsole is registered twice") || !strings.Contains(errb, dir) {
+		t.Errorf("clash: %d %q", code, errb)
+	}
+}

@@ -52,3 +52,6 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - `base16.Templates` renders Tinted Theming template repositories (`convert --templates`); its golden is
   `testdata/tinted-terminal/catppuccin-mocha.txtar` (tinted-terminal `04fabf3`: templates plus the builder’s own
   renders), which every base16 and base24 template must match byte for byte
+- Declared targets (`format/declarative`, `schema/target-v1.json`) load from `$XDG_CONFIG_HOME/relmu/targets/*.yaml` or
+  `--targets` and join the registry as exporters; a name clashing with a built-in format is a usage error. Templates
+  resolve beside the declaring file and must stay inside the directory; `.mustache` picks Mustache, else text/template

@@ -273,3 +273,32 @@ func TestBuild_BelowTierWritesNothing(t *testing.T) {
 		t.Errorf("%d %v %s", code, err, errb)
 	}
 }
+
+// A target declared in $XDG_CONFIG_HOME/relmu/targets is a format host-config targets name; pins the docs example.
+func TestBuild_DeclaredTarget(t *testing.T) {
+	cfg, out := t.TempDir(), t.TempDir()
+	ember, err := filepath.Abs("../../testdata/ember.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(cfg, "relmu", "targets")
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	for name, body := range map[string]string{
+		"../config.yaml":  "version: 1\npalettes: {ember: {path: " + ember + "}}\ntargets:\n  - {name: kitty, palette: ember, variant: dark, format: kitty, output: " + out + "/ember.conf}\n",
+		"kitty.yaml":      "version: 1\nname: kitty\nartifacts:\n  - {file: kitty.conf, template: kitty.conf.tmpl}\n",
+		"kitty.conf.tmpl": "background {{.colors.bg.hex}}\nforeground {{tag \"fg\" | hex}}\nselection_background {{tag \"accent\" | darken 0.2 | hex}}\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", ember, "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || errb != "" {
+		t.Fatalf("%d %s", code, errb)
+	}
+	if got, want := readFile(t, filepath.Join(out, "ember.conf")), "background #1b1b1f\nforeground #f7f3ea\nselection_background #bb5e30\n"; got != want {
+		t.Errorf("ember.conf = %q, want %q", got, want)
+	}
+}

@@ -248,3 +248,6 @@ msgstr "archivo de vocabulario en lugar del integrado"
 
 msgid "wrote %s"
 msgstr "escrito %s"
+
+msgid "declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"
+msgstr "directorio de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/targets)"

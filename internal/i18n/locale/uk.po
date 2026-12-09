@@ -248,3 +248,6 @@ msgstr "файл словника замість убудованого"
 
 msgid "wrote %s"
 msgstr "записано %s"
+
+msgid "declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"
+msgstr "каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)"
