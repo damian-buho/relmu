@@ -1,0 +1,150 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+// Package template renders Mustache and Go text/template files over colours, both through one table of colour filters.
+package template
+
+import (
+	"fmt"
+	"math"
+	"slices"
+	"strconv"
+	"strings"
+	gotemplate "text/template"
+
+	"github.com/cbroglie/mustache"
+
+	"kiota.ch/damian-buho/relmu/color"
+)
+
+// Filters maps each filter name to its function; parameters come first, the colour last, so a pipe ends in it.
+var Filters = map[string]any{
+	"hex":         func(c color.Color) string { return c.Hex() },
+	"hex_no_hash": func(c color.Color) string { return strings.TrimPrefix(c.Hex(), "#") },
+	"hex_upper":   func(c color.Color) string { return strings.ToUpper(c.Hex()) },
+	"rgb": func(c color.Color) string {
+		r, g, b := c.RGB255()
+		return fmt.Sprintf("rgb(%d, %d, %d)", r, g, b)
+	},
+	"rgba": func(alpha float64, c color.Color) (string, error) {
+		if err := unit("rgba", alpha); err != nil {
+			return "", err
+		}
+		r, g, b := c.RGB255()
+		return fmt.Sprintf("rgba(%d, %d, %d, %s)", r, g, b, strconv.FormatFloat(alpha, 'f', -1, 64)), nil
+	},
+	"rgb_float": func(c color.Color) string {
+		r, g, b := c.RGB255()
+		return Dec(r) + " " + Dec(g) + " " + Dec(b)
+	},
+	"oklch":   func(c color.Color) string { return c.String() },
+	"ansi256": ANSI256,
+	"alpha": func(alpha float64, c color.Color) (color.Color, error) {
+		if err := unit("alpha", alpha); err != nil {
+			return c, err
+		}
+		return c.WithAlpha(alpha), nil
+	},
+	"lighten": func(p float64, c color.Color) (color.Color, error) { return shiftL("lighten", p, c) },
+	"darken":  func(p float64, c color.Color) (color.Color, error) { return shiftL("darken", -p, c) },
+}
+
+// unit rejects a parameter outside 0…1.
+func unit(name string, x float64) error {
+	if !(x >= 0 && x <= 1) {
+		return fmt.Errorf("%s: %s is outside 0…1", name, strconv.FormatFloat(x, 'g', -1, 64))
+	}
+	return nil
+}
+
+// shiftL moves OKLCH lightness by d, clamped to 0…1; |d| above 1 is an error.
+func shiftL(name string, d float64, c color.Color) (color.Color, error) {
+	if err := unit(name, math.Abs(d)); err != nil {
+		return c, err
+	}
+	out := c
+	out.L = min(1, max(0, c.L+d))
+	return out, nil
+}
+
+// Dec is an 8-bit channel as a 0…1 fraction with 8 decimals, the Tinted Theming `dec` form.
+func Dec(v uint8) string { return strconv.FormatFloat(float64(v)/255, 'f', 8, 64) }
+
+// cube holds the xterm 6×6×6 cube channel levels.
+var cube = [6]int{0, 95, 135, 175, 215, 255}
+
+// ANSI256 is the xterm colour 16…255 nearest to c in OKLab; 0…15 are left out, terminals theme them.
+func ANSI256(c color.Color) int {
+	l, a, b := c.OKLab()
+	best, bestD := 16, math.Inf(1)
+	for i := 16; i < 256; i++ {
+		var r, g, bl int
+		if i < 232 {
+			r, g, bl = cube[(i-16)/36], cube[(i-16)/6%6], cube[(i-16)%6]
+		} else {
+			r = 8 + 10*(i-232)
+			g, bl = r, r
+		}
+		l2, a2, b2 := color.FromSRGB(float64(r)/255, float64(g)/255, float64(bl)/255).OKLab()
+		if d := (l-l2)*(l-l2) + (a-a2)*(a-a2) + (b-b2)*(b-b2); d < bestD {
+			best, bestD = i, d
+		}
+	}
+	return best
+}
+
+// Fields is every parameterless filter applied to c, keyed by filter name, for Mustache’s `{{tag.hex}}`.
+func Fields(c color.Color) map[string]any {
+	out := map[string]any{}
+	for name, f := range Filters {
+		switch f := f.(type) {
+		case func(color.Color) string:
+			out[name] = f(c)
+		case func(color.Color) int:
+			out[name] = f(c)
+		}
+	}
+	return out
+}
+
+// Names lists the filter names, sorted.
+func Names() []string {
+	out := make([]string, 0, len(Filters))
+	for n := range Filters {
+		out = append(out, n)
+	}
+	slices.Sort(out)
+	return out
+}
+
+// noPartials answers every partial with an error, so a template never reads a file.
+type noPartials struct{}
+
+func (noPartials) Get(name string) (string, error) {
+	return "", fmt.Errorf("partial %q: templates cannot include files", name)
+}
+
+// Mustache renders a Mustache template over ctx; a missing variable is empty, values are HTML-escaped as the spec says.
+func Mustache(text string, ctx any) (string, error) {
+	t, err := mustache.ParseStringPartials(text, noPartials{})
+	if err != nil {
+		return "", fmt.Errorf("mustache: %w", err)
+	}
+	out, err := t.Render(ctx)
+	if err != nil {
+		return "", fmt.Errorf("mustache: %w", err)
+	}
+	return out, nil
+}
+
+// Go renders a text/template over data with every filter as a function; a missing key is an error.
+func Go(name, text string, data any) (string, error) {
+	t, err := gotemplate.New(name).Option("missingkey=error").Funcs(Filters).Parse(text)
+	if err != nil {
+		return "", err
+	}
+	var b strings.Builder
+	err = t.Execute(&b, data)
+	return b.String(), err
+}
