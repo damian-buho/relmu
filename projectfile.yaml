@@ -16,8 +16,9 @@ identity:
     en: relmu (Mapudungun for “rainbow”) is a colour toolkit written in Go. Its packages parse and format CSS colours, convert between OKLCH, OKLab and sRGB, mix like CSS color-mix(), bring colours into sRGB by the CSS Color 4 gamut mapping, measure WCAG 2 and APCA contrast against named tiers, and build lightness ramps, contrast-targeted ramps and gradients. The relmu command puts the same maths on the command line.
     es: relmu (“arcoíris” en mapudungun) es un conjunto de herramientas de color escrito en Go. Sus paquetes analizan y formatean colores de CSS, convierten entre OKLCH, OKLab y sRGB, mezclan como color-mix() de CSS, llevan los colores a sRGB con el mapeo de gama de CSS Color 4, miden el contraste WCAG 2 y APCA frente a niveles con nombre y construyen rampas de luminosidad, rampas por contraste objetivo y degradados. La orden relmu ofrece la misma matemática en la línea de órdenes.
     uk: relmu (“веселка” мовою мапудунгун) — набір інструментів для роботи з кольором, написаний на Go. Його пакети розбирають і форматують кольори CSS, перетворюють між OKLCH, OKLab і sRGB, змішують як color-mix() у CSS, приводять кольори до sRGB за відображенням гами CSS Color 4, вимірюють контраст WCAG 2 і APCA щодо іменованих рівнів і будують шкали світлоти, шкали з цільовим контрастом і градієнти. Команда relmu надає ту саму математику в командному рядку.
-  version: 0.0.0
+  version: 0.1.0
   visibility: public
+  released: "2026-12-08"
 includes:
   - .makefile/core/ci.yaml
   - .makefile/library/languages/go.yaml
