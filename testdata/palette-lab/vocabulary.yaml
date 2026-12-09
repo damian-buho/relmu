@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# palette-lab 13f5252 lab/vocabulary.yaml in relmu’s format: mixes spell srgb; levels and surfaces come from the embedded rule packs.
+version: 1
+wheel: 0
+achromatic: 0.02
+hues:
+  - { name: red, centre: 27 }
+  - { name: yellow, centre: 86 }
+  - { name: green, centre: 150 }
+  - { name: cyan, centre: 200 }
+  - { name: blue, centre: 250 }
+  - { name: magenta, centre: 330 }
+fallback:
+  bg-panel: [bg]
+  bg-element: [bg-panel]
+  bg-line: [bg-panel]
+  bg-selection: [bg-element]
+  fg-heading: [fg]
+  fg-muted: [fg]
+  fg-faint: [fg-muted]
+  accent: [fg-heading]
+  accent-strong: [accent]
+  border: [bg-element]
+  border-active: [accent]
+  cursor: [accent-strong]
+  error: [red]
+  warning: [yellow]
+  success: [green]
+  info: [blue, cyan, accent]
+  link: [blue, accent]
+  bright-red: [red]
+  bright-yellow: [yellow]
+  bright-green: [green]
+  bright-cyan: [cyan]
+  bright-blue: [blue]
+  bright-magenta: [magenta]
+  ansi-black: [bg-element]
+  ansi-bright-black: [fg-faint]
+  ansi-white: [fg]
+  ansi-bright-white: [fg-heading]
+  keyword: [accent]
+  function: [accent-strong]
+  type: [cyan]
+  string: [green]
+  number: [magenta]
+  constant: [bright-magenta, number]
+  comment: [fg-faint]
+  variable: [fg]
+  parameter: [bright-blue, variable]
+  field: [blue, variable]
+  operator: [fg-muted]
+  punctuation: [fg-muted]
+  decorator: [bright-cyan, type]
+  escape: [bright-yellow, string]
+  builtin: [bright-red, keyword]
+  diff-added: [green]
+  diff-removed: [red]
+  diff-added-bg: ["mix(bg, diff-added, 9, srgb)"]
+  diff-removed-bg: ["mix(bg, diff-removed, 9, srgb)"]
+  diff-added-gutter: ["mix(bg, diff-added, 24, srgb)"]
+  diff-removed-gutter: ["mix(bg, diff-removed, 24, srgb)"]
+  search-bg: ["mix(bg, accent, 30, srgb)"]
+tiers:
+  fg: body
+  fg-heading: body
+  variable: body
+  fg-muted: text
+  fg-faint: dim
+  accent: text
+  accent-strong: text
+  border-active: dim
+  cursor: dim
+  error: text
+  warning: text
+  success: text
+  info: text
+  link: text
+  red: text
+  yellow: text
+  green: text
+  cyan: text
+  blue: text
+  magenta: text
+  bright-red: text
+  bright-yellow: text
+  bright-green: text
+  bright-cyan: text
+  bright-blue: text
+  bright-magenta: text
+  keyword: text
+  function: text
+  type: text
+  string: text
+  number: text
+  constant: text
+  comment: text
+  parameter: text
+  field: text
+  operator: text
+  punctuation: text
+  decorator: text
+  escape: text
+  builtin: text
+pairs:
+  - { fg: red, bg: ansi-black, tier: legible }
+  - { fg: yellow, bg: ansi-black, tier: legible }
+  - { fg: green, bg: ansi-black, tier: legible }
+  - { fg: cyan, bg: ansi-black, tier: legible }
+  - { fg: blue, bg: ansi-black, tier: legible }
+  - { fg: magenta, bg: ansi-black, tier: legible }
+  - { fg: bright-red, bg: ansi-black, tier: legible }
+  - { fg: bright-yellow, bg: ansi-black, tier: legible }
+  - { fg: bright-green, bg: ansi-black, tier: legible }
+  - { fg: bright-cyan, bg: ansi-black, tier: legible }
+  - { fg: bright-blue, bg: ansi-black, tier: legible }
+  - { fg: bright-magenta, bg: ansi-black, tier: legible }

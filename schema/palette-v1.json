@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiota.ch/damian-buho/relmu/schema/palette-v1.json",
+  "title": "relmu palette v1",
+  "description": "Colours and the tags they serve, per variant. Target paths live in the host config, so palettes stay shareable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "colors", "variants"],
+  "$defs": {
+    "tier": { "type": "string", "minLength": 1, "description": "A floors row of a rule pack: body, text, dim, legible, critical, structural, semantic, contextual, ambient, or one the palette adds." },
+    "floors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wcag", "apca"],
+        "properties": { "wcag": { "type": "number", "minimum": 1 }, "apca": { "type": "number", "minimum": 0 } }
+      }
+    },
+    "tiers": { "type": "object", "description": "Tag to tier, over the vocabulary’s.", "additionalProperties": { "$ref": "#/$defs/tier" } }
+  },
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "colors": {
+      "type": "object",
+      "description": "Name to any CSS colour string (oklch(), hex, rgb(), hsl(), oklab(), a CSS name); `relmu fmt` rewrites them as oklch().",
+      "additionalProperties": { "type": "string" }
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "soul", "colors"],
+        "properties": {
+          "kind": { "enum": ["dark", "light"] },
+          "soul": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["normal", "bright"],
+            "properties": { "normal": { "type": "string" }, "bright": { "type": "string" } }
+          },
+          "colors": {
+            "type": "object",
+            "description": "In order: the first colour to claim a tag owns it.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value"],
+              "properties": {
+                "value": { "type": "string", "description": "A colour name, a CSS colour, or mix(a, b, percent-of-b[, srgb|oklab|oklch]), oklab by default." },
+                "serves": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "tiers": { "$ref": "#/$defs/tiers" },
+          "floors": { "$ref": "#/$defs/floors" }
+        }
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "description": "Hard pairs: fg must reach tier on bg.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fg", "bg", "tier"],
+        "properties": { "fg": { "type": "string" }, "bg": { "type": "string" }, "tier": { "$ref": "#/$defs/tier" } }
+      }
+    },
+    "tiers": { "$ref": "#/$defs/tiers" },
+    "floors": { "$ref": "#/$defs/floors" },
+    "surfaces": { "type": "array", "description": "Backgrounds every tiered tag must pass on, over the surfaces pack.", "items": { "type": "string" } }
+  }
+}

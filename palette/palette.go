@@ -1,0 +1,140 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+// Package palette loads tagged palettes, resolves every tag per variant and holds each tiered tag to its contrast gates.
+package palette
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+
+	"go.yaml.in/yaml/v3"
+)
+
+// Kinds a variant declares.
+const (
+	KindDark  = "dark"
+	KindLight = "light"
+)
+
+// Ordered is a YAML mapping that keeps its key order.
+type Ordered[V any] []Entry[V]
+
+// Entry is one key and value of an Ordered mapping.
+type Entry[V any] struct {
+	Key   string
+	Value V
+}
+
+// UnmarshalYAML decodes a mapping in document order, rejecting duplicate keys.
+func (o *Ordered[V]) UnmarshalYAML(n *yaml.Node) error {
+	if n.Kind != yaml.MappingNode {
+		return fmt.Errorf("line %d: expected a mapping", n.Line)
+	}
+	seen := map[string]bool{}
+	for i := 0; i+1 < len(n.Content); i += 2 {
+		k := n.Content[i].Value
+		if seen[k] {
+			return fmt.Errorf("line %d: duplicate key %q", n.Content[i].Line, k)
+		}
+		seen[k] = true
+		var v V
+		if err := n.Content[i+1].Decode(&v); err != nil {
+			return err
+		}
+		*o = append(*o, Entry[V]{k, v})
+	}
+	return nil
+}
+
+// Get returns the value of key.
+func (o Ordered[V]) Get(key string) (V, bool) {
+	for _, e := range o {
+		if e.Key == key {
+			return e.Value, true
+		}
+	}
+	var zero V
+	return zero, false
+}
+
+// Palette is a palette file, schema v1.
+type Palette struct {
+	Version     int                  `yaml:"version" json:"version"`
+	Name        string               `yaml:"name" json:"name"`
+	Description string               `yaml:"description,omitempty" json:"description,omitempty"`
+	Colors      Ordered[string]      `yaml:"colors" json:"colors"`
+	Variants    Ordered[VariantSpec] `yaml:"variants" json:"variants"`
+	Pairs       []Pair               `yaml:"pairs,omitempty" json:"pairs,omitempty"`
+	Tiers       map[string]string    `yaml:"tiers,omitempty" json:"tiers,omitempty"`
+	Floors      map[string]FloorSpec `yaml:"floors,omitempty" json:"floors,omitempty"`
+	Surfaces    []string             `yaml:"surfaces,omitempty" json:"surfaces,omitempty"`
+}
+
+// VariantSpec is one named variant: its kind, its soul and the colours it declares in order.
+type VariantSpec struct {
+	Kind   string             `yaml:"kind" json:"kind"`
+	Soul   Soul               `yaml:"soul" json:"soul"`
+	Colors Ordered[ColorSpec] `yaml:"colors" json:"colors"`
+	// Tiers and Floors override the palette’s for this variant only.
+	Tiers  map[string]string    `yaml:"tiers,omitempty" json:"tiers,omitempty"`
+	Floors map[string]FloorSpec `yaml:"floors,omitempty" json:"floors,omitempty"`
+}
+
+// Soul names the palette colours that lend lightness and chroma to generated hues.
+type Soul struct {
+	Normal string `yaml:"normal" json:"normal"`
+	Bright string `yaml:"bright" json:"bright"`
+}
+
+// ColorSpec is a variant colour: a value expression and the tags it serves beside its own name.
+type ColorSpec struct {
+	Value  string   `yaml:"value" json:"value"`
+	Serves []string `yaml:"serves,omitempty" json:"serves,omitempty"`
+}
+
+// Pair is a hard contrast pair: fg must reach tier on bg.
+type Pair struct {
+	FG   string `yaml:"fg" json:"fg"`
+	BG   string `yaml:"bg" json:"bg"`
+	Tier string `yaml:"tier" json:"tier"`
+}
+
+// FloorSpec overrides a tier’s floors.
+type FloorSpec struct {
+	WCAG float64 `yaml:"wcag" json:"wcag"`
+	APCA float64 `yaml:"apca" json:"apca"`
+}
+
+// Load reads and checks a palette file.
+func Load(path string) (*Palette, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return Parse(data, path)
+}
+
+// Parse decodes a palette strictly and checks its shape; colour values are checked when resolved.
+func Parse(data []byte, origin string) (*Palette, error) {
+	dec := yaml.NewDecoder(bytes.NewReader(data))
+	dec.KnownFields(true)
+	var p Palette
+	if err := dec.Decode(&p); err != nil {
+		return nil, fmt.Errorf("palette %s: %w", origin, err)
+	}
+	if p.Version != 1 {
+		return nil, fmt.Errorf("palette %s: version %d, expected 1", origin, p.Version)
+	}
+	if p.Name == "" || len(p.Variants) == 0 {
+		return nil, fmt.Errorf("palette %s: name and at least one variant are required", origin)
+	}
+	for _, v := range p.Variants {
+		if v.Value.Kind != KindDark && v.Value.Kind != KindLight {
+			return nil, fmt.Errorf("palette %s: variant %s has kind %q, expected dark or light", origin, v.Key, v.Value.Kind)
+		}
+	}
+	return &p, nil
+}

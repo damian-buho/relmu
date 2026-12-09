@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# palette-lab 13f5252 palette.yaml (persona/frontend tokens) as relmu palette v1: oklch() strings, every mix in srgb.
+version: 1
+name: Deus
+description: Black and gold, white and amber.
+colors:
+  gold: "oklch(83.34% 0.0552 92.18)"
+  amber: "oklch(71.64% 0.1158 80.34)"
+  bronze: "oklch(49.4% 0.0848 81.17)"
+  brown: "oklch(32.06% 0.0483 79.6)"
+  black: "oklch(15.91% 0 0)"
+  white: "oklch(100% 0 0)"
+  success: "oklch(72.27% 0.192 149.58)"
+  error: "oklch(57.71% 0.2152 27.33)"
+  warning: "oklch(79.52% 0.1617 86.05)"
+variants:
+  dark:
+    kind: dark
+    soul: { normal: amber, bright: gold }
+    colors:
+      bg: { value: black }
+      bg-panel: { value: "mix(black, brown, 25, srgb)" }
+      bg-element: { value: "mix(black, brown, 45, srgb)", serves: [ansi-black] }
+      bg-line: { value: "mix(black, brown, 18, srgb)" }
+      bg-selection: { value: "mix(black, bronze, 45, srgb)" }
+      fg: { value: "mix(amber, white, 50, srgb)", serves: [ansi-white] }
+      gold: { value: gold, serves: [fg-heading, accent-strong, bright-yellow] }
+      amber: { value: amber, serves: [accent, fg-muted, yellow] }
+      bronze: { value: bronze, serves: [fg-faint, border-active, ansi-bright-black] }
+      brown: { value: brown, serves: [border] }
+      pale: { value: "mix(gold, white, 60, srgb)", serves: [ansi-bright-white] }
+      error: { value: error }
+      warning: { value: warning }
+      success: { value: success }
+  light:
+    kind: light
+    soul: { normal: bronze, bright: amber }
+    colors:
+      bg: { value: "mix(gold, white, 88, srgb)", serves: [ansi-bright-white] }
+      bg-panel: { value: "mix(gold, white, 78, srgb)" }
+      bg-element: { value: "mix(gold, white, 65, srgb)", serves: [ansi-white] }
+      bg-line: { value: "mix(gold, white, 82, srgb)" }
+      bg-selection: { value: "mix(amber, white, 55, srgb)" }
+      fg: { value: "mix(black, amber, 40, srgb)" }
+      ink: { value: black, serves: [ansi-black] }
+      heading: { value: "mix(black, bronze, 20, srgb)", serves: [fg-heading, accent-strong] }
+      bronze: { value: bronze, serves: [accent, fg-muted, yellow] }
+      amber: { value: amber, serves: [bright-yellow] }
+      faint: { value: "mix(bronze, white, 25, srgb)", serves: [fg-faint, ansi-bright-black] }
+      border: { value: "mix(amber, white, 55, srgb)" }
+      border-active: { value: bronze }
+      error: { value: error }
+      warning: { value: warning }
+      success: { value: success }
+pairs:
+  - { fg: fg, bg: bg-selection, tier: text }
+  - { fg: fg, bg: bg-line, tier: body }
+  - { fg: fg, bg: bg-panel, tier: body }
+  - { fg: comment, bg: bg-line, tier: text }
+  - { fg: diff-added, bg: diff-added-bg, tier: text }
+  - { fg: diff-removed, bg: diff-removed-bg, tier: text }
