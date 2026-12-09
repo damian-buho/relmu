@@ -1,0 +1,11 @@
+[colors]
+foreground = "#584624"
+background = "#faf8f4"
+cursor_bg = "#231d11"
+cursor_border = "#231d11"
+selection_bg = "#e7d2ac"
+ansi = ["#0d0d0d", "#9f5f58", "#487c53", "#8a6b32", "#4874a0", "#90618b", "#1c7c81", "#f0ecde"]
+brights = ["#9b8558", "#ae574e", "#317f47", "#946900", "#3474b1", "#9a5a95", "#007d82", "#faf8f4"]
+
+[metadata]
+name = "Deus Light"

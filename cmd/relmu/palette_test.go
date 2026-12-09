@@ -308,9 +308,9 @@ func TestBuild_DeclaredTarget(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name, body := range map[string]string{
-		"../config.yaml":  "version: 1\npalettes: {ember: {path: " + ember + "}}\ntargets:\n  - {name: kitty, palette: ember, variant: dark, format: kitty, output: " + out + "/ember.conf}\n",
-		"kitty.yaml":      "version: 1\nname: kitty\nartifacts:\n  - {file: kitty.conf, template: kitty.conf.tmpl}\n",
-		"kitty.conf.tmpl": "background {{.colors.bg.hex}}\nforeground {{tag \"fg\" | hex}}\nselection_background {{tag \"accent\" | darken 0.2 | hex}}\n",
+		"../config.yaml":  "version: 1\npalettes: {ember: {path: " + ember + "}}\ntargets:\n  - {name: fuzzel, palette: ember, variant: dark, format: fuzzel, output: " + out + "/ember.ini}\n",
+		"fuzzel.yaml":     "version: 1\nname: fuzzel\nartifacts:\n  - {file: fuzzel.ini, template: fuzzel.ini.tmpl}\n",
+		"fuzzel.ini.tmpl": "[colors]\nbackground={{.colors.bg.hex_no_hash}}ff\ntext={{tag \"fg\" | hex_no_hash}}ff\nselection={{tag \"accent\" | darken 0.2 | hex_no_hash}}ff\n",
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
 			t.Fatal(err)
@@ -320,8 +320,8 @@ func TestBuild_DeclaredTarget(t *testing.T) {
 	if code != exitOK || errb != "" {
 		t.Fatalf("%d %s", code, errb)
 	}
-	if got, want := readFile(t, filepath.Join(out, "ember.conf")), "background #1b1b1f\nforeground #f7f3ea\nselection_background #bb5e30\n"; got != want {
-		t.Errorf("ember.conf = %q, want %q", got, want)
+	if got, want := readFile(t, filepath.Join(out, "ember.ini")), "[colors]\nbackground=1b1b1fff\ntext=f7f3eaff\nselection=bb5e30ff\n"; got != want {
+		t.Errorf("ember.ini = %q, want %q", got, want)
 	}
 }
 

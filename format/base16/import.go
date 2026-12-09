@@ -77,6 +77,16 @@ type tinted8 struct {
 	Slug        string            `yaml:"slug"`
 }
 
+// Sniff claims YAML with a `palette`, a Tinted8 `scheme` block or a legacy top-level `base00`.
+func (Importer) Sniff(data []byte) bool {
+	var doc document
+	if yaml.Unmarshal(data, &doc) != nil {
+		return false
+	}
+	_, legacy := doc.Legacy["base00"]
+	return doc.Palette != nil || doc.Scheme.Kind == yaml.MappingNode || legacy
+}
+
 // Import reads the scheme; its system comes from `system`, `scheme.system`, else from which base slots it holds.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log

@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Deus Dark",
+      "background": "#0d0d0d",
+      "foreground": "#e4cda2",
+      "cursorColor": "#d9cca4",
+      "selectionBackground": "#3e3116",
+      "black": "#241d10",
+      "red": "#f8998e",
+      "green": "#76c387",
+      "yellow": "#daab57",
+      "blue": "#77b7f9",
+      "purple": "#e19bda",
+      "cyan": "#36c4cb",
+      "white": "#e4cda2",
+      "brightBlack": "#b29258",
+      "brightRed": "#eabbb5",
+      "brightGreen": "#b0d3b6",
+      "brightYellow": "#d9cca4",
+      "brightBlue": "#aeccec",
+      "brightPurple": "#debcda",
+      "brightCyan": "#9ed4d7",
+      "brightWhite": "#eee9d9"
+    },
+    {
+      "name": "Deus Light",
+      "background": "#faf8f4",
+      "foreground": "#584624",
+      "cursorColor": "#231d11",
+      "selectionBackground": "#e7d2ac",
+      "black": "#0d0d0d",
+      "red": "#9f5f58",
+      "green": "#487c53",
+      "yellow": "#8a6b32",
+      "blue": "#4874a0",
+      "purple": "#90618b",
+      "cyan": "#1c7c81",
+      "white": "#f0ecde",
+      "brightBlack": "#9b8558",
+      "brightRed": "#ae574e",
+      "brightGreen": "#317f47",
+      "brightYellow": "#946900",
+      "brightBlue": "#3474b1",
+      "brightPurple": "#9a5a95",
+      "brightCyan": "#007d82",
+      "brightWhite": "#faf8f4"
+    }
+  ]
+}

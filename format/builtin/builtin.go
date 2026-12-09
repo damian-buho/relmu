@@ -19,12 +19,13 @@ import (
 	"kiota.ch/damian-buho/relmu/format/konsole"
 	"kiota.ch/damian-buho/relmu/format/opencode"
 	"kiota.ch/damian-buho/relmu/format/preview"
+	"kiota.ch/damian-buho/relmu/format/terminal"
 	"kiota.ch/damian-buho/relmu/format/vscode"
 )
 
 // Registry holds every compiled-in format plus extra exporters; log receives exporter diagnostics.
 func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, error) {
-	return format.NewRegistry(append([]format.Exporter{
+	exporters := []format.Exporter{
 		base16.Exporter{System: "base16"},
 		base16.Exporter{System: "base24"},
 		css.Exporter{},
@@ -34,7 +35,8 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		konsole.Exporter{},
 		opencode.Exporter{},
 		preview.Exporter{},
-	}, extra...), []format.Importer{
+	}
+	importers := []format.Importer{
 		base16.Importer{Log: log},
 		css.Importer{Log: log},
 		dtcg.Importer{Log: log},
@@ -45,5 +47,9 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		ansi16.TerminalSexy{Log: log},
 		vscode.Importer{Log: log},
 		konsole.Importer{Log: log},
-	})
+	}
+	for _, t := range terminal.Formats(log) {
+		exporters, importers = append(exporters, t), append(importers, t)
+	}
+	return format.NewRegistry(append(exporters, extra...), importers)
 }

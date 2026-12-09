@@ -134,11 +134,11 @@ func TestPacks_PaletteAndCrossExtends(t *testing.T) {
 	getenv, dir := packEnv(t)
 	cfg, out := getenv("XDG_CONFIG_HOME"), t.TempDir()
 	putFile(t, dir, "palettes/ember.yaml", readFile(t, ember))
-	putFile(t, dir, "targets/kitty-dark.yaml", "version: 1\nname: kitty-dark\nextends: kitty\n")
-	putFile(t, cfg, "relmu/targets/kitty.yaml", "version: 1\nname: kitty\nartifacts:\n  - {file: kitty.conf, template: kitty.conf.tmpl}\n")
-	putFile(t, cfg, "relmu/targets/kitty.conf.tmpl", "background {{.colors.bg.hex}}\n")
+	putFile(t, dir, "targets/fuzzel-dark.yaml", "version: 1\nname: fuzzel-dark\nextends: fuzzel\n")
+	putFile(t, cfg, "relmu/targets/fuzzel.yaml", "version: 1\nname: fuzzel\nartifacts:\n  - {file: fuzzel.conf, template: fuzzel.conf.tmpl}\n")
+	putFile(t, cfg, "relmu/targets/fuzzel.conf.tmpl", "background {{.colors.bg.hex}}\n")
 	putFile(t, cfg, "relmu/config.yaml", "version: 1\npalettes: {ember: {path: 'pack:extras/ember'}}\ntargets:\n"+
-		"  - {name: k, palette: ember, variant: dark, format: kitty-dark, output: "+out+"/ember.conf}\n")
+		"  - {name: k, palette: ember, variant: dark, format: fuzzel-dark, output: "+out+"/ember.conf}\n")
 	code, _, errb := runCLI(t, getenv, "build", "pack:extras/ember", "--quiet")
 	if code != exitOK || errb != "" {
 		t.Fatalf("%d %s", code, errb)

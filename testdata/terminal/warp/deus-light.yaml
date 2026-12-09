@@ -1,0 +1,25 @@
+name: "Deus Light"
+details: lighter
+accent: '#7a5c21'
+cursor: '#231d11'
+background: '#faf8f4'
+foreground: '#584624'
+terminal_colors:
+  normal:
+    black: '#0d0d0d'
+    red: '#9f5f58'
+    green: '#487c53'
+    yellow: '#8a6b32'
+    blue: '#4874a0'
+    magenta: '#90618b'
+    cyan: '#1c7c81'
+    white: '#f0ecde'
+  bright:
+    black: '#9b8558'
+    red: '#ae574e'
+    green: '#317f47'
+    yellow: '#946900'
+    blue: '#3474b1'
+    magenta: '#9a5a95'
+    cyan: '#007d82'
+    white: '#faf8f4'
