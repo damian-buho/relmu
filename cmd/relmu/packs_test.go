@@ -126,3 +126,75 @@ func TestPacks_ProjectRoot(t *testing.T) {
 		t.Errorf("clash: %d %q", code, errb)
 	}
 }
+
+// A pack palette builds as pack:<pack>/<palette>, also from the host config, and a pack target extends a user target.
+func TestPacks_PaletteAndCrossExtends(t *testing.T) {
+	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
+	inTempDir(t)
+	getenv, dir := packEnv(t)
+	cfg, out := getenv("XDG_CONFIG_HOME"), t.TempDir()
+	putFile(t, dir, "palettes/ember.yaml", readFile(t, ember))
+	putFile(t, dir, "targets/kitty-dark.yaml", "version: 1\nname: kitty-dark\nextends: kitty\n")
+	putFile(t, cfg, "relmu/targets/kitty.yaml", "version: 1\nname: kitty\nartifacts:\n  - {file: kitty.conf, template: kitty.conf.tmpl}\n")
+	putFile(t, cfg, "relmu/targets/kitty.conf.tmpl", "background {{.colors.bg.hex}}\n")
+	putFile(t, cfg, "relmu/config.yaml", "version: 1\npalettes: {ember: {path: 'pack:extras/ember'}}\ntargets:\n"+
+		"  - {name: k, palette: ember, variant: dark, format: kitty-dark, output: "+out+"/ember.conf}\n")
+	code, _, errb := runCLI(t, getenv, "build", "pack:extras/ember", "--quiet")
+	if code != exitOK || errb != "" {
+		t.Fatalf("%d %s", code, errb)
+	}
+	if got := readFile(t, filepath.Join(out, "ember.conf")); got != "background #1b1b1f\n" {
+		t.Errorf("ember.conf = %q", got)
+	}
+	for ref, want := range map[string]string{
+		"pack:nope/ember":   "names pack nope, which no pack root holds",
+		"pack:extras/../x":  "is not pack:<pack>/<palette>",
+		"pack:extras/":      "is not pack:<pack>/<palette>",
+		"pack:extras/ghost": "ghost.yaml",
+	} {
+		if code, _, errb = runCLI(t, getenv, "build", ref); code != exitUsage || !strings.Contains(errb, want) {
+			t.Errorf("%s: %d %q", ref, code, errb)
+		}
+	}
+}
+
+// packs --check loads every target, rule pack and palette, failing on the first broken one.
+func TestPacks_Check(t *testing.T) {
+	inTempDir(t)
+	getenv, dir := packEnv(t)
+	if code, out, errb := runCLI(t, getenv, "packs", "--check", "--quiet"); code != exitOK || out != "extras\n" {
+		t.Errorf("clean: %d %q %q", code, out, errb)
+	}
+	putFile(t, dir, "palettes/broken.yaml", "version: 1\nname: broken\nnope: 1\n")
+	if code, _, errb := runCLI(t, getenv, "packs", "--check"); code != exitUsage || !strings.Contains(errb, "broken.yaml") {
+		t.Errorf("broken palette: %d %q", code, errb)
+	}
+	if code, _, _ := runCLI(t, getenv, "packs"); code != exitOK {
+		t.Errorf("without --check: %d", code)
+	}
+}
+
+// The project root is the nearest ancestor holding .relmu, so packs are found from a subdirectory.
+func TestPacks_ProjectAncestor(t *testing.T) {
+	project := t.TempDir()
+	putFile(t, project, ".relmu/packs/local/pack.yaml", "schema: 1\nname: local\nversion: 0.1.0\nlicence: MIT\n")
+	sub := filepath.Join(project, "a", "b")
+	if err := os.MkdirAll(sub, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(sub)
+	code, out, _ := runCLI(t, env("XDG_CONFIG_HOME", t.TempDir(), "XDG_DATA_HOME", t.TempDir()), "packs", "--quiet")
+	if code != exitOK || out != "local\n" {
+		t.Errorf("%d %q", code, out)
+	}
+}
+
+// repoRoot is the module root; call it before the test changes directory.
+func repoRoot(t *testing.T) string {
+	t.Helper()
+	root, err := filepath.Abs(filepath.Join("..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return root
+}

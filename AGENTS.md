@@ -58,7 +58,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   Declared Mustache is strict (`template.MustacheStrict` walks the tag tree; the Tinted runner keeps spec-empty misses);
   the name `relmu` is reserved. A host-config target rendering several files writes them under `output` as a directory
 - Packs (`pack`, `schema/pack-v1.json`) are directories with a `pack.yaml` (`schema: 1`, unlike the `version: 1`
-  of other files, since `version` is the pack’s own) under `$XDG_CONFIG_HOME/relmu/packs`, `$XDG_DATA_HOME/relmu/packs` and `./.relmu/packs`; a pack
-  name, declared target or user rule pack found in two places is an error naming both. `targets/` and `rules/` join
-  the registry and the rule set beside `--targets`/`--rules` (`extends` stays inside one directory); `names/` and
-  `palettes/` are only counted until a command reads them. `RELMU_NO_PACKS` turns them off
+  of other files, since `version` is the pack’s own) under `$XDG_CONFIG_HOME/relmu/packs`, `$XDG_DATA_HOME/relmu/packs` and the project’s `.relmu/packs`; a pack
+  name, declared target or user rule pack found in two places is an error naming both. The project root is the nearest
+  ancestor holding `.relmu/`. `targets/` of every directory load as one set (`declarative.LoadDirs`, so `extends`
+  crosses packs); `rules/` joins beside `--rules`; `palettes/` resolve as `pack:<pack>/<palette>` in `build` and
+  host-config paths; `names/` is only counted until M6. `relmu packs --check` loads all of it. `RELMU_NO_PACKS` turns
+  packs off

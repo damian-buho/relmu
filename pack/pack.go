@@ -64,8 +64,8 @@ func (p Pack) Count() map[string]int {
 	return out
 }
 
-// Roots are the search roots in order: config home, data home, then the project’s `.relmu/packs` under dir.
-func Roots(getenv func(string) string, dir string) []string {
+// Roots are the search roots in order: config home, data home, then `.relmu/packs` of the project holding wd.
+func Roots(getenv func(string) string, wd string) []string {
 	home := getenv("HOME")
 	base := func(env, fallback string) string {
 		if v := getenv(env); v != "" {
@@ -76,8 +76,40 @@ func Roots(getenv func(string) string, dir string) []string {
 	return []string{
 		filepath.Join(base("XDG_CONFIG_HOME", ".config"), "relmu", "packs"),
 		filepath.Join(base("XDG_DATA_HOME", filepath.Join(".local", "share")), "relmu", "packs"),
-		filepath.Join(dir, ".relmu", "packs"),
+		filepath.Join(Project(wd), ".relmu", "packs"),
 	}
+}
+
+// Project is the nearest of wd and its ancestors holding a `.relmu` directory, else wd.
+func Project(wd string) string {
+	for dir := filepath.Clean(wd); ; dir = filepath.Dir(dir) {
+		if st, err := os.Stat(filepath.Join(dir, ".relmu")); err == nil && st.IsDir() {
+			return dir
+		}
+		if dir == filepath.Dir(dir) {
+			return wd
+		}
+	}
+}
+
+// Scheme prefixes a palette reference into a pack: `pack:<pack>/<palette>`.
+const Scheme = "pack:"
+
+// PalettePath is the file `pack:<pack>/<palette>` names in found; ok is false for a ref without the scheme.
+func PalettePath(found []Pack, ref string) (file string, ok bool, err error) {
+	rest, ok := strings.CutPrefix(ref, Scheme)
+	if !ok {
+		return "", false, nil
+	}
+	name, pal, cut := strings.Cut(rest, "/")
+	if !cut || name == "" || pal == "" || strings.ContainsAny(pal, `/\`) || pal == "." || pal == ".." {
+		return "", true, fmt.Errorf("palette reference %q is not %s<pack>/<palette>", ref, Scheme)
+	}
+	i := slices.IndexFunc(found, func(p Pack) bool { return p.Name == name })
+	if i < 0 {
+		return "", true, fmt.Errorf("palette reference %q names pack %s, which no pack root holds", ref, name)
+	}
+	return filepath.Join(found[i].Sub(Palettes), pal+".yaml"), true, nil
 }
 
 // Find reads every `<root>/<dir>/pack.yaml`, sorted by name; a missing root has none, a name found twice is an error naming both.

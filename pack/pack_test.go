@@ -130,3 +130,49 @@ func TestSchema_MatchesMeta(t *testing.T) {
 		t.Errorf("schema %v, Go %v", got, want)
 	}
 }
+
+// Project walks up to the nearest .relmu directory; a .relmu file does not count, and none found is wd.
+func TestProject(t *testing.T) {
+	root := t.TempDir()
+	write(t, root, ".relmu/packs/x/pack.yaml", manifestFor("x"))
+	write(t, root, "a/.relmu", "a file, not a project")
+	deep := filepath.Join(root, "a", "b")
+	if err := os.MkdirAll(deep, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if got := Project(deep); got != root {
+		t.Errorf("deep = %q, want %q", got, root)
+	}
+	if got := Project(root); got != root {
+		t.Errorf("root itself = %q", got)
+	}
+	lone := t.TempDir()
+	if got := Project(lone); got != lone {
+		t.Errorf("none = %q, want %q", got, lone)
+	}
+}
+
+// PalettePath maps pack:<pack>/<palette> into the pack’s palettes directory and refuses anything leaving it.
+func TestPalettePath(t *testing.T) {
+	const notRef = "is not pack:"
+	found := []Pack{{Meta: Meta{Name: "extras"}, Dir: "/p/extras"}}
+	if f, ok, err := PalettePath(found, "deus.yaml"); ok || err != nil || f != "" {
+		t.Errorf("plain path: %q %v %v", f, ok, err)
+	}
+	if f, ok, err := PalettePath(found, "pack:extras/ember"); !ok || err != nil || f != "/p/extras/palettes/ember.yaml" {
+		t.Errorf("valid: %q %v %v", f, ok, err)
+	}
+	for ref, want := range map[string]string{
+		"pack:extras":       notRef,
+		"pack:/ember":       notRef,
+		"pack:extras/":      notRef,
+		"pack:extras/a/b":   notRef,
+		"pack:extras/..":    notRef,
+		`pack:extras/a\b`:   notRef,
+		"pack:missing/deus": "names pack missing",
+	} {
+		if _, ok, err := PalettePath(found, ref); !ok || err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v %v, want %q", ref, ok, err, want)
+		}
+	}
+}

@@ -77,7 +77,7 @@ msgstr ""
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr ""
 
-msgid "A pack is a directory with a pack.yaml; its targets, rules, names and palettes subdirectories join build and convert. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs in the current directory; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr ""
 
 msgid "Asking %s for the latest release…"
@@ -204,6 +204,9 @@ msgid "input format (default: the one claiming the file suffix)"
 msgstr ""
 
 msgid "interpolation space: srgb, oklab or oklch"
+msgstr ""
+
+msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr ""
 
 msgid "log each decision to stderr"

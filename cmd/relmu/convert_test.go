@@ -170,7 +170,7 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
-	if code != exitUsage || !strings.Contains(errb, "exporter konsole is registered twice") || !strings.Contains(errb, dir) {
+	if code != exitUsage || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
 		t.Errorf("clash: %d %q", code, errb)
 	}
 }

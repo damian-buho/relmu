@@ -349,11 +349,18 @@ ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A t
 
 A pack bundles targets, their templates, rule packs, named sets and palettes in one directory, so they are shared and
 versioned together. relmu finds every directory holding a `pack.yaml` in `$XDG_CONFIG_HOME/relmu/packs/`,
-`$XDG_DATA_HOME/relmu/packs/` and `.relmu/packs/` in the current directory; a pack name found in two places is an error
-naming both. Content sits in fixed subdirectories: `targets/` (declared targets and their templates) and `rules/` (rule
-packs) join `build` and `convert` beside `--targets` and `--rules`, and a target or rule pack name declared twice is an
-error naming both directories; `names/` and `palettes/` are listed only for now. `RELMU_NO_PACKS=1` turns packs off.
-The schema is `schema/pack-v1.json`.
+`$XDG_DATA_HOME/relmu/packs/` and `.relmu/packs/` of the project, the nearest of the current directory and its parents
+holding `.relmu/`; a pack name found in two places is an error naming both. Content sits in fixed subdirectories:
+
+- `targets/` (declared targets and their templates) and `rules/` (rule packs) join `build` and `convert` beside
+  `--targets` and `--rules`. Targets of every directory form one set, so `extends` reaches a target of your own or of
+  another pack; a target or rule pack name declared twice is an error naming both files.
+- `palettes/<name>.yaml` builds as `relmu build pack:<pack>/<name>`, and `pack:<pack>/<name>` works as a host-config
+  palette `path`.
+- `names/` is counted only, until relmu reads named sets.
+
+`relmu packs --check` loads every target, rule pack and palette and exits 2 on the first broken one.
+`RELMU_NO_PACKS=1` turns packs off. The schema is `schema/pack-v1.json`.
 
 ```yaml
 # ~/.local/share/relmu/packs/kitty-extras/pack.yaml

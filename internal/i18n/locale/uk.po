@@ -78,8 +78,8 @@ msgstr "--templates рендерить репозиторій шаблонів T
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr "--tier приймає body, text, dim або legible, а не %q."
 
-msgid "A pack is a directory with a pack.yaml; its targets, rules, names and palettes subdirectories join build and convert. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs in the current directory; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
-msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets, rules, names і palettes додаються до build і convert. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs у поточному каталозі; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
 
 msgid "Asking %s for the latest release…"
 msgstr "Запитую в %s останній випуск…"
@@ -203,6 +203,9 @@ msgstr "формат вхідних даних (за замовчуванням:
 
 msgid "interpolation space: srgb, oklab or oklch"
 msgstr "простір інтерполяції: srgb, oklab або oklch"
+
+msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
+msgstr "завантажувати кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному"
 
 msgid "log each decision to stderr"
 msgstr "записувати кожне рішення в stderr"

@@ -78,8 +78,8 @@ msgstr "--templates renderiza un repositorio de plantillas de Tinted Theming en 
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr "--tier admite body, text, dim o legible, no %q."
 
-msgid "A pack is a directory with a pack.yaml; its targets, rules, names and palettes subdirectories join build and convert. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs in the current directory; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
-msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets, rules, names y palettes se suman a build y convert. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs en el directorio actual; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
 
 msgid "Asking %s for the latest release…"
 msgstr "Consultando a %s la última versión…"
@@ -203,6 +203,9 @@ msgstr "formato de entrada (por defecto: el que reclama el sufijo del archivo)"
 
 msgid "interpolation space: srgb, oklab or oklch"
 msgstr "espacio de interpolación: srgb, oklab u oklch"
+
+msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
+msgstr "carga cada destino, paquete de reglas y paleta de cada paquete, y falla en el primero roto"
 
 msgid "log each decision to stderr"
 msgstr "registra cada decisión en stderr"

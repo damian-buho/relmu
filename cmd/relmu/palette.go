@@ -47,7 +47,11 @@ func (a *app) buildCmd() *cobra.Command {
 		Example: "  relmu build deus.yaml\n  relmu build deus.yaml --dry-run\n  relmu build deus.yaml --json\n  relmu build - < deus.yaml",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
-			data, origin, err := a.readInput(args[0])
+			file, err := a.palettePath(args[0])
+			if err != nil {
+				return err
+			}
+			data, origin, err := a.readInput(file)
 			if err != nil {
 				return err
 			}
@@ -142,32 +146,29 @@ func (a *app) registry(targetsDir string) (*format.Registry, error) {
 	if err != nil {
 		return nil, err
 	}
-	dirs := []string{targetsDir}
+	dirs := []declarative.Dir{{Name: targetsDir, FS: os.DirFS(targetsDir)}}
 	for _, p := range found {
-		dirs = append(dirs, p.Sub(pack.Targets))
+		dirs = append(dirs, declarative.Dir{Name: p.Sub(pack.Targets), FS: os.DirFS(p.Sub(pack.Targets))})
 	}
-	var extra []format.Exporter
-	from := map[string]string{}
-	for _, dir := range dirs {
-		declared, err := declarative.Load(os.DirFS(dir), a.log)
-		if err != nil {
-			return nil, badInput(fmt.Errorf("%s: %w", dir, err))
-		}
-		for _, e := range declared {
-			switch prev, dup := from[e.Name()]; {
-			case e.Name() == relmuFormat:
-				return nil, badInput(fmt.Errorf("%s: target name %s is reserved for relmu palettes", dir, relmuFormat))
-			case dup:
-				return nil, badInput(fmt.Errorf("target %s is declared in both %s and %s", e.Name(), prev, dir))
-			}
-			from[e.Name()] = dir
-			extra = append(extra, e)
-		}
-		a.log.Debug("declared targets", "dir", dir, "targets", len(declared))
+	declared, err := declarative.LoadDirs(a.log, dirs...)
+	if err != nil {
+		return nil, badInput(err)
 	}
+	plain, err := builtin.Registry(a.log)
+	if err != nil {
+		return nil, err
+	}
+	extra := make([]format.Exporter, 0, len(declared))
+	for _, e := range declared {
+		if _, err := plain.Exporter(e.Name()); err == nil || e.Name() == relmuFormat {
+			return nil, badInput(fmt.Errorf("%s: target name %s is reserved for a built-in format", e.Origin(), e.Name()))
+		}
+		extra = append(extra, e)
+	}
+	a.log.Debug("declared targets", "dirs", len(dirs), "targets", len(extra))
 	reg, err := builtin.Registry(a.log, extra...)
 	if err != nil {
-		return nil, badInput(fmt.Errorf("%s: %w", strings.Join(dirs, ", "), err))
+		return nil, err
 	}
 	return reg, nil
 }
@@ -185,6 +186,12 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
 	if err != nil {
 		return nil, badInput(err)
+	}
+	for n, ref := range cfg.Palettes {
+		if ref.Path, err = a.palettePath(ref.Path); err != nil {
+			return nil, fmt.Errorf("%s: palette %s: %w", cfgPath, n, err)
+		}
+		cfg.Palettes[n] = ref
 	}
 	name, ok := cfg.PaletteNamed(origin)
 	if !ok {
@@ -313,6 +320,23 @@ func (a *app) fmtCmd() *cobra.Command {
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("report which files would change, write nothing"))
 	return cmd
+}
+
+// palettePath is the file a `pack:<pack>/<palette>` reference names, or ref itself.
+func (a *app) palettePath(ref string) (string, error) {
+	if !strings.HasPrefix(ref, pack.Scheme) {
+		return ref, nil
+	}
+	found, err := a.packs()
+	if err != nil {
+		return "", err
+	}
+	file, _, err := pack.PalettePath(found, ref)
+	if err != nil {
+		return "", badInput(err)
+	}
+	a.log.Debug("pack palette", "ref", ref, "file", file)
+	return file, nil
 }
 
 // readInput reads a file, or stdin for "-".
