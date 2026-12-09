@@ -9,6 +9,9 @@ import (
 	"testing"
 )
 
+// hexDeusBlack is Deus’s black, oklch(15.91% 0 0).
+const hexDeusBlack = "#0d0d0d"
+
 // CIELAB D50 and LCh printed by colorjs.io 0.6.1 `to("lab")` and `to("lch")`, used as a black box.
 func TestLab_ColorJS(t *testing.T) {
 	rows := []struct {
@@ -22,7 +25,7 @@ func TestLab_ColorJS(t *testing.T) {
 		{"oklch(83.34% 0.0552 92.18)", [3]float64{80.93254337945632, 0.08018595907394177, 21.808559400132243}, [3]float64{80.93254337945632, 21.808706813956874, 89.78933517599285}, false},
 		{"white", [3]float64{100, 0, 0}, [3]float64{100, 0, 0}, true},
 		{"black", [3]float64{0, 0, 0}, [3]float64{0, 0, 0}, true},
-		{"#0d0d0d", [3]float64{3.6355119764483845, 0, 0}, [3]float64{3.6355119764483845, 0, 0}, true},
+		{hexDeusBlack, [3]float64{3.6355119764483845, 0, 0}, [3]float64{3.6355119764483845, 0, 0}, true},
 	}
 	for _, r := range rows {
 		c := MustParse(r.in)

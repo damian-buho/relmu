@@ -33,13 +33,15 @@ func TestFormat_Canonical(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(out)
-	for _, want := range []string{"# my palette", "# paper", `amber: "oklch(79.52% 0.1617 86.05)"`, `white: "oklch(100% 0 0)"`,
-		`fg: {value: "oklch(79.52% 0.1617 86.05)", serves: [accent]}`, `value: "mix(black, white, 50, srgb)"`, "value: black"} {
+	for _, want := range []string{
+		"# my palette", "# paper", `amber: "oklch(79.52% 0.1617 86.05)"`, `white: "oklch(100% 0 0)"`,
+		`fg: {value: "oklch(79.52% 0.1617 86.05)", serves: [accent]}`, `value: "mix(black, white, 50, srgb)"`, "value: black",
+	} {
 		if !strings.Contains(s, want) {
 			t.Errorf("missing %q in\n%s", want, s)
 		}
 	}
-	if a, b, w := strings.Index(s, "amber:"), strings.Index(s, "black:"), strings.Index(s, "white:"); !(a < b && b < w) {
+	if a, b, w := strings.Index(s, "amber:"), strings.Index(s, "black:"), strings.Index(s, "white:"); a >= b || b >= w {
 		t.Errorf("colours not sorted:\n%s", s)
 	}
 	if strings.Index(s, "bg:") > strings.Index(s, "fg:") || strings.Index(s, "fg:") > strings.Index(s, "mid:") {

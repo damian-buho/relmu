@@ -2,13 +2,18 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
+---
 version: 1
 name: tiers
 source:
-  citation: "W3C, Web Content Accessibility Guidelines 2.2, SC 1.4.3, 1.4.6 and 1.4.11; Myndex, APCA readability criterion (Lc levels)"
+  citation: >-
+    W3C, Web Content Accessibility Guidelines 2.2, SC 1.4.3, 1.4.6 and 1.4.11;
+    Myndex, APCA readability criterion (Lc levels)
   url: https://www.w3.org/TR/WCAG22/
   year: 2023
-  note: Syntax role floors follow the Themery blog (WCAG) and its maker’s launch comment (APCA); the ambient WCAG floor stays at the 3:1 non-text minimum.
+  note: >-
+    Syntax role floors follow the Themery blog (WCAG) and its maker’s launch comment (APCA);
+    the ambient WCAG floor stays at the 3:1 non-text minimum.
 metrics:
   wcag: wcag(fg, bg)
   lc: math.abs(apca(fg, bg))
@@ -21,12 +26,12 @@ gates:
     margin: "math.least(m.wcag / (floor.wcag > 0.0 ? floor.wcag : 1e-9), m.lc / (floor.apca > 0.0 ? floor.apca : 1e-9))"
 lookups:
   floors:
-    - { name: body, wcag: 7.0, apca: 75.0 }
-    - { name: text, wcag: 4.5, apca: 60.0 }
-    - { name: dim, wcag: 3.0, apca: 45.0 }
-    - { name: legible, wcag: 3.0, apca: 30.0 }
-    - { name: critical, wcag: 7.0, apca: 75.0 }
-    - { name: structural, wcag: 5.5, apca: 65.0 }
-    - { name: semantic, wcag: 4.5, apca: 60.0 }
-    - { name: contextual, wcag: 3.5, apca: 50.0 }
-    - { name: ambient, wcag: 3.0, apca: 38.0 }
+    - {name: body, wcag: 7.0, apca: 75.0}
+    - {name: text, wcag: 4.5, apca: 60.0}
+    - {name: dim, wcag: 3.0, apca: 45.0}
+    - {name: legible, wcag: 3.0, apca: 30.0}
+    - {name: critical, wcag: 7.0, apca: 75.0}
+    - {name: structural, wcag: 5.5, apca: 65.0}
+    - {name: semantic, wcag: 4.5, apca: 60.0}
+    - {name: contextual, wcag: 3.5, apca: 50.0}
+    - {name: ambient, wcag: 3.0, apca: 38.0}

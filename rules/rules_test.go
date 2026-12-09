@@ -17,6 +17,12 @@ import (
 	"kiota.ch/damian-buho/relmu/contrast"
 )
 
+// Names the compile error tests share.
+const (
+	badPack    = "bad"
+	alwaysTrue = "true"
+)
+
 func mustLoad(t *testing.T, dir string) *Set {
 	t.Helper()
 	s, err := Load(dir)
@@ -134,7 +140,7 @@ func TestEnv_FieldsAndFunctions(t *testing.T) {
 // Compile errors name the pack, the rule and the position.
 func TestCompile_Errors(t *testing.T) {
 	gate := func(g GateSpec) map[string]*Pack {
-		return map[string]*Pack{"bad": {Version: 1, Name: "bad", Gates: map[string]GateSpec{"g": g}}}
+		return map[string]*Pack{badPack: {Version: 1, Name: badPack, Gates: map[string]GateSpec{"g": g}}}
 	}
 	deep := strings.Repeat("(", NestingLimit+1) + "1.0" + strings.Repeat(")", NestingLimit+1)
 	cases := []struct {
@@ -142,13 +148,13 @@ func TestCompile_Errors(t *testing.T) {
 		packs map[string]*Pack
 		want  []string
 	}{
-		{"field", map[string]*Pack{"bad": {Version: 1, Name: "bad", Metrics: map[string]string{"x": "fg.oklch.x"}}}, []string{"rule pack bad, metric x", "1:"}},
+		{"field", map[string]*Pack{badPack: {Version: 1, Name: badPack, Metrics: map[string]string{"x": "fg.oklch.x"}}}, []string{"rule pack bad, metric x", "1:"}},
 		{"metric", gate(GateSpec{Level: Hard, Applies: AppliesTiered, Pass: "m.nope > 1.0"}), []string{"rule pack bad, gate g, pass", "m.nope"}},
 		{"type", gate(GateSpec{Level: Hard, Applies: AppliesTiered, Pass: "1.0"}), []string{"gate g, pass", "expected bool"}},
-		{"level", gate(GateSpec{Level: "firm", Applies: AppliesTiered, Pass: "true"}), []string{"level \"firm\""}},
-		{"applies", gate(GateSpec{Level: Soft, Applies: "tags", Pass: "true"}), []string{"applies \"tags\""}},
-		{"margin", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: "true", Margin: "'x'"}), []string{"gate g, margin"}},
-		{"nesting", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: "true", Margin: deep}), []string{"gate g, margin", "recursion"}},
+		{"level", gate(GateSpec{Level: "firm", Applies: AppliesTiered, Pass: alwaysTrue}), []string{"level \"firm\""}},
+		{"applies", gate(GateSpec{Level: Soft, Applies: "tags", Pass: alwaysTrue}), []string{"applies \"tags\""}},
+		{"margin", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: alwaysTrue, Margin: "'x'"}), []string{"gate g, margin"}},
+		{"nesting", gate(GateSpec{Level: Soft, Applies: AppliesHues, Pass: alwaysTrue, Margin: deep}), []string{"gate g, margin", "recursion"}},
 	}
 	for _, c := range cases {
 		_, err := Compile(c.packs)

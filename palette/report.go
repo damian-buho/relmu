@@ -83,9 +83,11 @@ func (t *Theme) Report() (*Report, error) {
 		bg, _ := v.Background()
 		for _, tag := range v.Picked() {
 			p := v.picked[tag]
-			tr := TagReport{Tag: tag, Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
+			tr := TagReport{
+				Tag: tag, Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
 				WCAG: contrast.WCAG(p.Color, bg), APCA: math.Abs(contrast.APCA(p.Color, bg)),
-				Hue: t.vocab.HueName(p.Color), Wheel: t.vocab.WheelStep(p.Color)}
+				Hue: t.vocab.HueName(p.Color), Wheel: t.vocab.WheelStep(p.Color),
+			}
 			if tier, ok := v.tiers[tag]; ok {
 				pass, err := t.passes(p.Color, bg, v.floors[tier])
 				if err != nil {

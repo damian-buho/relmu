@@ -2,17 +2,19 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-# palette-lab 13f5252 lab/vocabulary.yaml in relmu’s format: mixes spell srgb; levels and surfaces come from the embedded rule packs.
+---
+# palette-lab 13f5252 lab/vocabulary.yaml in relmu’s format: mixes spell srgb.
+# Its levels and surfaces equal the embedded rule packs, so they are left out.
 version: 1
 wheel: 0
 achromatic: 0.02
 hues:
-  - { name: red, centre: 27 }
-  - { name: yellow, centre: 86 }
-  - { name: green, centre: 150 }
-  - { name: cyan, centre: 200 }
-  - { name: blue, centre: 250 }
-  - { name: magenta, centre: 330 }
+  - {name: red, centre: 27}
+  - {name: yellow, centre: 86}
+  - {name: green, centre: 150}
+  - {name: cyan, centre: 200}
+  - {name: blue, centre: 250}
+  - {name: magenta, centre: 330}
 fallback:
   bg-panel: [bg]
   bg-element: [bg-panel]
@@ -105,15 +107,15 @@ tiers:
   escape: text
   builtin: text
 pairs:
-  - { fg: red, bg: ansi-black, tier: legible }
-  - { fg: yellow, bg: ansi-black, tier: legible }
-  - { fg: green, bg: ansi-black, tier: legible }
-  - { fg: cyan, bg: ansi-black, tier: legible }
-  - { fg: blue, bg: ansi-black, tier: legible }
-  - { fg: magenta, bg: ansi-black, tier: legible }
-  - { fg: bright-red, bg: ansi-black, tier: legible }
-  - { fg: bright-yellow, bg: ansi-black, tier: legible }
-  - { fg: bright-green, bg: ansi-black, tier: legible }
-  - { fg: bright-cyan, bg: ansi-black, tier: legible }
-  - { fg: bright-blue, bg: ansi-black, tier: legible }
-  - { fg: bright-magenta, bg: ansi-black, tier: legible }
+  - {fg: red, bg: ansi-black, tier: legible}
+  - {fg: yellow, bg: ansi-black, tier: legible}
+  - {fg: green, bg: ansi-black, tier: legible}
+  - {fg: cyan, bg: ansi-black, tier: legible}
+  - {fg: blue, bg: ansi-black, tier: legible}
+  - {fg: magenta, bg: ansi-black, tier: legible}
+  - {fg: bright-red, bg: ansi-black, tier: legible}
+  - {fg: bright-yellow, bg: ansi-black, tier: legible}
+  - {fg: bright-green, bg: ansi-black, tier: legible}
+  - {fg: bright-cyan, bg: ansi-black, tier: legible}
+  - {fg: bright-blue, bg: ansi-black, tier: legible}
+  - {fg: bright-magenta, bg: ansi-black, tier: legible}

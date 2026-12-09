@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
+---
 version: 1
 
 # Degrees per wheel step; tags h000, h015 … h345.
@@ -12,18 +13,18 @@ achromatic: 0.02
 
 # Named hue centres, OKLCH degrees; the generator fills each name and its bright twin unless told not to.
 hues:
-  - { name: red, centre: 27 }
-  - { name: orange, centre: 55 }
-  - { name: brown, centre: 55, below: 0.5, generate: false }
-  - { name: yellow, centre: 86 }
-  - { name: green, centre: 150 }
-  - { name: teal, centre: 180 }
-  - { name: cyan, centre: 200 }
-  - { name: blue, centre: 250 }
-  - { name: indigo, centre: 275 }
-  - { name: purple, centre: 305 }
-  - { name: magenta, centre: 330 }
-  - { name: pink, centre: 355 }
+  - {name: red, centre: 27}
+  - {name: orange, centre: 55}
+  - {name: brown, centre: 55, below: 0.5, generate: false}
+  - {name: yellow, centre: 86}
+  - {name: green, centre: 150}
+  - {name: teal, centre: 180}
+  - {name: cyan, centre: 200}
+  - {name: blue, centre: 250}
+  - {name: indigo, centre: 275}
+  - {name: purple, centre: 305}
+  - {name: magenta, centre: 330}
+  - {name: pink, centre: 355}
 
 # Per tag, what answers when no palette colour serves it: a tag, or mix(tag, tag, percent-of-second[, space]).
 fallback:
@@ -96,46 +97,171 @@ tiers:
 
 # Every ANSI hue stays legible on an SGR 40 cell (ls: orphan links, devices, pipes); bold draws the bright slot.
 pairs:
-  - { fg: red, bg: ansi-black, tier: legible }
-  - { fg: yellow, bg: ansi-black, tier: legible }
-  - { fg: green, bg: ansi-black, tier: legible }
-  - { fg: cyan, bg: ansi-black, tier: legible }
-  - { fg: blue, bg: ansi-black, tier: legible }
-  - { fg: magenta, bg: ansi-black, tier: legible }
-  - { fg: bright-red, bg: ansi-black, tier: legible }
-  - { fg: bright-yellow, bg: ansi-black, tier: legible }
-  - { fg: bright-green, bg: ansi-black, tier: legible }
-  - { fg: bright-cyan, bg: ansi-black, tier: legible }
-  - { fg: bright-blue, bg: ansi-black, tier: legible }
-  - { fg: bright-magenta, bg: ansi-black, tier: legible }
+  - {fg: red, bg: ansi-black, tier: legible}
+  - {fg: yellow, bg: ansi-black, tier: legible}
+  - {fg: green, bg: ansi-black, tier: legible}
+  - {fg: cyan, bg: ansi-black, tier: legible}
+  - {fg: blue, bg: ansi-black, tier: legible}
+  - {fg: magenta, bg: ansi-black, tier: legible}
+  - {fg: bright-red, bg: ansi-black, tier: legible}
+  - {fg: bright-yellow, bg: ansi-black, tier: legible}
+  - {fg: bright-green, bg: ansi-black, tier: legible}
+  - {fg: bright-cyan, bg: ansi-black, tier: legible}
+  - {fg: bright-blue, bg: ansi-black, tier: legible}
+  - {fg: bright-magenta, bg: ansi-black, tier: legible}
 
 # Syntax roles: tier, fallback, and the TextMate scopes, Tree-sitter captures and LSP semantic token types they style.
 roles:
-  - { name: variable, tier: critical, fallback: [fg], textmate: [variable], treesitter: ["@variable"], lsp: [variable] }
-  - { name: invalid, tier: critical, fallback: [error], textmate: [invalid], treesitter: ["@error"] }
-  - { name: heading, tier: critical, fallback: [fg-heading], textmate: [markup.heading], treesitter: ["@markup.heading"] }
-  - { name: keyword, tier: structural, fallback: [accent], textmate: [keyword, storage.type], treesitter: ["@keyword"], lsp: [keyword] }
-  - { name: modifier, tier: structural, fallback: [keyword], textmate: [storage.modifier], treesitter: ["@keyword.modifier"], lsp: [modifier] }
-  - { name: operator, tier: structural, fallback: [fg-muted], textmate: [keyword.operator], treesitter: ["@operator"], lsp: [operator] }
-  - { name: type, tier: structural, fallback: [cyan], textmate: [entity.name.type, support.type], treesitter: ["@type"], lsp: [type, class, struct, interface, enum, typeParameter] }
-  - { name: builtin, tier: structural, fallback: [bright-red, keyword], textmate: [support.function.builtin, variable.language], treesitter: ["@function.builtin", "@variable.builtin"] }
-  - { name: namespace, tier: structural, fallback: [type], textmate: [entity.name.namespace], treesitter: ["@module"], lsp: [namespace] }
-  - { name: macro, tier: structural, fallback: [builtin], textmate: [entity.name.function.preprocessor], treesitter: ["@function.macro"], lsp: [macro] }
-  - { name: tag, tier: structural, fallback: [keyword], textmate: [entity.name.tag], treesitter: ["@tag"] }
-  - { name: function, tier: semantic, fallback: [accent-strong], textmate: [entity.name.function, support.function], treesitter: ["@function", "@function.call"], lsp: [function] }
-  - { name: method, tier: semantic, fallback: [function], textmate: [entity.name.function.member], treesitter: ["@function.method"], lsp: [method] }
-  - { name: string, tier: semantic, fallback: [green], textmate: [string], treesitter: ["@string"], lsp: [string] }
-  - { name: number, tier: semantic, fallback: [magenta], textmate: [constant.numeric], treesitter: ["@number"], lsp: [number] }
-  - { name: constant, tier: semantic, fallback: [bright-magenta, number], textmate: [constant, variable.other.constant], treesitter: ["@constant"], lsp: [enumMember] }
-  - { name: boolean, tier: semantic, fallback: [constant], textmate: [constant.language.boolean], treesitter: ["@boolean"] }
-  - { name: escape, tier: semantic, fallback: [bright-yellow, string], textmate: [constant.character.escape], treesitter: ["@string.escape"] }
-  - { name: regexp, tier: semantic, fallback: [escape], textmate: [string.regexp], treesitter: ["@string.regexp"], lsp: [regexp] }
-  - { name: decorator, tier: semantic, fallback: [bright-cyan, type], textmate: [meta.decorator, entity.name.function.decorator], treesitter: ["@attribute"], lsp: [decorator] }
-  - { name: label, tier: semantic, fallback: [keyword], textmate: [entity.name.label], treesitter: ["@label"] }
-  - { name: parameter, tier: contextual, fallback: [bright-blue, variable], textmate: [variable.parameter], treesitter: ["@variable.parameter"], lsp: [parameter] }
-  - { name: field, tier: contextual, fallback: [blue, variable], textmate: [variable.other.property, variable.other.member], treesitter: ["@property", "@variable.member"], lsp: [property] }
-  - { name: doc-comment, tier: contextual, fallback: [comment], textmate: [comment.block.documentation], treesitter: ["@comment.documentation"] }
-  - { name: comment, tier: ambient, fallback: [fg-faint], textmate: [comment], treesitter: ["@comment"], lsp: [comment] }
-  - { name: punctuation, tier: ambient, fallback: [fg-muted], textmate: [punctuation], treesitter: ["@punctuation", "@punctuation.bracket", "@punctuation.delimiter"] }
-  - { name: line-number, tier: ambient, fallback: [fg-faint] }
-  - { name: indent-guide, tier: ambient, fallback: [border] }
+  - name: variable
+    tier: critical
+    fallback: [fg]
+    textmate: [variable]
+    treesitter: ["@variable"]
+    lsp: [variable]
+  - name: invalid
+    tier: critical
+    fallback: [error]
+    textmate: [invalid]
+    treesitter: ["@error"]
+  - name: heading
+    tier: critical
+    fallback: [fg-heading]
+    textmate: [markup.heading]
+    treesitter: ["@markup.heading"]
+  - name: keyword
+    tier: structural
+    fallback: [accent]
+    textmate: [keyword, storage.type]
+    treesitter: ["@keyword"]
+    lsp: [keyword]
+  - name: modifier
+    tier: structural
+    fallback: [keyword]
+    textmate: [storage.modifier]
+    treesitter: ["@keyword.modifier"]
+    lsp: [modifier]
+  - name: operator
+    tier: structural
+    fallback: [fg-muted]
+    textmate: [keyword.operator]
+    treesitter: ["@operator"]
+    lsp: [operator]
+  - name: type
+    tier: structural
+    fallback: [cyan]
+    textmate: [entity.name.type, support.type]
+    treesitter: ["@type"]
+    lsp: [type, class, struct, interface, enum, typeParameter]
+  - name: builtin
+    tier: structural
+    fallback: [bright-red, keyword]
+    textmate: [support.function.builtin, variable.language]
+    treesitter: ["@function.builtin", "@variable.builtin"]
+  - name: namespace
+    tier: structural
+    fallback: [type]
+    textmate: [entity.name.namespace]
+    treesitter: ["@module"]
+    lsp: [namespace]
+  - name: macro
+    tier: structural
+    fallback: [builtin]
+    textmate: [entity.name.function.preprocessor]
+    treesitter: ["@function.macro"]
+    lsp: [macro]
+  - name: tag
+    tier: structural
+    fallback: [keyword]
+    textmate: [entity.name.tag]
+    treesitter: ["@tag"]
+  - name: function
+    tier: semantic
+    fallback: [accent-strong]
+    textmate: [entity.name.function, support.function]
+    treesitter: ["@function", "@function.call"]
+    lsp: [function]
+  - name: method
+    tier: semantic
+    fallback: [function]
+    textmate: [entity.name.function.member]
+    treesitter: ["@function.method"]
+    lsp: [method]
+  - name: string
+    tier: semantic
+    fallback: [green]
+    textmate: [string]
+    treesitter: ["@string"]
+    lsp: [string]
+  - name: number
+    tier: semantic
+    fallback: [magenta]
+    textmate: [constant.numeric]
+    treesitter: ["@number"]
+    lsp: [number]
+  - name: constant
+    tier: semantic
+    fallback: [bright-magenta, number]
+    textmate: [constant, variable.other.constant]
+    treesitter: ["@constant"]
+    lsp: [enumMember]
+  - name: boolean
+    tier: semantic
+    fallback: [constant]
+    textmate: [constant.language.boolean]
+    treesitter: ["@boolean"]
+  - name: escape
+    tier: semantic
+    fallback: [bright-yellow, string]
+    textmate: [constant.character.escape]
+    treesitter: ["@string.escape"]
+  - name: regexp
+    tier: semantic
+    fallback: [escape]
+    textmate: [string.regexp]
+    treesitter: ["@string.regexp"]
+    lsp: [regexp]
+  - name: decorator
+    tier: semantic
+    fallback: [bright-cyan, type]
+    textmate: [meta.decorator, entity.name.function.decorator]
+    treesitter: ["@attribute"]
+    lsp: [decorator]
+  - name: label
+    tier: semantic
+    fallback: [keyword]
+    textmate: [entity.name.label]
+    treesitter: ["@label"]
+  - name: parameter
+    tier: contextual
+    fallback: [bright-blue, variable]
+    textmate: [variable.parameter]
+    treesitter: ["@variable.parameter"]
+    lsp: [parameter]
+  - name: field
+    tier: contextual
+    fallback: [blue, variable]
+    textmate: [variable.other.property, variable.other.member]
+    treesitter: ["@property", "@variable.member"]
+    lsp: [property]
+  - name: doc-comment
+    tier: contextual
+    fallback: [comment]
+    textmate: [comment.block.documentation]
+    treesitter: ["@comment.documentation"]
+  - name: comment
+    tier: ambient
+    fallback: [fg-faint]
+    textmate: [comment]
+    treesitter: ["@comment"]
+    lsp: [comment]
+  - name: punctuation
+    tier: ambient
+    fallback: [fg-muted]
+    textmate: [punctuation]
+    treesitter: ["@punctuation", "@punctuation.bracket", "@punctuation.delimiter"]
+  - name: line-number
+    tier: ambient
+    fallback: [fg-faint]
+  - name: indent-guide
+    tier: ambient
+    fallback: [border]

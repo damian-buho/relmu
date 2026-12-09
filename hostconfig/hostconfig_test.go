@@ -16,13 +16,18 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+const (
+	homeVar      = "HOME"
+	highContrast = "dark-high-contrast"
+)
+
 func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
 
 func TestDefaultPath(t *testing.T) {
-	if got := DefaultPath(env(map[string]string{"XDG_CONFIG_HOME": "/x", "HOME": "/h"})); got != "/x/relmu/config.yaml" {
+	if got := DefaultPath(env(map[string]string{"XDG_CONFIG_HOME": "/x", homeVar: "/h"})); got != "/x/relmu/config.yaml" {
 		t.Errorf("XDG: %s", got)
 	}
-	if got := DefaultPath(env(map[string]string{"HOME": "/h"})); got != "/h/.config/relmu/config.yaml" {
+	if got := DefaultPath(env(map[string]string{homeVar: "/h"})); got != "/h/.config/relmu/config.yaml" {
 		t.Errorf("HOME: %s", got)
 	}
 }
@@ -45,7 +50,7 @@ rings:
 `
 
 func TestParse_Good(t *testing.T) {
-	c, err := Parse([]byte(good), "t", env(map[string]string{"HOME": "/h"}))
+	c, err := Parse([]byte(good), "t", env(map[string]string{homeVar: "/h"}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -88,20 +93,20 @@ variants:
 	if err != nil {
 		t.Fatal(err)
 	}
-	marked := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: "dark-high-contrast"}}}
+	marked := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: highContrast}}}
 	plain := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x"}}}
-	wrong := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: "light"}}}
+	wrong := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: palette.KindLight}}}
 	cases := []struct {
 		c        *Config
 		want     string
 		got, err string
 	}{
-		{marked, "dark", "dark-high-contrast", ""},
-		{plain, "dark", "dark", ""},
-		{marked, "light", "light", ""},
-		{marked, "dark-high-contrast", "dark-high-contrast", ""},
+		{marked, palette.KindDark, highContrast, ""},
+		{plain, palette.KindDark, palette.KindDark, ""},
+		{marked, palette.KindLight, palette.KindLight, ""},
+		{marked, highContrast, highContrast, ""},
 		{plain, "dim", "", "no variant \"dim\""},
-		{wrong, "dark", "", "no dark variant of the palette"},
+		{wrong, palette.KindDark, "", "no dark variant of the palette"},
 	}
 	for _, c := range cases {
 		got, err := c.c.VariantName("deus", c.want, p)

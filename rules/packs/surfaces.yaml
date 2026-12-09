@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
+---
 version: 1
 name: surfaces
 source:
@@ -9,5 +10,5 @@ source:
   note: Every tiered tag must pass on each of these backgrounds; code lines sit on bg-line.
 lookups:
   surfaces:
-    - { tag: bg }
-    - { tag: bg-line }
+    - {tag: bg}
+    - {tag: bg-line}

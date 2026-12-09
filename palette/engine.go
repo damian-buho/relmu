@@ -101,8 +101,10 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	if log == nil {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
-	t := &Theme{Name: p.Name, Description: p.Description, vocab: opt.Vocabulary, log: log,
-		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues)}
+	t := &Theme{
+		Name: p.Name, Description: p.Description, vocab: opt.Vocabulary, log: log,
+		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
+	}
 	t.floors = opt.Rules.Floors()
 	for name, f := range p.Floors {
 		t.floors[name] = map[string]float64{"wcag": f.WCAG, "apca": f.APCA}
@@ -143,9 +145,11 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 }
 
 func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color) (*Variant, error) {
-	v := &Variant{Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]string{},
+	v := &Variant{
+		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]string{},
 		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, soul: map[string]color.Color{}, soulRef: map[string]string{},
-		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors)}
+		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors),
+	}
 	maps.Copy(v.tiers, spec.Tiers)
 	for n, f := range spec.Floors {
 		v.floors[n] = map[string]float64{"wcag": f.WCAG, "apca": f.APCA}

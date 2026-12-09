@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -148,19 +149,19 @@ func (a *app) readInput(path string) ([]byte, string, error) {
 		data, err := io.ReadAll(a.stdin)
 		return data, "stdin", err
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(filepath.Clean(path))
 	return data, path, err
 }
 
 // formatFile rewrites path atomically under an exclusive lock, re-locking if another writer replaced it first.
 func formatFile(path string, dryRun bool) (rewritten bool, colours int, err error) {
 	for range lockTries {
-		f, err := os.Open(path)
+		f, err := os.Open(filepath.Clean(path))
 		if err != nil {
 			return false, 0, err
 		}
 		done, rewritten, colours, err := formatLocked(f, path, dryRun)
-		f.Close()
+		err = errors.Join(err, f.Close())
 		if done || err != nil {
 			return rewritten, colours, err
 		}
@@ -202,12 +203,10 @@ func formatLocked(f *os.File, path string, dryRun bool) (done, rewritten bool, c
 	}
 	defer os.Remove(tmp.Name())
 	if _, err := tmp.Write(out); err != nil {
-		tmp.Close()
-		return false, false, 0, err
+		return false, false, 0, errors.Join(err, tmp.Close())
 	}
 	if err := tmp.Chmod(held.Mode().Perm()); err != nil {
-		tmp.Close()
-		return false, false, 0, err
+		return false, false, 0, errors.Join(err, tmp.Close())
 	}
 	if err := tmp.Close(); err != nil {
 		return false, false, 0, err

@@ -63,7 +63,7 @@ func DefaultPath(getenv func(string) string) string {
 
 // Load reads a host config; a missing file is an empty config, never an error.
 func Load(path string, getenv func(string) string) (*Config, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(filepath.Clean(path))
 	if errors.Is(err, fs.ErrNotExist) {
 		return &Config{Version: 1}, nil
 	}

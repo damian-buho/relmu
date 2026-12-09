@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
 
 	"go.yaml.in/yaml/v3"
 
@@ -67,7 +68,7 @@ func Default() (*Vocabulary, error) { return Parse(defaultYAML, "embedded:defaul
 
 // Load reads a vocabulary file.
 func Load(path string) (*Vocabulary, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(filepath.Clean(path))
 	if err != nil {
 		return nil, err
 	}

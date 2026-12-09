@@ -12,7 +12,11 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 )
 
-const eps = 1e-9
+const (
+	eps      = 1e-9
+	orange   = "orange"
+	stepZero = "h000"
+)
 
 func mustDefault(t *testing.T) *Vocabulary {
 	t.Helper()
@@ -29,7 +33,7 @@ func TestDefault_Shape(t *testing.T) {
 	for _, h := range v.Hues {
 		names = append(names, h.Name)
 	}
-	want := []string{"red", "orange", "brown", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "magenta", "pink"}
+	want := []string{"red", orange, "brown", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "magenta", "pink"}
 	if !slices.Equal(names, want) {
 		t.Errorf("hues = %v", names)
 	}
@@ -63,8 +67,15 @@ func TestWheelStep_BinEdges(t *testing.T) {
 		h    float64
 		want string
 	}{
-		{0, "h000"}, {7.5 - eps, "h000"}, {7.5, "h015"}, {22.5 - eps, "h015"}, {22.5, "h030"},
-		{352.5 - eps, "h345"}, {352.5, "h000"}, {359.999, "h000"}, {180, "h180"},
+		{0, stepZero},
+		{7.5 - eps, stepZero},
+		{7.5, "h015"},
+		{22.5 - eps, "h015"},
+		{22.5, "h030"},
+		{352.5 - eps, "h345"},
+		{352.5, stepZero},
+		{359.999, stepZero},
+		{180, "h180"},
 	}
 	for _, c := range cases {
 		if got := v.WheelStep(color.OKLCH(0.6, 0.1, c.h)); got != c.want {
@@ -80,11 +91,16 @@ func TestHueName_Midpoints(t *testing.T) {
 		h    float64
 		want string
 	}{
-		{41 - eps, "red"}, {41 + eps, "orange"},
-		{70.5 - eps, "orange"}, {70.5 + eps, "yellow"},
-		{165 - eps, "green"}, {165 + eps, "teal"},
-		{342.5 - eps, "magenta"}, {342.5 + eps, "pink"},
-		{11 - eps, "pink"}, {11 + eps, "red"},
+		{41 - eps, "red"},
+		{41 + eps, orange},
+		{70.5 - eps, orange},
+		{70.5 + eps, "yellow"},
+		{165 - eps, "green"},
+		{165 + eps, "teal"},
+		{342.5 - eps, "magenta"},
+		{342.5 + eps, "pink"},
+		{11 - eps, "pink"},
+		{11 + eps, "red"},
 	}
 	for _, c := range cases {
 		if got := v.HueName(color.OKLCH(0.7, 0.1, c.h)); got != c.want {
@@ -99,7 +115,7 @@ func TestHueName_BrownBelow(t *testing.T) {
 	for _, c := range []struct {
 		l    float64
 		want string
-	}{{0.5 - eps, "brown"}, {0.5, "orange"}} {
+	}{{0.5 - eps, "brown"}, {0.5, orange}} {
 		if got := v.HueName(color.OKLCH(c.l, 0.1, 55)); got != c.want {
 			t.Errorf("L %v: %s, want %s", c.l, got, c.want)
 		}
@@ -121,7 +137,7 @@ func TestAchromatic_Edge(t *testing.T) {
 
 func TestWheelHue(t *testing.T) {
 	v := mustDefault(t)
-	for tag, want := range map[string]bool{"h000": true, "h345": true, "h015": true, "h360": false, "h010": false, "hue1": false, "h00": false} {
+	for tag, want := range map[string]bool{stepZero: true, "h345": true, "h015": true, "h360": false, "h010": false, "hue1": false, "h00": false} {
 		if _, ok := v.WheelHue(tag); ok != want {
 			t.Errorf("%s: ok %v, want %v", tag, ok, want)
 		}

@@ -152,15 +152,15 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: { normal: ember, bright: paper }
+    soul: {normal: ember, bright: paper}
     colors:
-      bg: { value: ink }
-      bg-line: { value: "mix(ink, ash, 8)" }
-      fg: { value: paper }
-      accent: { value: ember, serves: [orange] }
-      comment: { value: ash }
+      bg: {value: ink}
+      bg-line: {value: "mix(ink, ash, 8)"}
+      fg: {value: paper}
+      accent: {value: ember, serves: [orange]}
+      comment: {value: ash}
 pairs:
-  - { fg: fg, bg: bg-selection, tier: text }
+  - {fg: fg, bg: bg-selection, tier: text}
 ```
 
 - `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
@@ -243,9 +243,9 @@ relmu checks this file today; writing targets arrives with the theme formats.
 ```yaml
 version: 1
 palettes:
-  ember: { path: ~/palettes/ember.yaml, dark: dark }
+  ember: {path: ~/palettes/ember.yaml, dark: dark}
 targets:
-  - { name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme }
+  - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
 rings:
   daynight: [ember/dark, ember/light]
 ```

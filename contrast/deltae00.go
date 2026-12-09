@@ -55,9 +55,11 @@ func deltaE00(p, q [3]float64) float64 {
 	dH := 2 * math.Sqrt(c1*c2) * math.Sin(dh/2*rad)
 	lBar, cpBar := (p[0]+q[0])/2, (c1+c2)/2
 	t := 1 - 0.17*math.Cos((hBar-30)*rad) + 0.24*math.Cos(2*hBar*rad) + 0.32*math.Cos((3*hBar+6)*rad) - 0.20*math.Cos((4*hBar-63)*rad)
-	dTheta := 30 * math.Exp(-math.Pow((hBar-275)/25, 2))
+	hz := (hBar - 275) / 25
+	dTheta := 30 * math.Exp(-hz*hz)
 	rc := 2 * math.Sqrt(math.Pow(cpBar, 7)/(math.Pow(cpBar, 7)+pow25to7))
-	sl := 1 + 0.015*math.Pow(lBar-50, 2)/math.Sqrt(20+math.Pow(lBar-50, 2))
+	dl2 := (lBar - 50) * (lBar - 50)
+	sl := 1 + 0.015*dl2/math.Sqrt(20+dl2)
 	sc := 1 + 0.045*cpBar
 	sh := 1 + 0.015*cpBar*t
 	rt := -math.Sin(2*dTheta*rad) * rc

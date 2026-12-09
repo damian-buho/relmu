@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
+---
 version: 1
 name: Ember
 description: Warm ink on paper, an ember accent.
@@ -13,19 +14,19 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: { normal: ember, bright: paper }
+    soul: {normal: ember, bright: paper}
     colors:
-      bg: { value: ink }
-      bg-line: { value: "mix(ink, ash, 8)" }
-      fg: { value: paper }
-      accent: { value: ember, serves: [orange] }
-      comment: { value: ash }
+      bg: {value: ink}
+      bg-line: {value: "mix(ink, ash, 8)"}
+      fg: {value: paper}
+      accent: {value: ember, serves: [orange]}
+      comment: {value: ash}
   light:
     kind: light
-    soul: { normal: ember, bright: ash }
+    soul: {normal: ember, bright: ash}
     colors:
-      bg: { value: paper }
-      fg: { value: ink }
-      accent: { value: ember, serves: [orange] }
+      bg: {value: paper}
+      fg: {value: ink}
+      accent: {value: ember, serves: [orange]}
 pairs:
-  - { fg: fg, bg: bg-selection, tier: text }
+  - {fg: fg, bg: bg-selection, tier: text}
