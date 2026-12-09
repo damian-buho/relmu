@@ -21,6 +21,7 @@ import (
 const colourGroup = "colour"
 
 type app struct {
+	stdin          io.Reader
 	stdout, stderr io.Writer
 	getenv         func(string) string
 	log            *slog.Logger
@@ -29,8 +30,8 @@ type app struct {
 	quiet, verbose bool
 }
 
-func newApp(stdout, stderr io.Writer, getenv func(string) string) *app {
-	return &app{stdout: stdout, stderr: stderr, getenv: getenv, log: newLogger(stderr, false)}
+func newApp(stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) *app {
+	return &app{stdin: stdin, stdout: stdout, stderr: stderr, getenv: getenv, log: newLogger(stderr, false)}
 }
 
 func (a *app) root() *cobra.Command {
@@ -69,6 +70,11 @@ func (a *app) root() *cobra.Command {
 	root.AddGroup(&cobra.Group{ID: colourGroup, Title: i18n.T("Colour commands:")})
 	for _, c := range []*cobra.Command{a.colorCmd(), a.contrastCmd(), a.gradientCmd(), a.mixCmd(), a.scaleCmd()} {
 		c.GroupID = colourGroup
+		root.AddCommand(c)
+	}
+	root.AddGroup(&cobra.Group{ID: paletteGroup, Title: i18n.T("Palette commands:")})
+	for _, c := range []*cobra.Command{a.buildCmd(), a.fmtCmd()} {
+		c.GroupID = paletteGroup
 		root.AddCommand(c)
 	}
 	root.AddCommand(a.checkUpdatesCmd())

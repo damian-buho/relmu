@@ -24,8 +24,13 @@ func env(kv ...string) func(string) string {
 
 func runCLI(t *testing.T, getenv func(string) string, args ...string) (int, string, string) {
 	t.Helper()
+	return runStdin(t, getenv, "", args...)
+}
+
+func runStdin(t *testing.T, getenv func(string) string, stdin string, args ...string) (int, string, string) {
+	t.Helper()
 	var out, errb bytes.Buffer
-	code := run(args, &out, &errb, getenv)
+	code := run(args, strings.NewReader(stdin), &out, &errb, getenv)
 	return code, out.String(), errb.String()
 }
 

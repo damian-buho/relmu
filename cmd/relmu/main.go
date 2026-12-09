@@ -45,12 +45,12 @@ func (e *exitError) Error() string { return e.err.Error() }
 func (e *exitError) Unwrap() error { return e.err }
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr, os.Getenv))
+	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr, os.Getenv))
 }
 
-func run(args []string, stdout, stderr io.Writer, getenv func(string) string) int {
+func run(args []string, stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) int {
 	lang := i18n.Init(getenv)
-	app := newApp(stdout, stderr, getenv)
+	app := newApp(stdin, stdout, stderr, getenv)
 	root := app.root()
 	root.SetArgs(args)
 	err := root.Execute()
