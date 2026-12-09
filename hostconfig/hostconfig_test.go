@@ -1,0 +1,154 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package hostconfig
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/palette"
+)
+
+func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
+
+func TestDefaultPath(t *testing.T) {
+	if got := DefaultPath(env(map[string]string{"XDG_CONFIG_HOME": "/x", "HOME": "/h"})); got != "/x/relmu/config.yaml" {
+		t.Errorf("XDG: %s", got)
+	}
+	if got := DefaultPath(env(map[string]string{"HOME": "/h"})); got != "/h/.config/relmu/config.yaml" {
+		t.Errorf("HOME: %s", got)
+	}
+}
+
+func TestLoad_MissingIsEmpty(t *testing.T) {
+	c, err := Load(filepath.Join(t.TempDir(), "none.yaml"), env(nil))
+	if err != nil || len(c.Targets) != 0 || c.Version != 1 {
+		t.Errorf("config %+v, err %v", c, err)
+	}
+}
+
+const good = `version: 1
+palettes:
+  deus: { path: ~/palettes/deus.yaml, dark: dark-high-contrast }
+targets:
+  - { name: konsole, palette: deus, variant: dark, format: konsole, output: ~/.local/share/konsole/Deus.colorscheme, hooks: [[konsole-reload]] }
+  - { name: shell, palette: deus, variant: light, format: env, output: ~/.bashrc, markers: { start: "# relmu start", end: "# relmu end" } }
+rings:
+  daynight: [deus/dark, deus/light]
+`
+
+func TestParse_Good(t *testing.T) {
+	c, err := Parse([]byte(good), "t", env(map[string]string{"HOME": "/h"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Palettes["deus"].Path != "/h/palettes/deus.yaml" || c.Targets[0].Output != "/h/.local/share/konsole/Deus.colorscheme" {
+		t.Errorf("paths not expanded: %+v", c)
+	}
+	if got := c.ForPalette("deus"); len(got) != 2 || got[1].Markers.Start != "# relmu start" {
+		t.Errorf("targets = %+v", got)
+	}
+}
+
+func TestParse_Errors(t *testing.T) {
+	cases := map[string]string{
+		"version: 2\n": "version 2",
+		"version: 1\ntargets: [{name: a, palette: p, variant: dark, format: f}]\n":                                                                                            "needs name, variant, format and output",
+		"version: 1\ntargets: [{name: a, palette: p, variant: dark, format: f, output: o}]\n":                                                                                 "names palette \"p\"",
+		"version: 1\npalettes: {p: {path: x}}\ntargets: [{name: a, palette: p, variant: d, format: f, output: o}, {name: a, palette: p, variant: d, format: f, output: o}]\n": "used twice",
+		"version: 1\npalettes: {p: {path: x}}\ntargets: [{name: a, palette: p, variant: d, format: f, output: o, markers: {start: m, end: m}}]\n":                             "two different markers",
+		"version: 1\npalettes: {p: {path: x}}\ntargets: [{name: a, palette: p, variant: d, format: f, output: o, hooks: [[]]}]\n":                                             "empty hook",
+		"version: 1\nrings: {r: [nope]}\n": "not <palette>/<variant>",
+		"version: 1\nextra: 1\n":           "field extra not found",
+	}
+	for in, want := range cases {
+		if _, err := Parse([]byte(in), "t", env(nil)); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%q: %v, want %q", in, err, want)
+		}
+	}
+}
+
+// A target asking for dark takes the variant the host config marks; unmarked, the first dark one.
+func TestVariantName(t *testing.T) {
+	p, err := palette.Parse([]byte(`version: 1
+name: deus
+colors: {s: "#808080"}
+variants:
+  dark: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+  light: { kind: light, soul: {normal: s, bright: s}, colors: {} }
+  dark-high-contrast: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+`), "t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	marked := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: "dark-high-contrast"}}}
+	plain := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x"}}}
+	wrong := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: "light"}}}
+	cases := []struct {
+		c        *Config
+		want     string
+		got, err string
+	}{
+		{marked, "dark", "dark-high-contrast", ""},
+		{plain, "dark", "dark", ""},
+		{marked, "light", "light", ""},
+		{marked, "dark-high-contrast", "dark-high-contrast", ""},
+		{plain, "dim", "", "no variant \"dim\""},
+		{wrong, "dark", "", "no dark variant of the palette"},
+	}
+	for _, c := range cases {
+		got, err := c.c.VariantName("deus", c.want, p)
+		switch {
+		case c.err == "" && (err != nil || got != c.got):
+			t.Errorf("%s: %q %v, want %q", c.want, got, err, c.got)
+		case c.err != "" && (err == nil || !strings.Contains(err.Error(), c.err)):
+			t.Errorf("%s: %v, want %q", c.want, err, c.err)
+		}
+	}
+}
+
+// The published schema lists exactly the fields Config, PaletteRef and Target decode.
+func TestSchema_MatchesConfig(t *testing.T) {
+	data, err := os.ReadFile("../schema/config-v1.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Properties map[string]json.RawMessage `json:"properties"`
+		Defs       map[string]struct {
+			Properties map[string]json.RawMessage `json:"properties"`
+		} `json:"$defs"`
+	}
+	if err := json.Unmarshal(data, &doc); err != nil {
+		t.Fatal(err)
+	}
+	for what, c := range map[string]struct {
+		props map[string]json.RawMessage
+		typ   reflect.Type
+	}{
+		"config":  {doc.Properties, reflect.TypeFor[Config]()},
+		"palette": {doc.Defs["palette"].Properties, reflect.TypeFor[PaletteRef]()},
+		"target":  {doc.Defs["target"].Properties, reflect.TypeFor[Target]()},
+	} {
+		var got []string
+		for k := range c.props {
+			got = append(got, k)
+		}
+		slices.Sort(got)
+		var want []string
+		for f := range c.typ.Fields() {
+			want = append(want, strings.Split(f.Tag.Get("yaml"), ",")[0])
+		}
+		slices.Sort(want)
+		if !slices.Equal(got, want) {
+			t.Errorf("%s: schema %v, Go %v", what, got, want)
+		}
+	}
+}
