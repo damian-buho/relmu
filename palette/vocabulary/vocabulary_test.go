@@ -16,6 +16,8 @@ const (
 	eps      = 1e-9
 	orange   = "orange"
 	stepZero = "h000"
+	stepOne  = "h015"
+	pink     = "pink"
 )
 
 func mustDefault(t *testing.T) *Vocabulary {
@@ -33,8 +35,7 @@ func TestDefault_Shape(t *testing.T) {
 	for _, h := range v.Hues {
 		names = append(names, h.Name)
 	}
-	want := []string{"red", orange, "brown", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "magenta", "pink"}
-	if !slices.Equal(names, want) {
+	if got := strings.Join(names, ","); got != "red,orange,brown,yellow,green,teal,cyan,blue,indigo,purple,magenta,pink" {
 		t.Errorf("hues = %v", names)
 	}
 	if n := len(v.Roles); n < 25 || n > 35 {
@@ -69,8 +70,8 @@ func TestWheelStep_BinEdges(t *testing.T) {
 	}{
 		{0, stepZero},
 		{7.5 - eps, stepZero},
-		{7.5, "h015"},
-		{22.5 - eps, "h015"},
+		{7.5, stepOne},
+		{22.5 - eps, stepOne},
 		{22.5, "h030"},
 		{352.5 - eps, "h345"},
 		{352.5, stepZero},
@@ -98,8 +99,8 @@ func TestHueName_Midpoints(t *testing.T) {
 		{165 - eps, "green"},
 		{165 + eps, "teal"},
 		{342.5 - eps, "magenta"},
-		{342.5 + eps, "pink"},
-		{11 - eps, "pink"},
+		{342.5 + eps, pink},
+		{11 - eps, pink},
 		{11 + eps, "red"},
 	}
 	for _, c := range cases {
@@ -137,7 +138,7 @@ func TestAchromatic_Edge(t *testing.T) {
 
 func TestWheelHue(t *testing.T) {
 	v := mustDefault(t)
-	for tag, want := range map[string]bool{stepZero: true, "h345": true, "h015": true, "h360": false, "h010": false, "hue1": false, "h00": false} {
+	for tag, want := range map[string]bool{stepZero: true, "h345": true, stepOne: true, "h360": false, "h010": false, "hue1": false, "h00": false} {
 		if _, ok := v.WheelHue(tag); ok != want {
 			t.Errorf("%s: ok %v, want %v", tag, ok, want)
 		}

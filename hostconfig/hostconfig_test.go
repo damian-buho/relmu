@@ -19,6 +19,7 @@ import (
 const (
 	homeVar      = "HOME"
 	highContrast = "dark-high-contrast"
+	deus         = "deus"
 )
 
 func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
@@ -54,10 +55,10 @@ func TestParse_Good(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c.Palettes["deus"].Path != "/h/palettes/deus.yaml" || c.Targets[0].Output != "/h/.local/share/konsole/Deus.colorscheme" {
+	if c.Palettes[deus].Path != "/h/palettes/deus.yaml" || c.Targets[0].Output != "/h/.local/share/konsole/Deus.colorscheme" {
 		t.Errorf("paths not expanded: %+v", c)
 	}
-	if got := c.ForPalette("deus"); len(got) != 2 || got[1].Markers.Start != "# relmu start" {
+	if got := c.ForPalette(deus); len(got) != 2 || got[1].Markers.Start != "# relmu start" {
 		t.Errorf("targets = %+v", got)
 	}
 }
@@ -93,9 +94,9 @@ variants:
 	if err != nil {
 		t.Fatal(err)
 	}
-	marked := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: highContrast}}}
-	plain := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x"}}}
-	wrong := &Config{Palettes: map[string]PaletteRef{"deus": {Path: "x", Dark: palette.KindLight}}}
+	marked := &Config{Palettes: map[string]PaletteRef{deus: {Path: "x", Dark: highContrast}}}
+	plain := &Config{Palettes: map[string]PaletteRef{deus: {Path: "x"}}}
+	wrong := &Config{Palettes: map[string]PaletteRef{deus: {Path: "x", Dark: palette.KindLight}}}
 	cases := []struct {
 		c        *Config
 		want     string
@@ -109,7 +110,7 @@ variants:
 		{wrong, palette.KindDark, "", "no dark variant of the palette"},
 	}
 	for _, c := range cases {
-		got, err := c.c.VariantName("deus", c.want, p)
+		got, err := c.c.VariantName(deus, c.want, p)
 		switch {
 		case c.err == "" && (err != nil || got != c.got):
 			t.Errorf("%s: %q %v, want %q", c.want, got, err, c.got)
