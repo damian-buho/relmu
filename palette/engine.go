@@ -29,6 +29,8 @@ type Options struct {
 	Vocabulary *vocabulary.Vocabulary
 	Rules      *rules.Set
 	Log        *slog.Logger
+	// Faithful keeps every colour as declared: nothing is nudged, the report still measures.
+	Faithful bool
 }
 
 // Theme is a resolved palette: every variant, ready to answer tags.
@@ -42,6 +44,7 @@ type Theme struct {
 	surfaces          []string
 	tiered, hues      []*rules.Gate
 	log               *slog.Logger
+	faithful          bool
 }
 
 // RulePair is a contrast pair; vocabulary pairs are soft, palette pairs hard.
@@ -102,7 +105,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
 	t := &Theme{
-		Name: p.Name, Description: p.Description, vocab: opt.Vocabulary, log: log,
+		Name: p.Name, Description: p.Description, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
 		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
 	}
 	t.floors = opt.Rules.Floors()
@@ -248,6 +251,12 @@ func (v *Variant) generate(role string, h float64) color.Color {
 	return gamut.ClipChroma(color.OKLCH(s.L, s.C, h))
 }
 
+// Serves says whether a variant colour serves tag explicitly, with no fallback or generation.
+func (v *Variant) Serves(tag string) bool {
+	_, ok := v.served[tag]
+	return ok
+}
+
 // Background is the colour serving `bg` after the load-time fix.
 func (v *Variant) Background() (color.Color, bool) {
 	c, ok := v.served["bg"]
@@ -312,6 +321,9 @@ func (v *Variant) verdict(c color.Color, rs []rule) (bool, float64, error) {
 
 // fix returns the nearest lightness passing every hard rule, then every soft rule it can; chroma and hue stay.
 func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.Color, error) {
+	if v.theme.faithful {
+		return col, nil
+	}
 	hp, _, err := v.verdict(col, hard)
 	if err != nil {
 		return col, err

@@ -172,6 +172,37 @@ func TestSolver_Infeasible(t *testing.T) {
 	}
 }
 
+// Faithful keeps a failing colour as declared, nudges nothing, and the report still counts the failure.
+func TestResolve_Faithful(t *testing.T) {
+	vocab, err := vocabulary.Parse([]byte(bare+"tiers: {fg: body}\n"), "test-vocabulary")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Parse([]byte("version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#888888'}\n"), "test-palette")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := Resolve(p, Options{Vocabulary: vocab, Rules: mustRules(t), Faithful: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := th.Variants[0]
+	c, err := v.Pick("fg")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := th.Report()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Hex() != "#888888" || len(v.Nudges) != 0 || r.Failures != 1 {
+		t.Errorf("fg %s, nudges %v, failures %d", c.Hex(), v.Nudges, r.Failures)
+	}
+	if !v.Serves("fg") || v.Serves("fg-muted") {
+		t.Errorf("Serves(fg) %v, Serves(fg-muted) %v", v.Serves("fg"), v.Serves("fg-muted"))
+	}
+}
+
 // A soft pair out of reach keeps the hard tier and the closest soft margin.
 func TestSolver_SoftShort(t *testing.T) {
 	v := one(t, bare+"tiers: {fg: legible}\npairs: [{fg: fg, bg: bg, tier: body}]\n", "      bg: {value: '#777777'}\n      fg: {value: '#999999'}\n")
