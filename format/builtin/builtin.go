@@ -11,6 +11,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/base16"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
+	"kiota.ch/damian-buho/relmu/format/iterm2"
 	"kiota.ch/damian-buho/relmu/format/jetbrains"
 	"kiota.ch/damian-buho/relmu/format/konsole"
 	"kiota.ch/damian-buho/relmu/format/opencode"
@@ -27,6 +28,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		preview.Exporter{},
 	}, []format.Importer{
 		base16.Importer{Log: log},
+		iterm2.Importer{Log: log},
 		opencode.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})
