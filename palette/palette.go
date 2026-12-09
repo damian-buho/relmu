@@ -79,6 +79,7 @@ type Palette struct {
 	Version     int                  `yaml:"version" json:"version"`
 	Name        string               `yaml:"name" json:"name"`
 	Description string               `yaml:"description,omitempty" json:"description,omitempty"`
+	Author      string               `yaml:"author,omitempty" json:"author,omitempty"`
 	Colors      Ordered[string]      `yaml:"colors" json:"colors"`
 	Variants    Ordered[VariantSpec] `yaml:"variants" json:"variants"`
 	Pairs       []Pair               `yaml:"pairs,omitempty" json:"pairs,omitempty"`

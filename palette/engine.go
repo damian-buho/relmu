@@ -36,6 +36,7 @@ type Options struct {
 // Theme is a resolved palette: every variant, ready to answer tags.
 type Theme struct {
 	Name, Description string
+	Author            string
 	Variants          []*Variant
 	Pairs             []RulePair
 	vocab             *vocabulary.Vocabulary
@@ -105,7 +106,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
 	t := &Theme{
-		Name: p.Name, Description: p.Description, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
+		Name: p.Name, Description: p.Description, Author: p.Author, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
 		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
 	}
 	t.floors = opt.Rules.Floors()

@@ -23,6 +23,7 @@
     "version": { "const": 1 },
     "name": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
+    "author": { "type": "string", "description": "Who made the palette, as a name, a URL or both." },
     "colors": {
       "type": "object",
       "description": "Name to any CSS colour string (oklch(), hex, rgb(), hsl(), oklab(), a CSS name); `relmu fmt` rewrites them as oklch().",
