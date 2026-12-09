@@ -13,6 +13,9 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// accent is the tag V1 primary and V2 hue.accent serve.
+const accent = "accent"
+
 func importFile(t *testing.T, data []byte) *palette.Palette {
 	t.Helper()
 	p, err := Importer{}.Import(data)
@@ -39,8 +42,8 @@ func TestImport_V1RoundTrip(t *testing.T) {
 // V1 defs resolve; a plain string serves both modes; keys beyond the table keep their own name.
 func TestImport_V1Defs(t *testing.T) {
 	th := importtest.Resolve(t, importFile(t, importtest.Fixture(t, "opencode", "nord-v1.json")))
-	importtest.Expect(t, th, palette.KindDark, map[string]string{"accent": "#88c0d0", "fg": "#d8dee9", "bg": "#2e3440", "error": "#bf616a"})
-	importtest.Expect(t, th, palette.KindLight, map[string]string{"accent": "#5e81ac", "fg": "#2e3440", "bg": "#eceff4", "diffLineNumber": "#3b4252"})
+	importtest.Expect(t, th, palette.KindDark, map[string]string{accent: "#88c0d0", "fg": "#d8dee9", "bg": "#2e3440", "error": "#bf616a"})
+	importtest.Expect(t, th, palette.KindLight, map[string]string{accent: "#5e81ac", "fg": "#2e3440", "bg": "#eceff4", "diffLineNumber": "#3b4252"})
 }
 
 // V2: references through tokens, hue aliases and step 400, mode over base.
@@ -51,11 +54,19 @@ func TestImport_V2(t *testing.T) {
 	}
 	th := importtest.Resolve(t, p)
 	importtest.Expect(t, th, palette.KindDark, map[string]string{
-		"bg": "#282a36", "fg": "#f8f8f2", "red": "#ff5555", "accent": "#8be9fd", "keyword": "#ff79c6", "comment": "#6272a4", "number": "#bd93f9",
+		"bg": "#282a36", "fg": "#f8f8f2", "red": "#ff5555", accent: "#8be9fd", "keyword": "#ff79c6", "comment": "#6272a4", "number": "#bd93f9",
 	})
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != (Exporter{}).Name() || (Importer{}).Extensions()[0] != ".json" {
+		t.Error("name or suffix")
+	}
+	for doc, want := range map[string]bool{`{"theme": {}}`: true, `{"base": {}}`: true, `{"colors": {}}`: false, `[1]`: false} {
+		if (Importer{}).Sniff([]byte(doc)) != want {
+			t.Errorf("Sniff(%s) != %v", doc, want)
+		}
+	}
 	for _, tc := range []struct{ in, want string }{
 		{`{}`, "neither a V1"},
 		{`{"theme": {"text": {"dark": 1}}}`, "theme.text.dark is 1"},

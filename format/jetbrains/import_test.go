@@ -34,9 +34,9 @@ func TestImport_RoundTrip(t *testing.T) {
 	}
 }
 
-// A user scheme holding one override takes the rest from Darcula, then Default; baseAttributes and short hex resolve.
+// A user scheme holding one override takes the rest from the dark parent, then the light one; baseAttributes and short hex resolve.
 func TestImport_Parents(t *testing.T) {
-	const icls = `<scheme name="Mine" version="142" parent_scheme="_@user_Darcula">
+	icls := `<scheme name="Mine" version="142" parent_scheme="_@user_` + table.Parents[palette.KindDark] + `">
   <colors><option name="CARET_COLOR" value="ff" /></colors>
   <attributes>
     <option name="TEXT"><value><option name="FOREGROUND" value="0" /><option name="BACKGROUND" value="fffffe" /></value></option>
@@ -48,7 +48,7 @@ func TestImport_Parents(t *testing.T) {
 		t.Fatal(err)
 	}
 	if p.Variants[0].Key != palette.KindDark {
-		t.Errorf("kind %s, want dark from Darcula", p.Variants[0].Key)
+		t.Errorf("kind %s, want dark from the dark parent", p.Variants[0].Key)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
 		"cursor": "#0000ff", "fg": "#000000", "bg": "#fffffe", "keyword": "#cc7832", "string": "#cc7832",
@@ -56,6 +56,9 @@ func TestImport_Parents(t *testing.T) {
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != (Exporter{}).Name() || (Importer{}).Extensions()[0] != ".icls" {
+		t.Error("name or suffix")
+	}
 	for _, tc := range []struct{ in, want string }{
 		{`<scheme name="x"><colors><option name="CARET_COLOR" value="1234567" /></colors></scheme>`, "not a 6-digit"},
 		{`<scheme name="x"><colors><option name="CARET_COLOR" value="zz" /></colors></scheme>`, "CARET_COLOR"},

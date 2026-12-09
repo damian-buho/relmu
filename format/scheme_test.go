@@ -12,6 +12,13 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// Words several format tests share.
+const (
+	dark      = "Dark"
+	deusLight = "Deus Light"
+	keyword   = "keyword"
+)
+
 func slot(name, hex string, serves ...string) Slot {
 	return Slot{Name: name, Color: color.MustParse(hex), Serves: serves}
 }
@@ -57,6 +64,52 @@ func TestNewPalette_Schemes(t *testing.T) {
 	} {
 		if _, err := NewPalette("t", tc.schemes...); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("error %v, want %q", err, tc.want)
+		}
+	}
+}
+
+// Roles maps TextMate scopes and LSP types of the embedded vocabulary; the first role listing one keeps it.
+func TestRoles(t *testing.T) {
+	tm, lsp, err := Roles()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for scope, want := range map[string]string{keyword: keyword, "storage.type": keyword, "comment": "comment", "string.regexp": "regexp"} {
+		if tm[scope] != want {
+			t.Errorf("textmate %s = %q, want %q", scope, tm[scope], want)
+		}
+	}
+	if lsp["function"] != "function" || lsp["class"] != "type" {
+		t.Errorf("lsp function %q class %q", lsp["function"], lsp["class"])
+	}
+}
+
+// Bare hex reads as hex; CSS names and functions pass through; a bad # stays an error.
+func TestParseHex(t *testing.T) {
+	for in, want := range map[string]string{"ff8800": "#ff8800", "fff": "#ffffff", "#123456": "#123456", "red": "#ff0000", "rgb(0 0 255)": "#0000ff"} {
+		c, err := ParseHex(in)
+		if err != nil || c.Hex() != want {
+			t.Errorf("%s: %s %v, want %s", in, c.Hex(), err, want)
+		}
+	}
+	for _, in := range []string{"#zzzzzz", "zz", ""} {
+		if _, err := ParseHex(in); err == nil {
+			t.Errorf("%q accepted", in)
+		}
+	}
+}
+
+// Only a trailing word equal to the kind goes; a bare kind or a glued one stays.
+func TestBaseName(t *testing.T) {
+	for _, tc := range [][3]string{
+		{"Deus Dark", palette.KindDark, "Deus"},
+		{deusLight, palette.KindDark, deusLight},
+		{dark, palette.KindDark, dark},
+		{"DeusDark", palette.KindDark, "DeusDark"},
+		{deusLight, palette.KindLight, "Deus"},
+	} {
+		if got := BaseName(tc[0], tc[1]); got != tc[2] {
+			t.Errorf("%q %s: %q, want %q", tc[0], tc[1], got, tc[2])
 		}
 	}
 }

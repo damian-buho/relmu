@@ -12,6 +12,13 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// mochaBase is Catppuccin Mocha’s base, its bg; brightRed is the tag every scheme test checks.
+const (
+	mochaBase = "#1e1e2e"
+	brightRed = "bright-red"
+	mochaRed  = "#f38ba8"
+)
+
 func load(t *testing.T, name string) *palette.Palette {
 	t.Helper()
 	p, err := Importer{}.Import(importtest.Fixture(t, "base16", name))
@@ -28,8 +35,8 @@ func TestImport_Base16(t *testing.T) {
 		t.Fatalf("%s %s", p.Name, p.Variants[0].Key)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
-		"bg": "#1e1e2e", "bg-selection": "#313244", "comment": "#45475a", "fg": "#cdd6f4", "red": "#f38ba8",
-		"bright-red": "#f38ba8", "keyword": "#cba6f7", "string": "#a6e3a1", "base0F": "#f2cdcd", "error": "#f38ba8",
+		"bg": mochaBase, "bg-selection": "#313244", "comment": "#45475a", "fg": "#cdd6f4", "red": mochaRed,
+		brightRed: mochaRed, "keyword": "#cba6f7", "string": "#a6e3a1", "base0F": "#f2cdcd", "error": mochaRed,
 	})
 }
 
@@ -43,7 +50,7 @@ func TestImport_Base16Light(t *testing.T) {
 // base24: the bright slots own the bright tags.
 func TestImport_Base24(t *testing.T) {
 	importtest.Expect(t, importtest.Resolve(t, load(t, "base24-catppuccin-mocha.yaml")), palette.KindDark, map[string]string{
-		"red": "#f38ba8", "bright-red": "#eba0ac", "bright-blue": "#74c7ec", "base11": "#11111b",
+		"red": mochaRed, brightRed: "#eba0ac", "bright-blue": "#74c7ec", "base11": "#11111b",
 	})
 }
 
@@ -54,7 +61,7 @@ func TestImport_Tinted8(t *testing.T) {
 		t.Errorf("name %q", p.Name)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
-		"bg": "#1e1e2e", "fg": "#cdd6f4", "ansi-black": "#1e1e2e", "orange": "#fab387", "type": "#f9e2af", "operator": "#94e2d5",
+		"bg": mochaBase, "fg": "#cdd6f4", "ansi-black": mochaBase, "orange": "#fab387", "type": "#f9e2af", "operator": "#94e2d5",
 	})
 }
 
@@ -91,13 +98,16 @@ func TestImport_Legacy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{"bg": "#000000", "bright-red": "#ff0000"})
+	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{"bg": "#000000", brightRed: "#ff0000"})
 	if p.Name != "Old" {
 		t.Errorf("name %q", p.Name)
 	}
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != systemBase16 || len((Importer{}).Extensions()) != 2 {
+		t.Error("name or suffixes")
+	}
 	for _, tc := range []struct{ in, want string }{
 		{"system: base16\nname: x\npalette: {base00: '#000000'}\n", "has no base01"},
 		{"system: base32\nname: x\npalette: {}\n", `system "base32"`},

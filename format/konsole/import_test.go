@@ -103,6 +103,9 @@ func TestImport_KindEdge(t *testing.T) {
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != (Exporter{}).Name() || (Importer{}).Extensions()[0] != ".colorscheme" {
+		t.Error("name or suffix")
+	}
 	const ok = "[Background]\nColor=0,0,0\n[Foreground]\nColor=255,255,255\n[Color1Intense]\nColor=255,0,0\n"
 	for _, tc := range []struct{ in, want string }{
 		{ok + "[Color1]\nColor=256,0,0\n", `channel 1 is "256"`},

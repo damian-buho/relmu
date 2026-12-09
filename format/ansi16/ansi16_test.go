@@ -55,6 +55,9 @@ func TestTerminalSexy(t *testing.T) {
 }
 
 func TestErrors(t *testing.T) {
+	if (Pywal{}).Name() != "pywal" || (TerminalSexy{}).Name() != "terminal-sexy" || (Pywal{}).Extensions()[0] != ".json" || (TerminalSexy{}).Extensions()[0] != ".json" {
+		t.Error("names or suffixes")
+	}
 	if _, err := (TerminalSexy{}).Import([]byte(`{"color": ["#000"], "background": "#000", "foreground": "#fff"}`)); err == nil || !strings.Contains(err.Error(), "1 colours, want 16") {
 		t.Errorf("short list: %v", err)
 	}

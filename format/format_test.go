@@ -12,6 +12,12 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// dotJSON is the suffix the sniffers share; tJSON a file carrying it.
+const (
+	dotJSON = ".json"
+	tJSON   = "t" + dotJSON
+)
+
 type stub string
 
 func (s stub) Name() string                                   { return string(s) }
@@ -51,7 +57,7 @@ func TestRegistry(t *testing.T) {
 }
 
 func TestTitle(t *testing.T) {
-	for in, want := range map[string]string{"dark": "Dark", "dark-high-contrast": "Dark-High-Contrast", "LIGHT": "Light", "": "", "2nd": "2Nd"} {
+	for in, want := range map[string]string{"dark": dark, "dark-high-contrast": "Dark-High-Contrast", "LIGHT": "Light", "": "", "2nd": "2Nd"} {
 		if got := Title(in); got != want {
 			t.Errorf("Title(%q) = %q, want %q", in, got, want)
 		}
@@ -115,13 +121,13 @@ func (s sniffer) Sniff(data []byte) bool                { return strings.HasPref
 // The longest suffix wins; importers sharing a suffix are asked in name order whether the content is theirs.
 func TestRegistry_ImporterForSniffs(t *testing.T) {
 	r, err := NewRegistry(nil, []Importer{
-		sniffer{"a", "A", []string{".json"}}, sniffer{"b", "B", []string{".json"}}, sniffer{"long", "never", []string{".x.json", ".json"}},
+		sniffer{"a", "A", []string{dotJSON}}, sniffer{"b", "B", []string{dotJSON}}, sniffer{"long", "never", []string{".x.json", dotJSON}},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, tc := range []struct{ path, data, want string }{
-		{"t.json", "B…", "b"}, {"t.json", "A…", "a"}, {"t.x.json", "A…", "a"}, {"t.json", "C…", ""},
+		{tJSON, "B…", "b"}, {tJSON, "A…", "a"}, {"t.x.json", "A…", "a"}, {tJSON, "C…", ""},
 	} {
 		im, err := r.ImporterFor(tc.path, []byte(tc.data))
 		got := ""

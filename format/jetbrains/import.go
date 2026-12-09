@@ -19,7 +19,7 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
-// parentsXML holds IntelliJ’s bundled Default and Darcula schemes, the parents a user scheme overrides.
+// parentsXML holds IntelliJ’s bundled light and dark schemes, the parents a user scheme overrides.
 //
 //go:embed parents/DefaultColorSchemesManager.xml
 var parentsXML []byte
@@ -54,7 +54,7 @@ var parents = sync.OnceValues(func() (map[string]*scheme, error) {
 	return out, nil
 })
 
-// Importer reads a JetBrains `.icls`, filling what it leaves out from its parent scheme (Default or Darcula).
+// Importer reads a JetBrains `.icls`, filling what it leaves out from its bundled parent scheme.
 type Importer struct {
 	Log *slog.Logger
 }

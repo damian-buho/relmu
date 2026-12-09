@@ -22,7 +22,7 @@ import (
 func Fixture(t *testing.T, dir, name string) []byte {
 	t.Helper()
 	_, file, _, _ := runtime.Caller(0)
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(file), "..", "..", "testdata", dir, name))
+	data, err := os.ReadFile(filepath.Clean(filepath.Join(filepath.Dir(file), "..", "..", "testdata", dir, name)))
 	if err != nil {
 		t.Fatal(err)
 	}

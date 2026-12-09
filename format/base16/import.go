@@ -21,6 +21,9 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// systemBase16 is the base16 system name, also the format name.
+const systemBase16 = "base16"
+
 //go:embed table.json
 var tableJSON []byte
 
@@ -40,7 +43,7 @@ type Importer struct {
 }
 
 // Name is the format name.
-func (Importer) Name() string { return "base16" }
+func (Importer) Name() string { return systemBase16 }
 
 // Extensions are the YAML suffixes; a relmu palette is never imported, so they are free.
 func (Importer) Extensions() []string { return []string{".yaml", ".yml"} }
@@ -101,14 +104,14 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	}
 	system := doc.System
 	if system == "" {
-		system = "base16"
+		system = systemBase16
 		if _, ok := values["base10"]; ok {
 			system = "base24"
 		}
 	}
 	rows := slices.Clone(table.Base16)
 	switch system {
-	case "base16":
+	case systemBase16:
 		for _, b := range table.Brights {
 			i := slices.IndexFunc(rows, func(r []string) bool { return r[0] == b[0] })
 			rows[i] = append(slices.Clone(rows[i]), b[1:]...)

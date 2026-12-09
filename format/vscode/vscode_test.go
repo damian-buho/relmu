@@ -12,9 +12,12 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// ember is the fixture’s accent, keyword and selection colour.
+const ember = "#ff9c6e"
+
 // Workbench colours, the first rule per role (descendant selectors skipped), then semantic types for unclaimed roles.
 func TestImport_Ember(t *testing.T) {
-	data := importtest.Fixture(t, "vscode", "ember-color-theme.json")
+	data := importtest.Fixture(t, "vscode", "ember-color-theme.jsonc")
 	if !(Importer{}).Sniff(data) {
 		t.Error("Sniff refuses its own theme")
 	}
@@ -26,8 +29,8 @@ func TestImport_Ember(t *testing.T) {
 		t.Errorf("%q %s", p.Name, p.Variants[0].Key)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
-		"bg": "#1b1b1f", "fg": "#f7f3ea", "global-bg": "#000000", "editor-selectionBackground": "#ff9c6e", "red": "#ff6b6b", "bright-red": "#ff9a9a", "accent": "#ff9c6e",
-		"comment": "#8a8178", "keyword": "#ff9c6e", "string": "#a6e3a1", "function": "#89b4fa", "type": "#94e2d5",
+		"bg": "#1b1b1f", "fg": "#f7f3ea", "global-bg": "#000000", "editor-selectionBackground": ember, "red": "#ff6b6b", "bright-red": "#ff9a9a", "accent": ember,
+		"comment": "#8a8178", "keyword": ember, "string": "#a6e3a1", "function": "#89b4fa", "type": "#94e2d5",
 	})
 }
 
@@ -54,6 +57,9 @@ func TestStripJSONC(t *testing.T) {
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != "vscode" || (Importer{}).Extensions()[0] != "-color-theme.json" {
+		t.Error("name or suffixes")
+	}
 	for _, tc := range []struct{ in, want string }{
 		{`{"colors": {"editor.background": "nope"}}`, "colors.editor.background"},
 		{`{"colors": {"editor.foreground": "#fff"}}`, "no colour for bg"},

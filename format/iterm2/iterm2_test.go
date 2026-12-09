@@ -59,6 +59,9 @@ func TestImport_Modes(t *testing.T) {
 }
 
 func TestImport_Errors(t *testing.T) {
+	if (Importer{}).Name() != "iterm2" || (Importer{}).Extensions()[0] != ".itermcolors" {
+		t.Error("name or suffix")
+	}
 	for _, tc := range []struct {
 		in   []byte
 		want string
