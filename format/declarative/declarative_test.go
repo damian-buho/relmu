@@ -128,6 +128,13 @@ func TestExport_UnknownTagFails(t *testing.T) {
 	}
 }
 
+func TestExport_MustacheTypoFails(t *testing.T) {
+	dir := files("m.yaml", "version: 1\nname: m\nartifacts:\n  - {file: m.txt, template: t.mustache, kind: dark}\n", "t.mustache", "{{colors.bgg.hex}}")
+	if _, err := one(t, dir, "m").Export(labtest.Theme(t)); err == nil || !strings.Contains(err.Error(), `missing variable "colors.bgg.hex"`) {
+		t.Errorf("err = %v", err)
+	}
+}
+
 func TestLoad_ExtendsReplacesSameFile(t *testing.T) {
 	dir := files(
 		"base.yaml", "version: 1\nname: base\nartifacts:\n  - {file: a.txt, template: base/a.tmpl, kind: dark}\n  - {file: b.txt, template: base/b.tmpl, kind: dark}\n",

@@ -98,3 +98,27 @@ func TestNames(t *testing.T) {
 		t.Errorf("Names() = %v", got)
 	}
 }
+
+// Strict Mustache fails on a variable that does not resolve; plain Mustache renders it empty, as the spec says.
+func TestMustacheStrict(t *testing.T) {
+	const bg = "#0d0d0d"
+	ctx := map[string]any{"name": "Deus", "colors": map[string]any{"bg": map[string]any{"hex": bg}}, "list": []any{map[string]any{"x": 1}}}
+	for text, want := range map[string]string{
+		"{{name}} {{colors.bg.hex}}":                "Deus #0d0d0d",
+		"{{#colors}}{{bg.hex}}{{/colors}}":          bg,
+		"{{#list}}{{x}}{{.}}{{/list}}":              "1map[x:1]",
+		"{{^missing}}{{colors.bg.hex}}{{/missing}}": bg,
+	} {
+		if got, err := MustacheStrict(text, ctx); err != nil || got != want {
+			t.Errorf("%s = %q, %v; want %q", text, got, err, want)
+		}
+	}
+	for _, text := range []string{"{{nam}}", "{{colors.bgg.hex}}", "{{colors.bg.hex.x}}", "{{#list}}{{colors.bgg.hex}}{{/list}}", "{{^list}}{{nope}}{{/list}}"} {
+		if _, err := MustacheStrict(text, ctx); err == nil || !strings.Contains(err.Error(), "missing variable") {
+			t.Errorf("%s: err = %v", text, err)
+		}
+		if got, err := Mustache("{{colors.bgg.hex}}", ctx); err != nil || got != "" {
+			t.Errorf("plain: %q %v", got, err)
+		}
+	}
+}

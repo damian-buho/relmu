@@ -214,7 +214,7 @@ func render(origin string, mustache bool, text string, ctx map[string]any, tag f
 		err error
 	)
 	if mustache {
-		out, err = template.Mustache(text, ctx)
+		out, err = template.MustacheStrict(text, ctx)
 	} else {
 		out, err = template.Go(origin, text, ctx, gotemplate.FuncMap{"tag": tag})
 	}

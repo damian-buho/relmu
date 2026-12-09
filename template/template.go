@@ -148,6 +148,60 @@ func Mustache(text string, ctx any) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("mustache: %w", err)
 	}
+	return render(t, ctx)
+}
+
+// MustacheStrict is Mustache where a variable must resolve: every one outside a section, and inside one each whose first name is a key of ctx.
+func MustacheStrict(text string, ctx map[string]any) (string, error) {
+	t, err := mustache.ParseStringPartials(text, noPartials{})
+	if err != nil {
+		return "", fmt.Errorf("mustache: %w", err)
+	}
+	if err := resolves(t.Tags(), ctx, false); err != nil {
+		return "", fmt.Errorf("mustache: %w", err)
+	}
+	return render(t, ctx)
+}
+
+// resolves checks the variables of tags against ctx; inside a section, which pushes a context, names whose first part ctx lacks pass.
+func resolves(tags []mustache.Tag, ctx map[string]any, inSection bool) error {
+	for _, tag := range tags {
+		switch tag.Type() {
+		case mustache.Variable:
+			name := tag.Name()
+			first, _, _ := strings.Cut(name, ".")
+			if _, root := ctx[first]; name == "." || (inSection && !root) {
+				continue
+			}
+			if !lookup(ctx, name) {
+				return fmt.Errorf("missing variable %q", name)
+			}
+		case mustache.Section, mustache.InvertedSection:
+			if err := resolves(tag.Tags(), ctx, inSection || tag.Type() == mustache.Section); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// lookup reports whether a dotted name walks nested maps of ctx to a value.
+func lookup(ctx map[string]any, name string) bool {
+	var cur any = ctx
+	for part := range strings.SplitSeq(name, ".") {
+		m, ok := cur.(map[string]any)
+		if !ok {
+			return false
+		}
+		if cur, ok = m[part]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
+// render executes a parsed template.
+func render(t *mustache.Template, ctx any) (string, error) {
 	out, err := t.Render(ctx)
 	if err != nil {
 		return "", fmt.Errorf("mustache: %w", err)
