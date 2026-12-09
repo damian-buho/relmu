@@ -23,7 +23,7 @@ contact:
     email: damian.buho@proton.me
     orcid: https://orcid.org/0009-0004-8579-7633
     website: https://dbuho.me
-version: 0.1.0
+version: 0.2.0
 keywords:
   - accessibility
   - apca
@@ -41,4 +41,4 @@ license:
   - MIT
   - Apache-2.0
 repository-code: https://kiota.ch/damian-buho/relmu
-date-released: "2026-12-08"
+date-released: "2026-12-09"
