@@ -12,6 +12,7 @@ import (
 	"maps"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
@@ -50,6 +51,10 @@ func (a *app) convertCmd() *cobra.Command {
 			p, err := im.Import(data)
 			if err != nil {
 				return badInput(fmt.Errorf("%s: %w", origin, err))
+			}
+			if p.Name == "" {
+				p.Name = strings.TrimSuffix(filepath.Base(origin), filepath.Ext(origin))
+				a.log.Debug("theme names nothing, named after its file", "input", origin, "name", p.Name)
 			}
 			opt, err := a.engine(vocabPath, rulesDir)
 			if err != nil {

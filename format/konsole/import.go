@@ -63,9 +63,6 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		return nil, err
 	}
 	name := sections["General"]["Description"]
-	if name == "" {
-		name = "Konsole"
-	}
 	var s format.Scheme
 	for _, sl := range slots() {
 		raw, ok := sections[sl[0]]["Color"]

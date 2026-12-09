@@ -124,7 +124,7 @@ func TestImport_Errors(t *testing.T) {
 // Only a trailing word equal to the kind is dropped; a Description that is nothing but the kind stays.
 func TestImport_NameSuffix(t *testing.T) {
 	const body = "[Background]\nColor=0,0,0\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=200,0,0\n[Color1Intense]\nColor=255,0,0\n"
-	for desc, want := range map[string]string{"Nord Dark": "Nord", "Nord Light": "Nord Light", "Dark": "Dark", "NordDark": "NordDark", "": "Konsole"} {
+	for desc, want := range map[string]string{"Nord Dark": "Nord", "Nord Light": "Nord Light", "Dark": "Dark", "NordDark": "NordDark", "": ""} {
 		p, err := Importer{}.Import([]byte("[General]\nDescription=" + desc + "\n" + body))
 		if err != nil {
 			t.Fatal(err)

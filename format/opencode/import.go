@@ -29,7 +29,7 @@ func (Importer) Name() string { return "opencode" }
 // Extensions is the theme suffix.
 func (Importer) Extensions() []string { return []string{".json"} }
 
-// Import reads both modes the theme defines; the palette is named after the theme’s `name`, else “OpenCode”.
+// Import reads both modes the theme defines; the palette takes the theme’s `name`, empty when it has none.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
 	if log == nil {
@@ -40,9 +40,6 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		return nil, fmt.Errorf("opencode: %w", err)
 	}
 	name, _ := doc["name"].(string)
-	if name == "" {
-		name = "OpenCode"
-	}
 	var schemes []format.Scheme
 	var err error
 	switch {
