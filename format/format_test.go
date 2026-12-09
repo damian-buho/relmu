@@ -17,6 +17,7 @@ type stub string
 func (s stub) Name() string                                   { return string(s) }
 func (stub) Export(*palette.Theme) (map[string][]byte, error) { return nil, nil }
 func (stub) Import([]byte) (*palette.Palette, error)          { return nil, nil }
+func (s stub) Extensions() []string                           { return []string{"." + string(s)} }
 
 func TestRegistry(t *testing.T) {
 	r, err := NewRegistry([]Exporter{stub("konsole"), stub("css")}, []Importer{stub("konsole")})
@@ -34,6 +35,12 @@ func TestRegistry(t *testing.T) {
 	}
 	if _, err := r.Importer("vim"); err == nil || !strings.Contains(err.Error(), "known: konsole") {
 		t.Errorf("unknown importer error = %v", err)
+	}
+	if i, err := r.ImporterFor("a/Dark.KONSOLE"); err != nil || i.Name() != "konsole" {
+		t.Errorf("ImporterFor(.KONSOLE) = %v, %v", i, err)
+	}
+	if _, err := r.ImporterFor("a/dark.konsolex"); err == nil || !strings.Contains(err.Error(), "--from") {
+		t.Errorf("ImporterFor(.konsolex) error = %v", err)
 	}
 	if _, err := NewRegistry([]Exporter{stub("css"), stub("css")}, nil); err == nil {
 		t.Error("duplicate exporter accepted")

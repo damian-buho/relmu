@@ -27,9 +27,10 @@ type Exporter interface {
 	Export(t *palette.Theme) (map[string][]byte, error)
 }
 
-// Importer reads one app’s theme file into a palette.
+// Importer reads one app’s theme file into a palette; Extensions are the file suffixes it claims, dot included.
 type Importer interface {
 	Name() string
+	Extensions() []string
 	Import(data []byte) (*palette.Palette, error)
 }
 
@@ -71,6 +72,19 @@ func (r *Registry) Importer(name string) (Importer, error) {
 		return i, nil
 	}
 	return nil, fmt.Errorf("no importer for format %q (known: %s)", name, strings.Join(slices.Sorted(keys(r.importers)), ", "))
+}
+
+// ImporterFor returns the importer claiming the file’s suffix, case-insensitively.
+func (r *Registry) ImporterFor(path string) (Importer, error) {
+	lower := strings.ToLower(path)
+	for _, name := range slices.Sorted(keys(r.importers)) {
+		for _, ext := range r.importers[name].Extensions() {
+			if strings.HasSuffix(lower, strings.ToLower(ext)) {
+				return r.importers[name], nil
+			}
+		}
+	}
+	return nil, fmt.Errorf("no importer claims %q; name the format with --from (known: %s)", path, strings.Join(slices.Sorted(keys(r.importers)), ", "))
 }
 
 // ExporterNames lists the exporters by name, sorted.

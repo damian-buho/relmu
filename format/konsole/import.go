@@ -25,6 +25,9 @@ type Importer struct {
 // Name is the format name.
 func (Importer) Name() string { return "konsole" }
 
+// Extensions is the Konsole scheme suffix.
+func (Importer) Extensions() []string { return []string{".colorscheme"} }
+
 // slots maps every Konsole colour section to the tag it serves, in the order the palette declares them.
 func slots() [][2]string {
 	out := [][2]string{
