@@ -18,7 +18,13 @@ import (
 var tableJSON []byte
 
 // keys maps each OpenCode theme key to the tag that answers it, in file order.
-var keys = format.MustTable[struct{ Keys [][2]string }](tableJSON).Keys
+var keys = table.Keys
+
+// table holds the V1 keys in file order and the V2 token paths (or `$hue.<name>.<step>`) each tag is read from.
+var table = format.MustTable[struct {
+	Keys [][2]string
+	V2   [][]string
+}](tableJSON)
 
 // Exporter is the OpenCode theme format.
 type Exporter struct{}

@@ -27,6 +27,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		preview.Exporter{},
 	}, []format.Importer{
 		base16.Importer{Log: log},
+		opencode.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})
 }
