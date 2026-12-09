@@ -266,7 +266,22 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 суфікса файлу (`.colorscheme` — це `konsole`) або з `--from`, якого потребує читання stdin. Один вихідний файл іде в
 stdout, кілька потребують `--output DIR`. Звіт про контраст іде в stderr (JSON із `--json`, нічого з `--quiet`) і ніколи
 не змінює код завершення; лише експортер, що відмовляється від кольору, як `dircolors` нижче за `text`, завершується з
-кодом 4. Формати імпорту: `konsole`.
+кодом 4.
+
+| Формат | Читає | Суфікс |
+|---|---|---|
+| `base16` | схеми base16, base24 і Tinted8 (YAML) | `.yaml`, `.yml` |
+| `iterm2` | пресети iTerm2, один режим або по одному `(Dark)` і `(Light)`; лише sRGB | `.itermcolors` |
+| `jetbrains` | схеми редактора; те, що схема пропускає, береться з вбудованих Default або Darcula | `.icls` |
+| `konsole` | кольорові схеми Konsole | `.colorscheme` |
+| `opencode` | теми OpenCode, V1 (`defs`/`theme`) і V2 (`base` зі сходинками відтінків) | `.json` |
+| `pywal` | `colors.json` від pywal | `.json` |
+| `terminal-sexy` | JSON-експорти terminal.sexy | `.json` |
+| `vscode` | кольорові теми VS Code: кольори workbench, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+
+Формати зі спільним `.json` розрізняються за ключами. Кожен слот обслуговує теги, які випливають із його призначення
+(тло `bg`, ANSI-колір 1 `red`, токен `keyword` — `keyword`), тож імпортована тема будується й експортується без ручних
+правок. Тема, що нічого не називає, отримує назву за своїм файлом.
 
 ### Конфігурація хоста
 

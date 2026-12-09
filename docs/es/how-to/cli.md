@@ -269,7 +269,22 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 archivo (`.colorscheme` es `konsole`) o de `--from`, que la lectura de stdin requiere. Un archivo de salida va a stdout;
 varios requieren `--output DIR`. El informe de contraste va a stderr (JSON con `--json`, ninguno con `--quiet`) y nunca
 cambia el código de salida; solo un exportador que rechaza un color, como hace `dircolors` por debajo de `text`, sale con
-4. Formatos de importación: `konsole`.
+4.
+
+| Formato | Lee | Sufijo |
+|---|---|---|
+| `base16` | esquemas base16, base24 y Tinted8 (YAML) | `.yaml`, `.yml` |
+| `iterm2` | preajustes de iTerm2, un modo o uno `(Dark)` y otro `(Light)`; solo sRGB | `.itermcolors` |
+| `jetbrains` | esquemas del editor; lo que un esquema omite sale de los esquemas incluidos Default o Darcula | `.icls` |
+| `konsole` | esquemas de color de Konsole | `.colorscheme` |
+| `opencode` | temas de OpenCode, V1 (`defs`/`theme`) y V2 (`base` con rampas de tono) | `.json` |
+| `pywal` | el `colors.json` de pywal | `.json` |
+| `terminal-sexy` | exportaciones JSON de terminal.sexy | `.json` |
+| `vscode` | temas de color de VS Code: colores del workbench, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+
+Los formatos que comparten `.json` se distinguen por sus claves. Cada slot sirve las etiquetas que implica su uso (un
+fondo `bg`, el color ANSI 1 `red`, un token `keyword`, `keyword`), así que un tema importado se genera y se exporta sin
+retoques a mano. Un tema que no nombra nada toma el nombre de su archivo.
 
 ### Configuración del equipo
 

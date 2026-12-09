@@ -41,5 +41,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
-- Importers live beside their exporter (`format/<name>/import.go`), claim file suffixes (`Registry.ImporterFor`) and
+- Importers live in `format/<name>` (in `import.go` beside an exporter), build through `format.NewPalette` from a
+  slot table, claim suffixes (longest wins) and implement `Sniff` when they share one (`.json`). One with an exporter
   must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges)
+- Third-party fixtures and bundled data record source and licence in a `.license` sidecar: Tinted Theming schemes
+  (MIT), OpenCode themes (MIT), IntelliJ’s `DefaultColorSchemesManager.xml` (Apache-2.0, embedded as JetBrains parents)
