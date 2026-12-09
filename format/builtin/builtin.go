@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+// Package builtin registers every format compiled into relmu.
+package builtin
+
+import (
+	"log/slog"
+
+	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/dircolors"
+	"kiota.ch/damian-buho/relmu/format/jetbrains"
+	"kiota.ch/damian-buho/relmu/format/konsole"
+	"kiota.ch/damian-buho/relmu/format/opencode"
+	"kiota.ch/damian-buho/relmu/format/preview"
+)
+
+// Registry holds every compiled-in format; log receives exporter diagnostics.
+func Registry(log *slog.Logger) (*format.Registry, error) {
+	return format.NewRegistry([]format.Exporter{
+		dircolors.Exporter{Log: log},
+		jetbrains.Exporter{},
+		konsole.Exporter{},
+		opencode.Exporter{},
+		preview.Exporter{},
+	}, nil)
+}

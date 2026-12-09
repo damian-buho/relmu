@@ -34,6 +34,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   scanning L in 1/400 steps. `TestBuild_LabParity` replays palette-lab’s target pick order
   (`testdata/palette-lab/pick-order.json`) and must match its `report.md` byte for byte, up to the `, srgb)` spelling;
   pick order changes only the nudge order, never a colour
+- Exporters live in `format/<name>`, registered in `format/builtin`; each has a `_LabParity` test against palette-lab’s
+  `testdata/palette-lab/dist/`, and `TestBuild_LabParityAllTargets` runs them in name order (palette-lab’s glob order),
+  which reproduces `report.md` with no pick-order replay. dircolors reads its database through `Exporter.Database`; tests
+  pin uutils 0.10.0’s (`testdata/dircolors/`)
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags

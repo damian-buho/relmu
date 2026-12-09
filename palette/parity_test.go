@@ -58,7 +58,7 @@ func TestBuild_LabParity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := os.ReadFile(labDir + "report.md")
+	want, err := os.ReadFile(labDir + "dist/report.md")
 	if err != nil {
 		t.Fatal(err)
 	}
