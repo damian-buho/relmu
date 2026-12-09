@@ -248,7 +248,7 @@ Una segunda ejecución no cambia nada.
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -270,7 +270,8 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 archivo (`.colorscheme` es `konsole`) o de `--from`, que la lectura de stdin requiere. Un archivo de salida va a stdout;
 varios requieren `--output DIR`. El informe de contraste va a stderr (JSON con `--json`, ninguno con `--quiet`) y nunca
 cambia el código de salida; solo un exportador que rechaza un color, como hace `dircolors` por debajo de `text`, sale con
-4.
+4. `--option KEY=VALUE` configura el formato de `--to`, como hace `options` con un destino de la configuración del host;
+un formato que no admite ninguna las rechaza.
 
 `--templates DIR` renderiza un repositorio de plantillas de [Tinted Theming](https://github.com/tinted-theming/home) en
 lugar de `--to` (builder 0.11.2: `templates/config.yaml` y sus archivos `.mustache`), como `tinted-terminal` o
@@ -282,6 +283,8 @@ recurren a `bg`.
 | Formato | Lee | Sufijo |
 |---|---|---|
 | `base16` | esquemas base16, base24 y Tinted8 (YAML) | `.yaml`, `.yml` |
+| `css` | propiedades personalizadas: bloques `[data-theme]`, o si no `:root` y su gemelo `prefers-color-scheme`; se siguen los `var()` | `.css` |
+| `dtcg` | un archivo Design Tokens (2025.10): cada token `color`, con alias resueltos, nombrado por su ruta sin los grupos comunes | `.tokens.json`, `.tokens` |
 | `iterm2` | preajustes de iTerm2, un modo o uno `(Dark)` y otro `(Light)`; solo sRGB | `.itermcolors` |
 | `jetbrains` | esquemas del editor; lo que un esquema omite sale de los esquemas incluidos Default o Darcula | `.icls` |
 | `konsole` | esquemas de color de Konsole | `.colorscheme` |
@@ -305,8 +308,15 @@ archivo (OpenCode contiene ambas).
 completo, o solo las líneas entre `markers` dentro de él. Un destino que genera varios archivos (JetBrains sin
 `variant`, un `.icls` por variante) trata `output` como un directorio y escribe cada archivo con su propio nombre
 dentro; `markers` exige un solo archivo. No se escribe nada mientras una etiqueta o un par siga por debajo de su nivel;
-`--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), y `base16` y `base24`
-(YAML de esquemas de Tinted Theming).
+`--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`), `preview` (HTML), `base16` y `base24`
+(YAML de esquemas de Tinted Theming), `css` y `dtcg`.
+
+`css` escribe `<slug>.css` con cada etiqueta como `--<prefix>-<tag>`: la primera variante en `:root`, la primera del otro
+tipo bajo `@media (prefers-color-scheme: …)`, cada variante bajo `[data-theme="<variant>"]` (un selector de la página
+prevalece sobre el SO), cada bloque con su `color-scheme`, valores en `oklch()` y un respaldo hex sRGB dentro de
+`@supports not (color: oklch(0% 0 0))`. Opción `prefix` (por defecto, el slug de la paleta; vacío para `--<tag>`).
+`dtcg` escribe `<slug>-<variant>.tokens.json` por variante (`colorSpace: oklch` con un respaldo `hex`) y, con varias
+variantes, `<slug>.resolver.json`, cuyo modificador `theme` las alterna.
 
 ```yaml
 version: 1
@@ -316,6 +326,7 @@ targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
   - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
   - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
+  - {name: web, palette: ember, format: css, output: ~/src/site/ember.css, options: {prefix: ui}}
 rings:
   daynight: [ember/dark, ember/light]
 ```

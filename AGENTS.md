@@ -43,7 +43,14 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
 - Importers live in `format/<name>` (in `import.go` beside an exporter), build through `format.NewPalette` from a
   slot table, claim suffixes (longest wins) and implement `Sniff` when they share one (`.json`). One with an exporter
-  must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges)
+  must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges).
+  `NewPalette` stores hex only when hex holds the colour exactly, else canonical `oklch()`, so no import clips or rounds
+- Exporter options: an exporter implementing `format.Configurable` takes host-config `options` and `convert --option`;
+  `format.Configure` refuses any option for one that does not. `css` takes `prefix`
+- `css` and `dtcg` print the canonical `oklch()` precision and derive every sRGB hex from that printed value, so a
+  re-import re-exports byte for byte; their goldens (`testdata/css`, `testdata/dtcg`) are Deus under the embedded
+  vocabulary (`labtest.EmbeddedTheme`), rewritten with `go test ./format/<name> -update`. CSS custom properties are not
+  validated at parse, so the sRGB fallback lives in `@supports not (color: oklch(0% 0 0))`, never as a second declaration
 - Third-party fixtures and bundled data record source and licence in a `.license` sidecar: Tinted Theming schemes
   (MIT), OpenCode themes (MIT), IntelliJ’s `DefaultColorSchemesManager.xml` (Apache-2.0, embedded as JetBrains parents)
 - Colour filters (`hex`, `rgba`, `lighten`, …) are one table, `template.Filters`, shared by text/template and Mustache

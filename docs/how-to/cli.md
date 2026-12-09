@@ -239,7 +239,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -260,7 +260,8 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 `convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout, several need
 `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
-code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4.
+code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
+configures the `--to` format, as `options` does a host-config target; a format taking none refuses any.
 
 `--templates DIR` renders a [Tinted Theming](https://github.com/tinted-theming/home) template repository instead of
 `--to` (builder 0.11.2: `templates/config.yaml` and its `.mustache` files), such as `tinted-terminal` or `tinted-vim`.
@@ -271,6 +272,8 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | Format | Reads | Suffix |
 |---|---|---|
 | `base16` | base16, base24 and Tinted8 schemes (YAML) | `.yaml`, `.yml` |
+| `css` | custom properties: `[data-theme]` blocks, else `:root` and its `prefers-color-scheme` twin; `var()` followed | `.css` |
+| `dtcg` | one Design Tokens (2025.10) file: every `color` token, aliases followed, named by its path less shared groups | `.tokens.json`, `.tokens` |
 | `iterm2` | iTerm2 presets, one mode or a `(Dark)` and a `(Light)` one; sRGB only | `.itermcolors` |
 | `jetbrains` | editor schemes; what a scheme leaves out comes from the bundled Default or Darcula | `.icls` |
 | `konsole` | Konsole colour schemes | `.colorscheme` |
@@ -293,7 +296,15 @@ target without `variant` renders the dark and the light variant into one file (O
 the lines between `markers` inside it. A target rendering several files (JetBrains without `variant`, one `.icls` per
 variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
-coloured backgrounds, refused below `text`), `preview` (HTML), and `base16` and `base24` (Tinted Theming scheme YAML).
+coloured backgrounds, refused below `text`), `preview` (HTML), `base16` and `base24` (Tinted Theming scheme YAML),
+`css` and `dtcg`.
+
+`css` writes `<slug>.css` with every tag as `--<prefix>-<tag>`: the first variant on `:root`, the first of the other
+kind under `@media (prefers-color-scheme: …)`, every variant under `[data-theme="<variant>"]` (a page toggle beats the
+OS), each block with its `color-scheme`, values in `oklch()` and an sRGB hex fallback inside
+`@supports not (color: oklch(0% 0 0))`. Option `prefix` (default: the palette slug; empty for `--<tag>`). `dtcg`
+writes `<slug>-<variant>.tokens.json` per variant (`colorSpace: oklch` with a `hex` fallback) and, for several
+variants, `<slug>.resolver.json` whose `theme` modifier switches them.
 
 ```yaml
 version: 1
@@ -303,6 +314,7 @@ targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
   - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
   - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
+  - {name: web, palette: ember, format: css, output: ~/src/site/ember.css, options: {prefix: ui}}
 rings:
   daynight: [ember/dark, ember/light]
 ```

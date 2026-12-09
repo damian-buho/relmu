@@ -245,7 +245,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -267,7 +267,8 @@ $ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
 суфікса файлу (`.colorscheme` — це `konsole`) або з `--from`, якого потребує читання stdin. Один вихідний файл іде в
 stdout, кілька потребують `--output DIR`. Звіт про контраст іде в stderr (JSON із `--json`, нічого з `--quiet`) і ніколи
 не змінює код завершення; лише експортер, що відмовляється від кольору, як `dircolors` нижче за `text`, завершується з
-кодом 4.
+кодом 4. `--option KEY=VALUE` налаштовує формат `--to`, як `options` налаштовує ціль конфігурації хоста; формат без
+опцій відхиляє будь-яку.
 
 `--templates DIR` рендерить репозиторій шаблонів [Tinted Theming](https://github.com/tinted-theming/home) замість `--to`
 (builder 0.11.2: `templates/config.yaml` і його файли `.mustache`), наприклад `tinted-terminal` або `tinted-vim`.
@@ -278,6 +279,8 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 | Формат | Читає | Суфікс |
 |---|---|---|
 | `base16` | схеми base16, base24 і Tinted8 (YAML) | `.yaml`, `.yml` |
+| `css` | користувацькі властивості: блоки `[data-theme]`, інакше `:root` і його двійник `prefers-color-scheme`; `var()` розкриваються | `.css` |
+| `dtcg` | один файл Design Tokens (2025.10): кожен токен `color`, аліаси розкриті, ім’я — його шлях без спільних груп | `.tokens.json`, `.tokens` |
 | `iterm2` | пресети iTerm2, один режим або по одному `(Dark)` і `(Light)`; лише sRGB | `.itermcolors` |
 | `jetbrains` | схеми редактора; те, що схема пропускає, береться з вбудованих Default або Darcula | `.icls` |
 | `konsole` | кольорові схеми Konsole | `.colorscheme` |
@@ -301,8 +304,15 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 `output` як каталог і записує кожен файл під його власним іменем усередині; `markers` потребують одного файлу. Доки тег
 чи пара лишається нижче свого рівня, нічого не записується; `--dry-run` називає файли, які змінилися б. Формати:
 `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (інверсія кольорів для кольорових тл,
-відхиляється нижче `text`), `preview` (HTML), а також `base16` і `base24`
-(YAML зі схемами Tinted Theming).
+відхиляється нижче `text`), `preview` (HTML), `base16` і `base24`
+(YAML зі схемами Tinted Theming), а також `css` і `dtcg`.
+
+`css` записує `<slug>.css`, де кожен тег — це `--<prefix>-<tag>`: перший варіант у `:root`, перший варіант іншого виду в
+`@media (prefers-color-scheme: …)`, кожен варіант у `[data-theme="<variant>"]` (перемикач на сторінці переважає над ОС),
+кожен блок зі своїм `color-scheme`, значення в `oklch()` і резервний sRGB hex усередині
+`@supports not (color: oklch(0% 0 0))`. Опція `prefix` (типово slug палітри; порожня дає `--<tag>`). `dtcg` записує
+`<slug>-<variant>.tokens.json` на варіант (`colorSpace: oklch` із резервним `hex`) і, для кількох варіантів,
+`<slug>.resolver.json`, чий модифікатор `theme` їх перемикає.
 
 ```yaml
 version: 1
@@ -312,6 +322,7 @@ targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
   - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
   - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
+  - {name: web, palette: ember, format: css, output: ~/src/site/ember.css, options: {prefix: ui}}
 rings:
   daynight: [ember/dark, ember/light]
 ```
