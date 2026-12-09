@@ -88,21 +88,27 @@ func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 	return p, nil
 }
 
-// ScopeRoles maps every TextMate scope the embedded vocabulary’s syntax roles list to its role; the first role wins.
-func ScopeRoles() (map[string]string, error) {
+// Roles maps every TextMate scope and every LSP semantic token type the embedded vocabulary’s syntax roles list to
+// its role; the first role wins.
+func Roles() (textmate, lsp map[string]string, err error) {
 	v, err := vocabulary.Default()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	out := map[string]string{}
+	textmate, lsp = map[string]string{}, map[string]string{}
 	for _, r := range v.Roles {
-		for _, s := range r.TextMate {
-			if _, ok := out[s]; !ok {
-				out[s] = r.Name
+		for _, pair := range []struct {
+			names []string
+			out   map[string]string
+		}{{r.TextMate, textmate}, {r.LSP, lsp}} {
+			for _, n := range pair.names {
+				if _, ok := pair.out[n]; !ok {
+					pair.out[n] = r.Name
+				}
 			}
 		}
 	}
-	return out, nil
+	return textmate, lsp, nil
 }
 
 // ParseHex reads a colour, taking bare hex digits (base16 legacy `ff8800`) as hex too.

@@ -177,7 +177,7 @@ func (im Importer) tinted8(doc *document, log *slog.Logger) (*palette.Palette, e
 	if err != nil {
 		return nil, fmt.Errorf("tinted8: syntax: %w", err)
 	}
-	roles, err := format.ScopeRoles()
+	roles, _, err := format.Roles()
 	if err != nil {
 		return nil, err
 	}

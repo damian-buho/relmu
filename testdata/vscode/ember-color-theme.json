@@ -1,0 +1,29 @@
+// Ember, a VS Code theme written for relmu’s tests: comments, trailing commas, every rule shape.
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Ember",
+  "type": "dark",
+  "include": "./base.json",
+  "colors": {
+    "editor.background": "#1b1b1f",
+    "editor.foreground": "#f7f3ea", /* the paper */
+    "editor.selectionBackground": "#ff9c6e40",
+    "terminal.ansiRed": "#ff6b6b",
+    "terminal.ansiBrightRed": "#ff9a9a",
+    "button.background": "#ff9c6e",
+  },
+  "tokenColors": [
+    { "settings": { "foreground": "#eeeeee", "background": "#000000" } },
+    { "scope": "comment", "settings": { "foreground": "#8a8178", "fontStyle": "italic" } },
+    { "scope": ["keyword", "storage.type"], "settings": { "foreground": "#ff9c6e" } },
+    { "scope": "string, string.quoted", "settings": { "foreground": "#a6e3a1" } },
+    { "scope": "source.go keyword", "settings": { "foreground": "#123456" } },
+    { "scope": "keyword", "settings": { "foreground": "#654321" } },
+    { "scope": "entity.other.attribute-name", "settings": { "foreground": "#f9e2af" } },
+  ],
+  "semanticTokenColors": {
+    "function": "#89b4fa",
+    "keyword": "#000001",
+    "type": { "foreground": "#94e2d5", "bold": true },
+  },
+}

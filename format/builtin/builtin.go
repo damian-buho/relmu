@@ -16,6 +16,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/konsole"
 	"kiota.ch/damian-buho/relmu/format/opencode"
 	"kiota.ch/damian-buho/relmu/format/preview"
+	"kiota.ch/damian-buho/relmu/format/vscode"
 )
 
 // Registry holds every compiled-in format; log receives exporter diagnostics.
@@ -31,6 +32,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		iterm2.Importer{Log: log},
 		jetbrains.Importer{Log: log},
 		opencode.Importer{Log: log},
+		vscode.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})
 }
