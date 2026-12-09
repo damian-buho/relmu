@@ -53,6 +53,10 @@ To uninstall, delete that one file: `rm ~/.local/bin/relmu`.
 
 Clone the repository and run `make` — every build step, target and entry point is in [Building](docs/BUILD.md).
 
+## Documentation
+
+- [Use relmu](docs/how-to/cli.md)
+
 ## Policies
 
 - [How to contribute](CONTRIBUTING.md)

@@ -55,6 +55,10 @@ Para desinstalarlo, borra ese único archivo: `rm ~/.local/bin/relmu`.
 
 Clona el repositorio y ejecuta `make`: cada paso de compilación, destino y punto de entrada está en [Compilación](BUILD.md).
 
+## Documentación
+
+- [Use relmu](../how-to/cli.md)
+
 ## Políticas
 
 - [Cómo contribuir](CONTRIBUTING.md)
