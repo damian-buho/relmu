@@ -8,7 +8,7 @@ pf-cli-managed: yes
 
 # relmu
 
-relmu (Mapudungun for “rainbow”) is a colour toolkit written in Go. Its packages parse and format CSS colours, convert between OKLCH, OKLab and sRGB, mix like CSS color-mix(), bring colours into sRGB by the CSS Color 4 gamut mapping, measure WCAG 2 and APCA contrast against named tiers, and build lightness ramps, contrast-targeted ramps and gradients. The relmu command puts the same maths on the command line.
+relmu (Mapudungun for “rainbow”) is a colour toolkit for Go and the command line. It parses and formats CSS colours, converts between OKLCH, OKLab and sRGB, mixes like CSS color-mix(), maps colours into sRGB by the CSS Color 4 algorithm, measures WCAG 2 and APCA contrast against named tiers, and builds ramps and gradients.
 
 [![Stand with Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://damian-buho.github.io/support-ukraine/) [![Projectfile inside](https://badges.kiota.ch/static/v1?label=projectfile&message=inside&labelColor=0d0d0d&color=8c6723&style=flat-square)](https://projectfile.org) [![License](https://badges.kiota.ch/static/v1?label=license&message=MIT%20OR%20Apache-2.0&color=1e5913&style=flat-square)](LICENSE) [![PRs welcome](https://badges.kiota.ch/static/v1?label=PRs&message=welcome&color=1e5913&style=flat-square)](CONTRIBUTING.md) [![REUSE compliance](https://api.reuse.software/badge/codeberg.org/damian-buho/relmu)](https://api.reuse.software/info/codeberg.org/damian-buho/relmu)
 

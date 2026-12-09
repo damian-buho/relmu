@@ -10,7 +10,7 @@ pf-cli-managed: yes
 
 # relmu
 
-relmu (“arcoíris” en mapudungun) es un conjunto de herramientas de color escrito en Go. Sus paquetes analizan y formatean colores de CSS, convierten entre OKLCH, OKLab y sRGB, mezclan como color-mix() de CSS, llevan los colores a sRGB con el mapeo de gama de CSS Color 4, miden el contraste WCAG 2 y APCA frente a niveles con nombre y construyen rampas de luminosidad, rampas por contraste objetivo y degradados. La orden relmu ofrece la misma matemática en la línea de órdenes.
+relmu (“arcoíris” en mapudungun) es un kit de color para Go y la línea de comandos. Lee y formatea colores CSS, convierte entre OKLCH, OKLab y sRGB, mezcla como color-mix() de CSS, lleva colores a sRGB con el algoritmo de CSS Color 4, mide contraste WCAG 2 y APCA por niveles, y crea rampas y degradados.
 
 [![Stand with Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://damian-buho.github.io/support-ukraine/) [![Projectfile inside](https://badges.kiota.ch/static/v1?label=projectfile&message=inside&labelColor=0d0d0d&color=8c6723&style=flat-square)](https://projectfile.org) [![License](https://badges.kiota.ch/static/v1?label=license&message=MIT%20OR%20Apache-2.0&color=1e5913&style=flat-square)](../../LICENSE) [![PRs welcome](https://badges.kiota.ch/static/v1?label=PRs&message=welcome&color=1e5913&style=flat-square)](CONTRIBUTING.md) [![REUSE compliance](https://api.reuse.software/badge/codeberg.org/damian-buho/relmu)](https://api.reuse.software/info/codeberg.org/damian-buho/relmu)
 

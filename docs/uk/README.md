@@ -10,7 +10,7 @@ pf-cli-managed: yes
 
 # relmu
 
-relmu (“веселка” мовою мапудунгун) — набір інструментів для роботи з кольором, написаний на Go. Його пакети розбирають і форматують кольори CSS, перетворюють між OKLCH, OKLab і sRGB, змішують як color-mix() у CSS, приводять кольори до sRGB за відображенням гами CSS Color 4, вимірюють контраст WCAG 2 і APCA щодо іменованих рівнів і будують шкали світлоти, шкали з цільовим контрастом і градієнти. Команда relmu надає ту саму математику в командному рядку.
+relmu (“веселка” мовою мапудунгун) — набір інструментів для кольору в Go і командному рядку. Читає та форматує кольори CSS, перетворює між OKLCH, OKLab і sRGB, змішує, як color-mix() у CSS, відображає кольори в sRGB за алгоритмом CSS Color 4, вимірює контраст WCAG 2 і APCA за рівнями, будує рампи й градієнти.
 
 [![Stand with Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://damian-buho.github.io/support-ukraine/) [![Projectfile inside](https://badges.kiota.ch/static/v1?label=projectfile&message=inside&labelColor=0d0d0d&color=8c6723&style=flat-square)](https://projectfile.org) [![License](https://badges.kiota.ch/static/v1?label=license&message=MIT%20OR%20Apache-2.0&color=1e5913&style=flat-square)](../../LICENSE) [![PRs welcome](https://badges.kiota.ch/static/v1?label=PRs&message=welcome&color=1e5913&style=flat-square)](CONTRIBUTING.md) [![REUSE compliance](https://api.reuse.software/badge/codeberg.org/damian-buho/relmu)](https://api.reuse.software/info/codeberg.org/damian-buho/relmu)
 
