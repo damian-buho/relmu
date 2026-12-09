@@ -1,0 +1,105 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package gamut
+
+import (
+	"math"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/color"
+)
+
+// Rows printed by palette-lab 13f5252 lab/color.py clip().
+func TestClipChroma_LabParity(t *testing.T) {
+	rows := []struct {
+		l, c, h, want float64
+		hex           string
+	}{
+		{0.7, 0.3, 150, 0.1927826500497759, "#00be58"},
+		{0.6, 0.35, 30, 0.24064844129607077, "#ee1300"},
+		{0.9, 0.2, 250, 0.050508476048707965, "#c5e1ff"},
+		{0.5, 0.4, 300, 0.266907187923789, "#8000e0"},
+		{0.95, 0.15, 100, 0.10742832119576631, "#fff19b"},
+		{0.3, 0.2, 270, 0.19663713909685612, "#16008e"},
+	}
+	for _, r := range rows {
+		got := ClipChroma(color.OKLCH(r.l, r.c, r.h))
+		if math.Abs(got.C-r.want) > 1e-12 || got.Hex() != r.hex || got.L != r.l || got.H != r.h {
+			t.Errorf("ClipChroma(%v %v %v) = %v %s, palette-lab %v %s", r.l, r.c, r.h, got.C, got.Hex(), r.want, r.hex)
+		}
+	}
+}
+
+// Rows printed by colorjs.io 0.6.1 toGamut({space: "srgb", method: "css"}), as OKLCH and sRGB.
+func TestMapCSS_ColorjsParity(t *testing.T) {
+	rows := []struct {
+		in      string
+		l, c, h float64
+		r, g, b float64
+	}{
+		{"oklch(70% 0.3 150)", 0.709115179371923, 0.21033618311265162, 147.07312700561664, 0, 0.7606290651816945, 0.2810352237858818},
+		{"oklch(60% 0.35 30)", 0.6137129506655944, 0.2518388882421155, 29.23388027962801, 0.9701752231692354, 0, 0},
+		{"oklch(90% 0.2 250)", 0.8949812656868917, 0.05763982216673305, 239.04392885748376, 0.730136717830962, 0.8883307548938199, 1},
+		{"oklch(50% 0.4 300)", 0.5134528046339868, 0.2756853378247684, 298.9504137014928, 0.5142517657149823, 0, 0.9169196175738749},
+		{"oklch(95% 0.15 100)", 0.9439654370419447, 0.1499579814794421, 103.0020632595324, 1, 0.9436901967602859, 0.4364960614542666},
+		{"oklch(30% 0.2 270)", 0.3024760509834931, 0.1983135405867254, 269.9546576878464, 0.08653199513637977, 0, 0.5616112808506334},
+		{"oklch(83.34% 0.0552 92.18)", 0.8334, 0.0552, 92.18, 0.8353244376853504, 0.7843609389291971, 0.6275849413733048},
+		{"oklch(100% 0.1 0)", 1, 0, 0, 1, 1, 1},
+		{"oklch(0% 0.1 0)", 0, 0, 0, 0, 0, 0},
+	}
+	for _, row := range rows {
+		got := MapCSS(color.MustParse(row.in))
+		r, g, b := got.SRGB()
+		if math.Abs(got.L-row.l) > 1e-4 || math.Abs(got.C-row.c) > 1e-4 || math.Abs(r-row.r) > 1e-4 || math.Abs(g-row.g) > 1e-4 || math.Abs(b-row.b) > 1e-4 {
+			t.Errorf("MapCSS(%s) = %v (%v %v %v), colorjs L %v C %v rgb %v %v %v", row.in, got, r, g, b, row.l, row.c, row.r, row.g, row.b)
+		}
+		if row.c > 0.01 && math.Abs(got.H-row.h) > 1e-2 {
+			t.Errorf("MapCSS(%s) hue %v, colorjs %v", row.in, got.H, row.h)
+		}
+	}
+}
+
+func TestInSRGB_EpsEdge(t *testing.T) {
+	inside := color.FromSRGB(1+Eps, 0.5, 0.5)
+	outside := color.FromSRGB(1+Eps+1e-6, 0.5, 0.5)
+	if !InSRGB(inside, Eps*1.0001) {
+		t.Error("channel at 1+eps rejected")
+	}
+	if InSRGB(outside, Eps) {
+		t.Error("channel past 1+eps accepted")
+	}
+	if !InSRGB(color.MustParse("#ffffff"), Eps) || !InSRGB(color.MustParse("#000000"), Eps) {
+		t.Error("sRGB corners rejected")
+	}
+}
+
+func TestMapCSS_JNDEdge(t *testing.T) {
+	for _, in := range []string{"oklch(70% 0.3 150)", "oklch(60% 0.35 30)", "oklch(50% 0.4 300)"} {
+		c := color.MustParse(in)
+		got := MapCSS(c)
+		if !InSRGB(got, 1e-9) {
+			t.Errorf("MapCSS(%s) = %v still outside sRGB", in, got)
+		}
+		if e := DeltaEOK(got, color.OKLCH(got.L, got.C, got.H)); e >= JND {
+			t.Errorf("MapCSS(%s) moved %v ≥ JND from its own chroma step", in, e)
+		}
+	}
+}
+
+func TestReport_ListsOnlyMovedSorted(t *testing.T) {
+	got := Report(map[string]color.Color{
+		"zest": color.MustParse("oklch(70% 0.3 150)"),
+		"gold": color.MustParse("oklch(83.34% 0.0552 92.18)"),
+		"acid": color.MustParse("oklch(60% 0.35 30)"),
+	}, MapCSS)
+	if len(got) != 2 || got[0].Name != "acid" || got[1].Name != "zest" {
+		t.Fatalf("Report = %+v, want acid then zest", got)
+	}
+	for _, m := range got {
+		if m.DeltaE <= 0 || m.DeltaE != DeltaEOK(m.From, m.To) {
+			t.Errorf("%s: ΔE %v", m.Name, m.DeltaE)
+		}
+	}
+}
