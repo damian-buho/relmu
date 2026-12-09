@@ -63,6 +63,9 @@ msgstr "--amount admite de 0 a 100, no %v."
 msgid "--color takes auto, always or never, not %q."
 msgstr "--color admite auto, always o never, no %q."
 
+msgid "--option applies to --to, not --templates"
+msgstr "--option se aplica a --to, no a --templates"
+
 msgid "--ratio needs --on <background>."
 msgstr "--ratio necesita --on <fondo>."
 
@@ -197,6 +200,9 @@ msgstr "directorio donde escribir los archivos de salida en lugar de stdout"
 
 msgid "exit 4 unless the pair reaches this tier"
 msgstr "sale con 4 salvo que el par alcance este nivel"
+
+msgid "format option as key=value, such as prefix=deus for css (repeatable)"
+msgstr "opción del formato de salida como key=value, por ejemplo prefix=deus para css (repetible)"
 
 msgid "input format (default: the one claiming the file suffix)"
 msgstr "formato de entrada (por defecto: el que reclama el sufijo del archivo)"

@@ -263,6 +263,7 @@ func TestBuild_TargetErrors(t *testing.T) {
 	cases := map[string]string{
 		"  - {name: both, palette: deus, format: jetbrains, output: OUT/x, markers: {start: a, end: b}}\n": "renders 2 files, so output is a directory",
 		"  - {name: nope, palette: deus, format: vim, output: OUT/x}\n":                                    `no exporter for format "vim"`,
+		"  - {name: opt, palette: deus, format: konsole, output: OUT/x, options: {prefix: x}}\n":           "format konsole takes no options, got prefix",
 	}
 	for targets, want := range cases {
 		getenv, out := hostConfig(t, targets)

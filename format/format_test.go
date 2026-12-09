@@ -5,6 +5,7 @@
 package format
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -53,6 +54,32 @@ func TestRegistry(t *testing.T) {
 	}
 	if _, err := NewRegistry(nil, []Importer{stub("css"), stub("css")}); err == nil {
 		t.Error("duplicate importer accepted")
+	}
+}
+
+// configurable refuses the option `bad` and takes any other.
+type configurable struct{ stub }
+
+func (c configurable) Configure(o map[string]string) (Exporter, error) {
+	if _, ok := o["bad"]; ok {
+		return nil, errors.New("bad option")
+	}
+	return c, nil
+}
+
+// An exporter without options refuses any; a configurable one decides itself.
+func TestConfigure(t *testing.T) {
+	if e, err := Configure(stub("konsole"), nil); err != nil || e.Name() != "konsole" {
+		t.Errorf("no options = %v, %v", e, err)
+	}
+	if _, err := Configure(stub("konsole"), map[string]string{"prefix": "x", "a": ""}); err == nil || !strings.Contains(err.Error(), "takes no options, got a, prefix") {
+		t.Errorf("options on konsole = %v", err)
+	}
+	if _, err := Configure(configurable{stub("css")}, map[string]string{"prefix": ""}); err != nil {
+		t.Errorf("css prefix = %v", err)
+	}
+	if _, err := Configure(configurable{stub("css")}, map[string]string{"bad": ""}); err == nil {
+		t.Error("css bad option accepted")
 	}
 }
 

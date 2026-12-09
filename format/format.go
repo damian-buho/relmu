@@ -27,6 +27,22 @@ type Exporter interface {
 	Export(t *palette.Theme) (map[string][]byte, error)
 }
 
+// Configurable is an exporter taking per-target options (host-config `options`, `convert --option`).
+type Configurable interface {
+	Configure(options map[string]string) (Exporter, error)
+}
+
+// Configure applies options to e; an exporter taking none refuses any, so a typo never passes silently.
+func Configure(e Exporter, options map[string]string) (Exporter, error) {
+	if c, ok := e.(Configurable); ok {
+		return c.Configure(options)
+	}
+	if len(options) > 0 {
+		return nil, fmt.Errorf("format %s takes no options, got %s", e.Name(), strings.Join(slices.Sorted(keys(options)), ", "))
+	}
+	return e, nil
+}
+
 // Importer reads one app’s theme file into a palette; Extensions are the file suffixes it claims, dot included.
 type Importer interface {
 	Name() string

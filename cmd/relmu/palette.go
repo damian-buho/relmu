@@ -205,6 +205,9 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 	var outs []rendered
 	for _, t := range cfg.ForPalette(name) {
 		e, err := reg.Exporter(t.Format)
+		if err == nil {
+			e, err = format.Configure(e, t.Options)
+		}
 		if err != nil {
 			return nil, badInput(fmt.Errorf("target %s: %w", t.Name, err))
 		}

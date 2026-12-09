@@ -62,6 +62,9 @@ msgstr ""
 msgid "--color takes auto, always or never, not %q."
 msgstr ""
 
+msgid "--option applies to --to, not --templates"
+msgstr ""
+
 msgid "--ratio needs --on <background>."
 msgstr ""
 
@@ -198,6 +201,9 @@ msgid "directory to write the output files into instead of stdout"
 msgstr ""
 
 msgid "exit 4 unless the pair reaches this tier"
+msgstr ""
+
+msgid "format option as key=value, such as prefix=deus for css (repeatable)"
 msgstr ""
 
 msgid "input format (default: the one claiming the file suffix)"

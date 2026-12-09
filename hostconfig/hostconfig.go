@@ -36,13 +36,14 @@ type Markers struct {
 
 // Target is one rendered file: palette, variant (a name, dark or light), format and where it goes.
 type Target struct {
-	Name    string     `yaml:"name" json:"name"`
-	Palette string     `yaml:"palette" json:"palette"`
-	Variant string     `yaml:"variant,omitempty" json:"variant,omitempty"`
-	Format  string     `yaml:"format" json:"format"`
-	Output  string     `yaml:"output" json:"output"`
-	Markers *Markers   `yaml:"markers,omitempty" json:"markers,omitempty"`
-	Hooks   [][]string `yaml:"hooks,omitempty" json:"hooks,omitempty"`
+	Name    string            `yaml:"name" json:"name"`
+	Palette string            `yaml:"palette" json:"palette"`
+	Variant string            `yaml:"variant,omitempty" json:"variant,omitempty"`
+	Format  string            `yaml:"format" json:"format"`
+	Output  string            `yaml:"output" json:"output"`
+	Markers *Markers          `yaml:"markers,omitempty" json:"markers,omitempty"`
+	Hooks   [][]string        `yaml:"hooks,omitempty" json:"hooks,omitempty"`
+	Options map[string]string `yaml:"options,omitempty" json:"options,omitempty"`
 }
 
 // Config is the host config file, schema v1.

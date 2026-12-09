@@ -29,6 +29,7 @@ const relmuFormat = "relmu"
 
 func (a *app) convertCmd() *cobra.Command {
 	var from, to, templates, outDir, vocabPath, rulesDir, targetsDir string
+	var options map[string]string
 	cmd := &cobra.Command{
 		Use:   "convert <theme-file>",
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
@@ -73,7 +74,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if err != nil {
 				return badInput(fmt.Errorf("%s: %w", origin, err))
 			}
-			files, err := a.convertTo(reg, to, templates, p, theme)
+			files, err := a.convertTo(reg, to, templates, options, p, theme)
 			if err != nil {
 				return err
 			}
@@ -86,6 +87,7 @@ func (a *app) convertCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input format (default: the one claiming the file suffix)"))
 	cmd.Flags().StringVar(&to, "to", "", i18n.T("output format, or relmu for a palette"))
+	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as key=value, such as prefix=deus for css (repeatable)"))
 	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template repository to render instead of --to (base16 and base24 templates)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("directory to write the output files into instead of stdout"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
@@ -111,8 +113,11 @@ func (a *app) importer(reg *format.Registry, input, from string, data []byte) (f
 }
 
 // convertTo renders the palette as relmu YAML, the theme through a template repository or through an exporter.
-func (a *app) convertTo(reg *format.Registry, to, templates string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
+func (a *app) convertTo(reg *format.Registry, to, templates string, options map[string]string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
 	if templates != "" {
+		if len(options) > 0 {
+			return nil, badInput(errors.New(i18n.T("--option applies to --to, not --templates")))
+		}
 		a.log.Debug("rendering template repository", "templates", templates)
 		files, err := base16.Templates{Repo: os.DirFS(templates), Log: a.log}.Export(theme)
 		if err != nil {
@@ -128,6 +133,9 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, p *palette.P
 		return map[string][]byte{p.Name + ".yaml": out.Bytes()}, err
 	}
 	e, err := reg.Exporter(to)
+	if err == nil {
+		e, err = format.Configure(e, options)
+	}
 	if err != nil {
 		return nil, badInput(err)
 	}

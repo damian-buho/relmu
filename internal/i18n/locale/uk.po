@@ -63,6 +63,9 @@ msgstr "--amount приймає від 0 до 100, а не %v."
 msgid "--color takes auto, always or never, not %q."
 msgstr "--color приймає auto, always або never, а не %q."
 
+msgid "--option applies to --to, not --templates"
+msgstr "--option застосовується до --to, а не до --templates"
+
 msgid "--ratio needs --on <background>."
 msgstr "--ratio потребує --on <тло>."
 
@@ -197,6 +200,9 @@ msgstr "каталог, до якого записати вихідні файл
 
 msgid "exit 4 unless the pair reaches this tier"
 msgstr "завершити з кодом 4, якщо пара не досягає цього рівня"
+
+msgid "format option as key=value, such as prefix=deus for css (repeatable)"
+msgstr "параметр формату виводу як key=value, наприклад prefix=deus для css (можна повторювати)"
 
 msgid "input format (default: the one claiming the file suffix)"
 msgstr "формат вхідних даних (за замовчуванням: той, що претендує на суфікс файлу)"

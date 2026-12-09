@@ -76,6 +76,7 @@ func TestConvert_BadInput(t *testing.T) {
 		{[]string{unknown, konsoleFormat}, `no importer claims "` + unknown},
 		{[]string{deusDark, konsoleFormat, "--from", "nope"}, `no importer for format "nope"`},
 		{[]string{deusDark, "nope"}, `no exporter for format "nope"`},
+		{[]string{deusDark, konsoleFormat, "--option", "prefix=x"}, "format konsole takes no options, got prefix"},
 	} {
 		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], "--to"}, append(tc.args[1:], "--rules", t.TempDir())...)...)
 		if code != exitUsage || !strings.Contains(errb, tc.want) {
@@ -172,5 +173,13 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
 	if code != exitUsage || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
 		t.Errorf("clash: %d %q", code, errb)
+	}
+}
+
+// --option configures an exporter, so a template repository refuses it.
+func TestConvert_OptionNotForTemplates(t *testing.T) {
+	code, _, errb := runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--option", "prefix=x", "--rules", t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "--option applies to --to, not --templates") {
+		t.Errorf("%d %q", code, errb)
 	}
 }
