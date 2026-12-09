@@ -74,14 +74,31 @@ func (r *Registry) Importer(name string) (Importer, error) {
 	return nil, fmt.Errorf("no importer for format %q (known: %s)", name, strings.Join(slices.Sorted(keys(r.importers)), ", "))
 }
 
-// ImporterFor returns the importer claiming the file’s suffix, case-insensitively.
-func (r *Registry) ImporterFor(path string) (Importer, error) {
+// Sniffer is an importer that tells its files from others sharing a suffix.
+type Sniffer interface {
+	Sniff(data []byte) bool
+}
+
+// ImporterFor returns the importer claiming the file’s suffix, case-insensitively: the longest suffix first, and
+// among importers sharing it, the first by name that does not sniff or whose Sniff accepts data.
+func (r *Registry) ImporterFor(path string, data []byte) (Importer, error) {
 	lower := strings.ToLower(path)
+	type claim struct {
+		ext int
+		im  Importer
+	}
+	var claims []claim
 	for _, name := range slices.Sorted(keys(r.importers)) {
 		for _, ext := range r.importers[name].Extensions() {
 			if strings.HasSuffix(lower, strings.ToLower(ext)) {
-				return r.importers[name], nil
+				claims = append(claims, claim{len(ext), r.importers[name]})
 			}
+		}
+	}
+	slices.SortStableFunc(claims, func(a, b claim) int { return b.ext - a.ext })
+	for _, c := range claims {
+		if s, ok := c.im.(Sniffer); !ok || s.Sniff(data) {
+			return c.im, nil
 		}
 	}
 	return nil, fmt.Errorf("no importer claims %q; name the format with --from (known: %s)", path, strings.Join(slices.Sorted(keys(r.importers)), ", "))

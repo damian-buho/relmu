@@ -40,11 +40,14 @@ func (a *app) convertCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			im, err := a.importer(reg, args[0], from)
+			if args[0] == "-" && from == "" {
+				return badInput(errors.New(i18n.T("reading stdin needs --from")))
+			}
+			data, origin, err := a.readInput(args[0])
 			if err != nil {
 				return err
 			}
-			data, origin, err := a.readInput(args[0])
+			im, err := a.importer(reg, args[0], from, data)
 			if err != nil {
 				return err
 			}
@@ -85,17 +88,14 @@ func (a *app) convertCmd() *cobra.Command {
 	return cmd
 }
 
-// importer picks the --from format, else the one claiming the input’s suffix.
-func (a *app) importer(reg *format.Registry, input, from string) (format.Importer, error) {
+// importer picks the --from format, else the one claiming the input’s suffix and content.
+func (a *app) importer(reg *format.Registry, input, from string, data []byte) (format.Importer, error) {
 	var im format.Importer
 	var err error
-	switch {
-	case from != "":
+	if from != "" {
 		im, err = reg.Importer(from)
-	case input == "-":
-		err = errors.New(i18n.T("reading stdin needs --from"))
-	default:
-		im, err = reg.ImporterFor(input)
+	} else {
+		im, err = reg.ImporterFor(input, data)
 	}
 	if err != nil {
 		return nil, badInput(err)

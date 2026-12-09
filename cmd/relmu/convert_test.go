@@ -64,12 +64,16 @@ func TestConvert_BelowTierExitsZero(t *testing.T) {
 }
 
 func TestConvert_BadInput(t *testing.T) {
+	unknown := filepath.Join(t.TempDir(), "x.unknown")
+	if err := os.WriteFile(unknown, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
 	for _, tc := range []struct {
 		args []string
 		want string
 	}{
 		{[]string{"-", konsoleFormat}, "needs --from"},
-		{[]string{"x.unknown", konsoleFormat}, `no importer claims "x.unknown"`},
+		{[]string{unknown, konsoleFormat}, `no importer claims "` + unknown},
 		{[]string{deusDark, konsoleFormat, "--from", "nope"}, `no importer for format "nope"`},
 		{[]string{deusDark, "nope"}, `no exporter for format "nope"`},
 	} {

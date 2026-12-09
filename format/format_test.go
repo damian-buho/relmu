@@ -36,10 +36,10 @@ func TestRegistry(t *testing.T) {
 	if _, err := r.Importer("vim"); err == nil || !strings.Contains(err.Error(), "known: konsole") {
 		t.Errorf("unknown importer error = %v", err)
 	}
-	if i, err := r.ImporterFor("a/Dark.KONSOLE"); err != nil || i.Name() != "konsole" {
+	if i, err := r.ImporterFor("a/Dark.KONSOLE", nil); err != nil || i.Name() != "konsole" {
 		t.Errorf("ImporterFor(.KONSOLE) = %v, %v", i, err)
 	}
-	if _, err := r.ImporterFor("a/dark.konsolex"); err == nil || !strings.Contains(err.Error(), "--from") {
+	if _, err := r.ImporterFor("a/dark.konsolex", nil); err == nil || !strings.Contains(err.Error(), "--from") {
 		t.Errorf("ImporterFor(.konsolex) error = %v", err)
 	}
 	if _, err := NewRegistry([]Exporter{stub("css"), stub("css")}, nil); err == nil {
@@ -99,4 +99,37 @@ func TestMustTable(t *testing.T) {
 		}
 	}()
 	MustTable[struct{ Keys []string }]([]byte(`{"kees": []}`))
+}
+
+// sniffer claims .json files whose content starts with its mark, or the longer suffix .x.json.
+type sniffer struct {
+	name, mark string
+	exts       []string
+}
+
+func (s sniffer) Name() string                          { return s.name }
+func (sniffer) Import([]byte) (*palette.Palette, error) { return nil, nil }
+func (s sniffer) Extensions() []string                  { return s.exts }
+func (s sniffer) Sniff(data []byte) bool                { return strings.HasPrefix(string(data), s.mark) }
+
+// The longest suffix wins; importers sharing a suffix are asked in name order whether the content is theirs.
+func TestRegistry_ImporterForSniffs(t *testing.T) {
+	r, err := NewRegistry(nil, []Importer{
+		sniffer{"a", "A", []string{".json"}}, sniffer{"b", "B", []string{".json"}}, sniffer{"long", "never", []string{".x.json", ".json"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ path, data, want string }{
+		{"t.json", "B…", "b"}, {"t.json", "A…", "a"}, {"t.x.json", "A…", "a"}, {"t.json", "C…", ""},
+	} {
+		im, err := r.ImporterFor(tc.path, []byte(tc.data))
+		got := ""
+		if err == nil {
+			got = im.Name()
+		}
+		if got != tc.want {
+			t.Errorf("%s %q: %q (%v), want %q", tc.path, tc.data, got, err, tc.want)
+		}
+	}
 }

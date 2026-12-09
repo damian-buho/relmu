@@ -29,6 +29,17 @@ func (Importer) Name() string { return "opencode" }
 // Extensions is the theme suffix.
 func (Importer) Extensions() []string { return []string{".json"} }
 
+// Sniff claims a JSON object with a V1 "theme" or a V2 "base".
+func (Importer) Sniff(data []byte) bool {
+	var doc map[string]json.RawMessage
+	if json.Unmarshal(data, &doc) != nil {
+		return false
+	}
+	_, v1 := doc["theme"]
+	_, v2 := doc["base"]
+	return v1 || v2
+}
+
 // Import reads both modes the theme defines; the palette takes the theme’s `name`, empty when it has none.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
