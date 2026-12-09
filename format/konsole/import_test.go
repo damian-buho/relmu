@@ -18,8 +18,6 @@ import (
 	"kiota.ch/damian-buho/relmu/rules"
 )
 
-var description = regexp.MustCompile(`(?m)^Description=.*$`)
-
 // roundTrip imports a scheme, resolves it faithfully and exports it again.
 func roundTrip(t *testing.T, in []byte) (*palette.Palette, []byte) {
 	t.Helper()
@@ -52,7 +50,7 @@ func roundTrip(t *testing.T, in []byte) (*palette.Palette, []byte) {
 	return nil, nil
 }
 
-// Every slot survives import → export byte for byte, the Description line aside (it carries the variant name).
+// Every slot and the Description survive import → export byte for byte.
 func TestImport_RoundTrip(t *testing.T) {
 	for _, name := range []string{"Deus Dark", "Deus Light"} {
 		in, err := os.ReadFile(filepath.Join(labtest.Dir(), "dist", name+".colorscheme"))
@@ -60,10 +58,10 @@ func TestImport_RoundTrip(t *testing.T) {
 			t.Fatal(err)
 		}
 		p, out := roundTrip(t, in)
-		if p.Name != name {
-			t.Errorf("name = %q, want %q", p.Name, name)
+		if p.Name != "Deus" {
+			t.Errorf("name = %q, want Deus", p.Name)
 		}
-		if got, want := description.ReplaceAll(out, nil), description.ReplaceAll(in, nil); !bytes.Equal(got, want) {
+		if !bytes.Equal(out, in) {
 			t.Errorf("%s: round trip differs:\n%s", name, out)
 		}
 	}
@@ -120,5 +118,19 @@ func TestImport_Errors(t *testing.T) {
 	}
 	if _, err := (Importer{}).Import([]byte(ok + "[Color1]\nColor=255,0,0\n")); err != nil {
 		t.Errorf("channel 255: %v", err)
+	}
+}
+
+// Only a trailing word equal to the kind is dropped; a Description that is nothing but the kind stays.
+func TestImport_NameSuffix(t *testing.T) {
+	const body = "[Background]\nColor=0,0,0\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=200,0,0\n[Color1Intense]\nColor=255,0,0\n"
+	for desc, want := range map[string]string{"Nord Dark": "Nord", "Nord Light": "Nord Light", "Dark": "Dark", "NordDark": "NordDark", "": "Konsole"} {
+		p, err := Importer{}.Import([]byte("[General]\nDescription=" + desc + "\n" + body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Name != want {
+			t.Errorf("%q: name %q, want %q", desc, p.Name, want)
+		}
 	}
 }

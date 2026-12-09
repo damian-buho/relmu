@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
@@ -46,7 +47,7 @@ func slots() [][2]string {
 	return out
 }
 
-// Import parses the scheme; bg, fg, red and bright-red are required, the soul being red and bright-red.
+// Import parses the scheme; bg, fg, red and bright-red are required, the soul being red and bright-red; a Description ending in the kind (“Deus Dark”) names the palette without it.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
 	if log == nil {
@@ -87,6 +88,9 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	kind := palette.KindDark
 	if bg.L >= 0.5 {
 		kind = palette.KindLight
+	}
+	if base, ok := strings.CutSuffix(name, " "+format.Title(kind)); ok && base != "" {
+		name, p.Name = base, base
 	}
 	log.Debug("konsole scheme read", "name", name, "kind", kind, "colours", len(p.Colors), "bgL", bg.L)
 	p.Variants = palette.Ordered[palette.VariantSpec]{{Key: kind, Value: palette.VariantSpec{
