@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -65,41 +66,33 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	if name == "" {
 		name = "Konsole"
 	}
-	p := &palette.Palette{Version: 1, Name: name}
-	var colors palette.Ordered[palette.ColorSpec]
-	var bg color.Color
-	for _, s := range slots() {
-		raw, ok := sections[s[0]]["Color"]
+	var s format.Scheme
+	for _, sl := range slots() {
+		raw, ok := sections[sl[0]]["Color"]
 		if !ok {
-			log.Debug("slot absent, left to fallback", "section", s[0], "tag", s[1])
+			log.Debug("slot absent, left to fallback", "section", sl[0], "tag", sl[1])
 			continue
 		}
 		c, err := parseColor(raw)
 		if err != nil {
-			return nil, fmt.Errorf("konsole: [%s] Color=%s: %w", s[0], raw, err)
+			return nil, fmt.Errorf("konsole: [%s] Color=%s: %w", sl[0], raw, err)
 		}
-		if s[1] == "bg" {
-			bg = c
-		}
-		p.Colors = append(p.Colors, palette.Entry[string]{Key: s[1], Value: c.Hex()})
-		colors = append(colors, palette.Entry[palette.ColorSpec]{Key: s[1], Value: palette.ColorSpec{Value: s[1]}})
+		s.Slots = append(s.Slots, format.Slot{Name: sl[1], Color: c})
 	}
-	for _, tag := range []string{"bg", "fg", ansi[1], bright[1]} {
-		if _, ok := p.Colors.Get(tag); !ok {
+	for _, tag := range []string{ansi[1], bright[1]} {
+		if !slices.ContainsFunc(s.Slots, func(sl format.Slot) bool { return sl.Name == tag }) {
 			return nil, fmt.Errorf("konsole: scheme %q has no colour for %s", name, tag)
 		}
 	}
-	kind := palette.KindDark
-	if bg.L >= 0.5 {
-		kind = palette.KindLight
+	p, err := format.NewPalette(name, s)
+	if err != nil {
+		return nil, fmt.Errorf("konsole: %w", err)
 	}
+	kind := p.Variants[0].Key
 	if base, ok := strings.CutSuffix(name, " "+format.Title(kind)); ok && base != "" {
-		name, p.Name = base, base
+		p.Name = base
 	}
-	log.Debug("konsole scheme read", "name", name, "kind", kind, "colours", len(p.Colors), "bgL", bg.L)
-	p.Variants = palette.Ordered[palette.VariantSpec]{{Key: kind, Value: palette.VariantSpec{
-		Kind: kind, Soul: palette.Soul{Normal: ansi[1], Bright: bright[1]}, Colors: colors,
-	}}}
+	log.Debug("konsole scheme read", "name", p.Name, "kind", kind, "colours", len(p.Colors))
 	return p, nil
 }
 
