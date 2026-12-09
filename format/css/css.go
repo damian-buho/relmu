@@ -20,6 +20,9 @@ import (
 // formatName is the format name.
 const formatName = "css"
 
+// root is the document root selector.
+const root = ":root"
+
 // supportsOKLCH is the feature query guarding the oklch() values; the fallback block answers its negation.
 const supportsOKLCH = "color: oklch(0% 0 0)"
 
@@ -50,7 +53,7 @@ func (e Exporter) Configure(options map[string]string) (format.Exporter, error) 
 // block is one rule: its selector, nesting at-rule (empty at top level), colour-scheme and properties in tag order.
 type block struct {
 	at, selector, kind string
-	props          []prop
+	props              []prop
 }
 
 type prop struct {
@@ -84,10 +87,10 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 		}
 	}
 	first := t.Variants[0]
-	blocks = append(blocks, block{selector: ":root", kind: first.Kind, props: props[first.Name]})
+	blocks = append(blocks, block{selector: root, kind: first.Kind, props: props[first.Name]})
 	if i := slices.IndexFunc(t.Variants, func(v *palette.Variant) bool { return v.Kind != first.Kind }); i >= 0 {
 		v := t.Variants[i]
-		blocks = append(blocks, block{at: "@media (prefers-color-scheme: " + v.Kind + ")", selector: ":root", kind: v.Kind, props: props[v.Name]})
+		blocks = append(blocks, block{at: "@media (prefers-color-scheme: " + v.Kind + ")", selector: root, kind: v.Kind, props: props[v.Name]})
 	}
 	if len(t.Variants) > 1 {
 		for _, v := range t.Variants {

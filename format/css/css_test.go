@@ -19,7 +19,10 @@ import (
 
 var update = flag.Bool("update", false, "rewrite testdata/css/deus.css from the exporter")
 
-const deusCSS = "deus.css"
+const (
+	deusCSS = "deus.css"
+	prefix  = "prefix"
+)
 
 func export(t *testing.T, e format.Exporter, options map[string]string) []byte {
 	t.Helper()
@@ -71,14 +74,14 @@ func TestExport_Deus(t *testing.T) {
 
 // The prefix option renames every property; empty drops it; anything but a slug or another key is refused.
 func TestExport_Prefix(t *testing.T) {
-	if s := string(export(t, Exporter{}, map[string]string{"prefix": "ui"})); !strings.Contains(s, "\n  --ui-bg: ") || strings.Contains(s, "--deus-") {
+	if s := string(export(t, Exporter{}, map[string]string{prefix: "ui"})); !strings.Contains(s, "\n  --ui-bg: ") || strings.Contains(s, "--deus-") {
 		t.Error("prefix ui not applied")
 	}
-	if s := string(export(t, Exporter{}, map[string]string{"prefix": ""})); !strings.Contains(s, "\n  --bg: ") {
+	if s := string(export(t, Exporter{}, map[string]string{prefix: ""})); !strings.Contains(s, "\n  --bg: ") {
 		t.Error("empty prefix not applied")
 	}
 	for opts, want := range map[string]map[string]string{
-		`prefix "Deus UI" is not a lowercase slug`: {"prefix": "Deus UI"},
+		`prefix "Deus UI" is not a lowercase slug`: {prefix: "Deus UI"},
 		`unknown option "prefx"`:                   {"prefx": "x"},
 	} {
 		if _, err := (Exporter{}).Configure(want); err == nil || !strings.Contains(err.Error(), opts) {
@@ -137,13 +140,13 @@ func TestImport_HandWritten(t *testing.T) {
 // Broken sheets name what is wrong.
 func TestImport_Errors(t *testing.T) {
 	for sheet, want := range map[string]string{
-		`body { color: red; }`:                           "no :root or [data-theme] block",
-		`:root { --bg: red; }`:                           "no --<prefix>-bg and --<prefix>-fg pair",
-		`:root { --bg: var(--fg); --fg: var(--bg); }`:    "var() chain deeper than 16",
-		`:root { --bg: var(--nope); --fg: red; }`:        "--nope is not declared",
-		`:root { --bg: red; --fg: white;`:                "unclosed {",
-		`} :root { --bg: red; --fg: white; }`:            "unbalanced }",
-		`[data-theme=a] { --bg: red; --fg: white; }` + "": "",
+		`body { color: red; }`:                        "no :root or [data-theme] block",
+		`:root { --bg: red; }`:                        "no --<prefix>-bg and --<prefix>-fg pair",
+		`:root { --bg: var(--fg); --fg: var(--bg); }`: "var() chain deeper than 16",
+		`:root { --bg: var(--nope); --fg: red; }`:     "--nope is not declared",
+		`:root { --bg: red; --fg: white;`:             "unclosed {",
+		`} :root { --bg: red; --fg: white; }`:         "unbalanced }",
+		`[data-theme=a] { --bg: red; --fg: white; }`:  "",
 	} {
 		_, err := Importer{}.Import([]byte(sheet))
 		if want == "" {

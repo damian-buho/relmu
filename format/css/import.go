@@ -68,9 +68,9 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		switch {
 		case len(r.at) == 0 && themeSel.MatchString(r.selector):
 			themed = append(themed, named{themeSel.FindStringSubmatch(r.selector)[1], r})
-		case len(r.at) == 0 && (r.selector == ":root" || r.selector == "html") && base == nil:
+		case len(r.at) == 0 && (r.selector == root || r.selector == "html") && base == nil:
 			base = r
-		case len(r.at) == 1 && r.selector == ":root" && schemeAt.MatchString(r.at[0]):
+		case len(r.at) == 1 && r.selector == root && schemeAt.MatchString(r.at[0]):
 			schemed = append(schemed, named{schemeAt.FindStringSubmatch(r.at[0])[1], r})
 		default:
 			log.Debug("css rule skipped", "selector", r.selector, "at", r.at)
@@ -274,18 +274,22 @@ func parse(s string, at []string) ([]rule, error) {
 func closing(s string, open int) (int, error) {
 	depth, quote := 0, byte(0)
 	for i := open; i < len(s); i++ {
-		switch c := s[i]; {
-		case quote != 0:
-			if c == '\\' {
+		c := s[i]
+		if quote != 0 {
+			switch c {
+			case '\\':
 				i++
-			} else if c == quote {
+			case quote:
 				quote = 0
 			}
-		case c == '"' || c == '\'':
+			continue
+		}
+		switch c {
+		case '"', '\'':
 			quote = c
-		case c == '{':
+		case '{':
 			depth++
-		case c == '}':
+		case '}':
 			depth--
 			if depth == 0 {
 				return i, nil
