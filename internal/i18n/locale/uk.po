@@ -96,6 +96,12 @@ msgstr "Команди для кольорів:"
 msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
 msgstr "Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)"
 
+msgid "Convert an app’s theme to another format, colour for colour"
+msgstr "Перетворює тему застосунку в інший формат, колір за кольором"
+
+msgid "Convert an app’s theme to another format, colour for colour."
+msgstr "Перетворює тему застосунку в інший формат, колір за кольором."
+
 msgid "Convert, mix, scale and check the contrast of colours"
 msgstr "Перетворює, змішує, масштабує та перевіряє контраст кольорів"
 
@@ -107,6 +113,9 @@ msgstr "Документація: %s"
 
 msgid "Examples:"
 msgstr "Приклади:"
+
+msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
+msgstr "Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin."
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Вимірює контраст WCAG 2 і APCA кольору на тлі"
@@ -165,8 +174,14 @@ msgstr "тло, з яким мають контрастувати кроки"
 msgid "colour swatches: auto, always or never"
 msgstr "зразки кольору: auto, always або never"
 
+msgid "directory to write the output files into instead of stdout"
+msgstr "каталог, до якого записати вихідні файли замість stdout"
+
 msgid "exit 4 unless the pair reaches this tier"
 msgstr "завершити з кодом 4, якщо пара не досягає цього рівня"
+
+msgid "input format (default: the one claiming the file suffix)"
+msgstr "формат вхідних даних (за замовчуванням: той, що претендує на суфікс файлу)"
 
 msgid "interpolation space: srgb, oklab or oklch"
 msgstr "простір інтерполяції: srgb, oklab або oklch"
@@ -177,6 +192,9 @@ msgstr "записувати кожне рішення в stderr"
 msgid "number of stops, 2 or more"
 msgstr "кількість точок, 2 або більше"
 
+msgid "output format, or relmu for a palette"
+msgstr "формат виводу або relmu для палітри"
+
 msgid "print indented JSON instead of text"
 msgstr "виводити JSON з відступами замість тексту"
 
@@ -185,6 +203,9 @@ msgstr "виводити лише основний результат"
 
 msgid "print the version and exit"
 msgstr "вивести версію й вийти"
+
+msgid "reading stdin needs --from"
+msgstr "читання stdin потребує --from"
 
 msgid "release API to ask"
 msgstr "API випусків для запиту"
@@ -207,8 +228,14 @@ msgstr "каталог пакетів правил (типово $XDG_CONFIG_HOM
 msgid "share of the second colour, 0 to 100"
 msgstr "частка другого кольору, від 0 до 100"
 
+msgid "the output is %d files; name a directory with --output"
+msgstr "вивід складається з %d файлів; укажіть каталог через --output"
+
 msgid "timeout per request"
 msgstr "тайм-аут на запит"
 
 msgid "vocabulary file instead of the embedded one"
 msgstr "файл словника замість убудованого"
+
+msgid "wrote %s"
+msgstr "записано %s"

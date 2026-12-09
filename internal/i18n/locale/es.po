@@ -96,6 +96,12 @@ msgstr "Comandos de color:"
 msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
 msgstr "Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch)"
 
+msgid "Convert an app’s theme to another format, colour for colour"
+msgstr "Convierte el tema de una aplicación a otro formato, color por color"
+
+msgid "Convert an app’s theme to another format, colour for colour."
+msgstr "Convierte el tema de una aplicación a otro formato, color por color."
+
 msgid "Convert, mix, scale and check the contrast of colours"
 msgstr "Convierte, mezcla, escala y comprueba el contraste de colores"
 
@@ -107,6 +113,9 @@ msgstr "Documentación: %s"
 
 msgid "Examples:"
 msgstr "Ejemplos:"
+
+msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
+msgstr "Importa el archivo en el formato que indica su sufijo (o --from), conserva cada color tal como se declara y lo exporta con --to; --to relmu escribe una paleta de relmu. Un solo archivo de salida va a stdout; varios requieren --output. El informe de contraste va a stderr y nunca cambia el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin."
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo"
@@ -165,8 +174,14 @@ msgstr "fondo con el que deben contrastar los pasos"
 msgid "colour swatches: auto, always or never"
 msgstr "muestras de color: auto, always o never"
 
+msgid "directory to write the output files into instead of stdout"
+msgstr "directorio donde escribir los archivos de salida en lugar de stdout"
+
 msgid "exit 4 unless the pair reaches this tier"
 msgstr "sale con 4 salvo que el par alcance este nivel"
+
+msgid "input format (default: the one claiming the file suffix)"
+msgstr "formato de entrada (por defecto: el que reclama el sufijo del archivo)"
 
 msgid "interpolation space: srgb, oklab or oklch"
 msgstr "espacio de interpolación: srgb, oklab u oklch"
@@ -177,6 +192,9 @@ msgstr "registra cada decisión en stderr"
 msgid "number of stops, 2 or more"
 msgstr "número de puntos, 2 o más"
 
+msgid "output format, or relmu for a palette"
+msgstr "formato de salida, o relmu para una paleta"
+
 msgid "print indented JSON instead of text"
 msgstr "imprime JSON con sangría en lugar de texto"
 
@@ -185,6 +203,9 @@ msgstr "imprime solo el resultado esencial"
 
 msgid "print the version and exit"
 msgstr "imprime la versión y sale"
+
+msgid "reading stdin needs --from"
+msgstr "leer stdin requiere --from"
 
 msgid "release API to ask"
 msgstr "API de versiones a consultar"
@@ -207,8 +228,14 @@ msgstr "directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rul
 msgid "share of the second colour, 0 to 100"
 msgstr "proporción del segundo color, de 0 a 100"
 
+msgid "the output is %d files; name a directory with --output"
+msgstr "la salida son %d archivos; indica un directorio con --output"
+
 msgid "timeout per request"
 msgstr "tiempo de espera por solicitud"
 
 msgid "vocabulary file instead of the embedded one"
 msgstr "archivo de vocabulario en lugar del integrado"
+
+msgid "wrote %s"
+msgstr "escrito %s"

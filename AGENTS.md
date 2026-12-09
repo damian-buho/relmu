@@ -41,3 +41,5 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
+- Importers live beside their exporter (`format/<name>/import.go`), claim file suffixes (`Registry.ImporterFor`) and
+  must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges)

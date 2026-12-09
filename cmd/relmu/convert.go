@@ -1,0 +1,169 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"maps"
+	"path/filepath"
+	"slices"
+
+	"github.com/spf13/cobra"
+	"go.yaml.in/yaml/v3"
+
+	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/builtin"
+	"kiota.ch/damian-buho/relmu/internal/i18n"
+	"kiota.ch/damian-buho/relmu/palette"
+)
+
+// relmuFormat is the --to name of relmu’s own palette YAML.
+const relmuFormat = "relmu"
+
+func (a *app) convertCmd() *cobra.Command {
+	var from, to, outDir, vocabPath, rulesDir string
+	cmd := &cobra.Command{
+		Use:   "convert <theme-file>",
+		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
+		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
+			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."),
+		Example: "  relmu convert 'Deus Dark.colorscheme' --to opencode\n  relmu convert 'Deus Dark.colorscheme' --to relmu > deus.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < 'Deus Dark.colorscheme'",
+		Args:    cobra.ExactArgs(1),
+		RunE: func(_ *cobra.Command, args []string) error {
+			reg, err := builtin.Registry(a.log)
+			if err != nil {
+				return err
+			}
+			im, err := a.importer(reg, args[0], from)
+			if err != nil {
+				return err
+			}
+			data, origin, err := a.readInput(args[0])
+			if err != nil {
+				return err
+			}
+			p, err := im.Import(data)
+			if err != nil {
+				return badInput(fmt.Errorf("%s: %w", origin, err))
+			}
+			opt, err := a.engine(vocabPath, rulesDir)
+			if err != nil {
+				return err
+			}
+			opt.Faithful = true
+			theme, err := palette.Resolve(p, opt)
+			if err != nil {
+				return badInput(fmt.Errorf("%s: %w", origin, err))
+			}
+			files, err := a.convertTo(reg, to, p, theme)
+			if err != nil {
+				return err
+			}
+			a.log.Debug("converted", "input", origin, "from", im.Name(), "to", to, "files", len(files), "output", outDir)
+			if err := a.convertReport(theme); err != nil {
+				return err
+			}
+			return a.writeConverted(files, outDir)
+		},
+	}
+	cmd.Flags().StringVar(&from, "from", "", i18n.T("input format (default: the one claiming the file suffix)"))
+	cmd.Flags().StringVar(&to, "to", "", i18n.T("output format, or relmu for a palette"))
+	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("directory to write the output files into instead of stdout"))
+	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
+	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
+	_ = cmd.MarkFlagRequired("to")
+	return cmd
+}
+
+// importer picks the --from format, else the one claiming the input’s suffix.
+func (a *app) importer(reg *format.Registry, input, from string) (format.Importer, error) {
+	var im format.Importer
+	var err error
+	switch {
+	case from != "":
+		im, err = reg.Importer(from)
+	case input == "-":
+		err = errors.New(i18n.T("reading stdin needs --from"))
+	default:
+		im, err = reg.ImporterFor(input)
+	}
+	if err != nil {
+		return nil, badInput(err)
+	}
+	a.log.Debug("importer", "input", input, "from", from, "format", im.Name())
+	return im, nil
+}
+
+// convertTo renders the palette as relmu YAML or the theme through an exporter.
+func (a *app) convertTo(reg *format.Registry, to string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
+	if to == relmuFormat {
+		var out bytes.Buffer
+		enc := yaml.NewEncoder(&out)
+		enc.SetIndent(2)
+		err := errors.Join(enc.Encode(p), enc.Close())
+		return map[string][]byte{p.Name + ".yaml": out.Bytes()}, err
+	}
+	e, err := reg.Exporter(to)
+	if err != nil {
+		return nil, badInput(err)
+	}
+	files, err := e.Export(theme)
+	if errors.Is(err, format.ErrBelowTier) {
+		return nil, &exitError{code: exitBelowTier, err: err}
+	}
+	return files, err
+}
+
+// convertReport prints the contrast report of the theme to stderr, Markdown or JSON.
+func (a *app) convertReport(theme *palette.Theme) error {
+	for _, v := range theme.Variants {
+		if err := v.PickAll(theme.Tags()); err != nil {
+			return err
+		}
+	}
+	report, err := theme.Report()
+	if err != nil {
+		return err
+	}
+	a.log.Debug("convert report", "name", theme.Name, "failures", report.Failures)
+	switch {
+	case a.quiet:
+		return nil
+	case a.json:
+		enc := json.NewEncoder(a.stderr)
+		enc.SetIndent("", "  ")
+		return enc.Encode(report)
+	}
+	_, err = fmt.Fprint(a.stderr, report.Markdown())
+	return err
+}
+
+// writeConverted prints a single file to stdout, or writes every file into dir.
+func (a *app) writeConverted(files map[string][]byte, dir string) error {
+	if dir == "" {
+		if len(files) != 1 {
+			return badInput(fmt.Errorf("%s", i18n.Tf("the output is %d files; name a directory with --output", len(files))))
+		}
+		for _, data := range files {
+			_, err := a.stdout.Write(data)
+			return err
+		}
+	}
+	for _, name := range slices.Sorted(maps.Keys(files)) {
+		path := filepath.Join(dir, filepath.Base(name))
+		changed, err := updateFile(path, true, false, func([]byte) ([]byte, error) { return files[name], nil })
+		if err != nil {
+			return err
+		}
+		a.log.Debug("convert output", "file", path, "changed", changed)
+		if !a.quiet {
+			fmt.Fprintln(a.stderr, i18n.Tf("wrote %s", path))
+		}
+	}
+	return nil
+}

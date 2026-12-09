@@ -95,6 +95,12 @@ msgstr ""
 msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
 msgstr ""
 
+msgid "Convert an app’s theme to another format, colour for colour"
+msgstr ""
+
+msgid "Convert an app’s theme to another format, colour for colour."
+msgstr ""
+
 msgid "Convert, mix, scale and check the contrast of colours"
 msgstr ""
 
@@ -105,6 +111,9 @@ msgid "Documentation: %s"
 msgstr ""
 
 msgid "Examples:"
+msgstr ""
+
+msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr ""
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
@@ -164,7 +173,13 @@ msgstr ""
 msgid "colour swatches: auto, always or never"
 msgstr ""
 
+msgid "directory to write the output files into instead of stdout"
+msgstr ""
+
 msgid "exit 4 unless the pair reaches this tier"
+msgstr ""
+
+msgid "input format (default: the one claiming the file suffix)"
 msgstr ""
 
 msgid "interpolation space: srgb, oklab or oklch"
@@ -176,6 +191,9 @@ msgstr ""
 msgid "number of stops, 2 or more"
 msgstr ""
 
+msgid "output format, or relmu for a palette"
+msgstr ""
+
 msgid "print indented JSON instead of text"
 msgstr ""
 
@@ -183,6 +201,9 @@ msgid "print only the essential result"
 msgstr ""
 
 msgid "print the version and exit"
+msgstr ""
+
+msgid "reading stdin needs --from"
 msgstr ""
 
 msgid "release API to ask"
@@ -206,8 +227,14 @@ msgstr ""
 msgid "share of the second colour, 0 to 100"
 msgstr ""
 
+msgid "the output is %d files; name a directory with --output"
+msgstr ""
+
 msgid "timeout per request"
 msgstr ""
 
 msgid "vocabulary file instead of the embedded one"
+msgstr ""
+
+msgid "wrote %s"
 msgstr ""

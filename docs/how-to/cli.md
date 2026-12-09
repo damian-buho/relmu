@@ -28,6 +28,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
+| `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints a bash, zsh, fish or PowerShell completion script |
 
@@ -234,6 +235,32 @@ colors:
 
 `fmt` keeps comments, sorts palette colours by name and never reorders variant colours. A second run changes nothing.
 
+### `relmu convert`
+
+```text
+relmu convert <theme-file|-> --to <format|relmu> [--from FORMAT] [--output DIR] [--json] [--quiet]
+```
+
+```console
+$ relmu convert 'Ember Dark.colorscheme' --to relmu --quiet
+version: 1
+name: Ember
+colors:
+  bg: '#1b1b1f'
+  bg-intense: '#1b1b1f'
+  bg-faint: '#1b1b1f'
+  fg: '#f7f3ea'
+…
+$ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
+# Ember palette report
+…
+```
+
+`convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
+(`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout, several need
+`--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
+code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. Import formats: `konsole`.
+
 ### Host config
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means
@@ -265,7 +292,7 @@ rings:
 | 1 | unexpected error | report it with the command you ran |
 | 2 | wrong usage | run the command with `--help` |
 | 3 | a colour could not be read | the message names the position; write the colour as hex, a CSS name or a CSS function |
-| 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, or `build` left a tag or pair below its tier | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
+| 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, `build` left a tag or pair below its tier, or a `convert` exporter refused a colour | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
 | 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
 
 ## Go packages

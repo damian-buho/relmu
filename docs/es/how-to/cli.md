@@ -30,6 +30,7 @@ La salida de los ejemplos de abajo está en inglés; el programa la imprime en e
 | `relmu scale` | crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo |
 | `relmu build` | resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e imprime un informe |
 | `relmu fmt` | reescribe cada color de una paleta como `oklch()` canónico |
+| `relmu convert` | convierte el tema de una aplicación a otro formato, o a una paleta, color por color |
 | `relmu check-updates` | compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch) |
 | `relmu completion` | imprime un script de autocompletado para bash, zsh, fish o PowerShell |
 
@@ -243,6 +244,33 @@ colors:
 `fmt` conserva los comentarios, ordena por nombre los colores de la paleta y nunca reordena los colores de una variante.
 Una segunda ejecución no cambia nada.
 
+### `relmu convert`
+
+```text
+relmu convert <theme-file|-> --to <format|relmu> [--from FORMAT] [--output DIR] [--json] [--quiet]
+```
+
+```console
+$ relmu convert 'Ember Dark.colorscheme' --to relmu --quiet
+version: 1
+name: Ember
+colors:
+  bg: '#1b1b1f'
+  bg-intense: '#1b1b1f'
+  bg-faint: '#1b1b1f'
+  fg: '#f7f3ea'
+…
+$ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
+# Ember palette report
+…
+```
+
+`convert` conserva cada color tal como lo declara el archivo: nada se ajusta. El formato de entrada sale del sufijo del
+archivo (`.colorscheme` es `konsole`) o de `--from`, que la lectura de stdin requiere. Un archivo de salida va a stdout;
+varios requieren `--output DIR`. El informe de contraste va a stderr (JSON con `--json`, ninguno con `--quiet`) y nunca
+cambia el código de salida; solo un exportador que rechaza un color, como hace `dircolors` por debajo de `text`, sale con
+4. Formatos de importación: `konsole`.
+
 ### Configuración del equipo
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` nombra las paletas por ruta y los destinos que se generan a partir de ellas; si el
@@ -275,7 +303,7 @@ rings:
 | 1 | error inesperado | infórmalo junto con el comando que ejecutaste |
 | 2 | uso incorrecto | ejecuta el comando con `--help` |
 | 3 | no se pudo leer un color | el mensaje indica la posición; escribe el color como hex, un nombre CSS o una función CSS |
-| 4 | el par está por debajo de `--tier`, ninguna luminosidad alcanza un `--ratio`, o `build` dejó una etiqueta o un par por debajo de su nivel | elige otro color, o un nivel o ratio más bajo; lee las filas `NO` del informe |
+| 4 | el par está por debajo de `--tier`, ninguna luminosidad alcanza un `--ratio`, `build` dejó una etiqueta o un par por debajo de su nivel, o un exportador de `convert` rechazó un color | elige otro color, o un nivel o ratio más bajo; lee las filas `NO` del informe |
 | 5 | `check-updates` no pudo acceder a kiota.ch tras 3 intentos | revisa la red, aumenta `--timeout` |
 
 ## Paquetes de Go

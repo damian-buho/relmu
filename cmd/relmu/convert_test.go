@@ -1,0 +1,78 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"kiota.ch/damian-buho/relmu/palette"
+)
+
+const deusDark = "../../testdata/palette-lab/dist/Deus Dark.colorscheme"
+
+// Konsole → Konsole is byte for byte; the report goes to stderr.
+func TestConvert_KonsoleRoundTrip(t *testing.T) {
+	want, err := os.ReadFile(deusDark)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "konsole", "--rules", t.TempDir())
+	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "# Deus palette report\n") {
+		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
+	}
+}
+
+// --to relmu prints a palette that parses back with every imported colour.
+func TestConvert_ToRelmu(t *testing.T) {
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "relmu", "--rules", t.TempDir(), "--quiet")
+	p, err := palette.Parse([]byte(out), "stdout")
+	if code != exitOK || err != nil || errb != "" {
+		t.Fatalf("%d %v %q", code, err, errb)
+	}
+	if v, _ := p.Colors.Get("red"); p.Name != "Deus" || v != "#f8998e" || p.Variants[0].Key != palette.KindDark {
+		t.Errorf("%+v", p)
+	}
+}
+
+// --output writes the exporter’s file name into the directory, creating it.
+func TestConvert_OutputDir(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "out")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "konsole", "--output", dir, "--rules", t.TempDir(), "--quiet")
+	if code != exitOK || out != "" || errb != "" {
+		t.Fatalf("%d %q %q", code, out, errb)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "Deus Dark.colorscheme")); err != nil {
+		t.Error(err)
+	}
+}
+
+// A scheme below every tier still converts: convert is faithful and exits 0.
+func TestConvert_BelowTierExitsZero(t *testing.T) {
+	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
+	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", "konsole", "--to", "konsole", "--rules", t.TempDir(), "--json")
+	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, `"failures": `) || strings.Contains(errb, `"failures": 0`) {
+		t.Errorf("%d %q %q", code, out, errb)
+	}
+}
+
+func TestConvert_BadInput(t *testing.T) {
+	for _, tc := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"convert", "-", "--to", "konsole"}, "needs --from"},
+		{[]string{"convert", "x.unknown", "--to", "konsole"}, `no importer claims "x.unknown"`},
+		{[]string{"convert", deusDark, "--from", "nope", "--to", "konsole"}, `no importer for format "nope"`},
+		{[]string{"convert", deusDark, "--to", "nope"}, `no exporter for format "nope"`},
+	} {
+		code, _, errb := runStdin(t, env(), "", append(tc.args, "--rules", t.TempDir())...)
+		if code != exitUsage || !strings.Contains(errb, tc.want) {
+			t.Errorf("%v: %d %q, want %q", tc.args, code, errb, tc.want)
+		}
+	}
+}
