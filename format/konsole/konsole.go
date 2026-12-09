@@ -39,7 +39,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			normal, intense, dim color.Color
 		}
 		sections := []section{
-			{"Background", p.Pick("bg"), p.Pick("bg"), p.Pick("bg")},
+			{"Background", bg, pickOr(p, "bg-intense", bg), pickOr(p, "bg-faint", bg)},
 			{"Foreground", p.Pick("fg"), p.Pick("fg-heading"), p.Pick("fg-muted")},
 		}
 		for i := range ansi {
@@ -48,7 +48,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			if err != nil {
 				return nil, err
 			}
-			sections = append(sections, section{fmt.Sprintf("Color%d", i), n, b, f})
+			sections = append(sections, section{fmt.Sprintf("Color%d", i), n, b, pickOr(p, "faint-"+ansi[i], f)})
 		}
 		if p.Err != nil {
 			return nil, p.Err
@@ -68,4 +68,12 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 		files[name+".colorscheme"] = []byte(b.String())
 	}
 	return files, nil
+}
+
+// pickOr is the tag’s colour when a variant colour serves it, else the derived one.
+func pickOr(p *format.Picker, tag string, derived color.Color) color.Color {
+	if p.V.Serves(tag) {
+		return p.Pick(tag)
+	}
+	return derived
 }
