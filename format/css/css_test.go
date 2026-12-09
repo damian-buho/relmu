@@ -15,36 +15,11 @@ import (
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/internal/importtest"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
-	"kiota.ch/damian-buho/relmu/palette"
-	"kiota.ch/damian-buho/relmu/palette/vocabulary"
-	"kiota.ch/damian-buho/relmu/rules"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/css/deus.css from the exporter")
 
 const deusCSS = "deus.css"
-
-// deus resolves palette-lab’s Deus with the embedded vocabulary and rule packs, as relmu build does.
-func deus(t *testing.T) *palette.Theme {
-	t.Helper()
-	vocab, err := vocabulary.Default()
-	if err != nil {
-		t.Fatal(err)
-	}
-	rs, err := rules.Load("")
-	if err != nil {
-		t.Fatal(err)
-	}
-	p, err := palette.Load(filepath.Join(labtest.Dir(), "deus.yaml"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
-	if err != nil {
-		t.Fatal(err)
-	}
-	return th
-}
 
 func export(t *testing.T, e format.Exporter, options map[string]string) []byte {
 	t.Helper()
@@ -52,7 +27,7 @@ func export(t *testing.T, e format.Exporter, options map[string]string) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	files, err := e.Export(deus(t))
+	files, err := e.Export(labtest.EmbeddedTheme(t))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -45,6 +45,28 @@ func Theme(t testing.TB) *palette.Theme {
 	return theme
 }
 
+// EmbeddedTheme resolves Deus against the embedded vocabulary and rule packs, as relmu build does.
+func EmbeddedTheme(t testing.TB) *palette.Theme {
+	t.Helper()
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Load(filepath.Join(Dir(), "deus.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	theme, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return theme
+}
+
 // Golden fails on every file that differs from dist/ after the old, new replacements, naming the first differing line.
 func Golden(t testing.TB, files map[string][]byte, oldnew ...string) {
 	t.Helper()
