@@ -12,9 +12,13 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
+	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/hostconfig"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
@@ -30,12 +34,14 @@ const lockTries = 5
 
 func (a *app) buildCmd() *cobra.Command {
 	var vocabPath, rulesDir string
+	var dryRun bool
 	cmd := &cobra.Command{
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
-			i18n.T("Prints the report as Markdown, or as JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."),
-		Example: "  relmu build deus.yaml\n  relmu build deus.yaml --json\n  relmu build - < deus.yaml",
+			i18n.T("Prints the report as Markdown, or as JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin.") + "\n\n" +
+			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
+		Example: "  relmu build deus.yaml\n  relmu build deus.yaml --dry-run\n  relmu build deus.yaml --json\n  relmu build - < deus.yaml",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			data, origin, err := a.readInput(args[0])
@@ -65,6 +71,12 @@ func (a *app) buildCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			var outs []rendered
+			if args[0] != "-" {
+				if outs, err = a.renderTargets(origin, p, theme); err != nil {
+					return err
+				}
+			}
 			for _, v := range theme.Variants {
 				if err := v.PickAll(theme.Tags()); err != nil {
 					return err
@@ -87,14 +99,99 @@ func (a *app) buildCmd() *cobra.Command {
 			}
 			if report.Failures > 0 {
 				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", origin, report.Failures))
+				a.log.Info("targets not written", "palette", origin, "targets", len(outs), "failures", report.Failures)
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
-			return nil
+			return a.writeTargets(outs, dryRun)
 		},
 	}
+	cmd.Flags().BoolVar(&dryRun, "dry-run", false, i18n.T("render the targets and say which files would change, without writing"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
 	return cmd
+}
+
+// rendered is one target’s file content, ready to write.
+type rendered struct {
+	target hostconfig.Target
+	data   []byte
+}
+
+// renderTargets exports every host-config target of the palette at origin, in config order.
+func (a *app) renderTargets(origin string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
+	cfgPath := hostconfig.DefaultPath(a.getenv)
+	cfg, err := hostconfig.Load(cfgPath, a.getenv)
+	if err != nil {
+		return nil, badInput(err)
+	}
+	name, ok := cfg.PaletteNamed(origin)
+	if !ok {
+		a.log.Debug("palette not in host config, no targets", "palette", origin, "config", cfgPath)
+		return nil, nil
+	}
+	reg, err := builtin.Registry(a.log)
+	if err != nil {
+		return nil, err
+	}
+	var outs []rendered
+	for _, t := range cfg.ForPalette(name) {
+		e, err := reg.Exporter(t.Format)
+		if err != nil {
+			return nil, badInput(fmt.Errorf("target %s: %w", t.Name, err))
+		}
+		names, err := cfg.Variants(t, p)
+		if err != nil {
+			return nil, badInput(fmt.Errorf("target %s: %w", t.Name, err))
+		}
+		sub := *theme
+		sub.Variants = nil
+		for _, v := range theme.Variants {
+			if slices.Contains(names, v.Name) {
+				sub.Variants = append(sub.Variants, v)
+			}
+		}
+		files, err := e.Export(&sub)
+		if errors.Is(err, format.ErrBelowTier) {
+			return nil, &exitError{code: exitBelowTier, err: fmt.Errorf("target %s: %w", t.Name, err)}
+		}
+		if err != nil {
+			return nil, fmt.Errorf("target %s: %w", t.Name, err)
+		}
+		if len(files) != 1 {
+			return nil, badInput(fmt.Errorf("target %s: format %s renders %d files for variants %s; give the target one variant", t.Name, t.Format, len(files), strings.Join(names, ", ")))
+		}
+		for _, data := range files {
+			outs = append(outs, rendered{t, data})
+		}
+		a.log.Debug("target rendered", "target", t.Name, "format", t.Format, "variants", names, "output", t.Output)
+	}
+	return outs, nil
+}
+
+// writeTargets writes each rendered target, whole or into its marker region.
+func (a *app) writeTargets(outs []rendered, dryRun bool) error {
+	for _, r := range outs {
+		changed, err := updateFile(r.target.Output, true, dryRun, func(old []byte) ([]byte, error) {
+			if m := r.target.Markers; m != nil {
+				return format.WriteRegion(old, m.Start, m.End, r.data)
+			}
+			return r.data, nil
+		})
+		if err != nil {
+			return fmt.Errorf("target %s: %w", r.target.Name, err)
+		}
+		a.log.Debug("target", "target", r.target.Name, "output", r.target.Output, "changed", changed, "dryRun", dryRun)
+		switch {
+		case a.quiet:
+		case !changed:
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s unchanged", r.target.Name, r.target.Output))
+		case dryRun:
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: would write %s", r.target.Name, r.target.Output))
+		default:
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: wrote %s", r.target.Name, r.target.Output))
+		}
+	}
+	return nil
 }
 
 func (a *app) fmtCmd() *cobra.Command {

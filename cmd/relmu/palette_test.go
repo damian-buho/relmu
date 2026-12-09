@@ -174,3 +174,102 @@ func TestDocs_EmberExamples(t *testing.T) {
 		t.Errorf("fmt stdin: %q", out)
 	}
 }
+
+// hostConfig writes config.yaml listing deus with the given targets and returns the env that finds it.
+func hostConfig(t *testing.T, targets string) (func(string) string, string) {
+	t.Helper()
+	cfg, out := t.TempDir(), t.TempDir()
+	abs, err := filepath.Abs(deus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := "version: 1\npalettes: {deus: {path: " + abs + "}}\ntargets:\n" + strings.ReplaceAll(targets, "OUT", out)
+	if err := os.MkdirAll(filepath.Join(cfg, "relmu"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(cfg, "relmu", "config.yaml"), []byte(doc), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return env("XDG_CONFIG_HOME", cfg), out
+}
+
+func readFile(t *testing.T, path string) string {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+// build writes each target of the palette, whole or between its markers, byte-identical to palette-lab’s dist.
+func TestBuild_WritesTargets(t *testing.T) {
+	getenv, out := hostConfig(t, `  - {name: konsole, palette: deus, variant: light, format: konsole, output: OUT/konsole/Deus Light.colorscheme}
+  - {name: opencode, palette: deus, format: opencode, output: OUT/opencode.json}
+  - {name: region, palette: deus, format: opencode, output: OUT/region.txt, markers: {start: "# relmu start", end: "# relmu end"}}
+`)
+	region := filepath.Join(out, "region.txt")
+	if err := os.WriteFile(region, []byte("before\n# relmu start\nold\n# relmu end\nafter\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	vocab := "../../testdata/palette-lab/vocabulary.yaml"
+	code, _, errb := runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir(), "--dry-run")
+	if _, err := os.Stat(filepath.Join(out, "opencode.json")); code != exitOK || err == nil || !strings.Contains(errb, "opencode: would write") {
+		t.Fatalf("dry run: %d %v %s", code, err, errb)
+	}
+	code, _, errb = runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir())
+	if code != exitOK || strings.Count(errb, ": wrote ") != 3 {
+		t.Fatalf("%d %s", code, errb)
+	}
+	dist := "../../testdata/palette-lab/dist/"
+	if got, want := readFile(t, filepath.Join(out, "konsole", "Deus Light.colorscheme")), readFile(t, dist+"Deus Light.colorscheme"); got != want {
+		t.Error("konsole target differs from palette-lab")
+	}
+	json := readFile(t, dist+"deus.json")
+	if got := readFile(t, filepath.Join(out, "opencode.json")); got != json {
+		t.Error("opencode target differs from palette-lab")
+	}
+	if got, want := readFile(t, region), "before\n# relmu start\n"+json+"# relmu end\nafter\n"; got != want {
+		t.Errorf("region target:\n%s", got)
+	}
+	code, _, errb = runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir())
+	if code != exitOK || strings.Count(errb, " unchanged") != 3 {
+		t.Errorf("second build: %d %s", code, errb)
+	}
+}
+
+func TestBuild_TargetErrors(t *testing.T) {
+	cases := map[string]string{
+		"  - {name: both, palette: deus, format: jetbrains, output: OUT/x.icls}\n": "renders 2 files",
+		"  - {name: nope, palette: deus, format: vim, output: OUT/x}\n":            `no exporter for format "vim"`,
+	}
+	for targets, want := range cases {
+		getenv, out := hostConfig(t, targets)
+		code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
+		entries, _ := os.ReadDir(out)
+		if code != exitUsage || !strings.Contains(errb, want) || len(entries) != 0 {
+			t.Errorf("%s: %d %q, %d files left", want, code, errb, len(entries))
+		}
+	}
+}
+
+// A palette below its tier writes no target, even one whose own export passes.
+func TestBuild_BelowTierWritesNothing(t *testing.T) {
+	dir := t.TempDir()
+	pal := filepath.Join(dir, "grey.yaml")
+	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cfg := filepath.Join(dir, "relmu", "config.yaml")
+	if err := os.MkdirAll(filepath.Dir(cfg), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	doc := "version: 1\npalettes: {grey: {path: " + pal + "}}\ntargets:\n  - {name: p, palette: grey, format: preview, output: " + dir + "/p.html}\n"
+	if err := os.WriteFile(cfg, []byte(doc), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", dir), "build", pal, "--rules", t.TempDir())
+	if _, err := os.Stat(filepath.Join(dir, "p.html")); code != exitBelowTier || err == nil {
+		t.Errorf("%d %v %s", code, err, errb)
+	}
+}

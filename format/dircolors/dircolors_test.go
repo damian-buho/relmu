@@ -5,11 +5,13 @@
 package dircolors
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 )
 
@@ -70,6 +72,9 @@ func TestExport_BelowTextFails(t *testing.T) {
 	_, err := Exporter{Database: db}.Export(labtest.Theme(t))
 	if err == nil || !strings.Contains(err.Error(), "dark FAINT 30: ansi-black on bg") {
 		t.Fatalf("error = %v, want dark FAINT 30 below text", err)
+	}
+	if !errors.Is(err, format.ErrBelowTier) {
+		t.Errorf("error %v is not ErrBelowTier", err)
 	}
 	if strings.Contains(err.Error(), "DIR") {
 		t.Errorf("DIR passes text, yet is reported: %v", err)

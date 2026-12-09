@@ -39,6 +39,9 @@ msgstr "%d запит(ів) за %s."
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d тегів або пар залишаються нижче свого рівня."
 
+msgid "%s: %s unchanged"
+msgstr "%s: %s без змін"
+
 msgid "%s: already canonical"
 msgstr "%s: уже канонічний"
 
@@ -47,6 +50,12 @@ msgstr "%s: переписано (кольорів: %d)"
 
 msgid "%s: would rewrite (%d colours)"
 msgstr "%s: буде переписано (кольорів: %d)"
+
+msgid "%s: would write %s"
+msgstr "%s: буде записано %s"
+
+msgid "%s: wrote %s"
+msgstr "%s: записано %s"
 
 msgid "--amount takes 0 to 100, not %v."
 msgstr "--amount приймає від 0 до 100, а не %v."
@@ -144,6 +153,9 @@ msgstr "Рівні (співвідношення WCAG / APCA Lc): body 7/75, tex
 msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "співвідношення WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
 
+msgid "When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."
+msgstr "Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) містить файл палітри, build записує кожну його ціль: цілий файл або ділянку між його маркерами; нічого не записується, доки щось залишається нижче свого рівня."
+
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr "Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз."
 
@@ -182,6 +194,9 @@ msgstr "relmu %s встановлено; останній випуск — %s."
 
 msgid "relmu %s is the latest release."
 msgstr "relmu %s — останній випуск."
+
+msgid "render the targets and say which files would change, without writing"
+msgstr "сформувати цілі й повідомити, які файли змінилися б, без запису"
 
 msgid "report which files would change, write nothing"
 msgstr "повідомляє, які файли змінилися б, нічого не записує"

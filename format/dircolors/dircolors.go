@@ -94,7 +94,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	}
 	log.Info("dircolors rewrote background styles", "changed", changed, "short", len(short))
 	if len(short) > 0 {
-		return nil, fmt.Errorf("dircolors: %d styles below %s:\n%s", len(short), tier, strings.Join(short, "\n"))
+		return nil, fmt.Errorf("dircolors: %d styles %w %s:\n%s", len(short), format.ErrBelowTier, tier, strings.Join(short, "\n"))
 	}
 	return map[string][]byte{strings.ToLower(t.Name) + ".dircolors": []byte(strings.Join(out, "\n") + "\n")}, nil
 }

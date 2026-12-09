@@ -7,6 +7,7 @@ package format
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -15,6 +16,9 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/palette"
 )
+
+// ErrBelowTier marks an export refused because a colour pair misses its tier.
+var ErrBelowTier = errors.New("below tier")
 
 // Exporter renders a resolved theme into files, keyed by file name.
 type Exporter interface {
