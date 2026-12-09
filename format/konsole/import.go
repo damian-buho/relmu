@@ -32,8 +32,12 @@ func (Importer) Extensions() []string { return []string{".colorscheme"} }
 // slots maps every Konsole colour section to the tag it serves, in the order the palette declares them.
 func slots() [][2]string {
 	out := [][2]string{
-		{"Background", "bg"}, {"BackgroundIntense", "bg-intense"}, {"BackgroundFaint", "bg-faint"},
-		{"Foreground", "fg"}, {"ForegroundIntense", "fg-heading"}, {"ForegroundFaint", "fg-muted"},
+		{"Background", "bg"},
+		{"BackgroundIntense", "bg-intense"},
+		{"BackgroundFaint", "bg-faint"},
+		{"Foreground", "fg"},
+		{"ForegroundIntense", "fg-heading"},
+		{"ForegroundFaint", "fg-muted"},
 	}
 	for i := range ansi {
 		out = append(out, [2]string{fmt.Sprintf("Color%d", i), ansi[i]})
@@ -80,7 +84,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		p.Colors = append(p.Colors, palette.Entry[string]{Key: s[1], Value: c.Hex()})
 		colors = append(colors, palette.Entry[palette.ColorSpec]{Key: s[1], Value: palette.ColorSpec{Value: s[1]}})
 	}
-	for _, tag := range []string{"bg", "fg", "red", "bright-red"} {
+	for _, tag := range []string{"bg", "fg", ansi[1], bright[1]} {
 		if _, ok := p.Colors.Get(tag); !ok {
 			return nil, fmt.Errorf("konsole: scheme %q has no colour for %s", name, tag)
 		}
@@ -94,7 +98,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	}
 	log.Debug("konsole scheme read", "name", name, "kind", kind, "colours", len(p.Colors), "bgL", bg.L)
 	p.Variants = palette.Ordered[palette.VariantSpec]{{Key: kind, Value: palette.VariantSpec{
-		Kind: kind, Soul: palette.Soul{Normal: "red", Bright: "bright-red"}, Colors: colors,
+		Kind: kind, Soul: palette.Soul{Normal: ansi[1], Bright: bright[1]}, Colors: colors,
 	}}}
 	return p, nil
 }
