@@ -9,6 +9,7 @@ import (
 	"log/slog"
 
 	"kiota.ch/damian-buho/relmu/format"
+	"kiota.ch/damian-buho/relmu/format/base16"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
 	"kiota.ch/damian-buho/relmu/format/jetbrains"
 	"kiota.ch/damian-buho/relmu/format/konsole"
@@ -25,6 +26,7 @@ func Registry(log *slog.Logger) (*format.Registry, error) {
 		opencode.Exporter{},
 		preview.Exporter{},
 	}, []format.Importer{
+		base16.Importer{Log: log},
 		konsole.Importer{Log: log},
 	})
 }

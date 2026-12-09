@@ -1,0 +1,72 @@
+{
+  "base16": [
+    ["base00", "bg", "ansi-black"],
+    ["base01", "bg-panel"],
+    ["base02", "bg-selection"],
+    ["base03", "comment", "fg-faint", "line-number", "ansi-bright-black"],
+    ["base04", "fg-muted"],
+    ["base05", "fg", "cursor", "operator", "punctuation", "ansi-white"],
+    ["base06", "fg-heading"],
+    ["base07", "ansi-bright-white"],
+    ["base08", "red", "variable", "tag", "diff-removed"],
+    ["base09", "orange", "number", "constant", "boolean"],
+    ["base0A", "yellow", "type"],
+    ["base0B", "green", "string", "diff-added"],
+    ["base0C", "cyan", "regexp", "escape"],
+    ["base0D", "blue", "function", "method", "heading"],
+    ["base0E", "magenta", "keyword"],
+    ["base0F"]
+  ],
+  "brights": [
+    ["base08", "bright-red"],
+    ["base0A", "bright-yellow"],
+    ["base0B", "bright-green"],
+    ["base0C", "bright-cyan"],
+    ["base0D", "bright-blue"],
+    ["base0E", "bright-magenta"]
+  ],
+  "base24": [
+    ["base10"],
+    ["base11"],
+    ["base12", "bright-red"],
+    ["base13", "bright-yellow"],
+    ["base14", "bright-green"],
+    ["base15", "bright-cyan"],
+    ["base16", "bright-blue"],
+    ["base17", "bright-magenta"]
+  ],
+  "tinted8Anchors": {
+    "dark": [["black", "bg", "ansi-black"], ["white", "fg", "ansi-white"]],
+    "light": [["white", "bg", "ansi-white"], ["black", "fg", "ansi-black"]]
+  },
+  "tinted8Palette": [
+    ["red"], ["green"], ["yellow"], ["blue"], ["magenta"], ["cyan"], ["orange"],
+    ["black-bright", "ansi-bright-black"], ["white-bright", "ansi-bright-white"],
+    ["red-bright", "bright-red"], ["green-bright", "bright-green"], ["yellow-bright", "bright-yellow"],
+    ["blue-bright", "bright-blue"], ["magenta-bright", "bright-magenta"], ["cyan-bright", "bright-cyan"],
+    ["orange-bright", "bright-orange"],
+    ["gray"], ["gray-bright"], ["gray-dim"], ["brown"], ["brown-bright"], ["brown-dim"],
+    ["black-dim"], ["white-dim"], ["red-dim"], ["green-dim"], ["yellow-dim"], ["blue-dim"], ["magenta-dim"],
+    ["cyan-dim"], ["orange-dim"]
+  ],
+  "tinted8UI": [
+    ["global.normal.background", "bg"],
+    ["global.normal.foreground", "fg"],
+    ["chrome.normal.background", "bg-panel"],
+    ["tooltip.background", "bg-element"],
+    ["highlight.line.background", "bg-line"],
+    ["selection.background", "bg-selection"],
+    ["highlight.search.background", "search-bg"],
+    ["accent.normal", "accent"],
+    ["border.normal", "border"],
+    ["indent-guide.active.background", "border-active"],
+    ["indent-guide.background", "indent-guide"],
+    ["cursor.normal.background", "cursor"],
+    ["gutter.foreground", "line-number"],
+    ["link.normal.foreground", "link"],
+    ["status.error", "error"],
+    ["status.warning", "warning"],
+    ["status.success", "success"],
+    ["status.info", "info"]
+  ]
+}
