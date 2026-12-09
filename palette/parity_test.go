@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 	"kiota.ch/damian-buho/relmu/rules"
 )
@@ -82,4 +83,19 @@ func line(ls []string, i int) string {
 		return ls[i]
 	}
 	return "<none>"
+}
+
+// Meets holds text on white at WCAG 4.5 / APCA Lc 60: #767676 passes (4.54, Lc 71), #777777 fails (4.48, Lc 71).
+func TestVariant_MeetsTextFloor(t *testing.T) {
+	v := labTheme(t).Variants[0]
+	white := color.MustParse("#ffffff")
+	for hex, want := range map[string]bool{"#767676": true, "#777777": false} {
+		got, err := v.Meets(color.MustParse(hex), white, "text")
+		if err != nil || got != want {
+			t.Errorf("Meets(%s on white, text) = %v, %v; want %v", hex, got, err, want)
+		}
+	}
+	if _, err := v.Meets(white, white, "nope"); err == nil || !strings.Contains(err.Error(), `unknown tier "nope"`) {
+		t.Errorf("unknown tier error = %v", err)
+	}
 }

@@ -132,6 +132,15 @@ func (t *Theme) Report() (*Report, error) {
 }
 
 // passes evaluates every tiered gate at floor on fg over bg; soft gates never fail it.
+// Meets says whether fg on bg passes every hard tier gate at the variant’s floor for tier.
+func (v *Variant) Meets(fg, bg color.Color, tier string) (bool, error) {
+	floor, ok := v.floors[tier]
+	if !ok {
+		return false, fmt.Errorf("variant %s: unknown tier %q", v.Name, tier)
+	}
+	return v.theme.passes(fg, bg, floor)
+}
+
 func (t *Theme) passes(fg, bg color.Color, floor map[string]float64) (bool, error) {
 	for _, g := range t.tiered {
 		ok, _, err := g.Eval(fg, bg, floor)
