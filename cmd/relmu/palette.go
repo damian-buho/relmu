@@ -52,22 +52,12 @@ func (a *app) buildCmd() *cobra.Command {
 			if err != nil {
 				return badInput(err)
 			}
-			vocab, err := vocabulary.Default()
-			if vocabPath != "" {
-				vocab, err = vocabulary.Load(vocabPath)
-			}
+			opt, err := a.engine(vocabPath, rulesDir)
 			if err != nil {
-				return badInput(err)
+				return err
 			}
-			if rulesDir == "" {
-				rulesDir = filepath.Join(filepath.Dir(hostconfig.DefaultPath(a.getenv)), "rules")
-			}
-			rs, err := rules.Load(rulesDir)
-			if err != nil {
-				return badInput(err)
-			}
-			a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "rules", rulesDir, "packs", rs.Names())
-			theme, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log})
+			a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "packs", opt.Rules.Names())
+			theme, err := palette.Resolve(p, opt)
 			if err != nil {
 				return err
 			}
@@ -109,6 +99,26 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
 	return cmd
+}
+
+// engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.
+func (a *app) engine(vocabPath, rulesDir string) (palette.Options, error) {
+	vocab, err := vocabulary.Default()
+	if vocabPath != "" {
+		vocab, err = vocabulary.Load(vocabPath)
+	}
+	if err != nil {
+		return palette.Options{}, badInput(err)
+	}
+	if rulesDir == "" {
+		rulesDir = filepath.Join(filepath.Dir(hostconfig.DefaultPath(a.getenv)), "rules")
+	}
+	rs, err := rules.Load(rulesDir)
+	if err != nil {
+		return palette.Options{}, badInput(err)
+	}
+	a.log.Debug("engine", "vocabulary", vocabPath, "rules", rulesDir)
+	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log}, nil
 }
 
 // rendered is one target’s file content, ready to write.
