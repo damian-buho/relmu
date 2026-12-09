@@ -1,0 +1,183 @@
+<!--
+SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+-->
+
+# Use relmu
+
+relmu converts, mixes, scales and checks the contrast of colours, on the command line and as Go packages. This page
+matches relmu 0.1.0 on Linux (amd64, arm64, riscv64).
+
+## Colours relmu reads
+
+Every command takes any CSS colour: hex (`#eab308`, `#f00`, `#eab30880`), a CSS name (`gold`, `rebeccapurple`,
+`transparent`), `rgb()`, `hsl()`, `oklch()` or `oklab()`, with or without `/ alpha`. Quote a colour that holds `#`,
+spaces or parentheses so the shell passes it whole: `relmu color 'oklch(70% 0.3 150)'`.
+
+relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H and four for C.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `relmu color` | shows a colour in every notation, its gamut and its contrast on black and white |
+| `relmu contrast` | measures WCAG 2 and APCA contrast of a colour on a background |
+| `relmu gradient` | prints evenly spaced stops between two colours |
+| `relmu mix` | mixes two colours like CSS `color-mix()` |
+| `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
+| `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
+| `relmu completion` | prints a bash, zsh, fish or PowerShell completion script |
+
+Flags every command takes:
+
+- `--json`: indented JSON instead of text, for scripts. Default: text.
+- `--color auto|always|never`: truecolour swatches beside colours. `auto` (the default) prints them only on a terminal,
+  and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR` turns them on.
+- `-q`, `--quiet`: only the essential result, one value per line.
+- `-v`, `--verbose`: log each decision to stderr. Cannot be combined with `--quiet`.
+- `-h`, `--help`; `-V`, `--version`.
+
+Messages follow `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`: English, Spanish and Ukrainian ship in the binary.
+
+### `relmu color`
+
+```text
+relmu color <colour> [--json]
+```
+
+```console
+$ relmu color 'oklch(70% 0.3 150)'
+oklch(70% 0.3 150)
+  oklab  oklab(70% -0.2598 0.15)
+  hex    #00cb00
+  rgb    rgb(0 203 0)
+  hsl    hsl(120 100% 39.84%)
+  outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
+  on black: WCAG 8.81:1, APCA Lc -55.9
+  on white: WCAG 2.38:1, APCA Lc 46.2
+```
+
+`hex`, `rgb` and `hsl` of a colour outside sRGB are clamped per channel; the mapped colour on the next line is the
+CSS Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour.
+
+### `relmu contrast`
+
+```text
+relmu contrast <foreground> <background> [--tier body|text|dim|legible] [--json]
+```
+
+```console
+$ relmu contrast '#777' '#888' --tier legible
+oklch(56.93% 0 0)  oklch(62.68% 0 0)
+  WCAG 2 ratio  1.26:1
+  APCA Lc       0.0
+  passes        no tier
+  FAILS         legible (needs WCAG 3 and Lc 30)
+```
+
+A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor:
+
+| Tier | WCAG 2 | APCA Lc |
+|---|---|---|
+| `body` | 7 | 75 |
+| `text` | 4.5 | 60 |
+| `dim` | 3 | 45 |
+| `legible` | 3 | 30 |
+
+APCA Lc is signed: positive for dark text on a light background, negative for light text on a dark one. Without
+`--tier` the command always exits 0.
+
+### `relmu mix`
+
+```text
+relmu mix <colour> <colour> [--amount 0…100] [--space srgb|oklab|oklch]
+```
+
+```console
+$ relmu mix gold white --amount 60
+mix    oklch(95.47% 0.0729 95.33)   #fff0b9
+```
+
+`--amount` is the second colour’s share (default 50). `--space` defaults to `oklab`; `oklch` takes the shorter way
+round the hue circle, and a grey takes the other colour’s hue, as CSS does.
+
+### `relmu scale`
+
+```text
+relmu scale <colour> [--on <background> [--ratio R]…]
+```
+
+```console
+$ relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
+3:1    oklch(62.31% 0.188 259.81)   #3b82f6
+4.5:1  oklch(57.4% 0.188 259.81)    #2b72e5
+7:1    oklch(47.2% 0.188 259.81)    #0352c2
+```
+
+Without `--on`, it prints steps 100…900: hue and chroma kept, OKLCH lightness from 95% down to 25% in even steps,
+chroma lowered where a step would leave sRGB. With `--on`, each step is the lightness nearest the colour’s own that
+reaches the ratio (default 3, 4.5 and 7).
+
+### `relmu gradient`
+
+```text
+relmu gradient <from> <to> [--steps N] [--space srgb|oklab|oklch]
+```
+
+```console
+$ relmu gradient black gold --steps 3
+1      oklch(0% 0 95.33)            #000000
+2      oklch(44.34% 0.0911 95.33)   #635200
+3      oklch(88.68% 0.1822 95.33)   #ffd700
+```
+
+`--steps` defaults to 5, `--space` to `oklch`.
+
+## Exit codes
+
+| Code | Meaning | Fix |
+|---|---|---|
+| 0 | success | — |
+| 1 | unexpected error | report it with the command you ran |
+| 2 | wrong usage | run the command with `--help` |
+| 3 | a colour could not be read | the message names the position; write the colour as hex, a CSS name or a CSS function |
+| 4 | the pair is below `--tier`, or no lightness reaches a `--ratio` | pick another colour, or a lower tier or ratio |
+| 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
+
+## Go packages
+
+```sh
+go get kiota.ch/damian-buho/relmu@latest
+```
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/contrast"
+	"kiota.ch/damian-buho/relmu/gamut"
+)
+
+func main() {
+	amber := color.MustParse("oklch(71.64% 0.1158 80.34)")
+	cream := color.MustParse("#fcf9f0")
+	fmt.Println(contrast.WCAG(amber, cream), contrast.APCA(amber, cream))
+	fmt.Println(gamut.MapCSS(color.MustParse("oklch(70% 0.3 150)")).Hex())
+}
+```
+
+| Package | Holds |
+|---|---|
+| `color` | `Color` (OKLCH), OKLab, sRGB, HSL/HSV, hex; CSS parse and format; `Mix` in srgb, oklab, oklch |
+| `gamut` | sRGB membership, `ClipChroma`, `MapCSS` (CSS Color 4), a report of the colours that moved |
+| `contrast` | WCAG 2 ratio, APCA Lc, OKLab ΔE, tiers |
+| `scale` | 100…900 ramps, contrast-targeted steps, gradients |
+
+All four import only the Go standard library.
+
+APCA is implemented from its published formula and constants (0.0.98G-4g), checked against the output of
+the `apca-w3` 0.1.9 reference; no `apca-w3` code is included.

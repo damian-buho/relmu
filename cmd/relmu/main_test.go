@@ -1,0 +1,189 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync/atomic"
+	"testing"
+)
+
+func env(kv ...string) func(string) string {
+	m := map[string]string{}
+	for i := 0; i+1 < len(kv); i += 2 {
+		m[kv[i]] = kv[i+1]
+	}
+	return func(k string) string { return m[k] }
+}
+
+func runCLI(t *testing.T, getenv func(string) string, args ...string) (int, string, string) {
+	t.Helper()
+	var out, errb bytes.Buffer
+	code := run(args, &out, &errb, getenv)
+	return code, out.String(), errb.String()
+}
+
+func TestVersion(t *testing.T) {
+	version = "v9.9.9"
+	t.Cleanup(func() { version = "" })
+	for _, flag := range []string{"--version", "-V"} {
+		code, out, _ := runCLI(t, env(), flag)
+		if code != exitOK || out != "relmu v9.9.9\n" {
+			t.Errorf("%s: %d %q", flag, code, out)
+		}
+	}
+}
+
+func TestNoArgsShowsHelp(t *testing.T) {
+	code, out, _ := runCLI(t, env())
+	if code != exitOK || !strings.Contains(out, "relmu contrast") || !strings.Contains(out, issuesURL) {
+		t.Fatalf("%d %q", code, out)
+	}
+}
+
+func TestColor_TextAndJSON(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "color", "#eab308")
+	if code != exitOK || !strings.HasPrefix(out, "oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "inside sRGB") {
+		t.Fatalf("%d %q", code, out)
+	}
+	if strings.Contains(out, "\x1b[") {
+		t.Error("swatch printed to a non-terminal")
+	}
+	code, out, _ = runCLI(t, env(), "color", "oklch(70% 0.3 150)", "--json")
+	var got struct {
+		InSRGB bool `json:"inSRGB"`
+		Mapped *struct {
+			Hex string `json:"hex"`
+		} `json:"mapped"`
+	}
+	if err := json.Unmarshal([]byte(out), &got); code != exitOK || err != nil || got.InSRGB || got.Mapped == nil {
+		t.Fatalf("%d %v %q", code, err, out)
+	}
+}
+
+func TestColor_SwatchSwitches(t *testing.T) {
+	_, out, _ := runCLI(t, env(), "color", "gold", "--color", "always")
+	if !strings.Contains(out, "\x1b[48;2;255;215;0m") {
+		t.Errorf("--color always printed no swatch: %q", out)
+	}
+	for _, e := range [][]string{{"NO_COLOR", "1"}, {"RELMU_NO_COLOR", "1"}, {"TERM", "dumb"}} {
+		_, out, _ := runCLI(t, env(e[0], e[1], "FORCE_COLOR", ""), "color", "gold")
+		if strings.Contains(out, "\x1b[") {
+			t.Errorf("%s set but a swatch printed", e[0])
+		}
+	}
+	_, out, _ = runCLI(t, env("FORCE_COLOR", "1"), "color", "gold")
+	if !strings.Contains(out, "\x1b[") {
+		t.Error("FORCE_COLOR printed no swatch")
+	}
+	if code, _, _ := runCLI(t, env(), "color", "gold", "--color", "sometimes"); code != exitUsage {
+		t.Errorf("bad --color exit %d", code)
+	}
+}
+
+func TestContrast_TierExitCodes(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "contrast", "#000", "#fff", "--tier", "body")
+	if code != exitOK || !strings.Contains(out, "21.00:1") {
+		t.Fatalf("%d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--tier", "legible")
+	if code != exitBelowTier || !strings.Contains(out, "FAILS") {
+		t.Fatalf("%d %q", code, out)
+	}
+	if code, _, errb := runCLI(t, env(), "contrast", "#777", "#888", "--tier", "loud"); code != exitUsage || !strings.Contains(errb, "loud") {
+		t.Fatalf("unknown tier: %d %q", code, errb)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#7a5c21", "#fcf9f0", "-q")
+	if code != exitOK || out != "5.90 77.3\n" {
+		t.Fatalf("quiet: %d %q", code, out)
+	}
+}
+
+func TestBadColour_Exit3NamesPosition(t *testing.T) {
+	code, _, errb := runCLI(t, env(), "color", "#12g")
+	if code != exitBadColour || !strings.Contains(errb, `"#12g" as a colour at position 4`) {
+		t.Fatalf("%d %q", code, errb)
+	}
+}
+
+func TestUsageErrors_Exit2(t *testing.T) {
+	for _, args := range [][]string{
+		{"color"},
+		{"mix", "red", "navy", "--amount", "101"},
+		{"mix", "crimson", "blue", "--space", "hsl"},
+		{"scale", "tomato", "--ratio", "3"},
+		{"gradient", "coral", "blue", "--steps", "1"},
+		{"nonsense"},
+		{"color", "salmon", "-q", "-v"},
+	} {
+		if code, _, _ := runCLI(t, env(), args...); code != exitUsage {
+			t.Errorf("%v: exit %d", args, code)
+		}
+	}
+}
+
+func TestMixScaleGradient(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "mix", "gold", "white", "--amount", "100", "-q")
+	if code != exitOK || out != "oklch(100% 0 0)\n" {
+		t.Errorf("mix: %d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "scale", "#3b82f6", "-q")
+	if code != exitOK || strings.Count(out, "\n") != 9 {
+		t.Errorf("scale: %d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "scale", "#3b82f6", "--on", "white", "--ratio", "3", "--ratio", "4.5")
+	if code != exitOK || !strings.HasPrefix(out, "3:1") || !strings.Contains(out, "4.5:1") {
+		t.Errorf("contrast scale: %d %q", code, out)
+	}
+	if code, _, _ := runCLI(t, env(), "scale", "#777", "--on", "#888", "--ratio", "22"); code != exitBelowTier {
+		t.Errorf("unreachable ratio exit %d", code)
+	}
+	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "-q")
+	if code != exitOK || out != "oklch(0% 0 0)\noklch(100% 0 0)\n" {
+		t.Errorf("gradient: %d %q", code, out)
+	}
+}
+
+func TestCheckUpdates_RetriesThenReports(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if calls.Add(1) == 1 {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		_, _ = w.Write([]byte(`{"tag_name":"v0.2.0"}`))
+	}))
+	defer srv.Close()
+	version = "v0.1.0"
+	t.Cleanup(func() { version = "" })
+	code, out, errb := runCLI(t, env(), "check-updates", "--url", srv.URL)
+	if code != exitOK || !strings.Contains(out, "latest release is v0.2.0") || !strings.Contains(errb, "2 request(s)") {
+		t.Fatalf("%d %q %q", code, out, errb)
+	}
+}
+
+func TestCheckUpdates_GivesUpWithExit5(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+	code, _, errb := runCLI(t, env(), "check-updates", "--url", srv.URL, "--timeout", "1s")
+	if code != exitNetworkErr || calls.Load() != updateAttempts || !strings.Contains(errb, "HTTP 404") {
+		t.Fatalf("%d after %d calls: %q", code, calls.Load(), errb)
+	}
+}
+
+func TestSpanishMessages(t *testing.T) {
+	_, _, errb := runCLI(t, env("LANG", "es_ES.UTF-8"), "color", "#12g")
+	if strings.Contains(errb, "Can’t read") {
+		t.Fatalf("LANG=es printed English: %q", errb)
+	}
+}

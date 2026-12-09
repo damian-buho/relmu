@@ -1,0 +1,122 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"net/http"
+	"time"
+
+	"github.com/spf13/cobra"
+
+	"kiota.ch/damian-buho/relmu/internal/i18n"
+)
+
+const latestReleaseURL = "https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest"
+
+const updateAttempts = 3
+
+func (a *app) checkUpdatesCmd() *cobra.Command {
+	var timeout time.Duration
+	var url string
+	cmd := &cobra.Command{
+		Use:   "check-updates",
+		Short: i18n.T("Compare this version with the latest release (one HTTPS request to kiota.ch)"),
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			if !a.quiet {
+				fmt.Fprintln(a.stderr, i18n.Tf("Asking %s for the latest release…", url))
+			}
+			start := time.Now()
+			tag, requests, err := latestTag(cmd.Context(), url, timeout, a)
+			if !a.quiet {
+				fmt.Fprintln(a.stderr, i18n.Tf("%d request(s) in %s.", requests, time.Since(start).Round(time.Millisecond)))
+			}
+			if err != nil {
+				return &exitError{code: exitNetworkErr, err: fmt.Errorf("%s", i18n.Tf("Can’t reach %s: %v. Check the network and run relmu check-updates again.", url, err))}
+			}
+			cur := buildVersion()
+			if a.json {
+				return a.printJSON(map[string]any{"current": cur, "latest": tag, "upToDate": cur == tag})
+			}
+			if cur == tag {
+				fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is the latest release.", cur))
+				return nil
+			}
+			fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is installed; the latest release is %s.", cur, tag))
+			return nil
+		},
+	}
+	cmd.Flags().DurationVar(&timeout, "timeout", 10*time.Second, i18n.T("timeout per request"))
+	cmd.Flags().StringVar(&url, "url", latestReleaseURL, i18n.T("release API to ask"))
+	_ = cmd.Flags().MarkHidden("url")
+	return cmd
+}
+
+// latestTag asks a Forgejo latest-release endpoint, retrying with exponential backoff and jitter.
+func latestTag(ctx context.Context, url string, timeout time.Duration, a *app) (string, int, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	client := &http.Client{Timeout: timeout}
+	var lastErr error
+	for attempt := 1; attempt <= updateAttempts; attempt++ {
+		tag, err := fetchTag(ctx, client, url)
+		a.log.Debug("release request", "attempt", attempt, "url", url, "tag", tag, "error", err)
+		if err == nil {
+			return tag, attempt, nil
+		}
+		lastErr = err
+		if attempt == updateAttempts {
+			break
+		}
+		wait := time.Duration(250<<attempt)*time.Millisecond + jitter(250*time.Millisecond)
+		select {
+		case <-ctx.Done():
+			return "", attempt, ctx.Err()
+		case <-time.After(wait):
+		}
+	}
+	return "", updateAttempts, lastErr
+}
+
+// jitter is a random duration below limit; zero if the system source fails.
+func jitter(limit time.Duration) time.Duration {
+	n, err := rand.Int(rand.Reader, big.NewInt(int64(limit)))
+	if err != nil {
+		return 0
+	}
+	return time.Duration(n.Int64())
+}
+
+func fetchTag(ctx context.Context, client *http.Client, url string) (string, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Accept", "application/json")
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("HTTP %d", resp.StatusCode)
+	}
+	var body struct {
+		TagName string `json:"tag_name"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		return "", err
+	}
+	if body.TagName == "" {
+		return "", fmt.Errorf("no tag_name in the answer")
+	}
+	return body.TagName, nil
+}

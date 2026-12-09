@@ -1,0 +1,156 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "  APCA Lc       %.1f"
+msgstr ""
+
+msgid "  FAILS         %s (needs WCAG %v and Lc %v)"
+msgstr ""
+
+msgid "  WCAG 2 ratio  %.2f:1"
+msgstr ""
+
+msgid "  inside sRGB"
+msgstr ""
+
+msgid "  on black: WCAG %.2f:1, APCA Lc %.1f"
+msgstr ""
+
+msgid "  on white: WCAG %.2f:1, APCA Lc %.1f"
+msgstr ""
+
+msgid "  outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
+msgstr ""
+
+msgid "  passes        %s and every looser tier"
+msgstr ""
+
+msgid "  passes        no tier"
+msgstr ""
+
+msgid "%d request(s) in %s."
+msgstr ""
+
+msgid "--amount takes 0 to 100, not %v."
+msgstr ""
+
+msgid "--color takes auto, always or never, not %q."
+msgstr ""
+
+msgid "--ratio needs --on <background>."
+msgstr ""
+
+msgid "--space takes srgb, oklab or oklch, not %q."
+msgstr ""
+
+msgid "--steps takes 2 or more, not %d."
+msgstr ""
+
+msgid "--tier takes body, text, dim or legible, not %q."
+msgstr ""
+
+msgid "Asking %s for the latest release…"
+msgstr ""
+
+msgid "Bug reports: %s"
+msgstr ""
+
+msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
+msgstr ""
+
+msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
+msgstr ""
+
+msgid "Can’t read %q as a colour at position %d: %s."
+msgstr ""
+
+msgid "Colour commands:"
+msgstr ""
+
+msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
+msgstr ""
+
+msgid "Convert, mix, scale and check the contrast of colours"
+msgstr ""
+
+msgid "Convert, mix, scale and check the contrast of colours."
+msgstr ""
+
+msgid "Documentation: %s"
+msgstr ""
+
+msgid "Examples:"
+msgstr ""
+
+msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
+msgstr ""
+
+msgid "Measure WCAG 2 and APCA contrast of a colour on a background."
+msgstr ""
+
+msgid "Mix two colours like CSS color-mix()"
+msgstr ""
+
+msgid "Print evenly spaced stops between two colours"
+msgstr ""
+
+msgid "Run “relmu --help” for usage. Report bugs at %s"
+msgstr ""
+
+msgid "Show a colour in every notation, its gamut and its contrast on black and white"
+msgstr ""
+
+msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
+msgstr ""
+
+msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
+msgstr ""
+
+msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
+msgstr ""
+
+msgid "background the steps must contrast with"
+msgstr ""
+
+msgid "colour swatches: auto, always or never"
+msgstr ""
+
+msgid "exit 4 unless the pair reaches this tier"
+msgstr ""
+
+msgid "interpolation space: srgb, oklab or oklch"
+msgstr ""
+
+msgid "log each decision to stderr"
+msgstr ""
+
+msgid "number of stops, 2 or more"
+msgstr ""
+
+msgid "print indented JSON instead of text"
+msgstr ""
+
+msgid "print only the essential result"
+msgstr ""
+
+msgid "print the version and exit"
+msgstr ""
+
+msgid "release API to ask"
+msgstr ""
+
+msgid "relmu %s is installed; the latest release is %s."
+msgstr ""
+
+msgid "relmu %s is the latest release."
+msgstr ""
+
+msgid "share of the second colour, 0 to 100"
+msgstr ""
+
+msgid "timeout per request"
+msgstr ""

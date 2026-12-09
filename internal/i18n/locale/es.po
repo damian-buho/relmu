@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "  APCA Lc       %.1f"
+msgstr "  Lc de APCA    %.1f"
+
+msgid "  FAILS         %s (needs WCAG %v and Lc %v)"
+msgstr "  FALLA         %s (requiere WCAG %v y Lc %v)"
+
+msgid "  WCAG 2 ratio  %.2f:1"
+msgstr "  Ratio WCAG 2  %.2f:1"
+
+msgid "  inside sRGB"
+msgstr "  dentro de sRGB"
+
+msgid "  on black: WCAG %.2f:1, APCA Lc %.1f"
+msgstr "  sobre negro: WCAG %.2f:1, APCA Lc %.1f"
+
+msgid "  on white: WCAG %.2f:1, APCA Lc %.1f"
+msgstr "  sobre blanco: WCAG %.2f:1, APCA Lc %.1f"
+
+msgid "  outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
+msgstr "  fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
+
+msgid "  passes        %s and every looser tier"
+msgstr "  cumple        %s y todos los niveles menos exigentes"
+
+msgid "  passes        no tier"
+msgstr "  cumple        ningún nivel"
+
+msgid "%d request(s) in %s."
+msgstr "%d solicitud(es) en %s."
+
+msgid "--amount takes 0 to 100, not %v."
+msgstr "--amount admite de 0 a 100, no %v."
+
+msgid "--color takes auto, always or never, not %q."
+msgstr "--color admite auto, always o never, no %q."
+
+msgid "--ratio needs --on <background>."
+msgstr "--ratio necesita --on <fondo>."
+
+msgid "--space takes srgb, oklab or oklch, not %q."
+msgstr "--space admite srgb, oklab u oklch, no %q."
+
+msgid "--steps takes 2 or more, not %d."
+msgstr "--steps admite 2 o más, no %d."
+
+msgid "--tier takes body, text, dim or legible, not %q."
+msgstr "--tier admite body, text, dim o legible, no %q."
+
+msgid "Asking %s for the latest release…"
+msgstr "Consultando a %s la última versión…"
+
+msgid "Bug reports: %s"
+msgstr "Informes de errores: %s"
+
+msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
+msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo"
+
+msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
+msgstr "No se puede acceder a %s: %v. Revisa la red y ejecuta relmu check-updates de nuevo."
+
+msgid "Can’t read %q as a colour at position %d: %s."
+msgstr "No se puede leer %q como color en la posición %d: %s."
+
+msgid "Colour commands:"
+msgstr "Comandos de color:"
+
+msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
+msgstr "Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch)"
+
+msgid "Convert, mix, scale and check the contrast of colours"
+msgstr "Convierte, mezcla, escala y comprueba el contraste de colores"
+
+msgid "Convert, mix, scale and check the contrast of colours."
+msgstr "Convierte, mezcla, escala y comprueba el contraste de colores."
+
+msgid "Documentation: %s"
+msgstr "Documentación: %s"
+
+msgid "Examples:"
+msgstr "Ejemplos:"
+
+msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
+msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo"
+
+msgid "Measure WCAG 2 and APCA contrast of a colour on a background."
+msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo."
+
+msgid "Mix two colours like CSS color-mix()"
+msgstr "Mezcla dos colores como color-mix() de CSS"
+
+msgid "Print evenly spaced stops between two colours"
+msgstr "Imprime puntos equidistantes entre dos colores"
+
+msgid "Run “relmu --help” for usage. Report bugs at %s"
+msgstr "Ejecuta “relmu --help” para ver el uso. Informa de errores en %s"
+
+msgid "Show a colour in every notation, its gamut and its contrast on black and white"
+msgstr "Muestra un color en todas las notaciones, su gamut y su contraste sobre negro y blanco"
+
+msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
+msgstr "Niveles (ratio WCAG / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. Con --tier, un par por debajo sale con 4."
+
+msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
+msgstr "ratio WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)"
+
+msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
+msgstr "Escríbelo como hex (#eab308), un nombre CSS (gold) o una función CSS (oklch(79.5% 0.16 86)) y vuelve a ejecutar el comando."
+
+msgid "background the steps must contrast with"
+msgstr "fondo con el que deben contrastar los pasos"
+
+msgid "colour swatches: auto, always or never"
+msgstr "muestras de color: auto, always o never"
+
+msgid "exit 4 unless the pair reaches this tier"
+msgstr "sale con 4 salvo que el par alcance este nivel"
+
+msgid "interpolation space: srgb, oklab or oklch"
+msgstr "espacio de interpolación: srgb, oklab u oklch"
+
+msgid "log each decision to stderr"
+msgstr "registra cada decisión en stderr"
+
+msgid "number of stops, 2 or more"
+msgstr "número de puntos, 2 o más"
+
+msgid "print indented JSON instead of text"
+msgstr "imprime JSON con sangría en lugar de texto"
+
+msgid "print only the essential result"
+msgstr "imprime solo el resultado esencial"
+
+msgid "print the version and exit"
+msgstr "imprime la versión y sale"
+
+msgid "release API to ask"
+msgstr "API de versiones a consultar"
+
+msgid "relmu %s is installed; the latest release is %s."
+msgstr "relmu %s está instalado; la última versión es %s."
+
+msgid "relmu %s is the latest release."
+msgstr "relmu %s es la última versión."
+
+msgid "share of the second colour, 0 to 100"
+msgstr "proporción del segundo color, de 0 a 100"
+
+msgid "timeout per request"
+msgstr "tiempo de espera por solicitud"
