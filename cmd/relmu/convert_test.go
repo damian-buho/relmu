@@ -13,6 +13,9 @@ import (
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
+// konsoleFormat is the Konsole format name.
+const konsoleFormat = "konsole"
+
 const deusDark = "../../testdata/palette-lab/dist/Deus Dark.colorscheme"
 
 // Konsole → Konsole is byte for byte; the report goes to stderr.
@@ -21,7 +24,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "konsole", "--rules", t.TempDir())
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "--rules", t.TempDir())
 	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "# Deus palette report\n") {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
@@ -42,7 +45,7 @@ func TestConvert_ToRelmu(t *testing.T) {
 // --output writes the exporter’s file name into the directory, creating it.
 func TestConvert_OutputDir(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "out")
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "konsole", "--output", dir, "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "--output", dir, "--rules", t.TempDir(), "--quiet")
 	if code != exitOK || out != "" || errb != "" {
 		t.Fatalf("%d %q %q", code, out, errb)
 	}
@@ -54,7 +57,7 @@ func TestConvert_OutputDir(t *testing.T) {
 // A scheme below every tier still converts: convert is faithful and exits 0.
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
-	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", "konsole", "--to", "konsole", "--rules", t.TempDir(), "--json")
+	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, "--to", konsoleFormat, "--rules", t.TempDir(), "--json")
 	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, `"failures": `) || strings.Contains(errb, `"failures": 0`) {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
@@ -65,12 +68,12 @@ func TestConvert_BadInput(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"convert", "-", "--to", "konsole"}, "needs --from"},
-		{[]string{"convert", "x.unknown", "--to", "konsole"}, `no importer claims "x.unknown"`},
-		{[]string{"convert", deusDark, "--from", "nope", "--to", "konsole"}, `no importer for format "nope"`},
-		{[]string{"convert", deusDark, "--to", "nope"}, `no exporter for format "nope"`},
+		{[]string{"-", konsoleFormat}, "needs --from"},
+		{[]string{"x.unknown", konsoleFormat}, `no importer claims "x.unknown"`},
+		{[]string{deusDark, konsoleFormat, "--from", "nope"}, `no importer for format "nope"`},
+		{[]string{deusDark, "nope"}, `no exporter for format "nope"`},
 	} {
-		code, _, errb := runStdin(t, env(), "", append(tc.args, "--rules", t.TempDir())...)
+		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], "--to"}, append(tc.args[1:], "--rules", t.TempDir())...)...)
 		if code != exitUsage || !strings.Contains(errb, tc.want) {
 			t.Errorf("%v: %d %q, want %q", tc.args, code, errb, tc.want)
 		}
