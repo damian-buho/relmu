@@ -185,7 +185,7 @@ pairs:
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+relmu build <palette.yaml|-> [--dry-run] [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -244,7 +244,12 @@ colors:
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` називає палітри за шляхом і цілі, що з них створюються; відсутній файл означає, що
 їх немає. Ціль, яка просить `dark`, бере варіант, який запис палітри позначає як `dark`, а за його відсутності — перший
-темний варіант. relmu наразі лише перевіряє цей файл; запис цілей зʼявиться разом із форматами тем.
+темний варіант; ціль без `variant` створює темний і світлий варіанти в одному файлі (OpenCode містить обидва).
+
+`relmu build` для палітри зі списку записує кожну з її цілей, коли звіт пройдено: увесь файл `output` або лише рядки між
+`markers` у ньому. Доки тег чи пара лишається нижче свого рівня, нічого не записується; `--dry-run` називає файли, які
+змінилися б. Формати: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (інверсія кольорів для кольорових тл,
+відхиляється нижче `text`) і `preview` (HTML).
 
 ```yaml
 version: 1
@@ -252,6 +257,8 @@ palettes:
   ember: {path: ~/palettes/ember.yaml, dark: dark}
 targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
+  - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
+  - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
 rings:
   daynight: [ember/dark, ember/light]
 ```

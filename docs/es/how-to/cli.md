@@ -187,7 +187,7 @@ Esquemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+relmu build <palette.yaml|-> [--dry-run] [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -247,8 +247,13 @@ Una segunda ejecución no cambia nada.
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` nombra las paletas por ruta y los destinos que se generan a partir de ellas; si el
 archivo falta, no hay ninguno. Un destino que pide `dark` toma la variante que la entrada de la paleta marca como
-`dark`, y si no, la primera variante oscura. relmu comprueba hoy este archivo; escribir los destinos llegará con los
-formatos de tema.
+`dark`, y si no, la primera variante oscura; un destino sin `variant` genera la variante oscura y la clara en un solo
+archivo (OpenCode contiene ambas).
+
+`relmu build` sobre una paleta de la lista escribe cada uno de sus destinos cuando el informe pasa: el archivo `output`
+completo, o solo las líneas entre `markers` dentro de él. No se escribe nada mientras una etiqueta o un par siga por
+debajo de su nivel; `--dry-run` nombra los archivos que cambiarían. Formatos: `konsole`, `jetbrains` (`.icls`),
+`opencode`, `dircolors` (vídeo inverso para los fondos de color, rechazado por debajo de `text`) y `preview` (HTML).
 
 ```yaml
 version: 1
@@ -256,6 +261,8 @@ palettes:
   ember: {path: ~/palettes/ember.yaml, dark: dark}
 targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
+  - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
+  - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
 rings:
   daynight: [ember/dark, ember/light]
 ```

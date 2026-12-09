@@ -180,7 +180,7 @@ Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+relmu build <palette.yaml|-> [--dry-run] [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
 ```
 
 ```console
@@ -237,8 +237,13 @@ colors:
 ### Host config
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means
-none. A target asking for `dark` takes the variant the palette entry marks as `dark`, else the first dark variant.
-relmu checks this file today; writing targets arrives with the theme formats.
+none. A target asking for `dark` takes the variant the palette entry marks as `dark`, else the first dark variant; a
+target without `variant` renders the dark and the light variant into one file (OpenCode holds both).
+
+`relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
+the lines between `markers` inside it. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
+the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
+coloured backgrounds, refused below `text`) and `preview` (HTML).
 
 ```yaml
 version: 1
@@ -246,6 +251,8 @@ palettes:
   ember: {path: ~/palettes/ember.yaml, dark: dark}
 targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
+  - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
+  - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
 rings:
   daynight: [ember/dark, ember/light]
 ```
