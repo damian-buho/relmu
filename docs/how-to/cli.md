@@ -357,9 +357,9 @@ The schema is `schema/pack-v1.json`.
 
 ```yaml
 # ~/.local/share/relmu/packs/kitty-extras/pack.yaml
-version: 1
+schema: 1
 name: kitty-extras
-release: 1.0.0
+version: 1.0.0
 licence: MIT
 homepage: https://example.org/kitty-extras
 ```

@@ -40,14 +40,14 @@ func packEnv(t *testing.T) (func(string) string, string) {
 	t.Helper()
 	data := t.TempDir()
 	dir := filepath.Join(data, "relmu", "packs", "extras")
-	putFile(t, dir, "pack.yaml", "version: 1\nname: extras\nrelease: 0.1.0\nlicence: MIT\n")
+	putFile(t, dir, "pack.yaml", "schema: 1\nname: extras\nversion: 0.1.0\nlicence: MIT\n")
 	putFile(t, dir, "targets/bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: bg.txt, template: bg.mustache}\n")
 	putFile(t, dir, "targets/bg.mustache", "{{name}} {{colors.bg.hex}}\n")
 	putFile(t, dir, "rules/mine.yaml", "version: 1\nname: mine\nsource: {citation: x}\nmetrics: {wcag: 'wcag(fg, bg)'}\n")
 	return env("XDG_CONFIG_HOME", t.TempDir(), "XDG_DATA_HOME", data), dir
 }
 
-// relmu packs lists each pack with its release, licence, contents and directory, as text, names or JSON.
+// relmu packs lists each pack with its version, licence, contents and directory, as text, names or JSON.
 func TestPacks_List(t *testing.T) {
 	t.Chdir(t.TempDir())
 	getenv, dir := packEnv(t)
@@ -120,7 +120,7 @@ func TestPacks_ProjectRoot(t *testing.T) {
 	project := t.TempDir()
 	t.Chdir(project)
 	getenv, dir := packEnv(t)
-	putFile(t, project, ".relmu/packs/local/pack.yaml", "version: 1\nname: extras\nrelease: 0.2.0\nlicence: MIT\n")
+	putFile(t, project, ".relmu/packs/local/pack.yaml", "schema: 1\nname: extras\nversion: 0.2.0\nlicence: MIT\n")
 	code, _, errb := runCLI(t, getenv, "packs")
 	if code != exitUsage || !strings.Contains(errb, dir) || !strings.Contains(errb, filepath.Join(project, ".relmu", "packs", "local")) {
 		t.Errorf("clash: %d %q", code, errb)

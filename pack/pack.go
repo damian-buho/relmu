@@ -36,9 +36,9 @@ var Kinds = []string{Targets, Rules, Names, Palettes}
 
 // Meta is pack.yaml, schema v1.
 type Meta struct {
-	Version     int    `yaml:"version" json:"version"`
+	Schema      int    `yaml:"schema" json:"schema"`
 	Name        string `yaml:"name" json:"name"`
-	Release     string `yaml:"release" json:"release"`
+	Version     string `yaml:"version" json:"version"`
 	Licence     string `yaml:"licence" json:"licence"`
 	Homepage    string `yaml:"homepage,omitempty" json:"homepage,omitempty"`
 	Description string `yaml:"description,omitempty" json:"description,omitempty"`
@@ -109,7 +109,7 @@ func Find(roots []string, log *slog.Logger) ([]Pack, error) {
 				return nil, fmt.Errorf("pack %s is found in both %s and %s", m.Name, out[i].Dir, dir)
 			}
 			out = append(out, Pack{Meta: m, Dir: dir, Root: root})
-			log.Debug("pack found", "pack", m.Name, "release", m.Release, "dir", dir)
+			log.Debug("pack found", "pack", m.Name, "version", m.Version, "dir", dir)
 		}
 	}
 	slices.SortFunc(out, func(a, b Pack) int { return strings.Compare(a.Name, b.Name) })
@@ -129,10 +129,10 @@ func parse(file string) (Meta, error) {
 		return Meta{}, fmt.Errorf("%s: %w", file, err)
 	}
 	switch {
-	case m.Version != 1:
-		return Meta{}, fmt.Errorf("%s: version %d, expected 1", file, m.Version)
-	case m.Name == "" || m.Release == "" || m.Licence == "":
-		return Meta{}, fmt.Errorf("%s needs name, release and licence", file)
+	case m.Schema != 1:
+		return Meta{}, fmt.Errorf("%s: schema %d, expected 1", file, m.Schema)
+	case m.Name == "" || m.Version == "" || m.Licence == "":
+		return Meta{}, fmt.Errorf("%s needs name, version and licence", file)
 	}
 	return m, nil
 }

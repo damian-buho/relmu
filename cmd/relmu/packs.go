@@ -69,7 +69,7 @@ func (a *app) packsCmd() *cobra.Command {
 				for _, k := range pack.Kinds {
 					counts = append(counts, fmt.Sprintf("%s %d", k, p.Contents[k]))
 				}
-				fmt.Fprintf(a.stdout, "%s %s (%s)  %s\n  %s\n", p.Name, p.Release, p.Licence, strings.Join(counts, ", "), p.Dir)
+				fmt.Fprintf(a.stdout, "%s %s (%s)  %s\n  %s\n", p.Name, p.Version, p.Licence, strings.Join(counts, ", "), p.Dir)
 			}
 			return nil
 		},

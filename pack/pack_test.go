@@ -14,9 +14,9 @@ import (
 	"testing"
 )
 
-const manifest = "version: 1\nname: %s\nrelease: 1.0.0\nlicence: MIT\n"
+const manifest = "schema: 1\nname: %s\nversion: 1.0.0\nlicence: MIT\n"
 
-const needs = "needs name, release and licence"
+const needs = "needs name, version and licence"
 
 // write puts body at root/rel, creating its directories.
 func write(t *testing.T, root, rel, body string) {
@@ -49,7 +49,7 @@ func TestFind(t *testing.T) {
 	if len(got) != 2 || got[0].Name != "alpha" || got[1].Name != "zeta" {
 		t.Fatalf("found %+v", got)
 	}
-	if got[0].Root != b || got[0].Dir != filepath.Join(b, "alpha") || got[0].Release != "1.0.0" || got[0].Licence != "MIT" {
+	if got[0].Root != b || got[0].Dir != filepath.Join(b, "alpha") || got[0].Version != "1.0.0" || got[0].Licence != "MIT" {
 		t.Errorf("alpha = %+v", got[0])
 	}
 	want := map[string]int{Targets: 1, Rules: 0, Names: 0, Palettes: 2}
@@ -72,15 +72,15 @@ func TestFind_DuplicateName(t *testing.T) {
 	}
 }
 
-// The manifest is strict: version exactly 1, name, release and licence required, unknown keys refused.
+// The manifest is strict: schema exactly 1, name, version and licence required, unknown keys refused.
 func TestFind_BadManifest(t *testing.T) {
 	for body, want := range map[string]string{
-		strings.Replace(manifestFor("x"), "version: 1", "version: 0", 1): "version 0, expected 1",
-		strings.Replace(manifestFor("x"), "version: 1", "version: 2", 1): "version 2, expected 1",
-		"version: 1\nname: x\nrelease: 1.0.0\n":                          needs,
-		"version: 1\nname: x\nlicence: MIT\n":                            needs,
-		"version: 1\nrelease: 1.0.0\nlicence: MIT\n":                     needs,
-		manifestFor("x") + "license: MIT\n":                              "field license not found",
+		strings.Replace(manifestFor("x"), "schema: 1", "schema: 0", 1): "schema 0, expected 1",
+		strings.Replace(manifestFor("x"), "schema: 1", "schema: 2", 1): "schema 2, expected 1",
+		"schema: 1\nname: x\nversion: 1.0.0\n":                         needs,
+		"schema: 1\nname: x\nlicence: MIT\n":                           needs,
+		"schema: 1\nversion: 1.0.0\nlicence: MIT\n":                    needs,
+		manifestFor("x") + "license: MIT\n":                            "field license not found",
 	} {
 		root := t.TempDir()
 		write(t, root, "x/pack.yaml", body)
