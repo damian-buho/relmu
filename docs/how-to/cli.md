@@ -26,6 +26,8 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu gradient` | prints evenly spaced stops between two colours |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
+| `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
+| `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints a bash, zsh, fish or PowerShell completion script |
 
@@ -134,6 +136,120 @@ $ relmu gradient black gold --steps 3
 
 `--steps` defaults to 5, `--space` to `oklch`.
 
+## Palettes
+
+A palette is a YAML file of colours and the tags they serve, per variant. `relmu build` resolves every tag the
+vocabulary knows, moves the lightness of any tag below its contrast tier until it passes, and reports what it did.
+
+```yaml
+version: 1
+name: Ember
+colors:
+  ink: "#1b1b1f"
+  paper: "#f7f3ea"
+  ember: oklch(68% 0.16 45)
+  ash: "#8a8178"
+variants:
+  dark:
+    kind: dark
+    soul: { normal: ember, bright: paper }
+    colors:
+      bg: { value: ink }
+      bg-line: { value: "mix(ink, ash, 8)" }
+      fg: { value: paper }
+      accent: { value: ember, serves: [orange] }
+      comment: { value: ash }
+pairs:
+  - { fg: fg, bg: bg-selection, tier: text }
+```
+
+- `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
+- `variants`: each declares `kind: dark` or `light`, a `soul` and its colours in order. A value is a colour name, a
+  CSS colour or `mix(a, b, percent-of-b[, srgb|oklab|oklch])`, `oklab` by default. A colour serves its own name and
+  every tag in `serves`; the first colour to claim a tag owns it.
+- `soul`: the hue names nothing serves (red, orange, yellow, green, teal, cyan, blue, indigo, purple, magenta, pink,
+  and each `bright-` twin) are generated at the lightness and chroma of `normal` and `bright`.
+- A tag nothing serves falls back along the vocabulary: `info` asks `blue`, then `cyan`, then `accent`. Wheel tags
+  `h000`, `h015` … `h345` answer with the declared colour on that step, else a generated one.
+- `pairs`: hard pairs; the foreground must reach the tier on that background.
+- `tiers`, `floors`, `surfaces`: override a tag’s tier, a tier’s floors, or the backgrounds every tiered tag must pass
+  on (default `bg` and `bg-line`). A variant may override `tiers` and `floors` for itself alone.
+
+Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1.json`.
+
+### `relmu build`
+
+```text
+relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+```
+
+```console
+$ relmu build ember.yaml
+# Ember palette report
+
+## dark
+
+| tag | colour | source | WCAG | APCA Lc | tier | ok |
+|---|---|---|---|---|---|---|
+| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |
+| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |
+| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |
+…
+Lightness nudges:
+
+- accent: L 68.0% → 78.5% for text
+- comment: L 60.9% → 64.2% for ambient
+…
+$ relmu build ember.yaml --quiet
+0
+```
+
+The report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
+lightness nudge. `--json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
+`--quiet` prints the number of failures.
+
+Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
+7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
+keywords. The tiers, the surfaces and the distinctness check are CEL rule packs: a pack of the same name in
+`$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
+
+### `relmu fmt`
+
+```text
+relmu fmt <palette.yaml|->... [--dry-run]
+```
+
+```console
+$ relmu fmt --dry-run ember.yaml
+ember.yaml: would rewrite (3 colours)
+$ relmu fmt - < ember.yaml
+…
+colors:
+  ash: "oklch(60.85% 0.0173 67.49)"
+  ember: "oklch(68% 0.16 45)"
+  ink: "oklch(22.38% 0.0077 285.76)"
+  paper: "oklch(96.48% 0.0127 86.83)"
+…
+```
+
+`fmt` keeps comments, sorts palette colours by name and never reorders variant colours. A second run changes nothing.
+
+### Host config
+
+`$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means
+none. A target asking for `dark` takes the variant the palette entry marks as `dark`, else the first dark variant.
+relmu checks this file today; writing targets arrives with the theme formats.
+
+```yaml
+version: 1
+palettes:
+  ember: { path: ~/palettes/ember.yaml, dark: dark }
+targets:
+  - { name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme }
+rings:
+  daynight: [ember/dark, ember/light]
+```
+
 ## Exit codes
 
 | Code | Meaning | Fix |
@@ -142,7 +258,7 @@ $ relmu gradient black gold --steps 3
 | 1 | unexpected error | report it with the command you ran |
 | 2 | wrong usage | run the command with `--help` |
 | 3 | a colour could not be read | the message names the position; write the colour as hex, a CSS name or a CSS function |
-| 4 | the pair is below `--tier`, or no lightness reaches a `--ratio` | pick another colour, or a lower tier or ratio |
+| 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, or `build` left a tag or pair below its tier | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
 | 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
 
 ## Go packages

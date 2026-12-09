@@ -28,6 +28,8 @@ relmu записує колір як `oklch(L% C H)`, округлений до 
 | `relmu gradient` | виводить рівномірно розташовані точки між двома кольорами |
 | `relmu mix` | змішує два кольори, як `color-mix()` у CSS |
 | `relmu scale` | будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі |
+| `relmu build` | визначає кожен тег палітри, вимагає від кожного його рівня контрасту й виводить звіт |
+| `relmu fmt` | переписує кожен колір палітри як канонічний `oklch()` |
 | `relmu check-updates` | порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch) |
 | `relmu completion` | виводить скрипт автодоповнення для bash, zsh, fish або PowerShell |
 
@@ -89,7 +91,7 @@ oklch(56.93% 0 0)  oklch(62.68% 0 0)
 | `dim` | 3 | 45 |
 | `legible` | 3 | 30 |
 
-APCA Lc має знак: додатний для темного тексту на світлому тлі, від’ємний для світлого тексту на темному. Без `--tier`
+APCA Lc має знак: додатний для темного тексту на світлому тлі, відʼємний для світлого тексту на темному. Без `--tier`
 команда завжди завершується з кодом 0.
 
 ### `relmu mix`
@@ -138,6 +140,122 @@ $ relmu gradient black gold --steps 3
 
 `--steps` типово дорівнює 5, `--space` — `oklch`.
 
+## Палітри
+
+Палітра — це файл YAML з кольорами та тегами, яким вони служать, окремо для кожного варіанта. `relmu build` визначає
+кожен тег, який знає словник, зсуває світлоту кожного тега, що нижчий за свій рівень контрасту, доки той не буде
+досягнуто, і звітує про зроблене.
+
+```yaml
+version: 1
+name: Ember
+colors:
+  ink: "#1b1b1f"
+  paper: "#f7f3ea"
+  ember: oklch(68% 0.16 45)
+  ash: "#8a8178"
+variants:
+  dark:
+    kind: dark
+    soul: { normal: ember, bright: paper }
+    colors:
+      bg: { value: ink }
+      bg-line: { value: "mix(ink, ash, 8)" }
+      fg: { value: paper }
+      accent: { value: ember, serves: [orange] }
+      comment: { value: ash }
+pairs:
+  - { fg: fg, bg: bg-selection, tier: text }
+```
+
+- `colors`: будь-який колір CSS. `relmu fmt` переписує їх як `oklch()`.
+- `variants`: кожен оголошує `kind: dark` або `light`, `soul` і свої кольори по порядку. Значення — це назва кольору,
+  колір CSS або `mix(a, b, percent-of-b[, srgb|oklab|oklch])`, типово `oklab`. Колір служить власній назві та кожному
+  тегу з `serves`; перший колір, що заявив тег, стає його власником.
+- `soul`: назви відтінків, яким не служить жоден колір (red, orange, yellow, green, teal, cyan, blue, indigo, purple,
+  magenta, pink і кожен двійник із `bright-`), генеруються зі світлотою та хроматичністю `normal` і `bright`.
+- Тег, якому ніщо не служить, переходить по словнику: `info` питає `blue`, потім `cyan`, потім `accent`. Теги кола
+  `h000`, `h015` … `h345` відповідають оголошеним кольором на цьому кроці, а за його відсутності — згенерованим.
+- `pairs`: жорсткі пари; передній план має досягти рівня на цьому тлі.
+- `tiers`, `floors`, `surfaces`: перевизначають рівень тега, пороги рівня або тла, які мусить пройти кожен тег із
+  рівнем (типово `bg` і `bg-line`). Варіант може перевизначити `tiers` і `floors` лише для себе.
+
+Схеми: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1.json`.
+
+### `relmu build`
+
+```text
+relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+```
+
+```console
+$ relmu build ember.yaml
+# Ember palette report
+
+## dark
+
+| tag | colour | source | WCAG | APCA Lc | tier | ok |
+|---|---|---|---|---|---|---|
+| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |
+| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |
+| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |
+…
+Lightness nudges:
+
+- accent: L 68.0% → 78.5% for text
+- comment: L 60.9% → 64.2% for ambient
+…
+$ relmu build ember.yaml --quiet
+0
+```
+
+Звіт перелічує кожен тег із його співвідношенням WCAG і APCA |Lc| на `bg`, кожну пару, чотири найближчі пари відтінків
+і кожен зсув світлоти. `--json` додає назву відтінку та крок кола для кожного кольору й мʼякий вердикт `distinct` для
+кожної пари відтінків. `--quiet` виводить кількість збоїв.
+
+Рівні (співвідношення WCAG / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; ролі синтаксису
+використовують `critical` 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 і `ambient` 3/38, тож
+коментарі тримаються нижче за ключові слова. Рівні, поверхні та перевірка відмінності — це пакети правил CEL: пакет
+із тією самою назвою в `$XDG_CONFIG_HOME/relmu/rules/` замінює вбудований.
+
+### `relmu fmt`
+
+```text
+relmu fmt <palette.yaml|->... [--dry-run]
+```
+
+```console
+$ relmu fmt --dry-run ember.yaml
+ember.yaml: would rewrite (3 colours)
+$ relmu fmt - < ember.yaml
+…
+colors:
+  ash: "oklch(60.85% 0.0173 67.49)"
+  ember: "oklch(68% 0.16 45)"
+  ink: "oklch(22.38% 0.0077 285.76)"
+  paper: "oklch(96.48% 0.0127 86.83)"
+…
+```
+
+`fmt` зберігає коментарі, сортує кольори палітри за назвою й ніколи не змінює порядок кольорів варіанта. Другий запуск
+нічого не змінює.
+
+### Конфігурація хоста
+
+`$XDG_CONFIG_HOME/relmu/config.yaml` називає палітри за шляхом і цілі, що з них створюються; відсутній файл означає, що
+їх немає. Ціль, яка просить `dark`, бере варіант, який запис палітри позначає як `dark`, а за його відсутності — перший
+темний варіант. relmu наразі лише перевіряє цей файл; запис цілей зʼявиться разом із форматами тем.
+
+```yaml
+version: 1
+palettes:
+  ember: { path: ~/palettes/ember.yaml, dark: dark }
+targets:
+  - { name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme }
+rings:
+  daynight: [ember/dark, ember/light]
+```
+
 ## Коди завершення
 
 | Код | Значення | Що робити |
@@ -146,7 +264,7 @@ $ relmu gradient black gold --steps 3
 | 1 | неочікувана помилка | повідомте про неї разом із командою, яку ви запускали |
 | 2 | неправильне використання | запустіть команду з `--help` |
 | 3 | не вдалося прочитати колір | повідомлення вказує позицію; запишіть колір як hex, назву CSS або функцію CSS |
-| 4 | пара нижча за `--tier`, або жодна світлота не досягає `--ratio` | оберіть інший колір, нижчий рівень або менше співвідношення |
+| 4 | пара нижча за `--tier`, жодна світлота не досягає `--ratio`, або `build` залишив тег чи пару нижче їхнього рівня | оберіть інший колір, нижчий рівень або менше співвідношення; перегляньте рядки `NO` у звіті |
 | 5 | `check-updates` не зміг зʼєднатися з kiota.ch після 3 спроб | перевірте мережу, збільшіть `--timeout` |
 
 ## Пакети Go

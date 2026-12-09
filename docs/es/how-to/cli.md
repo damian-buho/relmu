@@ -28,6 +28,8 @@ La salida de los ejemplos de abajo está en inglés; el programa la imprime en e
 | `relmu gradient` | imprime puntos equidistantes entre dos colores |
 | `relmu mix` | mezcla dos colores como `color-mix()` de CSS |
 | `relmu scale` | crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo |
+| `relmu build` | resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e imprime un informe |
+| `relmu fmt` | reescribe cada color de una paleta como `oklch()` canónico |
 | `relmu check-updates` | compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch) |
 | `relmu completion` | imprime un script de autocompletado para bash, zsh, fish o PowerShell |
 
@@ -138,6 +140,126 @@ $ relmu gradient black gold --steps 3
 
 `--steps` vale 5 por defecto y `--space`, `oklch`.
 
+## Paletas
+
+Una paleta es un archivo YAML con colores y las etiquetas a las que sirven, por variante. `relmu build` resuelve cada
+etiqueta que conoce el vocabulario, mueve la luminosidad de toda etiqueta por debajo de su nivel de contraste hasta que
+lo alcanza, e informa de lo que hizo.
+
+```yaml
+version: 1
+name: Ember
+colors:
+  ink: "#1b1b1f"
+  paper: "#f7f3ea"
+  ember: oklch(68% 0.16 45)
+  ash: "#8a8178"
+variants:
+  dark:
+    kind: dark
+    soul: { normal: ember, bright: paper }
+    colors:
+      bg: { value: ink }
+      bg-line: { value: "mix(ink, ash, 8)" }
+      fg: { value: paper }
+      accent: { value: ember, serves: [orange] }
+      comment: { value: ash }
+pairs:
+  - { fg: fg, bg: bg-selection, tier: text }
+```
+
+- `colors`: cualquier color CSS. `relmu fmt` los reescribe como `oklch()`.
+- `variants`: cada una declara `kind: dark` o `light`, un `soul` y sus colores en orden. Un valor es el nombre de un
+  color, un color CSS o `mix(a, b, percent-of-b[, srgb|oklab|oklch])`, con `oklab` por defecto. Un color sirve a su
+  propio nombre y a cada etiqueta de `serves`; el primer color que reclama una etiqueta se queda con ella.
+- `soul`: los nombres de tono a los que no sirve ningún color (red, orange, yellow, green, teal, cyan, blue, indigo,
+  purple, magenta, pink y cada gemelo `bright-`) se generan con la luminosidad y el croma de `normal` y `bright`.
+- Una etiqueta a la que no sirve nada recurre al vocabulario: `info` pregunta por `blue`, luego `cyan`, luego `accent`.
+  Las etiquetas de la rueda `h000`, `h015` … `h345` responden con el color declarado en ese paso, y si no hay, con uno
+  generado.
+- `pairs`: pares estrictos; el primer plano debe alcanzar el nivel sobre ese fondo.
+- `tiers`, `floors`, `surfaces`: sustituyen el nivel de una etiqueta, los mínimos de un nivel, o los fondos que debe
+  superar toda etiqueta con nivel (por defecto `bg` y `bg-line`). Una variante puede sustituir `tiers` y `floors` solo
+  para sí misma.
+
+Esquemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1.json`.
+
+### `relmu build`
+
+```text
+relmu build <palette.yaml|-> [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+```
+
+```console
+$ relmu build ember.yaml
+# Ember palette report
+
+## dark
+
+| tag | colour | source | WCAG | APCA Lc | tier | ok |
+|---|---|---|---|---|---|---|
+| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |
+| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |
+| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |
+…
+Lightness nudges:
+
+- accent: L 68.0% → 78.5% for text
+- comment: L 60.9% → 64.2% for ambient
+…
+$ relmu build ember.yaml --quiet
+0
+```
+
+El informe lista cada etiqueta con su ratio WCAG y su APCA |Lc| sobre `bg`, cada par, los cuatro pares de tonos más
+cercanos y cada ajuste de luminosidad. `--json` añade el nombre del tono y el paso de la rueda de cada color, y un
+veredicto blando `distinct` por cada par de tonos. `--quiet` imprime el número de fallos.
+
+Niveles (ratio WCAG / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; los roles de sintaxis usan
+`critical` 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 y `ambient` 3/38, de modo que los
+comentarios se mantienen por debajo de las palabras clave. Los niveles, las superficies y la comprobación de
+distinción son paquetes de reglas CEL: un paquete con el mismo nombre en `$XDG_CONFIG_HOME/relmu/rules/` sustituye al
+incluido.
+
+### `relmu fmt`
+
+```text
+relmu fmt <palette.yaml|->... [--dry-run]
+```
+
+```console
+$ relmu fmt --dry-run ember.yaml
+ember.yaml: would rewrite (3 colours)
+$ relmu fmt - < ember.yaml
+…
+colors:
+  ash: "oklch(60.85% 0.0173 67.49)"
+  ember: "oklch(68% 0.16 45)"
+  ink: "oklch(22.38% 0.0077 285.76)"
+  paper: "oklch(96.48% 0.0127 86.83)"
+…
+```
+
+`fmt` conserva los comentarios, ordena por nombre los colores de la paleta y nunca reordena los colores de una variante.
+Una segunda ejecución no cambia nada.
+
+### Configuración del equipo
+
+`$XDG_CONFIG_HOME/relmu/config.yaml` nombra las paletas por ruta y los destinos que se generan a partir de ellas; si el
+archivo falta, no hay ninguno. Un destino que pide `dark` toma la variante que la entrada de la paleta marca como
+`dark`, y si no, la primera variante oscura. relmu comprueba hoy este archivo; escribir los destinos llegará con los
+formatos de tema.
+
+```yaml
+version: 1
+palettes:
+  ember: { path: ~/palettes/ember.yaml, dark: dark }
+targets:
+  - { name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme }
+rings:
+  daynight: [ember/dark, ember/light]
+```
+
 ## Códigos de salida
 
 | Código | Significado | Solución |
@@ -146,7 +268,7 @@ $ relmu gradient black gold --steps 3
 | 1 | error inesperado | infórmalo junto con el comando que ejecutaste |
 | 2 | uso incorrecto | ejecuta el comando con `--help` |
 | 3 | no se pudo leer un color | el mensaje indica la posición; escribe el color como hex, un nombre CSS o una función CSS |
-| 4 | el par está por debajo de `--tier`, o ninguna luminosidad alcanza un `--ratio` | elige otro color, o un nivel o ratio más bajo |
+| 4 | el par está por debajo de `--tier`, ninguna luminosidad alcanza un `--ratio`, o `build` dejó una etiqueta o un par por debajo de su nivel | elige otro color, o un nivel o ratio más bajo; lee las filas `NO` del informe |
 | 5 | `check-updates` no pudo acceder a kiota.ch tras 3 intentos | revisa la red, aumenta `--timeout` |
 
 ## Paquetes de Go
