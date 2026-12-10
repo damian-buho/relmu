@@ -18,22 +18,22 @@ import (
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
 
-	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/generate"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
 func (a *app) generateCmd() *cobra.Command {
-	var fromColor, fromImage, style, name, outDir, vocabPath, rulesDir string
+	var fromColor, fromImage, style, chroma, name, outDir, vocabPath, rulesDir string
 	var force bool
 	cmd := &cobra.Command{
 		Use:   "generate (--from-color <colour> | --from-image <file>)",
 		Short: i18n.T("Make a dark and light palette from a seed colour or an image"),
 		Long: i18n.T("Make a dark and light palette from a seed colour or an image.") + "\n\n" +
 			i18n.T("Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG or GIF; - reads stdin.") + "\n\n" +
-			i18n.Tf("Styles: %s.", strings.Join(generate.Styles(), ", ")),
-		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --output palettes/",
+			i18n.Tf("Styles: %s.", strings.Join(generate.Styles(), ", ")) + "\n" +
+			i18n.Tf("Chroma presets, least chroma first: %s.", strings.Join(generate.ChromaPresets(), ", ")),
+		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --chroma muted --output palettes/",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if (fromColor == "") == (fromImage == "") {
@@ -42,6 +42,10 @@ func (a *app) generateCmd() *cobra.Command {
 			seed, origin, err := a.seed(fromColor, fromImage)
 			if err != nil {
 				return err
+			}
+			desc := ""
+			if seed.Region != "" {
+				desc = fmt.Sprintf("Generated from %s, seed %s at its %s.", origin, seed.Color.Hex(), seed.Region)
 			}
 			if name == "" && fromImage != "" && fromImage != "-" {
 				name = strings.TrimSuffix(filepath.Base(fromImage), filepath.Ext(fromImage))
@@ -53,7 +57,7 @@ func (a *app) generateCmd() *cobra.Command {
 				if err != nil {
 					return err
 				}
-				p, err := generate.FromColor(seed, generate.Options{Name: name, Style: style, Engine: opt})
+				p, err := generate.FromColor(seed.Color, generate.Options{Name: name, Description: desc, Style: style, Chroma: chroma, Engine: opt})
 				if err != nil {
 					return &exitError{code: exitUsage, err: err}
 				}
@@ -76,14 +80,18 @@ func (a *app) generateCmd() *cobra.Command {
 					return err
 				}
 				report, err = theme.Report()
-				a.log.Debug("generated", "seed", seed.Hex(), "origin", origin, "style", style, "name", back.Name)
+				a.log.Debug("generated", "seed", seed.Color.Hex(), "region", seed.Region, "origin", origin, "style", style, "name", back.Name)
 				return err
 			})
 			if err != nil {
 				return err
 			}
 			if !a.quiet {
-				fmt.Fprintln(a.stderr, i18n.Tf("seed %s from %s", seed.Hex(), origin))
+				where := origin
+				if seed.Region != "" {
+					where += ", " + seed.Region
+				}
+				fmt.Fprintln(a.stderr, i18n.Tf("seed %s from %s", seed.Color.Hex(), where))
 			}
 			if report.Failures > 0 {
 				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", report.Name, report.Failures))
@@ -95,6 +103,7 @@ func (a *app) generateCmd() *cobra.Command {
 	cmd.Flags().StringVar(&fromColor, "from-color", "", i18n.T("seed `colour`, any CSS colour"))
 	cmd.Flags().StringVar(&fromImage, "from-image", "", i18n.T("seed `image` (PNG, JPEG or GIF); - reads stdin"))
 	cmd.Flags().StringVar(&style, "style", generate.DefaultStyle, i18n.T("Material scheme `style`"))
+	cmd.Flags().StringVar(&chroma, "chroma", generate.DefaultChroma, i18n.T("chroma `preset` every generated hue takes from the souls"))
 	cmd.Flags().StringVar(&name, "name", "", i18n.T("palette `name` (default: the image file name, else Seed and the seed’s hex digits)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
@@ -103,27 +112,27 @@ func (a *app) generateCmd() *cobra.Command {
 	return common(cmd, "from-color", "from-image", "output")
 }
 
-// seed parses the seed colour, or decodes the image and asks Material’s scorer for its seed.
-func (a *app) seed(fromColor, fromImage string) (color.Color, string, error) {
+// seed parses the seed colour, or decodes the image and asks Material’s scorer for its seed and where it sits.
+func (a *app) seed(fromColor, fromImage string) (generate.Seed, string, error) {
 	if fromColor != "" {
 		c, err := a.parse(fromColor)
 		if err != nil {
-			return color.Color{}, "", &exitError{code: exitBadColour, err: err}
+			return generate.Seed{}, "", &exitError{code: exitBadColour, err: err}
 		}
-		return c, fromColor, nil
+		return generate.Seed{Color: c}, fromColor, nil
 	}
 	data, origin, err := a.readInput(fromImage)
 	if err != nil {
-		return color.Color{}, "", err
+		return generate.Seed{}, "", err
 	}
 	img, kind, err := image.Decode(bytes.NewReader(data))
 	a.log.Debug("image decoded", "file", origin, "format", kind, "error", err)
 	if err != nil {
-		return color.Color{}, "", badInput(fmt.Errorf("%s: %w", origin, err))
+		return generate.Seed{}, "", badInput(fmt.Errorf("%s: %w", origin, err))
 	}
-	c, err := generate.Seed(img)
+	s, err := generate.FromImage(img)
 	if err != nil {
-		return color.Color{}, "", badInput(fmt.Errorf("%s: %w", origin, err))
+		return generate.Seed{}, "", badInput(fmt.Errorf("%s: %w", origin, err))
 	}
-	return c, origin, nil
+	return s, origin, nil
 }

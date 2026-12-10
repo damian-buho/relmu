@@ -541,7 +541,7 @@ Colours moved to meet their tier: 1.
 ### `relmu generate`
 
 ```text
-relmu generate (--from-color COLOUR | --from-image FILE|-) [--style STYLE] [--name NAME] [--output DIR] [-f|--force]
+relmu generate (--from-color COLOUR | --from-image FILE|-) [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
 ```
 
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
@@ -550,7 +550,12 @@ the souls every missing hue is generated from. Warning and success are picked by
 and a hue from green to teal that meet their tier and keep every status pair apart under the `vision` gates, so error
 serves `diff-removed` and success `diff-added`. An image seeds from the colour Material’s scorer picks among its Wu
 clusters (PNG, JPEG or GIF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
-`vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. The palette goes
+`vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. `--chroma`
+scales the souls’ chroma, so every generated hue’s, keeping the scheme’s surfaces and accent: `industrial` ×0.15,
+`subtle` ×0.4, `muted` ×0.7, `normal` ×1 (default), `vibrant` ×1.4; the solver moves only lightness, so every tier
+still holds. An image seed also names where it sits, the 3×3 cell of its pixels’ mean position (`top-left`, `top`, …,
+`center`, …, `bottom-right`), on stderr and in the palette’s description; an image with no colourful pixel seeds
+Material’s fallback `#4285f4`, which sits nowhere. The palette goes
 to stdout, or into `--output` as `<name>.yaml`; nothing is written and the exit code is 4 if it fails a gate.
 
 ```console

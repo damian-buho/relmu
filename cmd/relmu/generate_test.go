@@ -33,10 +33,10 @@ func TestGenerate_FromColor(t *testing.T) {
 func TestGenerate_FromImage(t *testing.T) {
 	dir := t.TempDir()
 	code, _, errb := runCLI(t, env(), "generate", "--from-image", "../../testdata/wallpaper.png", "--output", dir, flagRules, t.TempDir())
-	if code != exitOK || !strings.Contains(errb, "seed #d96a2b from ../../testdata/wallpaper.png") {
+	if code != exitOK || !strings.Contains(errb, "seed #d96a2b from ../../testdata/wallpaper.png, center") {
 		t.Fatalf("%d %q", code, errb)
 	}
-	if p, err := palette.Load(filepath.Join(dir, "wallpaper.yaml")); err != nil || p.Name != "wallpaper" {
+	if p, err := palette.Load(filepath.Join(dir, "wallpaper.yaml")); err != nil || p.Name != "wallpaper" || p.Description != "Generated from ../../testdata/wallpaper.png, seed #d96a2b at its center." {
 		t.Errorf("%v %v", p, err)
 	}
 }
@@ -54,6 +54,7 @@ func TestGenerate_Errors(t *testing.T) {
 		{[]string{"generate", "--from-color", "red", "--from-image", notImage}, exitUsage},
 		{[]string{"generate", "--from-color", "#eab308", "--style", "loud"}, exitUsage},
 		{[]string{"generate", "--from-color", "not-a-colour"}, exitBadColour},
+		{[]string{"generate", "--from-color", "#eab308", "--chroma", "loud"}, exitUsage},
 		{[]string{"generate", "--from-image", notImage}, exitFile},
 	} {
 		if code, _, errb := runCLI(t, env(), append(tc.args, flagRules, t.TempDir())...); code != tc.code {

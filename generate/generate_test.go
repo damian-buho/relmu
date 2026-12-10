@@ -116,16 +116,16 @@ func TestSeed(t *testing.T) {
 			img.Set(x, y, c)
 		}
 	}
-	s, err := Seed(img)
+	seed, err := FromImage(img)
 	if err != nil {
 		t.Fatal(err)
 	}
+	s := seed.Color
 	if s.H < 240 || s.H > 290 {
 		t.Errorf("seed %s hue %.1f, want blue", s.Hex(), s.H)
 	}
-	again, _ := Seed(img)
-	if again != s {
-		t.Errorf("seed not deterministic: %s then %s", s.Hex(), again.Hex())
+	if again, _ := FromImage(img); again != seed {
+		t.Errorf("seed not deterministic: %v then %v", seed, again)
 	}
 	f, err := os.Open("../testdata/wallpaper.png")
 	if err != nil {
@@ -136,13 +136,76 @@ func TestSeed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if s, err := Seed(wall); err != nil || s.Hex() != "#d96a2b" {
-		t.Errorf("wallpaper seed %s %v, want its ember #d96a2b, never a blend of its black and white", s.Hex(), err)
+	if s, err := FromImage(wall); err != nil || s.Color.Hex() != "#d96a2b" || s.Region != "center" {
+		t.Errorf("wallpaper seed %s %s %v, want its ember #d96a2b at center, never a blend of its black and white", s.Color.Hex(), s.Region, err)
 	}
-	if _, err := Seed(image.NewRGBA(image.Rect(0, 0, 4, 4))); err == nil {
+	if _, err := FromImage(image.NewRGBA(image.Rect(0, 0, 4, 4))); err == nil {
 		t.Error("transparent image gave a seed")
 	}
-	if _, err := Seed(image.NewRGBA(image.Rect(0, 0, 0, 0))); err == nil {
+	if _, err := FromImage(image.NewRGBA(image.Rect(0, 0, 0, 0))); err == nil {
 		t.Error("empty image gave a seed")
+	}
+}
+
+// A seed patch in each cell of a grey image is named by that cell, even when the image does not start at 0,0.
+func TestFromImage_Region(t *testing.T) {
+	for row, names := range regions {
+		for col, want := range names {
+			img := image.NewRGBA(image.Rect(10, 20, 10+90, 20+60))
+			for y := 20; y < 80; y++ {
+				for x := 10; x < 100; x++ {
+					c := stdcolor.RGBA{0x80, 0x80, 0x80, 0xff}
+					if (x-10)/30 == col && (y-20)/20 == row {
+						c = stdcolor.RGBA{0xd9, 0x6a, 0x2b, 0xff}
+					}
+					img.Set(x, y, c)
+				}
+			}
+			s, err := FromImage(img)
+			if err != nil || s.Region != want || s.Color.Hex() != "#d96a2b" {
+				t.Errorf("patch at %d,%d: %s %s %v, want %s", row, col, s.Color.Hex(), s.Region, err, want)
+			}
+		}
+	}
+}
+
+// An image with no colourful pixel falls back to Material’s Google Blue, which sits nowhere in it.
+func TestFromImage_GreyFallsBack(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 8, 8))
+	for y := range 8 {
+		for x := range 8 {
+			img.Set(x, y, stdcolor.RGBA{0x80, 0x80, 0x80, 0xff})
+		}
+	}
+	if s, err := FromImage(img); err != nil || s.Color.Hex() != "#4285f4" || s.Region != "" {
+		t.Errorf("%s %q %v", s.Color.Hex(), s.Region, err)
+	}
+}
+
+// Every chroma preset still passes the gate, and more chroma per preset gives generated hues more chroma.
+func TestFromColor_ChromaPresets(t *testing.T) {
+	prev := -1.0
+	for _, preset := range ChromaPresets() {
+		p, err := FromColor(color.MustParse("#eab308"), Options{Chroma: preset, Engine: engine(t)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r := resolve(t, p)
+		if r.Failures != 0 {
+			t.Errorf("%s: %d failures", preset, r.Failures)
+		}
+		var c float64
+		for _, tag := range r.Variants[0].Tags {
+			if tag.Tag == "blue" {
+				c = color.MustParse(tag.OKLCH).C
+			}
+		}
+		if c <= prev {
+			t.Errorf("%s: blue chroma %.4f not above the previous preset’s %.4f", preset, c, prev)
+		}
+		prev = c
+	}
+	if _, err := FromColor(color.MustParse("#eab308"), Options{Chroma: "loud", Engine: engine(t)}); err == nil || !strings.Contains(err.Error(), "vibrant") {
+		t.Errorf("unknown preset: %v", err)
 	}
 }

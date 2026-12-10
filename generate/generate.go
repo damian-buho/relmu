@@ -40,6 +40,8 @@ type Options struct {
 	Name, Description string
 	// Style is a Material scheme variant: tonal-spot, vibrant, expressive, neutral, fidelity, content, monochrome, rainbow, fruit-salad.
 	Style string
+	// Chroma is a preset scaling the souls’ chroma, so every generated hue: subtle, muted, normal, vibrant, industrial.
+	Chroma string
 	// Engine is the vocabulary and rule packs whose tiers and status gates the status colours must pass.
 	Engine palette.Options
 }
@@ -73,6 +75,36 @@ var roles = []role{
 	{"error", func(c *material.Colors) mcolor.ARGB { return c.Error }},
 }
 
+// DefaultChroma keeps the scheme’s own chroma.
+const DefaultChroma = "normal"
+
+// chromaPresets scale the souls’ chroma; the solver still holds every tier, since it moves lightness only.
+var chromaPresets = []struct {
+	name   string
+	factor float64
+}{{"industrial", 0.15}, {"subtle", 0.4}, {"muted", 0.7}, {DefaultChroma, 1}, {"vibrant", 1.4}}
+
+// ChromaPresets lists the presets Options.Chroma takes, least chroma first.
+func ChromaPresets() []string {
+	out := make([]string, 0, len(chromaPresets))
+	for _, c := range chromaPresets {
+		out = append(out, c.name)
+	}
+	return out
+}
+
+func chromaFactor(name string) (float64, error) {
+	if name == "" {
+		name = DefaultChroma
+	}
+	for _, c := range chromaPresets {
+		if c.name == name {
+			return c.factor, nil
+		}
+	}
+	return 0, fmt.Errorf("chroma %q is not one of %s", name, strings.Join(ChromaPresets(), ", "))
+}
+
 // Styles lists the Material scheme variants Options.Style takes.
 func Styles() []string {
 	var out []string
@@ -97,24 +129,35 @@ func style(name string) (dynamic.Variant, error) {
 	return 0, fmt.Errorf("style %q is not one of %s", name, strings.Join(Styles(), ", "))
 }
 
-// Seed is the colour Material’s scorer picks from an image: Wu clusters over a sampled grid, each pixel counted
-// towards its nearest cluster in OKLab, then scoring.
-func Seed(img image.Image) (color.Color, error) {
+// Seed is the colour Material’s scorer picks from an image, and where in the image its pixels sit.
+type Seed struct {
+	Color color.Color
+	// Region is the 3×3 cell holding the mean position of the seed’s pixels: top-left … center … bottom-right.
+	Region string
+}
+
+// regions names the 3×3 cells of an image, row by row.
+var regions = [3][3]string{{"top-left", "top", "top-right"}, {"left", "center", "right"}, {"bottom-left", "bottom", "bottom-right"}}
+
+// FromImage seeds from an image: Wu clusters over a sampled grid, each pixel counted towards its nearest cluster in
+// OKLab, then Material’s scorer; the region is where the winning cluster’s pixels sit on average.
+func FromImage(img image.Image) (Seed, error) {
 	b := img.Bounds()
 	if b.Empty() {
-		return color.Color{}, errors.New("the image has no pixels")
+		return Seed{}, errors.New("the image has no pixels")
 	}
 	stepX, stepY := max(1, b.Dx()/sampleSide), max(1, b.Dy()/sampleSide)
 	var pixels []mcolor.ARGB
+	var at []image.Point
 	for y := b.Min.Y; y < b.Max.Y; y += stepY {
 		for x := b.Min.X; x < b.Max.X; x += stepX {
 			if p := mcolor.ARGBFromInterface(img.At(x, y)); p.Alpha() == 0xff {
-				pixels = append(pixels, p)
+				pixels, at = append(pixels, p), append(at, image.Pt(x-b.Min.X, y-b.Min.Y))
 			}
 		}
 	}
 	if len(pixels) == 0 {
-		return color.Color{}, errors.New("the image has no opaque pixels")
+		return Seed{}, errors.New("the image has no opaque pixels")
 	}
 	centres := quantizer.QuantizeWu(pixels, seedColours)
 	labs := make([][3]float64, len(centres))
@@ -122,11 +165,23 @@ func Seed(img image.Image) (color.Color, error) {
 		labs[i] = oklab(fromARGB(c))
 	}
 	population := map[mcolor.ARGB]int{}
-	for _, p := range pixels {
-		population[centres[nearest(labs, oklab(fromARGB(p)))]]++
+	owner := make([]mcolor.ARGB, len(pixels))
+	for i, p := range pixels {
+		owner[i] = centres[nearest(labs, oklab(fromARGB(p)))]
+		population[owner[i]]++
 	}
-	scored := score.Score(population)
-	return fromARGB(scored[0]), nil
+	win := score.Score(population, score.WithFilter())[0]
+	var sx, sy, n int
+	for i, o := range owner {
+		if o == win {
+			sx, sy, n = sx+at[i].X, sy+at[i].Y, n+1
+		}
+	}
+	seed := Seed{Color: fromARGB(win)}
+	if n > 0 {
+		seed.Region = regions[min(2, 3*sy/n/b.Dy())][min(2, 3*sx/n/b.Dx())]
+	}
+	return seed, nil
 }
 
 // nearest is the index of the centre closest to x in OKLab.
@@ -151,6 +206,17 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 	if err != nil {
 		return nil, err
 	}
+	factor, err := chromaFactor(opt.Chroma)
+	if err != nil {
+		return nil, err
+	}
+	soulOf := func(c mcolor.ARGB) string {
+		if factor == 1 {
+			return fromARGB(c).Hex()
+		}
+		x := fromARGB(c)
+		return gamut.ClipChroma(color.OKLCH(x.L, x.C*factor, x.H)).String()
+	}
 	name := opt.Name
 	if name == "" {
 		name = "Seed " + strings.TrimPrefix(seed.Hex(), "#")
@@ -168,8 +234,8 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 			bright = mc.OnPrimaryFixedVariant
 		}
 		p.Colors = append(p.Colors,
-			palette.Entry[string]{Key: "soul-" + kind, Value: fromARGB(normal).Hex()},
-			palette.Entry[string]{Key: "soul-bright-" + kind, Value: fromARGB(bright).Hex()})
+			palette.Entry[string]{Key: "soul-" + kind, Value: soulOf(normal)},
+			palette.Entry[string]{Key: "soul-bright-" + kind, Value: soulOf(bright)})
 		spec := palette.VariantSpec{Kind: kind, Soul: palette.Soul{Normal: "soul-" + kind, Bright: "soul-bright-" + kind}}
 		for _, r := range roles {
 			spec.Colors = append(spec.Colors, palette.Entry[palette.ColorSpec]{Key: r.tag, Value: palette.ColorSpec{Value: fromARGB(r.pick(mc)).Hex()}})

@@ -206,6 +206,9 @@ msgstr ""
 msgid "Check the path, then run the command again."
 msgstr ""
 
+msgid "Chroma presets, least chroma first: %s."
+msgstr ""
+
 msgid "Colour commands:"
 msgstr ""
 
@@ -516,6 +519,9 @@ msgid "building %s…"
 msgstr ""
 
 msgid "can’t read %q as a flag"
+msgstr ""
+
+msgid "chroma `preset` every generated hue takes from the souls"
 msgstr ""
 
 msgid "closest hues %s / %s, ΔE %.4f"
