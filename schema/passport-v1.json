@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiota.ch/damian-buho/relmu/schema/passport-v1.json",
+  "title": "relmu colour passport v1",
+  "description": "What relmu color --json prints: one colour in every model, its fit in each RGB gamut, what it is as light, how it reads on screen and its nearest names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["color", "hex", "notations", "gamut", "physical", "perception", "names"],
+  "properties": {
+    "color": { "type": "string", "description": "Canonical oklch() of the colour." },
+    "hex": { "type": "string", "description": "sRGB hex, channels clamped." },
+    "notations": { "type": "array", "items": { "$ref": "#/$defs/notation" } },
+    "gamut": { "$ref": "#/$defs/gamut" },
+    "physical": { "$ref": "#/$defs/physical" },
+    "perception": { "$ref": "#/$defs/perception" },
+    "names": { "$ref": "#/$defs/names" }
+  },
+  "$defs": {
+    "notation": {
+      "type": "object", "additionalProperties": false, "required": ["model", "family", "value"],
+      "properties": {
+        "model": { "type": "string" },
+        "family": { "enum": ["rgb", "cylindrical", "subtractive", "cie", "perceptual", "video", "terminal"] },
+        "value": { "type": "string", "description": "Reads back as input, RYB excepted." }
+      }
+    },
+    "gamut": {
+      "type": "object", "additionalProperties": false, "required": ["spaces"],
+      "properties": {
+        "smallest": { "type": "string", "description": "Narrowest checked space holding the colour; absent when none does." },
+        "spaces": { "type": "array", "items": { "$ref": "#/$defs/fit" } }
+      }
+    },
+    "fit": {
+      "type": "object", "additionalProperties": false, "required": ["space", "inside"],
+      "properties": {
+        "space": { "type": "string" },
+        "inside": { "type": "boolean" },
+        "mapped": { "type": "string", "description": "CSS Color 4 gamut mapping into the space, when outside." },
+        "hex": { "type": "string" },
+        "deltaE": { "type": "number", "description": "OKLab distance the mapping moves the colour." }
+      }
+    },
+    "physical": {
+      "type": "object", "additionalProperties": false, "required": ["real", "pointer"],
+      "properties": {
+        "real": { "type": "boolean", "description": "Inside the CIE 1931 spectral locus and purple line." },
+        "pointer": { "type": "boolean", "description": "Inside Pointer’s 1980 gamut of real surface colours." },
+        "wavelength": { "$ref": "#/$defs/wavelength" },
+        "cct": { "$ref": "#/$defs/temperature" }
+      }
+    },
+    "wavelength": {
+      "type": "object", "additionalProperties": false, "required": ["nm", "complementary", "purity", "thz", "ev"],
+      "properties": {
+        "nm": { "type": "number" },
+        "complementary": { "type": "boolean", "description": "No single wavelength: nm is the complementary one." },
+        "purity": { "type": "number", "description": "Excitation purity against D65." },
+        "thz": { "type": "number" },
+        "ev": { "type": "number" }
+      }
+    },
+    "temperature": {
+      "type": "object", "additionalProperties": false, "required": ["kelvin", "duv"],
+      "properties": { "kelvin": { "type": "number" }, "duv": { "type": "number" } }
+    },
+    "perception": {
+      "type": "object", "additionalProperties": false, "required": ["shown", "luminance", "onBlack", "onWhite", "vision"],
+      "properties": {
+        "shown": { "type": "string", "description": "Hex an sRGB screen shows, after CSS gamut mapping." },
+        "luminance": { "type": "number" },
+        "onBlack": { "$ref": "#/$defs/measure" },
+        "onWhite": { "$ref": "#/$defs/measure" },
+        "vision": {
+          "type": "object", "description": "Hex as protan, deutan and tritan see it (Machado 2009, severity 1).",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "measure": {
+      "type": "object", "additionalProperties": false, "required": ["wcag", "apca"],
+      "properties": { "wcag": { "type": "number" }, "apca": { "type": "number" } }
+    },
+    "names": {
+      "type": "object", "additionalProperties": false, "required": ["nearest"],
+      "properties": {
+        "hue": { "type": "string" },
+        "wheel": { "type": "string" },
+        "nearest": { "type": "array", "items": { "$ref": "#/$defs/match" } }
+      }
+    },
+    "match": {
+      "type": "object", "additionalProperties": false, "required": ["set", "name", "hex", "deltaE00"],
+      "properties": {
+        "set": { "type": "string" }, "name": { "type": "string" }, "hex": { "type": "string" }, "deltaE00": { "type": "number" }
+      }
+    }
+  }
+}
