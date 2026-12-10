@@ -99,3 +99,26 @@ func TestVariant_MeetsTextFloor(t *testing.T) {
 		t.Errorf("unknown tier error = %v", err)
 	}
 }
+
+// For every pair, a fresh theme picking the background first gives the colours of one picking the foreground first (diff-added-bg is a mix of diff-added).
+func TestPick_PairOrderNeverChangesAColour(t *testing.T) {
+	for _, p := range labTheme(t).Pairs {
+		fgFirst, bgFirst := labTheme(t), labTheme(t)
+		for i := range fgFirst.Variants {
+			fv, bv := fgFirst.Variants[i], bgFirst.Variants[i]
+			if err := fv.PickAll([]string{p.FG, p.BG}); err != nil {
+				t.Fatalf("%s %s→%s: %v", fv.Name, p.FG, p.BG, err)
+			}
+			if err := bv.PickAll([]string{p.BG, p.FG}); err != nil {
+				t.Fatalf("%s %s→%s: %v", bv.Name, p.BG, p.FG, err)
+			}
+			for _, tag := range []string{p.FG, p.BG} {
+				a, _ := fv.Pick(tag)
+				b, _ := bv.Pick(tag)
+				if a.Hex() != b.Hex() {
+					t.Errorf("%s %s: fg first %s, bg first %s", fv.Name, tag, a.Hex(), b.Hex())
+				}
+			}
+		}
+	}
+}

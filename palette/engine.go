@@ -414,6 +414,11 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 		if p.FG != tag {
 			continue
 		}
+		if slices.Contains(chain, p.BG) {
+			v.theme.log.Debug("pair background in progress, raw value lent", "variant", v.Name, "tag", tag, "bg", p.BG)
+			delete(v.picked, tag)
+			return raw, nil
+		}
 		bg, err := v.pick(p.BG, next)
 		if err != nil {
 			return color.Color{}, err
