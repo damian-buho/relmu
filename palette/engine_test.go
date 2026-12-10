@@ -347,3 +347,15 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 		t.Errorf("faithful teal %v, nudges %v", v.colors["teal"], v.Nudges)
 	}
 }
+
+// The Markdown report marks a hue pair the distinctness gate fails, as --json does, and leaves a passing one bare.
+func TestReport_MarkdownFlagsIndistinctHues(t *testing.T) {
+	r := &Report{Name: "t", Variants: []VariantReport{{Name: "dark", Closest: []HuePair{
+		{A: "teal", B: "cyan", DeltaE: 0.0199, Distinct: false},
+		{A: "red", B: "orange", DeltaE: 0.02, Distinct: true},
+	}}}}
+	md := r.Markdown()
+	if !strings.Contains(md, "- teal / cyan: 0.020 (too close, best effort)\n") || !strings.Contains(md, "- red / orange: 0.020\n") {
+		t.Errorf("report:\n%s", md)
+	}
+}

@@ -304,7 +304,11 @@ func (r *Report) Markdown() string {
 		}
 		lines = append(lines, "", "Closest distinct hues (OKLab ΔE, 0.02 is barely visible):", "")
 		for _, h := range v.Closest[:min(closestShown, len(v.Closest))] {
-			lines = append(lines, fmt.Sprintf("- %s / %s: %.3f", h.A, h.B, h.DeltaE))
+			flag := ""
+			if !h.Distinct {
+				flag = " (too close, best effort)"
+			}
+			lines = append(lines, fmt.Sprintf("- %s / %s: %.3f%s", h.A, h.B, h.DeltaE, flag))
 		}
 		if len(v.Vision) > 0 {
 			lines = append(lines, "", VisionHeading, "")
