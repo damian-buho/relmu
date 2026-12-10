@@ -11,7 +11,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"kiota.ch/damian-buho/relmu/format/vscode"
+	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
@@ -106,14 +106,14 @@ func wtSchemes(data []byte) ([]map[string]any, error) {
 	var doc struct {
 		Schemes []map[string]any `json:"schemes"`
 	}
-	if err := json.Unmarshal(vscode.StripJSONC(data), &doc); err != nil {
+	if err := json.Unmarshal(format.StripJSONC(data), &doc); err != nil {
 		return nil, err
 	}
 	if doc.Schemes != nil {
 		return doc.Schemes, nil
 	}
 	var one map[string]any
-	if err := json.Unmarshal(vscode.StripJSONC(data), &one); err != nil {
+	if err := json.Unmarshal(format.StripJSONC(data), &one); err != nil {
 		return nil, err
 	}
 	if _, ok := one["brightPurple"]; ok {

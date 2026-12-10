@@ -60,7 +60,7 @@ func (Importer) Extensions() []string { return []string{"-color-theme.json", ".j
 // Sniff claims a JSON file holding tokenColors or workbench colors.
 func (Importer) Sniff(data []byte) bool {
 	var th theme
-	return json.Unmarshal(StripJSONC(data), &th) == nil && (th.TokenColors != nil || th.Colors != nil)
+	return json.Unmarshal(format.StripJSONC(data), &th) == nil && (th.TokenColors != nil || th.Colors != nil)
 }
 
 // Import reads workbench colours, the legacy global token colours, then token scopes and semantic token types onto syntax roles; `include` is not followed.
@@ -70,7 +70,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
 	var th theme
-	if err := json.Unmarshal(StripJSONC(data), &th); err != nil {
+	if err := json.Unmarshal(format.StripJSONC(data), &th); err != nil {
 		return nil, fmt.Errorf("vscode: %w", err)
 	}
 	if th.Include != "" {
@@ -167,51 +167,6 @@ func scopes(v any) []string {
 	for _, r := range raw {
 		if r = strings.TrimSpace(r); r != "" && !strings.Contains(r, " ") {
 			out = append(out, r)
-		}
-	}
-	return out
-}
-
-// StripJSONC drops // and /* */ comments and trailing commas outside strings, so encoding/json reads JSONC.
-func StripJSONC(data []byte) []byte {
-	out := make([]byte, 0, len(data))
-	inString := false
-	for i := 0; i < len(data); i++ {
-		c := data[i]
-		switch {
-		case inString:
-			out = append(out, c)
-			if c == '\\' && i+1 < len(data) {
-				i++
-				out = append(out, data[i])
-			} else if c == '"' {
-				inString = false
-			}
-		case c == '"':
-			inString = true
-			out = append(out, c)
-		case c == '/' && i+1 < len(data) && data[i+1] == '/':
-			for i < len(data) && data[i] != '\n' {
-				i++
-			}
-			i--
-		case c == '/' && i+1 < len(data) && data[i+1] == '*':
-			end := strings.Index(string(data[i+2:]), "*/")
-			if end < 0 {
-				return out
-			}
-			i += end + 3
-		case c == ']' || c == '}':
-			j := len(out) - 1
-			for j >= 0 && strings.ContainsRune(" \t\r\n", rune(out[j])) {
-				j--
-			}
-			if j >= 0 && out[j] == ',' {
-				out = append(out[:j], out[j+1:]...)
-			}
-			out = append(out, c)
-		default:
-			out = append(out, c)
 		}
 	}
 	return out

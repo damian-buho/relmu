@@ -46,16 +46,6 @@ func TestImport_Kinds(t *testing.T) {
 	}
 }
 
-// Comments and trailing commas go; the same characters inside strings stay.
-func TestStripJSONC(t *testing.T) {
-	in := `{"a": "// not a comment, /* nor this */", "b": [1, 2,], // gone
-	"c": "x\"y", /* gone */ "d": {"e": 1,},}`
-	want := `{"a": "// not a comment, /* nor this */", "b": [1, 2],` + " \n\t" + `"c": "x\"y",  "d": {"e": 1}}`
-	if got := string(StripJSONC([]byte(in))); got != want {
-		t.Errorf("got  %q\nwant %q", got, want)
-	}
-}
-
 func TestImport_Errors(t *testing.T) {
 	if (Importer{}).Name() != "vscode" || (Importer{}).Extensions()[0] != "-color-theme.json" {
 		t.Error("name or suffixes")
