@@ -2,8 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-// Package spectral holds the CIE 1931 2° observer and what follows from it: photon units, the spectral locus,
-// dominant wavelength and purity, correlated colour temperature, Pointer’s gamut and a displayable rainbow.
+// Package spectral derives photon units, locus, CCT and Pointer’s gamut from embedded CIE 1931 CMFs (CC BY-SA 4.0).
 package spectral
 
 import (
