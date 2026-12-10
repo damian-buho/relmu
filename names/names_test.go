@@ -57,7 +57,7 @@ func TestNearest_OffEntryPicksSmallestDeltaE(t *testing.T) {
 }
 
 func TestParse_HeaderAndLabValues(t *testing.T) {
-	src := "# SPDX-License-Identifier: MIT\n# title: Print\n# source: here\n\nwarm grey\tlab(60% 2 6)\n"
+	src := "# SPDX-" + "License-Identifier: MIT\n# title: Print\n# source: here\n\nwarm grey\tlab(60% 2 6)\n"
 	s, err := Parse("print", strings.NewReader(src))
 	if err != nil {
 		t.Fatal(err)

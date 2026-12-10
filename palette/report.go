@@ -19,6 +19,9 @@ import (
 // VisionHeading opens the report’s colour-vision section, which palette-lab’s report never had.
 const VisionHeading = "Status pairs under colour-vision simulation (Machado 2009, severity 1; OKLab ΔE/ΔE00):"
 
+// verdictYes is the report’s word for a passing tag, pair or vision pair, as palette-lab writes it.
+const verdictYes = "yes"
+
 // closestShown is how many closest hue pairs the report lists.
 const closestShown = 4
 
@@ -283,13 +286,13 @@ func (r *Report) Markdown() string {
 		for _, tr := range v.Tags {
 			ok := ""
 			if tr.Pass != nil {
-				ok = map[bool]string{true: "yes", false: "NO"}[*tr.Pass]
+				ok = map[bool]string{true: verdictYes, false: "NO"}[*tr.Pass]
 			}
 			lines = append(lines, fmt.Sprintf("| %s | `%s` | %s | %.2f | %.0f | %s | %s |", tr.Tag, tr.Hex, tr.Source, tr.WCAG, tr.APCA, tr.Tier, ok))
 		}
 		lines = append(lines, "", "Pairs:", "")
 		for _, p := range v.Pairs {
-			verdict := "yes"
+			verdict := verdictYes
 			switch {
 			case !p.Pass && p.Hard:
 				verdict = "NO"
@@ -309,7 +312,7 @@ func (r *Report) Markdown() string {
 				for _, d := range contrast.Deficiencies {
 					seen = append(seen, fmt.Sprintf("%s %.3f/%.1f", d, vp.Seen[d].DeltaE, vp.Seen[d].DeltaE00))
 				}
-				verdict := "yes"
+				verdict := verdictYes
 				if !vp.Pass {
 					verdict = map[bool]string{true: "NO", false: "short, best effort"}[vp.Hard]
 				}

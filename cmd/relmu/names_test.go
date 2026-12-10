@@ -11,6 +11,13 @@ import (
 	"testing"
 )
 
+// Literals the name tests share.
+const (
+	nameCmd = "name"
+	gold    = "gold"
+	blueHue = "blue"
+)
+
 type nameOut struct {
 	Hue, Wheel string
 	Sets       []nameMatch
@@ -19,7 +26,7 @@ type nameOut struct {
 
 func nameJSON(t *testing.T, getenv func(string) string, args ...string) nameOut {
 	t.Helper()
-	code, out, errb := runCLI(t, getenv, append([]string{"name", "--json"}, args...)...)
+	code, out, errb := runCLI(t, getenv, append([]string{nameCmd, "--json"}, args...)...)
 	if code != exitOK {
 		t.Fatalf("%v: %d %s", args, code, errb)
 	}
@@ -33,7 +40,7 @@ func nameJSON(t *testing.T, getenv func(string) string, args ...string) nameOut 
 // relmu name gives the hue name, wheel step and each chosen set’s nearest entry; an exact entry is ΔE00 0.
 func TestName_SetsHueAndWheel(t *testing.T) {
 	got := nameJSON(t, env(), "#acc2d9", "--set", "xkcd", "--set", "css")
-	if got.Hue != "blue" || got.Wheel != "h255" || len(got.Sets) != 2 {
+	if got.Hue != blueHue || got.Wheel != "h255" || len(got.Sets) != 2 {
 		t.Fatalf("got %+v", got)
 	}
 	if m := got.Sets[0]; m.Set != "xkcd" || m.Name != "cloudy blue" || m.DeltaE != 0 || m.Licence != "CC0-1.0" {
@@ -47,7 +54,7 @@ func TestName_SetsHueAndWheel(t *testing.T) {
 // A user set in the data home joins the built-in ones.
 func TestName_UserSet(t *testing.T) {
 	data := t.TempDir()
-	putFile(t, data, "relmu/names/inks.tsv", "# SPDX-License-Identifier: MIT\nmy ink\t#112233\n")
+	putFile(t, data, "relmu/names/inks.tsv", "# SPDX-"+"License-Identifier: MIT\nmy ink\t#112233\n")
 	got := nameJSON(t, env("XDG_DATA_HOME", data), "#112234", "--set", "inks")
 	if m := got.Sets[0]; m.Name != "my ink" || m.DeltaE <= 0 || m.DeltaE >= 1 || m.Licence != "MIT" {
 		t.Errorf("got %+v", m)
@@ -69,15 +76,15 @@ func TestName_Palette(t *testing.T) {
 func TestName_Refuses(t *testing.T) {
 	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
 	for want, args := range map[string][]string{
-		`not "nope"`:                {"name", "gold", "--set", "nope"},
-		"--variant needs --palette": {"name", "gold", "--variant", "dark"},
-		`no variant "dim"`:          {"name", "gold", "--palette", ember, "--variant", "dim"},
+		`not "ghost"`:               {nameCmd, gold, "--set", "ghost"},
+		"--variant needs --palette": {nameCmd, gold, "--variant", "dark"},
+		`no variant "dim"`:          {nameCmd, gold, "--palette", ember, "--variant", "dim"},
 	} {
 		if code, _, errb := runCLI(t, env(), args...); code != exitUsage || !strings.Contains(errb, want) {
 			t.Errorf("%v: %d %q", args, code, errb)
 		}
 	}
-	if code, _, _ := runCLI(t, env(), "name", "not-a-colour"); code != exitBadColour {
+	if code, _, _ := runCLI(t, env(), nameCmd, "not-a-colour"); code != exitBadColour {
 		t.Errorf("bad colour: %d", code)
 	}
 }

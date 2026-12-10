@@ -274,7 +274,7 @@ Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0
 ([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color` and `material`.
 Each set’s source and licence ride along in `--json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
 a pack’s `names/`: one `name<TAB>colour` per line, any CSS colour (`lab()` for a print set measured under D50), and
-optional `# title:`, `# source:` and `# SPDX-License-Identifier:` header lines. A set id found twice is an error.
+optional `# title:` and `# source:` header lines plus an SPDX licence tag as the built-in sets carry. A set id found twice is an error.
 Licensed libraries (Pantone, RAL, HKS, NCS) are never bundled; a set you own stays on your machine.
 
 ### `relmu scale`

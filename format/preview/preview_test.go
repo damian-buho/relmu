@@ -36,7 +36,11 @@ func TestPreview_SimulatedSections(t *testing.T) {
 		t.Fatal(err)
 	}
 	html := string(files["preview.html"])
-	sim := html[strings.Index(html, SimulatedMarker):]
+	at := strings.Index(html, SimulatedMarker)
+	if at < 0 {
+		t.Fatal("no simulated sections")
+	}
+	sim := html[at:]
 	for _, v := range theme.Variants {
 		red, err := v.Pick("error")
 		if err != nil {
