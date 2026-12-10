@@ -20,6 +20,9 @@ msgstr ""
 msgid "%q is not a number"
 msgstr ""
 
+msgid "%q takes no percentage"
+msgstr ""
+
 msgid "%s (needs WCAG %v and Lc %v)"
 msgstr ""
 
@@ -122,6 +125,9 @@ msgstr ""
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr ""
 
+msgid "--to takes a colour model (%s), not %q."
+msgstr ""
+
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr ""
 
@@ -138,6 +144,9 @@ msgid "Below tier:"
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
+msgstr ""
+
+msgid "CIE"
 msgstr ""
 
 msgid "Can’t open %s: %s."
@@ -188,10 +197,16 @@ msgstr ""
 msgid "Convert, mix, scale and check the contrast of colours."
 msgstr ""
 
+msgid "Cylindrical"
+msgstr ""
+
 msgid "Details: %s"
 msgstr ""
 
 msgid "Documentation:"
+msgstr ""
+
+msgid "Every notation printed reads back as input. Models: %s."
 msgstr ""
 
 msgid "Examples:"
@@ -260,6 +275,9 @@ msgstr ""
 msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
 msgstr ""
 
+msgid "Perceptual"
+msgstr ""
+
 msgid "Please report it and attach that file: %s"
 msgstr ""
 
@@ -273,6 +291,9 @@ msgid "Print the tab-completion script for bash or zsh."
 msgstr ""
 
 msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
+msgstr ""
+
+msgid "RGB"
 msgstr ""
 
 msgid "Reading stdin needs --from <format>."
@@ -308,7 +329,10 @@ msgstr ""
 msgid "Run relmu build %s --all for the full report."
 msgstr ""
 
-msgid "Show a colour in every notation, its gamut and its contrast on black and white"
+msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
+msgstr ""
+
+msgid "Show a colour in every colour model, its gamut and its contrast on black and white."
 msgstr ""
 
 msgid "Show the help of relmu or of one command"
@@ -318,6 +342,12 @@ msgid "Stopped."
 msgstr ""
 
 msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
+msgstr ""
+
+msgid "Subtractive"
+msgstr ""
+
+msgid "Terminal"
 msgstr ""
 
 msgid "This is a bug. Please report it: %s"
@@ -336,6 +366,9 @@ msgid "Tool commands:"
 msgstr ""
 
 msgid "Usage:"
+msgstr ""
+
+msgid "Video"
 msgstr ""
 
 msgid "WCAG %.2f, APCA Lc %.0f"
@@ -401,7 +434,7 @@ msgstr ""
 msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
 msgstr ""
 
-msgid "expected 3 values, got %d"
+msgid "expected %d values, got %d"
 msgstr ""
 
 msgid "flags"
@@ -485,6 +518,9 @@ msgstr ""
 msgid "print only the essential result"
 msgstr ""
 
+msgid "print only this colour `model`, e.g. hct or display-p3"
+msgstr ""
+
 msgid "print the full report: every tag, pair, close hue pair and nudge"
 msgstr ""
 
@@ -557,7 +593,10 @@ msgstr ""
 msgid "unknown colour name %q"
 msgstr ""
 
-msgid "unknown function %q, expected rgb, hsl, oklch or oklab"
+msgid "unknown colour space %q in color()"
+msgstr ""
+
+msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr ""
 
 msgid "vocabulary `file` instead of the embedded one"

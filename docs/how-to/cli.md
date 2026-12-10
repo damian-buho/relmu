@@ -12,7 +12,9 @@ matches relmu 0.3.0 on Linux (amd64, arm64, riscv64).
 ## Colours relmu reads
 
 Every command takes any CSS colour: hex (`#eab308`, `#f00`, `#eab30880`), a CSS name (`gold`, `rebeccapurple`,
-`transparent`), `rgb()`, `hsl()`, `oklch()` or `oklab()`, with or without `/ alpha`. Quote a colour that holds `#`,
+`transparent`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklch()`, `oklab()`, `device-cmyk()` or `color()` in
+`srgb`, `srgb-linear`, `display-p3`, `a98-rgb`, `prophoto-rgb`, `rec2020`, `xyz`, `xyz-d65` or `xyz-d50`, with or
+without `/ alpha`. Every other notation `relmu color` prints reads back too (`hsv(…)`, `hct(…)`, `ycbcr-709(…)`, …). Quote a colour that holds `#`,
 spaces or parentheses so the shell passes it whole: `relmu color 'oklch(70% 0.3 150)'`.
 
 relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H and four for C.
@@ -21,7 +23,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 
 | Command | What it does |
 |---|---|
-| `relmu color` | shows a colour in every notation, its gamut and its contrast on black and white |
+| `relmu color` | shows a colour in every colour model, its gamut and its contrast on black and white |
 | `relmu contrast` | measures WCAG 2 and APCA contrast of a colour on a background |
 | `relmu gradient` | prints evenly spaced stops between two colours |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
@@ -112,25 +114,76 @@ relmu v0.3.0 is the latest release.
 ### `relmu color`
 
 ```text
-relmu color <colour> [--json|--plain]
+relmu color <colour> [--to <model>] [--json|--plain]
 ```
 
 ```console
 $ relmu color 'oklch(70% 0.3 150)'
 oklch(70% 0.3 150)
-  oklch     oklch(70% 0.3 150)
-  oklab     oklab(70% -0.2598 0.15)
-  hex       #00cb00
-  rgb       rgb(0 203 0)
-  hsl       hsl(120 100% 39.84%)
+  RGB          hex           #00cb00
+               rgb           rgb(0 203 0)
+               srgb          color(srgb -0.4526 0.7968 -0.0839)
+               srgb-linear   color(srgb-linear -0.1728 0.5984 -0.0077)
+               display-p3    color(display-p3 -0.2087 0.7814 0.2008)
+               dci-p3        dci-p3(-0.3654 0.8053 0.268)
+               a98-rgb       color(a98-rgb 0.2488 0.7918 0.1578)
+               prophoto-rgb  color(prophoto-rgb 0.286 0.6845 0.2111)
+               rec2020       color(rec2020 0.3638 0.7725 0.2694)
+               acescg        acescg(0.0969 0.5361 0.0553)
+  Cylindrical  hsl           hsl(120 100% 39.84%)
+               hsv           hsv(120 100% 79.68%)
+               hsi           hsi(120 100% 26.56%)
+               hwb           hwb(120 0% 20.32%)
+               hcg           hcg(120 79.68% 0%)
+  Subtractive  cmy           cmy(1 0.2032 1)
+               cmyk          device-cmyk(1 0 1 0.2032)
+               ryb           ryb(0.2032 1 1)
+  CIE          xyz-d65       color(xyz-d65 0.141339 0.390682 0.060666)
+               xyz-d50       color(xyz-d50 0.154034 0.390097 0.050189)
+               xyy           xyy(0.2385 0.6592 0.3907)
+               lab           lab(68.76% -94.04 67.48)
+               lch           lch(68.76% 115.75 144.34)
+               lab-d65       lab-d65(68.8 -100.62 69.83)
+               lch-d65       lch-d65(68.8 122.48 145.24)
+               luv           luv(68.8 -95.17 89.71)
+               lchuv         lchuv(68.8 130.79 136.69)
+               hsluv         hsluv(136.69 153.7 68.8)
+               hpluv         hpluv(136.69 241.22 68.8)
+               hunter-lab    hunter-lab(62.5 -66.72 35.93)
+  Perceptual   oklab         oklab(70% -0.2598 0.15)
+               oklch         oklch(70% 0.3 150)
+               okhsl         okhsl(142.5 100% 68.63%)
+               okhsv         okhsv(142.5 100% 81.33%)
+               cam16-ucs     cam16-ucs(68.15 -39.08 23.49)
+               hct           hct(148.93 111.48 68.8)
+               jzazbz        jzazbz(0.133095 -0.132395 0.103356)
+               jzczhz        jzczhz(0.133095 0.167961 142.02)
+               ictcp         ictcp(0.477464 -0.291426 -0.082502)
+  Video        yiq           yiq(0.4674 -0.2185 -0.4164)
+               yuv           yuv(0.4677 -0.2302 -0.4103)
+               ycbcr-601     ycbcr-601(118.43 68.87 53.27)
+               ycbcr-709     ycbcr-709(140.8 59.21 46.94)
+               ycbcr-2020    ycbcr-2020(155.13 84.43 86.75)
+               ycocg         ycocg(0.3984 0 0.3984)
+  Terminal     ansi256       40
+               ansi16        2
+
   gamut     outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
   on black  WCAG 8.81:1, APCA Lc -55.9
   on white  WCAG 2.38:1, APCA Lc 46.2
 ```
 
-On a terminal a swatch of the colour heads the output. `hex`, `rgb` and `hsl` of a colour outside sRGB are clamped per
-channel; the mapped colour on the `gamut` line is the
-CSS Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour.
+On a terminal a swatch of the colour heads the output. Models grouped by family: RGB spaces (CSS `color()` spaces plus
+DCI-P3 with its own white and gamma 2.6, and ACEScg), cylindrical (HSL, HSV, HSI, HWB, HCG), subtractive (CMY, naive
+CMYK as CSS `device-cmyk()`, Sugita–Takahashi RYB), CIE (XYZ, xyY, CIELAB and LCh under D50 and D65, CIELUV, LCh(uv),
+HSLuv, HPLuv, Hunter Lab), perceptual (OKLab, OKLCH, Okhsl, Okhsv, CAM16-UCS under CIE’s sRGB viewing condition,
+Material’s HCT, Jzazbz, JzCzhz, ICtCp with white at 203 cd/m²), video (YIQ, PAL YUV, 8-bit studio-range YCbCr after
+BT.601, BT.709 and BT.2020, YCoCg) and the nearest xterm colour. `--to <model>` prints that one notation.
+
+Models defined on sRGB (hex, `rgb`, the cylindrical, subtractive and video ones, the ANSI indexes) clamp a colour
+outside sRGB per channel; the wide-gamut and CIE models keep it. The mapped colour on the `gamut` line is the CSS
+Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour. Munsell and
+Pantone are left out: relmu bundles no proprietary colour system.
 
 ### `relmu contrast`
 

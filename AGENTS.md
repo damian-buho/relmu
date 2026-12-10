@@ -19,6 +19,12 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   test values, never a source to copy
 - Goldens name their source: palette-lab `13f5252` for the colour model, contrast and clip; colorjs.io 0.6.1 for
   `Mix` and `MapCSS` (its matrices differ by ~1e-9, hence looser tolerances); apca-w3 0.1.9 for APCA
+- Colour models are one registry, `color.Models` (`models.go`): each declares family, components (precision, percent
+  reference, hue) and `To`/`From`, so `relmu color`, `--to`, `--json` and `color.Parse` all read it; every printed
+  notation parses back (`TestModels_EveryNotationParsesBack`), RYB excepted (Sugita–Takahashi is not reversible).
+  `models_ref_test.go` holds pasted outputs of culori 4.0.2, hsluv 1.0.1, material-color-utilities 0.3.0,
+  color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6 (sRGB matrix derived from primaries), with
+  per-model tolerances and `skipRefs` reasons; RGB spaces derive their matrices from primaries and white (`rgbspace.go`)
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)

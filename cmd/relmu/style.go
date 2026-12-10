@@ -83,7 +83,7 @@ func (a *app) swatch(c color.Color) string {
 	return lipgloss.NewStyle().Background(lipgloss.Color(c.Hex())).Render("    ") + " "
 }
 
-// table prints rows aligned by display width, or one tab-separated record per row with --plain.
+// table prints rows aligned by display width, wrapped only past the terminal width, or tab-separated with --plain.
 func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	if a.plain {
 		for _, r := range rows {
@@ -93,14 +93,19 @@ func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	}
 	t := table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
 		BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
-		Width(a.columns()).StyleFunc(func(row, col int) lipgloss.Style {
-		s := lipgloss.NewStyle().PaddingLeft(2)
-		if style != nil {
-			s = style(row, col).PaddingLeft(2)
-		}
-		return s
-	})
-	for line := range strings.Lines(t.Render()) {
+		StyleFunc(func(row, col int) lipgloss.Style {
+			s := lipgloss.NewStyle().PaddingLeft(2)
+			if style != nil {
+				s = style(row, col).PaddingLeft(2)
+			}
+			return s
+		})
+	out := t.Render()
+	if cols := a.columns(); cols > 0 && lipgloss.Width(out) > cols {
+		a.log.Debug("table wraps", "width", lipgloss.Width(out), "columns", cols)
+		out = t.Width(cols).Render()
+	}
+	for line := range strings.Lines(out) {
 		fmt.Fprintln(a.stdout, strings.TrimRight(line, " \n"))
 	}
 }

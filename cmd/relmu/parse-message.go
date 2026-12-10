@@ -18,8 +18,12 @@ func parseFormats(format string) (string, bool) {
 		return i18n.T("empty input, expected a colour"), true
 	case "missing “)”":
 		return i18n.T("missing “)”"), true
-	case "unknown function %q, expected rgb, hsl, oklch or oklab":
-		return i18n.T("unknown function %q, expected rgb, hsl, oklch or oklab"), true
+	case "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab":
+		return i18n.T("unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"), true
+	case "unknown colour space %q in color()":
+		return i18n.T("unknown colour space %q in color()"), true
+	case "%q takes no percentage":
+		return i18n.T("%q takes no percentage"), true
 	case "%q is not a hex digit":
 		return i18n.T("%q is not a hex digit"), true
 	case "hex needs 3, 4, 6 or 8 digits, got %d":
@@ -30,8 +34,8 @@ func parseFormats(format string) (string, bool) {
 		return i18n.T("a second “/”"), true
 	case "unexpected %q after alpha":
 		return i18n.T("unexpected %q after alpha"), true
-	case "expected 3 values, got %d":
-		return i18n.T("expected 3 values, got %d"), true
+	case "expected %d values, got %d":
+		return i18n.T("expected %d values, got %d"), true
 	case "%q is not a number":
 		return i18n.T("%q is not a number"), true
 	case "a hue takes degrees or an angle, not %q":

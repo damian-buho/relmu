@@ -21,6 +21,9 @@ msgstr "%q no es un dígito hexadecimal"
 msgid "%q is not a number"
 msgstr "%q no es un número"
 
+msgid "%q takes no percentage"
+msgstr "%q no admite porcentaje"
+
 msgid "%s (needs WCAG %v and Lc %v)"
 msgstr "%s (requiere WCAG %v y Lc %v)"
 
@@ -30,11 +33,11 @@ msgstr "%s y todos los niveles menos exigentes"
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
 
-msgid "%s has no command %q.\nRun %s --help to see every command."
-msgstr "%s no tiene el comando %q.\nEjecuta %s --help para ver todos los comandos."
-
 msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
 msgstr "%s no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta %s --help para ver todos los comandos."
+
+msgid "%s has no command %q.\nRun %s --help to see every command."
+msgstr "%s no tiene el comando %q.\nEjecuta %s --help para ver todos los comandos."
 
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s requiere %s (recibidos: %d).\nUso: %s\nEjecuta %s --help para ver todas las opciones."
@@ -123,6 +126,9 @@ msgstr "--templates renderiza un repositorio de plantillas de Tinted Theming en 
 msgid "--tier takes body, text, dim or legible, not %q."
 msgstr "--tier admite body, text, dim o legible, no %q."
 
+msgid "--to takes a colour model (%s), not %q."
+msgstr "--to acepta un modelo de color (%s), no %q."
+
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
 
@@ -140,6 +146,9 @@ msgstr "Por debajo del nivel:"
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
 msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo"
+
+msgid "CIE"
+msgstr "CIE"
 
 msgid "Can’t open %s: %s."
 msgstr "No se puede abrir %s: %s."
@@ -189,11 +198,17 @@ msgstr "Convierte, mezcla, escala y comprueba el contraste de colores"
 msgid "Convert, mix, scale and check the contrast of colours."
 msgstr "Convierte, mezcla, escala y comprueba el contraste de colores."
 
+msgid "Cylindrical"
+msgstr "Cilíndricos"
+
 msgid "Details: %s"
 msgstr "Detalles: %s"
 
 msgid "Documentation:"
 msgstr "Documentación:"
+
+msgid "Every notation printed reads back as input. Models: %s."
+msgstr "Toda notación impresa se puede leer de nuevo como entrada. Modelos: %s."
 
 msgid "Examples:"
 msgstr "Ejemplos:"
@@ -261,6 +276,9 @@ msgstr "Comandos de paleta:"
 msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
 msgstr "Las paletas son YAML semántico: build exige a cada etiqueta su nivel de contraste y escribe a partir de ahí el tema de cada aplicación."
 
+msgid "Perceptual"
+msgstr "Perceptuales"
+
 msgid "Please report it and attach that file: %s"
 msgstr "Infórmalo y adjunta ese archivo: %s"
 
@@ -275,6 +293,9 @@ msgstr "Imprime el script de autocompletado para bash o zsh."
 
 msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
 msgstr "Imprime un resumen con cada etiqueta y par por debajo de su nivel, el informe completo en Markdown con --all, o JSON con --json. Sale con 4 cuando una etiqueta con nivel o un par de la paleta queda por debajo de su nivel. Los paquetes de reglas del directorio de reglas sustituyen a los integrados del mismo nombre. Usa - para leer la paleta desde stdin."
+
+msgid "RGB"
+msgstr "RGB"
 
 msgid "Reading stdin needs --from <format>."
 msgstr "Leer stdin requiere --from <format>."
@@ -309,8 +330,11 @@ msgstr "Ejecuta %s <comando> --help para ver las opciones de un comando."
 msgid "Run relmu build %s --all for the full report."
 msgstr "Ejecuta relmu build %s --all para ver el informe completo."
 
-msgid "Show a colour in every notation, its gamut and its contrast on black and white"
-msgstr "Muestra un color en todas las notaciones, su gamut y su contraste sobre negro y blanco"
+msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
+msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco"
+
+msgid "Show a colour in every colour model, its gamut and its contrast on black and white."
+msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco."
 
 msgid "Show the help of relmu or of one command"
 msgstr "Muestra la ayuda de relmu o de un comando"
@@ -320,6 +344,12 @@ msgstr "Detenido."
 
 msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
 msgstr "Deteniendo tras el archivo actual. Pulsa Ctrl-C otra vez para salir de inmediato; puede quedar un archivo temporal."
+
+msgid "Subtractive"
+msgstr "Sustractivos"
+
+msgid "Terminal"
+msgstr "Terminal"
 
 msgid "This is a bug. Please report it: %s"
 msgstr "Esto es un error. Infórmalo: %s"
@@ -338,6 +368,9 @@ msgstr "Comandos de la herramienta:"
 
 msgid "Usage:"
 msgstr "Uso:"
+
+msgid "Video"
+msgstr "Vídeo"
 
 msgid "WCAG %.2f, APCA Lc %.0f"
 msgstr "WCAG %.2f, APCA Lc %.0f"
@@ -402,8 +435,8 @@ msgstr "entrada vacía, se esperaba un color"
 msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
 msgstr "sale con 4 salvo que el par alcance este `nivel`: body, text, dim o legible"
 
-msgid "expected 3 values, got %d"
-msgstr "se esperaban 3 valores, hay %d"
+msgid "expected %d values, got %d"
+msgstr "se esperaban %d valores, se obtuvieron %d"
 
 msgid "flags"
 msgstr "opciones"
@@ -486,6 +519,9 @@ msgstr "imprime JSON con sangría en lugar de texto"
 msgid "print only the essential result"
 msgstr "imprime solo el resultado esencial"
 
+msgid "print only this colour `model`, e.g. hct or display-p3"
+msgstr "imprime solo este `modelo` de color, p. ej. hct o display-p3"
+
 msgid "print the full report: every tag, pair, close hue pair and nudge"
 msgstr "imprime el informe completo: cada etiqueta, par, par de tonos cercanos y ajuste"
 
@@ -516,11 +552,11 @@ msgstr "relmu no escribió estos archivos:\n%s"
 msgid "relmu failed unexpectedly: %v"
 msgstr "relmu falló de forma inesperada: %v"
 
-msgid "relmu has no command %q.\nRun relmu --help to see every command."
-msgstr "relmu no tiene el comando %q.\nEjecuta relmu --help para ver todos los comandos."
-
 msgid "relmu has no command %q. Did you mean %s?\nRun relmu --help to see every command."
 msgstr "relmu no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta relmu --help para ver todos los comandos."
+
+msgid "relmu has no command %q.\nRun relmu --help to see every command."
+msgstr "relmu no tiene el comando %q.\nEjecuta relmu --help para ver todos los comandos."
 
 msgid "relmu hit a bug and stopped."
 msgstr "relmu encontró un error y se detuvo."
@@ -558,8 +594,11 @@ msgstr "%q inesperado tras el alfa"
 msgid "unknown colour name %q"
 msgstr "nombre de color desconocido %q"
 
-msgid "unknown function %q, expected rgb, hsl, oklch or oklab"
-msgstr "función desconocida %q, se esperaba rgb, hsl, oklch u oklab"
+msgid "unknown colour space %q in color()"
+msgstr "espacio de color %q desconocido en color()"
+
+msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
+msgstr "función %q desconocida, se esperaba un modelo de color como rgb, hsl, oklch o lab"
 
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`archivo` de vocabulario en lugar del integrado"

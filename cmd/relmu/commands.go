@@ -7,6 +7,7 @@ package main
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"charm.land/lipgloss/v2"
 	"github.com/spf13/cobra"
@@ -18,18 +19,41 @@ import (
 	"kiota.ch/damian-buho/relmu/scale"
 )
 
-// notation is one colour in every notation relmu writes.
-type notation struct {
-	OKLCH  string `json:"oklch"`
-	OKLab  string `json:"oklab"`
-	Hex    string `json:"hex"`
-	RGB    string `json:"rgb"`
-	HSL    string `json:"hsl"`
-	InSRGB bool   `json:"inSRGB"`
+// notate is c in every model relmu knows, keyed by model name, plus whether it lies inside sRGB.
+func notate(c color.Color) map[string]any {
+	out := map[string]any{"inSRGB": gamut.InSRGB(c, gamut.Eps)}
+	for _, m := range color.Models {
+		out[m.Name] = m.String(c)
+	}
+	return out
 }
 
-func notate(c color.Color) notation {
-	return notation{OKLCH: c.String(), OKLab: c.OKLabString(), Hex: c.Hex(), RGB: c.RGBString(), HSL: c.HSLString(), InSRGB: gamut.InSRGB(c, gamut.Eps)}
+// familyTitle is a model family’s heading in the user’s language.
+func familyTitle(f color.Family) string {
+	switch f {
+	case color.FamilyRGB:
+		return i18n.T("RGB")
+	case color.FamilyCylindrical:
+		return i18n.T("Cylindrical")
+	case color.FamilySubtractive:
+		return i18n.T("Subtractive")
+	case color.FamilyCIE:
+		return i18n.T("CIE")
+	case color.FamilyPerceptual:
+		return i18n.T("Perceptual")
+	case color.FamilyVideo:
+		return i18n.T("Video")
+	}
+	return i18n.T("Terminal")
+}
+
+// modelNames lists every model name, comma-separated, for help and errors.
+func modelNames() string {
+	names := make([]string, len(color.Models))
+	for i, m := range color.Models {
+		names[i] = m.Name
+	}
+	return strings.Join(names, ", ")
 }
 
 type measure struct {
@@ -47,61 +71,96 @@ func round(x float64, prec int) float64 {
 }
 
 func (a *app) colorCmd() *cobra.Command {
-	return &cobra.Command{
+	var to string
+	cmd := &cobra.Command{
 		Use:     "color <colour>",
 		Aliases: []string{colourGroup},
-		Short:   i18n.T("Show a colour in every notation, its gamut and its contrast on black and white"),
-		Example: "  relmu color '#eab308'\n  relmu color 'oklch(70% 0.3 150)' --json",
+		Short:   i18n.T("Show a colour in every colour model, its gamut and its contrast on black and white"),
+		Long: i18n.T("Show a colour in every colour model, its gamut and its contrast on black and white.") + "\n\n" +
+			i18n.Tf("Every notation printed reads back as input. Models: %s.", modelNames()),
+		Example: "  relmu color '#eab308'\n  relmu color 'oklch(70% 0.3 150)' --json\n  relmu color 'color(display-p3 1 0 0)' --to hct",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
+			var model color.Model
+			if to != "" {
+				m, ok := color.ModelByName(strings.ToLower(to))
+				if !ok {
+					return usageErr("--to takes a colour model (%s), not %q.", modelNames(), to)
+				}
+				model = m
+			}
 			c, err := a.parse(args[0])
 			if err != nil {
 				return err
 			}
-			out := struct {
-				Input string `json:"input"`
-				notation
-				Mapped  *notation `json:"mapped,omitempty"`
-				DeltaE  float64   `json:"mappedDeltaE,omitempty"`
-				OnBlack measure   `json:"onBlack"`
-				OnWhite measure   `json:"onWhite"`
-			}{Input: args[0], notation: notate(c)}
-			shown := c
-			if !out.InSRGB {
+			if to != "" {
+				a.log.Debug("one model", "model", model.Name, "input", args[0])
+				_, err := fmt.Fprintln(a.stdout, model.String(c))
+				return err
+			}
+			out := notate(c)
+			out["input"] = args[0]
+			shown, inside := c, out["inSRGB"].(bool)
+			var mapped map[string]any
+			var deltaE float64
+			if !inside {
 				m := gamut.MapCSS(c)
-				mn := notate(m)
-				out.Mapped, out.DeltaE, shown = &mn, round(gamut.DeltaEOK(c, m), 4), m
-				a.log.Debug("mapped into sRGB", "from", c.String(), "to", m.String(), "deltaE", out.DeltaE)
+				mapped, deltaE, shown = notate(m), round(gamut.DeltaEOK(c, m), 4), m
+				out["mapped"], out["mappedDeltaE"] = mapped, deltaE
+				a.log.Debug("mapped into sRGB", "from", c.String(), "to", m.String(), "deltaE", deltaE)
 			}
 			black, white := color.OKLCH(0, 0, 0), color.OKLCH(1, 0, 0)
-			out.OnBlack, out.OnWhite = measured(shown, black), measured(shown, white)
+			onBlack, onWhite := measured(shown, black), measured(shown, white)
+			out["onBlack"], out["onWhite"] = onBlack, onWhite
 			if a.json {
 				return a.printJSON(out)
 			}
 			if a.quiet {
-				_, err := fmt.Fprintln(a.stdout, out.OKLCH)
+				_, err := fmt.Fprintln(a.stdout, c.String())
 				return err
 			}
 			gamutText := i18n.T("inside sRGB")
-			if out.Mapped != nil {
-				gamutText = i18n.Tf("outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", out.Mapped.OKLCH, out.Mapped.Hex, out.DeltaE)
+			if !inside {
+				gamutText = i18n.Tf("outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", mapped["oklch"], mapped["hex"], deltaE)
 			}
-			if !a.plain {
-				fmt.Fprintln(a.stdout, a.swatch(shown)+styleHeading.Render(args[0]))
-			}
-			a.table([][]string{
-				{"oklch", out.OKLCH},
-				{"oklab", out.OKLab},
-				{"hex", out.Hex},
-				{"rgb", out.RGB},
-				{"hsl", out.HSL},
+			facts := [][]string{
 				{i18n.T("gamut"), gamutText},
-				{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", out.OnBlack.WCAG, out.OnBlack.APCA)},
-				{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", out.OnWhite.WCAG, out.OnWhite.APCA)},
-			}, labelled)
+				{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", onBlack.WCAG, onBlack.APCA)},
+				{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", onWhite.WCAG, onWhite.APCA)},
+			}
+			if a.plain {
+				for _, m := range color.Models {
+					fmt.Fprintln(a.stdout, m.Name+"\t"+m.String(c))
+				}
+				a.table(facts, labelled)
+				return nil
+			}
+			fmt.Fprintln(a.stdout, a.swatch(shown)+styleHeading.Render(args[0]))
+			rows := make([][]string, len(color.Models))
+			for i, m := range color.Models {
+				family := ""
+				if i == 0 || color.Models[i-1].Family != m.Family {
+					family = familyTitle(m.Family)
+				}
+				rows[i] = []string{family, m.Name, m.String(c)}
+			}
+			a.log.Debug("colour models", "count", len(rows), "inSRGB", inside)
+			a.table(rows, func(row, col int) lipgloss.Style {
+				switch {
+				case col == 0 && rows[row][0] != "":
+					return styleHeading
+				case col == 1:
+					return styleLabel
+				}
+				return lipgloss.NewStyle()
+			})
+			fmt.Fprintln(a.stdout)
+			a.table(facts, labelled)
 			return nil
 		},
 	}
+	cmd.Flags().StringVar(&to, "to", "", i18n.T("print only this colour `model`, e.g. hct or display-p3"))
+	return common(cmd, "to")
 }
 
 func (a *app) contrastCmd() *cobra.Command {
@@ -312,13 +371,10 @@ func (a *app) gradientCmd() *cobra.Command {
 
 func (a *app) printColors(names []string, cols []color.Color) error {
 	if a.json {
-		type row struct {
-			Name string `json:"name"`
-			notation
-		}
-		out := make([]row, len(cols))
+		out := make([]map[string]any, len(cols))
 		for i, c := range cols {
-			out[i] = row{Name: names[i], notation: notate(c)}
+			out[i] = notate(c)
+			out[i]["name"] = names[i]
 		}
 		return a.printJSON(out)
 	}

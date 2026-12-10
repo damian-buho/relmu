@@ -68,9 +68,19 @@ func TestDefaults_Precedence(t *testing.T) {
 	}
 }
 
+func TestColor_ToOneModel(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "color", "#eab308", "--to", "HCT")
+	if code != exitOK || out != "hct(87.24 57.41 75.92)\n" {
+		t.Errorf("--to hct: %d %q", code, out)
+	}
+	if code, _, errb := runCLI(t, env(), "color", "#eab308", "--to", "munsell"); code != exitUsage || !strings.Contains(errb, "ansi16") {
+		t.Errorf("--to munsell: %d %q", code, errb)
+	}
+}
+
 func TestPlain_OneRecordPerLine(t *testing.T) {
 	code, out, _ := runCLI(t, env("FORCE_COLOR", "3"), "color", "#eab308", "--plain")
-	if code != exitOK || !strings.HasPrefix(out, "oklch\toklch(79.52% 0.1617 86.05)\nokl") || strings.Contains(out, "\x1b") || strings.Contains(out, "  ") {
+	if code != exitOK || !strings.HasPrefix(out, "hex\t#eab308\nrgb\trgb(234 179 8)\n") || !strings.Contains(out, "\noklch\toklch(79.52% 0.1617 86.05)\n") || strings.Contains(out, "\x1b") || strings.Contains(out, "  ") {
 		t.Errorf("color: %d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "--plain")
