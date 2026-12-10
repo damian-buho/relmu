@@ -104,11 +104,11 @@ func (f Format) Import(data []byte) (*palette.Palette, error) {
 	if err != nil {
 		return nil, err
 	}
-	cs := make([]color.Color, len(es))
+	cs, names := make([]color.Color, len(es)), make([]string, len(es))
 	for i, e := range es {
-		cs[i] = e.c
+		cs[i], names[i] = e.c, e.name
 	}
-	p, err := generate.FromColors(cs, generate.Options{Name: title, Engine: palette.Options{Vocabulary: vocab, Log: log}})
+	p, err := generate.FromColors(cs, generate.Options{Name: title, Names: names, Engine: palette.Options{Vocabulary: vocab, Log: log}})
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", f.name, err)
 	}

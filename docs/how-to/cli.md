@@ -538,8 +538,8 @@ ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds a
 that names nothing is named after its file.
 
 A swatch file (`aco`, `gpl`) whose swatches are named `bg` and `fg` reads by tag name, as relmu writes it. Any other
-is a plain set of colours: it is tagged as `relmu generate --from-colors` tags one (lightness and hue, its swatch names
-dropped), so `relmu convert colours.gpl --to relmu` makes a palette of it.
+is a plain set of colours: it is tagged as `relmu generate --from-colors` tags one (lightness and hue; each swatch name
+becomes its colour’s name, slugged, unless it equals a tag), so `relmu convert colours.gpl --to relmu` makes a palette of it.
 
 ### `relmu fix`
 

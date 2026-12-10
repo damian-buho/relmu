@@ -99,7 +99,7 @@ func TestImport_RoundTrip(t *testing.T) {
 
 // A GIMP palette of untagged colours, CRLF and a BOM included, is tagged by lightness and hue.
 func TestImport_UntaggedGPL(t *testing.T) {
-	in := "\ufeffGIMP Palette\r\nName: Gruv\r\nColumns: 3\r\n# comment\r\n 40  40  40\tdark0\r\n235 219 178\tlight1\r\n204  36  29\r\n"
+	in := "\ufeffGIMP Palette\r\nName: Gruv\r\nColumns: 3\r\n# comment\r\n 40  40  40\tDark 0\r\n235 219 178\tlight1\r\n204  36  29\r\n69 133 136\tAccent\r\n"
 	p, err := byName(t, "gpl").Import([]byte(in))
 	if err != nil {
 		t.Fatal(err)
@@ -107,8 +107,15 @@ func TestImport_UntaggedGPL(t *testing.T) {
 	v, _ := p.Variants.Get(palette.KindDark)
 	bg, _ := v.Colors.Get("bg")
 	red, _ := v.Colors.Get("red")
-	if p.Name != "Gruv" || bg.Value != "grey-28" || red.Value != "red-55" {
+	if p.Name != "Gruv" || bg.Value != "dark-0" || red.Value != "red-55" {
 		t.Errorf("%q %+v %+v", p.Name, bg, red)
+	}
+	var keys []string
+	for _, e := range p.Colors {
+		keys = append(keys, e.Key)
+	}
+	if got := strings.Join(keys[:4], " "); got != "dark-0 light1 red-55 cyan-58" {
+		t.Errorf("colour names %s: swatch names kept, a tag name (Accent) replaced", got)
 	}
 }
 

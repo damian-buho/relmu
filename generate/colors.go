@@ -17,6 +17,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/gamut"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/template"
 )
 
 // brightStep is how far the bright soul sits from the soul in OKLCH lightness, towards fg.
@@ -71,9 +72,11 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 		log = slog.New(slog.DiscardHandler)
 	}
 	var uniq []color.Color
-	for _, c := range cs {
+	var given []string
+	for i, c := range cs {
 		if !slices.ContainsFunc(uniq, func(u color.Color) bool { return u.Hex() == c.Hex() && gamut.DeltaEOK(u, c) < 1e-9 }) {
 			uniq = append(uniq, c)
+			given = append(given, template.Slug(at(opt.Names, i)))
 		}
 	}
 	if len(uniq) < 2 {
@@ -92,6 +95,10 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 			hue = "grey"
 		}
 		base := fmt.Sprintf("%s-%.0f", hue, c.L*100)
+		if g := given[i]; g != "" && !slices.Contains(vocab.Order, g) && !strings.HasPrefix(g, "soul-bright-") {
+			base = g
+		}
+		log.Debug("colour named", "colour", c.Hex(), "given", given[i], "name", base)
 		used[base]++
 		keys[i] = base
 		if used[base] > 1 {
@@ -186,4 +193,12 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 		return nil, err
 	}
 	return p, nil
+}
+
+// at is names[i], or empty past its end.
+func at(names []string, i int) string {
+	if i < len(names) {
+		return names[i]
+	}
+	return ""
 }

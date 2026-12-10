@@ -42,6 +42,8 @@ type Options struct {
 	Style string
 	// Chroma is a preset scaling the souls’ chroma, so every generated hue: subtle, muted, normal, vibrant, industrial.
 	Chroma string
+	// Names are FromColors’ colour names, by index; an empty one, or one equal to a tag, falls back to `<hue|grey>-<L%>`.
+	Names []string
 	// Engine is the vocabulary and rule packs whose tiers and status gates the status colours must pass.
 	Engine palette.Options
 }
