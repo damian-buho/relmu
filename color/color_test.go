@@ -26,9 +26,9 @@ func TestMix_ColorjsParity(t *testing.T) {
 		{hexRed, hexBlue, 0.5, SpaceSRGB, 0.41972778162907187, 0.19290789461392419, 328.36341517499017},
 		{hexRed, hexBlue, 0.5, SpaceOKLab, 0.5399845410479274, 0.13369542660646652, 316.0188844089911},
 		{hexRed, hexBlue, 0.5, SpaceOKLCH, 0.5399845410479274, 0.28544884621992284, 326.6429514479988},
-		{hexRed, "#00ff00", 0.25, SpaceOKLCH, 0.6875764273219326, 0.26696928398969455, 57.549246470081854},
+		{hexRed, hexGreen, 0.25, SpaceOKLCH, 0.6875764273219326, 0.26696928398969455, 57.549246470081854},
 		{hexGold, hexWhite, 0.6, SpaceOKLab, 0.9333446059071234, 0.0220915529454999, 92.18338828496599},
-		{"#808080", hexRed, 0.5, SpaceOKLCH, 0.6139130847717891, 0.1288416519026804, 29.23388027962784},
+		{hexGrey, hexRed, 0.5, SpaceOKLCH, 0.6139130847717891, 0.1288416519026804, 29.23388027962784},
 	}
 	for _, r := range rows {
 		got, err := Mix(MustParse(r.a), MustParse(r.b), r.p, r.space)
@@ -79,14 +79,14 @@ func TestParse_Forms(t *testing.T) {
 		"rgb(234, 179, 8)":              hexWarning,
 		"rgba(234, 179, 8, 0.5)":        hexWarnA,
 		"rgb(100% 0% 0% / 50%)":         "#ff000080",
-		"hsl(120 100% 50%)":             "#00ff00",
-		"hsl(0.5turn, 100%, 50%)":       "#00ffff",
+		"hsl(120 100% 50%)":             hexGreen,
+		"hsl(0.5turn, 100%, 50%)":       hexCyan,
 		"hsl(none 0% 40%)":              "#666666",
 		"oklch(100% 0 0)":               hexWhite,
 		"oklch(0.628 0.2577 29.23)":     hexRed,
 		"oklch(62.8% 64.425% 29.23deg)": hexRed,
 		"oklab(62.8% 0.2249 0.1258)":    hexRed,
-		"  #000  ":                      "#000000",
+		"  #000  ":                      hexBlack,
 	}
 	for in, want := range rows {
 		c, err := Parse(in)

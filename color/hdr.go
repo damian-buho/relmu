@@ -93,5 +93,5 @@ func (c Color) ICtCp() (i, ct, cp float64) {
 func FromICtCp(i, ct, cp float64) Color {
 	l, m, s := ictcpITPInv.apply(i, ct, cp)
 	r, g, b := ictcpLMSInv.apply(pqInv(l, pqM2), pqInv(m, pqM2), pqInv(s, pqM2))
-	return FromXYZ(Rec2020.ToXYZ().apply(r/sdrWhite, g/sdrWhite, b/sdrWhite))
+	return FromXYZ(Rec2020.toXYZ().apply(r/sdrWhite, g/sdrWhite, b/sdrWhite))
 }

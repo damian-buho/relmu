@@ -11,8 +11,8 @@ import (
 
 // roundTripInputs are sRGB colours at the cube’s corners, a hue wrap and inside it.
 var roundTripInputs = []string{
-	"#000000", "#ffffff", "#808080", "#ff0000", "#00ff00", "#0000ff", "#ffff00", "#00ffff", "#ff00ff",
-	"#eab308", "#3a7bd5", "#c71585", "#ff0080", "#fe0001", "#010101", "#fefefe",
+	hexBlack, hexWhite, hexGrey, hexRed, hexGreen, hexBlue, "#ffff00", hexCyan, "#ff00ff",
+	hexWarning, hexAzure, hexViolet, "#ff0080", "#fe0001", "#010101", "#fefefe",
 }
 
 // roundTripTolerance is the OKLab ΔE a printed notation may lose, sized by the printed precision.
@@ -69,7 +69,7 @@ func TestParse_ColorXYZIsD65(t *testing.T) {
 }
 
 func TestRGBSpaces_SRGBMatrixFromPrimaries(t *testing.T) {
-	m := SRGBLinearSpace.ToXYZ()
+	m := SRGBLinearSpace.toXYZ()
 	for i := range 3 {
 		for j := range 3 {
 			if d := math.Abs(m[i][j] - srgbToXYZ[i][j]); d > 1e-15 {
@@ -84,9 +84,9 @@ func TestCMYK_Edges(t *testing.T) {
 		in   string
 		want [4]float64
 	}{
-		{"#000000", [4]float64{0, 0, 0, 1}},
-		{"#ffffff", [4]float64{0, 0, 0, 0}},
-		{"#ff0000", [4]float64{0, 1, 1, 0}},
+		{hexBlack, [4]float64{0, 0, 0, 1}},
+		{hexWhite, [4]float64{0, 0, 0, 0}},
+		{hexRed, [4]float64{0, 1, 1, 0}},
 		{"#010101", [4]float64{0, 0, 0, 254.0 / 255}},
 	}
 	for _, r := range rows {
@@ -103,8 +103,8 @@ func TestCMYK_Edges(t *testing.T) {
 // TestRYB_SugitaTable1 pins the RGB cube corners to Table 1 of Sugita and Takahashi 2017.
 func TestRYB_SugitaTable1(t *testing.T) {
 	rows := map[string][3]float64{
-		"#ff0000": {1, 0, 0}, "#00ff00": {0, 1, 1}, "#0000ff": {0, 0, 1}, "#ffff00": {0, 1, 0},
-		"#00ffff": {0, 0.5, 1}, "#ff00ff": {1, 0, 0.5}, "#000000": {1, 1, 1}, "#ffffff": {0, 0, 0},
+		hexRed: {1, 0, 0}, hexGreen: {0, 1, 1}, hexBlue: {0, 0, 1}, "#ffff00": {0, 1, 0},
+		hexCyan: {0, 0.5, 1}, "#ff00ff": {1, 0, 0.5}, hexBlack: {1, 1, 1}, hexWhite: {0, 0, 0},
 	}
 	for in, want := range rows {
 		r, y, b := MustParse(in).RYB()
@@ -117,10 +117,14 @@ func TestRYB_SugitaTable1(t *testing.T) {
 // TestRYB_SugitaTable2 pins the RYB cube corners to Table 2 of Sugita and Takahashi 2017.
 func TestRYB_SugitaTable2(t *testing.T) {
 	rows := []struct{ ryb, rgb [3]float64 }{
-		{[3]float64{1, 0, 0}, [3]float64{1, 0, 0}}, {[3]float64{0, 1, 0}, [3]float64{1, 1, 0}},
-		{[3]float64{0, 0, 1}, [3]float64{0, 0, 1}}, {[3]float64{1, 1, 0}, [3]float64{1, 0.5, 0}},
-		{[3]float64{0, 1, 1}, [3]float64{0, 1, 0}}, {[3]float64{1, 0, 1}, [3]float64{0.5, 0, 1}},
-		{[3]float64{0, 0, 0}, [3]float64{1, 1, 1}}, {[3]float64{1, 1, 1}, [3]float64{0, 0, 0}},
+		{[3]float64{1, 0, 0}, [3]float64{1, 0, 0}},
+		{[3]float64{0, 1, 0}, [3]float64{1, 1, 0}},
+		{[3]float64{0, 0, 1}, [3]float64{0, 0, 1}},
+		{[3]float64{1, 1, 0}, [3]float64{1, 0.5, 0}},
+		{[3]float64{0, 1, 1}, [3]float64{0, 1, 0}},
+		{[3]float64{1, 0, 1}, [3]float64{0.5, 0, 1}},
+		{[3]float64{0, 0, 0}, [3]float64{1, 1, 1}},
+		{[3]float64{1, 1, 1}, [3]float64{0, 0, 0}},
 	}
 	for _, r := range rows {
 		gr, gg, gb := FromRYB(r.ryb[0], r.ryb[1], r.ryb[2]).SRGB()
@@ -133,9 +137,9 @@ func TestRYB_SugitaTable2(t *testing.T) {
 // TestYUV_BT470Primaries pins red, green and blue against BT.470’s Umax 0.436 and Vmax 0.615.
 func TestYUV_BT470Primaries(t *testing.T) {
 	rows := map[string][3]float64{
-		"#ff0000": {0.299, -0.436 * 0.299 / 0.886, 0.615},
-		"#00ff00": {0.587, -0.436 * 0.587 / 0.886, -0.615 * 0.587 / 0.701},
-		"#0000ff": {0.114, 0.436, -0.615 * 0.114 / 0.701},
+		hexRed:   {0.299, -0.436 * 0.299 / 0.886, 0.615},
+		hexGreen: {0.587, -0.436 * 0.587 / 0.886, -0.615 * 0.587 / 0.701},
+		hexBlue:  {0.114, 0.436, -0.615 * 0.114 / 0.701},
 	}
 	for in, want := range rows {
 		y, u, v := MustParse(in).YUV()
@@ -150,7 +154,7 @@ func TestANSI_Edges(t *testing.T) {
 		in        string
 		a16, a256 int
 	}{
-		{"#000000", 0, 16}, {"#ffffff", 15, 231}, {"#ff0000", 9, 196}, {"#cd0000", 1, 160}, {"#080808", 0, 232}, {"#eeeeee", 7, 255},
+		{hexBlack, 0, 16}, {hexWhite, 15, 231}, {hexRed, 9, 196}, {"#cd0000", 1, 160}, {"#080808", 0, 232}, {"#eeeeee", 7, 255},
 	}
 	for _, r := range rows {
 		c := MustParse(r.in)

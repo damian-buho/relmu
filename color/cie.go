@@ -7,20 +7,20 @@ package color
 import "math"
 
 // XYY returns CIE xyY of XYZ D65; black takes the white point’s chromaticity.
-func (c Color) XYY() (x, y, Y float64) {
-	X, Yv, Z := c.XYZ()
-	if s := X + Yv + Z; s != 0 {
-		return X / s, Yv / s, Yv
+func (c Color) XYY() (x, y, lum float64) {
+	bx, by, bz := c.XYZ()
+	if s := bx + by + bz; s != 0 {
+		return bx / s, by / s, by
 	}
 	return whiteD65xy[0], whiteD65xy[1], 0
 }
 
 // FromXYY builds an opaque colour from CIE xyY D65.
-func FromXYY(x, y, Y float64) Color {
+func FromXYY(x, y, lum float64) Color {
 	if y == 0 {
 		return FromXYZ(0, 0, 0)
 	}
-	return FromXYZ(x*Y/y, Y, (1-x-y)*Y/y)
+	return FromXYZ(x*lum/y, lum, (1-x-y)*lum/y)
 }
 
 func xyzToLab(x, y, z float64, w [3]float64) (l, a, b float64) {
@@ -101,7 +101,7 @@ func FromLuv(l, u, v float64) Color {
 	up, vp := u/(13*l)+un, v/(13*l)+vn
 	y := l / labKappa
 	if l > labKappa*labEpsilon {
-		y = math.Pow((l+16)/116, 3)
+		y = cube((l + 16) / 116)
 	}
 	x := y * 9 * up / (4 * vp)
 	return FromXYZ(x, y, y*(12-3*up-20*vp)/(4*vp))
@@ -112,7 +112,7 @@ func (c Color) LChuv() (l, ch, h float64) { return lchFromLab(c.Luv()) }
 
 // hsluvLines are the six sRGB gamut edges in the uv plane at lightness l, as HSLuv defines them.
 func hsluvLines(l float64) [6][2]float64 {
-	sub1 := math.Pow(l+16, 3) / 1560896
+	sub1 := cube(l+16) / 1560896
 	sub2 := sub1
 	if sub1 <= labEpsilon {
 		sub2 = l / labKappa

@@ -108,7 +108,7 @@ var hctView = func() viewing {
 
 func labYFromL(l float64) float64 {
 	if l > labKappa*labEpsilon {
-		return math.Pow((l+16)/116, 3)
+		return cube((l + 16) / 116)
 	}
 	return l / labKappa
 }

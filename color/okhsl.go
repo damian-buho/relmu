@@ -191,10 +191,7 @@ func (c Color) Okhsv() (h, s, v float64) {
 	cvt := cv * lvt / lv
 	rgb := okLinear(lvt, a*cvt, b*cvt)
 	scale := math.Cbrt(1 / math.Max(math.Max(rgb[0], rgb[1]), math.Max(rgb[2], 0)))
-	l, ch := ok.L/scale, ok.C/scale
-	ch = ch * toe(l) / l
-	l = toe(l)
-	return ok.H, (s0 + tMax) * cv / (tMax*s0 + tMax*k*cv), l / lv
+	return ok.H, (s0 + tMax) * cv / (tMax*s0 + tMax*k*cv), toe(ok.L/scale) / lv
 }
 
 // FromOkhsv builds an opaque colour from Okhsv: hue in degrees, saturation and value 0…1.

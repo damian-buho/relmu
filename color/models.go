@@ -97,9 +97,11 @@ func from3(f func(float64, float64, float64) Color) func([]float64) Color {
 }
 
 func rgbModel(s *RGBSpace, css bool) Model {
-	m := Model{Name: s.Name, Family: FamilyRGB, Components: []Component{unit, unit, unit},
+	m := Model{
+		Name: s.Name, Family: FamilyRGB, Components: []Component{unit, unit, unit},
 		To:   three(func(c Color) (float64, float64, float64) { return c.In(s) }),
-		From: from3(func(r, g, b float64) Color { return FromRGB(s, r, g, b) })}
+		From: from3(func(r, g, b float64) Color { return FromRGB(s, r, g, b) }),
+	}
 	if css {
 		m.Prefix = "color(" + s.Name + " "
 	}
@@ -107,15 +109,19 @@ func rgbModel(s *RGBSpace, css bool) Model {
 }
 
 func ycbcrModel(name string, k [2]float64) Model {
-	return Model{Name: name, Family: FamilyVideo, Components: []Component{free2, free2, free2},
+	return Model{
+		Name: name, Family: FamilyVideo, Components: []Component{free2, free2, free2},
 		To:   three(func(c Color) (float64, float64, float64) { return c.YCbCr(k) }),
-		From: from3(func(y, cb, cr float64) Color { return FromYCbCr(k, y, cb, cr) })}
+		From: from3(func(y, cb, cr float64) Color { return FromYCbCr(k, y, cb, cr) }),
+	}
 }
 
 func hsluvModel(name string, safe bool) Model {
-	return Model{Name: name, Family: FamilyCIE, Components: []Component{hue, lab100, lab100},
+	return Model{
+		Name: name, Family: FamilyCIE, Components: []Component{hue, lab100, lab100},
 		To:   three(func(c Color) (float64, float64, float64) { return c.hsluv(safe) }),
-		From: from3(func(h, s, l float64) Color { return fromHSLuv(h, s, l, safe) })}
+		From: from3(func(h, s, l float64) Color { return fromHSLuv(h, s, l, safe) }),
+	}
 }
 
 func index(f func(Color) int) func(Color) string {
@@ -142,23 +148,31 @@ var Models = []Model{
 	{Name: "hcg", Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HCG), From: from3(FromHCG)},
 
 	{Name: "cmy", Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.CMY), From: from3(func(c, m, y float64) Color { return FromSRGB(1-c, 1-m, 1-y) })},
-	{Name: "cmyk", Family: FamilySubtractive, Prefix: "device-cmyk(", Components: []Component{unit, unit, unit, unit},
+	{
+		Name: "cmyk", Family: FamilySubtractive, Prefix: "device-cmyk(", Components: []Component{unit, unit, unit, unit},
 		To:   func(c Color) []float64 { cy, m, y, k := c.CMYK(); return []float64{cy, m, y, k} },
-		From: func(v []float64) Color { return FromCMYK(v[0], v[1], v[2], v[3]) }},
+		From: func(v []float64) Color { return FromCMYK(v[0], v[1], v[2], v[3]) },
+	},
 	{Name: "ryb", Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.RYB), From: from3(FromRYB)},
 
 	{Name: "xyz-d65", Family: FamilyCIE, Prefix: "color(xyz-d65 ", Components: []Component{unit6, unit6, unit6}, To: three(Color.XYZ), From: from3(FromXYZ)},
 	{Name: "xyz-d50", Family: FamilyCIE, Prefix: "color(xyz-d50 ", Components: []Component{unit6, unit6, unit6}, To: three(Color.XYZD50), From: from3(FromXYZD50)},
 	{Name: "xyy", Family: FamilyCIE, Components: []Component{free4, free4, unit}, To: three(Color.XYY), From: from3(FromXYY)},
 	{Name: "lab", Family: FamilyCIE, Components: []Component{{Prec: 2, Percent: 100, PrintPercent: true}, lab125, lab125}, To: three(Color.Lab), From: from3(FromLab)},
-	{Name: "lch", Family: FamilyCIE, Components: []Component{{Prec: 2, Percent: 100, PrintPercent: true}, {Prec: 2, Percent: 150}, hue}, To: three(Color.LCh),
-		From: from3(func(l, c, h float64) Color { a, b := polar(c, h); return FromLab(l, a, b) })},
+	{
+		Name: "lch", Family: FamilyCIE, Components: []Component{{Prec: 2, Percent: 100, PrintPercent: true}, {Prec: 2, Percent: 150}, hue}, To: three(Color.LCh),
+		From: from3(func(l, c, h float64) Color { a, b := polar(c, h); return FromLab(l, a, b) }),
+	},
 	{Name: "lab-d65", Family: FamilyCIE, Components: []Component{lab100, free2, free2}, To: three(Color.LabD65), From: from3(FromLabD65)},
-	{Name: "lch-d65", Family: FamilyCIE, Components: []Component{lab100, free2, hue}, To: three(Color.LChD65),
-		From: from3(func(l, c, h float64) Color { a, b := polar(c, h); return FromLabD65(l, a, b) })},
+	{
+		Name: "lch-d65", Family: FamilyCIE, Components: []Component{lab100, free2, hue}, To: three(Color.LChD65),
+		From: from3(func(l, c, h float64) Color { a, b := polar(c, h); return FromLabD65(l, a, b) }),
+	},
 	{Name: "luv", Family: FamilyCIE, Components: []Component{lab100, free2, free2}, To: three(Color.Luv), From: from3(FromLuv)},
-	{Name: "lchuv", Family: FamilyCIE, Components: []Component{lab100, free2, hue}, To: three(Color.LChuv),
-		From: from3(func(l, c, h float64) Color { u, v := polar(c, h); return FromLuv(l, u, v) })},
+	{
+		Name: "lchuv", Family: FamilyCIE, Components: []Component{lab100, free2, hue}, To: three(Color.LChuv),
+		From: from3(func(l, c, h float64) Color { u, v := polar(c, h); return FromLuv(l, u, v) }),
+	},
 	hsluvModel("hsluv", false),
 	hsluvModel("hpluv", true),
 	{Name: "hunter-lab", Family: FamilyCIE, Components: []Component{lab100, free2, free2}, To: three(Color.HunterLab), From: from3(FromHunterLab)},
@@ -170,8 +184,10 @@ var Models = []Model{
 	{Name: "cam16-ucs", Family: FamilyPerceptual, Components: []Component{lab100, free2, free2}, To: three(Color.CAM16UCS), From: from3(FromCAM16UCS)},
 	{Name: "hct", Family: FamilyPerceptual, Components: []Component{hue, free2, lab100}, To: three(Color.HCT), From: from3(FromHCT)},
 	{Name: "jzazbz", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.Jzazbz), From: from3(FromJzazbz)},
-	{Name: "jzczhz", Family: FamilyPerceptual, Components: []Component{free6, free6, hue}, To: three(Color.JzCzhz),
-		From: from3(func(j, c, h float64) Color { a, b := polar(c, h); return FromJzazbz(j, a, b) })},
+	{
+		Name: "jzczhz", Family: FamilyPerceptual, Components: []Component{free6, free6, hue}, To: three(Color.JzCzhz),
+		From: from3(func(j, c, h float64) Color { a, b := polar(c, h); return FromJzazbz(j, a, b) }),
+	},
 	{Name: "ictcp", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.ICtCp), From: from3(FromICtCp)},
 
 	{Name: "yiq", Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YIQ), From: from3(FromYIQ)},

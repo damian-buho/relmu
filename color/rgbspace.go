@@ -62,8 +62,8 @@ var (
 	ACEScg          = &RGBSpace{Name: "acescg", R: [2]float64{0.713, 0.293}, G: [2]float64{0.165, 0.830}, B: [2]float64{0.128, 0.044}, White: [2]float64{0.32168, 0.33767}}
 )
 
-// ToXYZ is the matrix from the space’s linear channels to CIE XYZ D65, Bradford-adapted when its white differs.
-func (s *RGBSpace) ToXYZ() mat3 {
+// toXYZ is the matrix from the space’s linear channels to CIE XYZ D65, Bradford-adapted when its white differs.
+func (s *RGBSpace) toXYZ() mat3 {
 	m := mat3{}
 	for col, p := range [3][2]float64{s.R, s.G, s.B} {
 		v := xyToXYZ(p)
@@ -84,7 +84,7 @@ func (s *RGBSpace) ToXYZ() mat3 {
 
 // linear returns the space’s linear channels of c, unclamped.
 func (s *RGBSpace) linear(c Color) (r, g, b float64) {
-	return s.ToXYZ().inverse().apply(c.XYZ())
+	return s.toXYZ().inverse().apply(c.XYZ())
 }
 
 // In returns c’s channels in space s, encoded by its transfer function and unclamped.
@@ -107,7 +107,7 @@ func FromRGB(s *RGBSpace, r, g, b float64) Color {
 	if s.Decode != nil {
 		r, g, b = s.Decode(r), s.Decode(g), s.Decode(b)
 	}
-	return FromXYZ(s.ToXYZ().apply(r, g, b))
+	return FromXYZ(s.toXYZ().apply(r, g, b))
 }
 
 // XYZ returns CIE XYZ under D65, Y 0…1, unclamped.
