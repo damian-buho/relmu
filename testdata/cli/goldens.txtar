@@ -28,7 +28,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
-  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
   [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
@@ -158,7 +158,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
-  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
   [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
@@ -288,7 +288,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
-  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
   [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
@@ -418,7 +418,7 @@ Palette commands:
   convert   Convert an app’s theme to another format, colour for colour
   fix       Make an app’s theme meet every contrast tier, in its own format
   fmt       Rewrite every colour of a palette as canonical oklch()
-  generate  Make a dark and light palette from a seed colour or an image
+  generate  Make a dark and light palette from a seed colour, a set of colours or an image
   inspect   Describe every colour of a palette and sum up each variant
   pack      List and check the packs relmu finds
   recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT

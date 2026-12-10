@@ -8,6 +8,9 @@ msgstr ""
 msgid "%d below tier"
 msgstr ""
 
+msgid "%d colours"
+msgstr ""
+
 msgid "%d of %d status pairs collapse under colour-vision simulation"
 msgstr ""
 
@@ -125,6 +128,12 @@ msgstr ""
 msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
 msgstr ""
 
+msgid "--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply."
+msgstr ""
+
+msgid "--from-colors needs at least 2 colours."
+msgstr ""
+
 msgid "--option applies to --to, not --templates."
 msgstr ""
 
@@ -144,6 +153,9 @@ msgid "--step takes a positive number of nanometres, not %v."
 msgstr ""
 
 msgid "--steps takes 2 or more, not %d."
+msgstr ""
+
+msgid "--style and --chroma do not apply to --from-colors."
 msgstr ""
 
 msgid "--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."
@@ -296,10 +308,10 @@ msgstr ""
 msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr ""
 
-msgid "Make a dark and light palette from a seed colour or an image"
+msgid "Make a dark and light palette from a seed colour or an image."
 msgstr ""
 
-msgid "Make a dark and light palette from a seed colour or an image."
+msgid "Make a dark and light palette from a seed colour, a set of colours or an image"
 msgstr ""
 
 msgid "Make an app’s theme meet every contrast tier, in its own format"
@@ -329,7 +341,7 @@ msgstr ""
 msgid "Name a file instead."
 msgstr ""
 
-msgid "Name exactly one of --from-color and --from-image."
+msgid "Name exactly one of --from-color, --from-colors and --from-image."
 msgstr ""
 
 msgid "Name exactly one of --to and --templates."
@@ -507,6 +519,9 @@ msgid "`directory` to write the output files into; - or none is stdout"
 msgstr ""
 
 msgid "`duration` each request may take, such as 10s"
+msgstr ""
+
+msgid "`list` of CSS colours kept as given; - reads stdin"
 msgstr ""
 
 msgid "`method`: gaussian or nearest"

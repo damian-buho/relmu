@@ -41,6 +41,18 @@ func TestGenerate_FromImage(t *testing.T) {
 	}
 }
 
+// A colour list prints a palette keeping every colour as given.
+func TestGenerate_FromColors(t *testing.T) {
+	code, out, errb := runCLI(t, env(), cmdGenerate, "--from-colors", "#1b1b1f, #f7f3ea #8a8178 oklch(68% 0.16 45)", "--name", "Ember", flagRules, t.TempDir())
+	p, err := palette.Parse([]byte(out), "stdout")
+	if code != exitOK || err != nil || p.Name != "Ember" || strings.Contains(errb, "seed") {
+		t.Fatalf("%d %v %q", code, err, errb)
+	}
+	if v, ok := p.Colors.Get("orange-68"); !ok || v != "oklch(68% 0.16 45)" {
+		t.Errorf("orange %q", v)
+	}
+}
+
 func TestGenerate_Errors(t *testing.T) {
 	notImage := filepath.Join(t.TempDir(), "x.png")
 	if err := os.WriteFile(notImage, []byte("not a png"), 0o600); err != nil {
@@ -56,6 +68,11 @@ func TestGenerate_Errors(t *testing.T) {
 		{[]string{cmdGenerate, flagFromColor, "not-a-colour"}, exitBadColour},
 		{[]string{cmdGenerate, flagFromColor, "#eab308", "--chroma", "loud"}, exitUsage},
 		{[]string{cmdGenerate, "--from-image", notImage}, exitFile},
+		{[]string{cmdGenerate, flagFromColor, "#ff0000", "--from-colors", "#000 #fff"}, exitUsage},
+		{[]string{cmdGenerate, "--from-colors", "#000 #fff", "--style", "vibrant"}, exitUsage},
+		{[]string{cmdGenerate, "--from-colors", "#000 #fff", "--chroma", "muted"}, exitUsage},
+		{[]string{cmdGenerate, "--from-colors", "#000"}, exitUsage},
+		{[]string{cmdGenerate, "--from-colors", "#000 nope"}, exitBadColour},
 	} {
 		if code, _, errb := runCLI(t, env(), append(tc.args, flagRules, t.TempDir())...); code != tc.code {
 			t.Errorf("%v: %d, want %d (%q)", tc.args, code, tc.code, errb)

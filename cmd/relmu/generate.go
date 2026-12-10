@@ -18,28 +18,37 @@ import (
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
 
+	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/generate"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
 )
 
 func (a *app) generateCmd() *cobra.Command {
-	var fromColor, fromImage, style, chroma, name, outDir, vocabPath, rulesDir string
+	var fromColor, fromColors, fromImage, style, chroma, name, outDir, vocabPath, rulesDir string
 	var force bool
 	cmd := &cobra.Command{
-		Use:   "generate (--from-color <colour> | --from-image <file>)",
-		Short: i18n.T("Make a dark and light palette from a seed colour or an image"),
+		Use:   "generate (--from-color <colour> | --from-colors <list> | --from-image <file>)",
+		Short: i18n.T("Make a dark and light palette from a seed colour, a set of colours or an image"),
 		Long: i18n.T("Make a dark and light palette from a seed colour or an image.") + "\n\n" +
 			i18n.T("Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG or GIF; - reads stdin.") + "\n\n" +
+			i18n.T("--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.") + "\n\n" +
 			i18n.Tf("Styles: %s.", strings.Join(generate.Styles(), ", ")) + "\n" +
 			i18n.Tf("Chroma presets, least chroma first: %s.", strings.Join(generate.ChromaPresets(), ", ")),
-		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --chroma muted --output palettes/",
+		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --chroma muted --output palettes/\n  relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			if (fromColor == "") == (fromImage == "") {
-				return usageErr("Name exactly one of --from-color and --from-image.")
+			if n := countSet(fromColor, fromColors, fromImage); n != 1 {
+				return usageErr("Name exactly one of --from-color, --from-colors and --from-image.")
 			}
-			seed, origin, err := a.seed(fromColor, fromImage)
+			if fromColors != "" && (cmd.Flags().Changed("style") || cmd.Flags().Changed("chroma")) {
+				return usageErr("--style and --chroma do not apply to --from-colors.")
+			}
+			set, err := a.colorSet(fromColors)
+			if err != nil {
+				return err
+			}
+			seed, origin, err := a.seed(fromColor, fromImage, set)
 			if err != nil {
 				return err
 			}
@@ -57,7 +66,13 @@ func (a *app) generateCmd() *cobra.Command {
 				if err != nil {
 					return err
 				}
-				p, err := generate.FromColor(seed.Color, generate.Options{Name: name, Description: desc, Style: style, Chroma: chroma, Engine: opt})
+				gopt := generate.Options{Name: name, Description: desc, Style: style, Chroma: chroma, Engine: opt}
+				var p *palette.Palette
+				if set != nil {
+					p, err = generate.FromColors(set, gopt)
+				} else {
+					p, err = generate.FromColor(seed.Color, gopt)
+				}
 				if err != nil {
 					return &exitError{code: exitUsage, err: err}
 				}
@@ -86,7 +101,7 @@ func (a *app) generateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if !a.quiet {
+			if !a.quiet && set == nil {
 				where := origin
 				if seed.Region != "" {
 					where += ", " + seed.Region
@@ -101,6 +116,7 @@ func (a *app) generateCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&fromColor, "from-color", "", i18n.T("seed `colour`, any CSS colour"))
+	cmd.Flags().StringVar(&fromColors, "from-colors", "", i18n.T("`list` of CSS colours kept as given; - reads stdin"))
 	cmd.Flags().StringVar(&fromImage, "from-image", "", i18n.T("seed `image` (PNG, JPEG or GIF); - reads stdin"))
 	cmd.Flags().StringVar(&style, "style", generate.DefaultStyle, i18n.T("Material scheme `style`"))
 	cmd.Flags().StringVar(&chroma, "chroma", generate.DefaultChroma, i18n.T("chroma `preset` every generated hue takes from the souls"))
@@ -109,11 +125,14 @@ func (a *app) generateCmd() *cobra.Command {
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
-	return common(cmd, "from-color", "from-image", "output")
+	return common(cmd, "from-color", "from-colors", "from-image", "output")
 }
 
 // seed parses the seed colour, or decodes the image and asks Material’s scorer for its seed and where it sits.
-func (a *app) seed(fromColor, fromImage string) (generate.Seed, string, error) {
+func (a *app) seed(fromColor, fromImage string, set []color.Color) (generate.Seed, string, error) {
+	if set != nil {
+		return generate.Seed{Color: set[0]}, i18n.Tf("%d colours", len(set)), nil
+	}
 	if fromColor != "" {
 		c, err := a.parse(fromColor)
 		if err != nil {
@@ -135,4 +154,42 @@ func (a *app) seed(fromColor, fromImage string) (generate.Seed, string, error) {
 		return generate.Seed{}, "", badInput(fmt.Errorf("%s: %w", origin, err))
 	}
 	return s, origin, nil
+}
+
+// countSet is how many of the values are non-empty.
+func countSet(values ...string) int {
+	n := 0
+	for _, v := range values {
+		if v != "" {
+			n++
+		}
+	}
+	return n
+}
+
+// colorSet parses the --from-colors list (stdin for -); nil when the flag is unset.
+func (a *app) colorSet(list string) ([]color.Color, error) {
+	if list == "" {
+		return nil, nil
+	}
+	if list == "-" {
+		data, _, err := a.readInput(list)
+		if err != nil {
+			return nil, err
+		}
+		list = string(data)
+	}
+	var out []color.Color
+	for _, s := range generate.SplitColors(list) {
+		c, err := a.parse(s)
+		if err != nil {
+			return nil, &exitError{code: exitBadColour, err: err}
+		}
+		out = append(out, c)
+	}
+	a.log.Debug("colour set read", "colours", len(out))
+	if len(out) < 2 {
+		return nil, usageErr("--from-colors needs at least 2 colours.")
+	}
+	return out, nil
 }

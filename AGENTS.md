@@ -60,6 +60,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   clusters (black and white into grey), so `Seed` takes Wu clusters and counts each pixel towards its nearest in
   OKLab before Material’s scorer (with its chroma filter on, as upstream defaults; the port leaves it off). Warning and success are searched per variant against the `vision` status gates and
   the tiers (`Variant.Meets`), never with a threshold in Go
+- `generate.FromColors` (`relmu generate --from-colors`) keeps a colour set exactly and tags it by lightness and hue;
+  palette colour names are `<hue|grey>-<L%>`, since a name equal to a tag (`yellow`) is shadowed by the variant tag
 - `recolor` maps colours to a palette variant’s resolved colours (Gaussian-weighted OKLab mean or nearest, optional
   kept lightness), written here from the idea, never from lutgen-rs code; `Hald` lays a CLUT out red fastest, then
   green, then blue, which ImageMagick’s `-hald-clut` reads (checked 2026-12-10: no pixel off by more than 2 %)

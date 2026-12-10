@@ -547,7 +547,7 @@ Colours moved to meet their tier: 1.
 ### `relmu generate`
 
 ```text
-relmu generate (--from-color COLOUR | --from-image FILE|-) [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
+relmu generate (--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-) [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
 ```
 
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
@@ -563,6 +563,42 @@ still holds. An image seed also names where it sits, the 3×3 cell of its pixels
 `center`, …, `bottom-right`), on stderr and in the palette’s description; an image with no colourful pixel seeds
 Material’s fallback `#4285f4`, which sits nowhere. The palette goes
 to stdout, or into `--output` as `<name>.yaml`; nothing is written and the exit code is 4 if it fails a gate.
+
+`--from-colors` keeps a set of colours exactly instead of running Material. The list is CSS colours split by commas,
+spaces or newlines (`rgb(1, 2, 3)` stays whole); `-` reads it from stdin. The darkest colour is `bg` and the lightest
+`fg` in the dark variant, swapped in the light one. A neutral (OKLCH chroma under the vocabulary’s `achromatic`) within
+0.15 lightness of `bg` serves `bg-line`, then `bg-selection`; the other neutrals serve `fg-muted`, then `comment`,
+nearest `fg` first. Each chromatic colour serves its nearest hue name (the most chromatic of a hue wins), and the most
+chromatic colour of all serves `accent` and is the soul every missing hue is generated from; its bright twin sits 0.1
+lightness towards `fg`. Warning and success are searched as above unless the set serves both `yellow` and `green`.
+Colours are named by hue and lightness (`orange-68`, `grey-22`), so no name shadows a tag. `--style` and `--chroma` do not apply.
+
+```console
+$ relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember
+version: 1
+name: Ember
+colors:
+  grey-22: '#1b1b1f'
+  grey-96: '#f7f3ea'
+  grey-61: '#8a8178'
+  orange-68: oklch(68% 0.16 45)
+  soul-bright-dark: oklch(78% 0.1371 45)
+  soul-bright-light: oklch(58% 0.16 45)
+variants:
+  dark:
+    kind: dark
+    soul:
+      normal: orange
+      bright: soul-bright-dark
+    colors:
+      bg:
+        value: grey-22
+      fg:
+        value: grey-96
+      fg-muted:
+        value: grey-61
+…
+```
 
 ```console
 $ relmu generate --from-color '#eab308' --style vibrant --name Amber
