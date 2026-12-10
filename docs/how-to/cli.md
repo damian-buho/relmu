@@ -660,7 +660,7 @@ asks once, `yes` replaces them all; otherwise it exits 7 and `-f`/`--force` repl
 runs is never replaced. `convert --output` follows the same rule; `markers` targets only rewrite their own region. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), `term-svg` (a terminal window as SVG), `wallpaper` (an SVG wallpaper), `base16` and `base24` (Tinted Theming scheme YAML),
 `css`, `dtcg`, the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`,
-and the editors `neovim`, `vim`, `helix`, `zed`, `sublime` and `vscode`, and the swatches `gpl` and `aco`.
+and the editors `neovim`, `vim`, `helix`, `zed`, `sublime` and `vscode`, the swatches `gpl` and `aco`, and the desktop formats `kde`, `gtk3`, `gtk4`, `qt`, `hyprland` and `waybar`.
 
 Terminals write the background, foreground, cursor, selection and the 16 ANSI colours; cursor text, selected text and
 the dim colours of Alacritty and foot only when the palette serves `cursor-text`, `selected-text` or `faint-<ANSI tag>`.
@@ -680,6 +680,16 @@ comments and constants italic.
 Swatches write `<slug>-<variant>.gpl` (GIMP and Inkscape) and `<slug>-<variant>.aco` (Adobe), one swatch per tag
 named after it, sRGB at 8 bits (ACO scales them to 16, ×257); `build` maps an out-of-gamut colour into sRGB first
 and reports it, `convert` clamps each channel.
+
+Desktop formats write one file per variant: `kde` writes `<slug>-<variant>.colors` for
+`~/.local/share/color-schemes/` (every `Colors:` group, `[WM]`; text on `fg`, inactive text `fg-muted`, links `link`,
+negative, neutral and positive `error`, `warning`, `success`, selections `bg-selection`); `gtk3` writes the libadwaita
+and adw-gtk3 named colours (`@define-color window_bg_color …`) for `~/.config/gtk-3.0/gtk.css`; `gtk4` writes the same
+names plus libadwaita’s CSS variables (`--window-bg-color`) for `~/.config/gtk-4.0/gtk.css`; `qt` writes a qt5ct and
+qt6ct colour scheme (the 21 QPalette roles, active, inactive and disabled) for `~/.config/qt6ct/colors/`; `hyprland`
+writes variables (`$bg`, `$accent`, `$bg_panel`, every hue) to `source` from `hyprland.conf`; `waybar` writes
+`@define-color` for every tag (`@bg-panel`) to `@import` from `style.css`. They are declared targets built into relmu
+(`relmu convert --to kde`), so a user target named like one is refused.
 
 `term-svg` writes `<slug>-<variant>.svg`: a terminal window replaying recorded `ls`, `git status`, `git diff`,
 `git log --graph` and the 16-colour grid in the palette’s colours, with SGR dim from `faint-<ANSI tag>` when served.
@@ -756,7 +766,7 @@ selection=bb5e30ff
 Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every
 vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which
 picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
-ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
+ALPHA`, `rgb_csv` (`26,22,15`), `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
 `relmu` is reserved for `convert --to relmu`.
 
 ### `relmu pack`

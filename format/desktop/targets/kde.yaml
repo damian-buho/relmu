@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: kde
+description: KDE Plasma colour scheme for ~/.local/share/color-schemes/
+artifacts:
+  - {file: "{{.slug}}-{{.variant_slug}}.colors", template: kde.colors.tmpl}

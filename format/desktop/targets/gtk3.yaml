@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: gtk3
+description: GTK 3 named colours (libadwaita and adw-gtk3 names) for ~/.config/gtk-3.0/gtk.css
+artifacts:
+  - {file: "{{.slug}}-{{.variant_slug}}-gtk3.css", template: gtk3.css.tmpl}

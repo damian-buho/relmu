@@ -36,6 +36,10 @@ var Filters = map[string]any{
 		r, g, b := c.RGB255()
 		return fmt.Sprintf("rgba(%d, %d, %d, %s)", r, g, b, strconv.FormatFloat(alpha, 'f', -1, 64)), nil
 	},
+	"rgb_csv": func(c color.Color) string {
+		r, g, b := c.RGB255()
+		return fmt.Sprintf("%d,%d,%d", r, g, b)
+	},
 	"rgb_float": func(c color.Color) string {
 		r, g, b := c.RGB255()
 		return Dec(r) + " " + Dec(g) + " " + Dec(b)

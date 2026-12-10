@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: gtk4
+description: GTK 4 and libadwaita named colours and CSS variables for ~/.config/gtk-4.0/gtk.css
+artifacts:
+  - {file: "{{.slug}}-{{.variant_slug}}-gtk4.css", template: gtk4.css.tmpl}

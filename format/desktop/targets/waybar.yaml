@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: waybar
+description: Waybar @define-color for every tag, to @import from style.css
+artifacts:
+  - {file: "{{.slug}}-{{.variant_slug}}-waybar.css", template: waybar.css.tmpl}

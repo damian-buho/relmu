@@ -145,6 +145,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Swatches (`gpl`, `aco`) share `format/swatch`: one file per variant, one swatch per tag, 8-bit sRGB (ACO ×257 so a
   read-back is exact); a file with `bg` and `fg` swatches imports by name, any other through `generate.FromColors`
   with no rule packs (no status search). Goldens `testdata/swatch/` (`-update`); the `.gpl` loads in GIMP 3.2.2
+- Desktop formats (`kde`, `gtk3`, `gtk4`, `qt`, `hyprland`, `waybar`) are declared targets embedded in
+  `format/desktop/targets/` and loaded through `declarative.LoadDirs`, so a new text format needs a YAML and a template,
+  no Go. Goldens `testdata/desktop/` (`-update`); checked 2026-12-10 with GTK 3 and GTK 4 CSS providers, Hyprland
+  0.54.3 `--verify-config` and `kreadconfig6`; qt6ct only against upstream’s `darker.conf` layout
 - `term-svg` (`format/termsvg`) replays the committed ANSI sessions in `format/termsvg/scenes/*.ansi` (recorded by
   `.scripts/capture-term-scenes.sh` from real uutils `ls` and git runs in a pinned throwaway repo, byte-reproducible)
   as one SVG window per variant; each space-free word is its own `<text>` at its column, since Chromium collapses

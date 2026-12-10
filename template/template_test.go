@@ -35,7 +35,7 @@ func TestFilters(t *testing.T) {
 		".c | hex": hexBlue, ".c | hex_no_hash": "7cafc2", ".c | hex_upper": "#7CAFC2", ".c | rgb": "rgb(124, 175, 194)",
 		".c | rgba 0.5": "rgba(124, 175, 194, 0.5)", ".c | rgba 0": "rgba(124, 175, 194, 0)", ".c | rgba 1": "rgba(124, 175, 194, 1)",
 		".c | rgb_float": "0.48627451 0.68627451 0.76078431", ".black | rgb_float": "0.00000000 0.00000000 0.00000000",
-		".white | rgb_float": "1.00000000 1.00000000 1.00000000", ".c | oklch": blue.String(),
+		".white | rgb_float": "1.00000000 1.00000000 1.00000000", ".c | rgb_csv": "124,175,194", ".white | rgb_csv": "255,255,255", ".black | rgb_csv": "0,0,0", ".c | oklch": blue.String(),
 		".c | alpha 0.5 | hex": "#7cafc280", ".c | alpha 1 | hex": hexBlue, ".c | alpha 0 | hex": "#7cafc200",
 		".white | lighten 1 | hex": hexWhite, ".white | darken 1 | hex": hexBlack, ".black | lighten 1 | hex": hexWhite,
 		".c | alpha 0.5 | lighten 0 | hex": "#7cafc280", ".c | ansi256": "109",
@@ -76,7 +76,7 @@ func TestANSI256(t *testing.T) {
 // Mustache sees every parameterless filter as a field; values are HTML-escaped unless tripled.
 func TestMustache(t *testing.T) {
 	f := Fields(blue)
-	if _, ok := f["rgba"]; ok || len(f) != 7 {
+	if _, ok := f["rgba"]; ok || len(f) != 8 {
 		t.Errorf("fields %v", slices.Sorted(maps.Keys(f)))
 	}
 	got, err := Mustache("{{c.hex_no_hash}} {{c.ansi256}} {{n}} {{{n}}} {{missing}}.", map[string]any{"c": f, "n": "a&b"})
@@ -93,7 +93,7 @@ func TestMustache(t *testing.T) {
 
 // The filter table names stay sorted and complete.
 func TestNames(t *testing.T) {
-	want := []string{"alpha", "ansi256", "darken", "hex", "hex_no_hash", "hex_upper", "lighten", "oklch", "rgb", "rgb_float", "rgba"}
+	want := []string{"alpha", "ansi256", "darken", "hex", "hex_no_hash", "hex_upper", "lighten", "oklch", "rgb", "rgb_csv", "rgb_float", "rgba"}
 	if got := Names(); !slices.Equal(got, want) {
 		t.Errorf("Names() = %v", got)
 	}

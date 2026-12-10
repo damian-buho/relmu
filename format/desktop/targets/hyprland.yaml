@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: hyprland
+description: Hyprland variables ($bg, $accent, …) to source from hyprland.conf
+artifacts:
+  - {file: "{{.slug}}-{{.variant_slug}}-hyprland.conf", template: hyprland.conf.tmpl}

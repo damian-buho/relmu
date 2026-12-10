@@ -12,6 +12,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/ansi16"
 	"kiota.ch/damian-buho/relmu/format/base16"
 	"kiota.ch/damian-buho/relmu/format/css"
+	"kiota.ch/damian-buho/relmu/format/desktop"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
 	"kiota.ch/damian-buho/relmu/format/dtcg"
 	"kiota.ch/damian-buho/relmu/format/editor"
@@ -54,6 +55,9 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		ansi16.TerminalSexy{Log: log},
 		vscode.Importer{Log: log},
 		konsole.Importer{Log: log},
+	}
+	for _, e := range desktop.Exporters(log) {
+		exporters = append(exporters, e)
 	}
 	for _, e := range editor.Exporters() {
 		exporters = append(exporters, e)
