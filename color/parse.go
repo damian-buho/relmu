@@ -16,6 +16,9 @@ type ParseError struct {
 	Input string
 	Pos   int
 	Msg   string
+	// Format and Args build Msg, so a caller can translate Format.
+	Format string
+	Args   []any
 }
 
 func (e *ParseError) Error() string {
@@ -47,7 +50,7 @@ type token struct {
 }
 
 func (p *parser) fail(pos int, format string, a ...any) error {
-	return &ParseError{Input: p.in, Pos: pos + 1, Msg: fmt.Sprintf(format, a...)}
+	return &ParseError{Input: p.in, Pos: pos + 1, Msg: fmt.Sprintf(format, a...), Format: format, Args: a}
 }
 
 func (p *parser) parse() (Color, error) {
