@@ -66,6 +66,20 @@ func FromLabD65(l, a, b float64) Color { return FromXYZ(labToXYZ(l, a, b, whiteD
 // LChD65 returns CIE LCh(ab) under D65.
 func (c Color) LChD65() (l, ch, h float64) { return lchFromLab(c.LabD65()) }
 
+// LChUnder returns CIE LCh(ab) relative to the white of xy chromaticity w, Bradford-adapted from D65.
+func (c Color) LChUnder(w [2]float64) (l, ch, h float64) {
+	wx := xyToXYZ(w)
+	x, y, z := adapt(whiteD65, wx).apply(c.XYZ())
+	return lchFromLab(xyzToLab(x, y, z, wx))
+}
+
+// FromLChUnder inverts LChUnder.
+func FromLChUnder(l, ch, h float64, w [2]float64) Color {
+	wx := xyToXYZ(w)
+	a, b := polar(ch, h)
+	return FromXYZ(adapt(wx, whiteD65).apply(labToXYZ(l, a, b, wx)))
+}
+
 func polar(ch, h float64) (a, b float64) {
 	s, co := math.Sincos(h * math.Pi / 180)
 	return ch * co, ch * s

@@ -1,0 +1,5 @@
+Factual measurement data, no licence claimed.
+
+The file holds published measurements (numbers only, no expression or selection beyond the original grid),
+which relmu treats as facts outside copyright. It is redistributed with its citation; no rights are granted
+or claimed by relmu or its authors.

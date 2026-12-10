@@ -1,0 +1,9 @@
+SPDX-FileCopyrightText: 1980 Michael R. Pointer
+
+SPDX-License-Identifier: LicenseRef-Facts
+
+Measurement data, taken as uncopyrightable facts (owner decision 2026-12-10): CIE L*, C*ab and hab (illuminant C,
+CIE 1931 2° observer) of the maximum chroma of real surface colours, 16 lightness levels × 36 hue angles.
+Source: M. R. Pointer, “The Gamut of Real Surface Colours”, Color Res. Appl. 5(3), 145–155 (1980),
+doi:10.1002/col.5080050308, via RIT MCSL PointerData.xls; transcribed from colour-science 0.4.6
+colour/models/datasets/pointer_gamut.py (DATA_POINTER_GAMUT_VOLUME), numbers only.

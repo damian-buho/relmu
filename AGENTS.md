@@ -12,7 +12,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 
 - Module `kiota.ch/damian-buho/relmu` (v0, `v`-prefixed tags), CLI in `cmd/relmu`, cobra for flags
 - Licence `MIT OR Apache-2.0` everywhere; no GPL, AGPL or otherwise restricted dependency or copied code
-- Pure packages `color`, `gamut`, `contrast`, `scale` import only the standard library and log nothing
+- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral` import only the standard library and log nothing
+- `spectral` embeds the CIE 1931 2° CMFs unmodified (`cie-xyz-1931-2deg.csv`, CC BY-SA 4.0, sidecar holds DOI and
+  sha256; code stays MIT OR Apache-2.0) and Pointer’s 1980 table (`pointer-1980.csv`, `LicenseRef-Facts`). Locus and
+  purple line span 380–780 nm (CIE 015), `Display` 380–750 nm; goldens are colour-science 0.4.6 (Ohno 2013 CCT,
+  dominant wavelength to its whole nanometre)
 - `color.Color` stores OKLCH; OKLab → sRGB uses Ottosson’s published matrices and sRGB → OKLab their exact float64
   inverse, so a round trip holds to 1e-12 and halves round up (`byte255`)
 - APCA is clean-room from the published formula; `apca-w3` (W3-only licence) is a black-box reference for

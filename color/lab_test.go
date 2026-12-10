@@ -61,3 +61,18 @@ func TestLCh_AchromaticEdge(t *testing.T) {
 		}
 	}
 }
+
+// Under D65 LChUnder is LChD65; FromLChUnder inverts it under another white.
+func TestLChUnder_D65AndRoundTrip(t *testing.T) {
+	c := MustParse("#7a5c21")
+	l, ch, h := c.LChUnder(whiteD65xy)
+	wl, wch, wh := c.LChD65()
+	if math.Abs(l-wl) > 1e-9 || math.Abs(ch-wch) > 1e-9 || math.Abs(h-wh) > 1e-9 {
+		t.Errorf("LChUnder(D65) = %v %v %v, LChD65 %v %v %v", l, ch, h, wl, wch, wh)
+	}
+	illC := [2]float64{0.31006, 0.31616}
+	l, ch, h = c.LChUnder(illC)
+	if back := FromLChUnder(l, ch, h, illC); back.Hex() != c.Hex() || math.Abs(back.L-c.L) > 1e-12 {
+		t.Errorf("round trip under C: %s", back)
+	}
+}

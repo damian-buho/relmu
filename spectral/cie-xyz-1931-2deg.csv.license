@@ -1,0 +1,8 @@
+SPDX-FileCopyrightText: 2019 International Commission on Illumination (CIE)
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+Source: CIE 2019, Colour-matching functions of CIE 1931 standard colorimetric observer, CIE, Vienna, AT,
+DOI 10.25039/CIE.DS.xvudnb9b, https://files.cie.co.at/Publications-datasets/CIE_xyz_1931_2deg.csv
+(fetched 2026-12-10, sha256 fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1); values unmodified,
+CRLF line endings converted to LF (sha256 bd7973e895a97e543815614b19c51ceff552ae9910a424724ae04ed89bd863a3).
