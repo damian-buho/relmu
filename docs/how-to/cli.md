@@ -104,7 +104,7 @@ command exits 5. The request honours `HTTPS_PROXY` and `NO_PROXY`. Progress and 
 $ relmu check-updates
 Asking https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest for the latest release…
 1 request(s) in 703ms.
-relmu v0.1.0 is the latest release.
+relmu v0.3.0 is the latest release.
 ```
 
 ### `relmu color`

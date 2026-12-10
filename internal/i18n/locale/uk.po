@@ -27,6 +27,15 @@ msgstr "%s (потрібно WCAG %v і Lc %v)"
 msgid "%s and every looser tier"
 msgstr "%s і всі мʼякші рівні"
 
+msgid "%s changed while relmu ran; run the command again."
+msgstr "%s змінився, поки працював relmu; запустіть команду ще раз."
+
+msgid "%s has no command %q.\nRun %s --help to see every command."
+msgstr "%s не має команди %q.\nЗапустіть %s --help, щоб побачити всі команди."
+
+msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
+msgstr "%s не має команди %q. Можливо, ви мали на увазі %s?\nЗапустіть %s --help, щоб побачити всі команди."
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s потребує %s (отримано %d).\nВикористання: %s\nЗапустіть %s --help, щоб побачити всі прапорці."
 
@@ -62,6 +71,9 @@ msgstr "%s: defaults називає --%s, якого немає в жодній 
 
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: переписано (кольорів: %d)"
+
+msgid "%s: would replace %s, which relmu did not write (needs --force)"
+msgstr "%s: буде замінено %s, який relmu не записував (потрібен --force)"
 
 msgid "%s: would rewrite (%d colours)"
 msgstr "%s: буде переписано (кольорів: %d)"
@@ -156,6 +168,9 @@ msgstr "Перевірте шлях і запустіть команду ще р
 msgid "Colour commands:"
 msgstr "Команди для кольорів:"
 
+msgid "Commands:"
+msgstr "Команди:"
+
 msgid "Common flags:"
 msgstr "Спільні прапорці:"
 
@@ -198,11 +213,17 @@ msgstr "Глобальні прапорці:"
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr "Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin."
 
+msgid "List and check the packs relmu finds"
+msgstr "Показує й перевіряє пакети, які знаходить relmu"
+
+msgid "List and check the packs relmu finds."
+msgstr "Показує й перевіряє пакети, які знаходить relmu."
+
 msgid "List the packs relmu finds and where each comes from"
 msgstr "Показує пакети, які знаходить relmu, і звідки походить кожен"
 
-msgid "List the packs relmu finds and where each comes from."
-msgstr "Показує пакети, які знаходить relmu, і звідки походить кожен."
+msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
+msgstr "Завантажує кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному"
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Вимірює контраст WCAG 2 і APCA кольору на тлі"
@@ -231,6 +252,9 @@ msgstr "Жоден формат не претендує на %s; назвіть 
 msgid "No packs found. relmu searches:"
 msgstr "Пакетів не знайдено. relmu шукає в:"
 
+msgid "Nothing written."
+msgstr "Нічого не записано."
+
 msgid "Palette commands:"
 msgstr "Команди палітри:"
 
@@ -255,6 +279,9 @@ msgstr "Виводить підсумок з кожним тегом і паро
 msgid "Reading stdin needs --from <format>."
 msgstr "Читання stdin потребує --from <формат>."
 
+msgid "Replace them? (yes/no)"
+msgstr "Замінити їх? (так/ні)"
+
 msgid "Report a bug:"
 msgstr "Повідомити про помилку:"
 
@@ -276,8 +303,8 @@ msgstr "Переписує кожен файл на місці й зберіга
 msgid "Run %s --help for every flag."
 msgstr "Запустіть %s --help, щоб побачити всі прапорці."
 
-msgid "Run relmu <command> --help for a command’s flags."
-msgstr "Запустіть relmu <команда> --help, щоб побачити прапорці команди."
+msgid "Run %s <command> --help for a command’s flags."
+msgstr "Запустіть %s <команда> --help, щоб побачити прапорці команди."
 
 msgid "Run relmu build %s --all for the full report."
 msgstr "Запустіть relmu build %s --all, щоб побачити повний звіт."
@@ -303,8 +330,8 @@ msgstr "Рівні (співвідношення WCAG / APCA Lc): body 7/75, tex
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr "`каталог` шаблонів Tinted Theming для рендерингу замість --to (шаблони base16 і base24)"
 
-msgid "To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."
-msgstr "Щоб додати пакет, створіть у будь-якому з них каталог із pack.yaml; див. relmu packs --help."
+msgid "To add one, make a directory with a pack.yaml in any of them; see relmu pack --help."
+msgstr "Щоб додати пакет, створіть у будь-якому з них каталог із pack.yaml; див. relmu pack --help."
 
 msgid "Tool commands:"
 msgstr "Команди інструментів:"
@@ -363,6 +390,9 @@ msgstr "не вдалося прочитати %q як прапорець"
 msgid "command"
 msgstr "команда"
 
+msgid "converting %s…"
+msgstr "перетворюю %s…"
+
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
 msgstr "`каталог` оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)"
 
@@ -398,9 +428,6 @@ msgstr "`простір` інтерполяції: srgb, oklab або oklch"
 
 msgid "it is a directory"
 msgstr "це каталог"
-
-msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
-msgstr "завантажувати кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному"
 
 msgid "log each decision and every file read to stderr"
 msgstr "записувати в stderr кожне рішення і кожен прочитаний файл"
@@ -477,6 +504,12 @@ msgstr "relmu %s — останній випуск."
 msgid "relmu completes bash and zsh, not %q."
 msgstr "relmu доповнює bash і zsh, а не %q."
 
+msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."
+msgstr "relmu не записував ці файли, тому не чіпає їх:\n%s\nПереміщіть їх убік або передайте --force, щоб замінити."
+
+msgid "relmu did not write these files:\n%s"
+msgstr "relmu не записував ці файли:\n%s"
+
 msgid "relmu failed unexpectedly: %v"
 msgstr "relmu неочікувано завершився помилкою: %v"
 
@@ -497,6 +530,12 @@ msgstr "relmu не записує формат %q.\nЗапустіть relmu con
 
 msgid "render the targets and say which files would change, without writing"
 msgstr "сформувати цілі й повідомити, які файли змінилися б, без запису"
+
+msgid "replace output files relmu did not write, without asking"
+msgstr "замінює вихідні файли, яких relmu не записував, без запиту"
+
+msgid "replace target files relmu did not write, without asking"
+msgstr "замінює файли цілей, яких relmu не записував, без запиту"
 
 msgid "report which files would change, write nothing"
 msgstr "повідомляє, які файли змінилися б, нічого не записує"
@@ -530,6 +569,9 @@ msgstr "коли розфарбовувати вивід"
 
 msgid "wrote %s"
 msgstr "записано %s"
+
+msgid "yes"
+msgstr "так"
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: додайте рядок нижче до ~/.zshrc після compinit."

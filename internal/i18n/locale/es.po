@@ -27,6 +27,15 @@ msgstr "%s (requiere WCAG %v y Lc %v)"
 msgid "%s and every looser tier"
 msgstr "%s y todos los niveles menos exigentes"
 
+msgid "%s changed while relmu ran; run the command again."
+msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
+
+msgid "%s has no command %q.\nRun %s --help to see every command."
+msgstr "%s no tiene el comando %q.\nEjecuta %s --help para ver todos los comandos."
+
+msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
+msgstr "%s no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta %s --help para ver todos los comandos."
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s requiere %s (recibidos: %d).\nUso: %s\nEjecuta %s --help para ver todas las opciones."
 
@@ -62,6 +71,9 @@ msgstr "%s: defaults nombra --%s, que ningún comando de relmu tiene."
 
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: reescrito (colores: %d)"
+
+msgid "%s: would replace %s, which relmu did not write (needs --force)"
+msgstr "%s: se reemplazaría %s, que relmu no escribió (requiere --force)"
 
 msgid "%s: would rewrite (%d colours)"
 msgstr "%s: se reescribiría (colores: %d)"
@@ -156,6 +168,9 @@ msgstr "Revisa la ruta y vuelve a ejecutar el comando."
 msgid "Colour commands:"
 msgstr "Comandos de color:"
 
+msgid "Commands:"
+msgstr "Comandos:"
+
 msgid "Common flags:"
 msgstr "Opciones comunes:"
 
@@ -198,11 +213,17 @@ msgstr "Opciones globales:"
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr "Importa el archivo en el formato que indica su sufijo (o --from), conserva cada color tal como se declara y lo exporta con --to; --to relmu escribe una paleta de relmu. Un solo archivo de salida va a stdout; varios requieren --output. El informe de contraste va a stderr y nunca cambia el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin."
 
+msgid "List and check the packs relmu finds"
+msgstr "Lista y comprueba los paquetes que relmu encuentra"
+
+msgid "List and check the packs relmu finds."
+msgstr "Lista y comprueba los paquetes que relmu encuentra."
+
 msgid "List the packs relmu finds and where each comes from"
 msgstr "Lista los paquetes que relmu encuentra y de dónde viene cada uno"
 
-msgid "List the packs relmu finds and where each comes from."
-msgstr "Lista los paquetes que relmu encuentra y de dónde viene cada uno."
+msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
+msgstr "Carga cada destino, paquete de reglas y paleta de cada paquete, y falla en el primero roto"
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo"
@@ -231,6 +252,9 @@ msgstr "Ningún formato reclama %s; indícalo con --from <format>.\nEjecuta relm
 msgid "No packs found. relmu searches:"
 msgstr "No se encontró ningún paquete. relmu busca en:"
 
+msgid "Nothing written."
+msgstr "No se escribió nada."
+
 msgid "Palette commands:"
 msgstr "Comandos de paleta:"
 
@@ -255,6 +279,9 @@ msgstr "Imprime un resumen con cada etiqueta y par por debajo de su nivel, el in
 msgid "Reading stdin needs --from <format>."
 msgstr "Leer stdin requiere --from <format>."
 
+msgid "Replace them? (yes/no)"
+msgstr "¿Reemplazarlos? (sí/no)"
+
 msgid "Report a bug:"
 msgstr "Informar de un error:"
 
@@ -276,8 +303,8 @@ msgstr "Reescribe cada archivo en su sitio y conserva los comentarios. Los color
 msgid "Run %s --help for every flag."
 msgstr "Ejecuta %s --help para ver todas las opciones."
 
-msgid "Run relmu <command> --help for a command’s flags."
-msgstr "Ejecuta relmu <command> --help para ver las opciones de un comando."
+msgid "Run %s <command> --help for a command’s flags."
+msgstr "Ejecuta %s <comando> --help para ver las opciones de un comando."
 
 msgid "Run relmu build %s --all for the full report."
 msgstr "Ejecuta relmu build %s --all para ver el informe completo."
@@ -303,8 +330,8 @@ msgstr "Niveles (ratio WCAG / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legibl
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr "`directorio` de plantillas de Tinted Theming que se renderiza en lugar de --to (plantillas base16 y base24)"
 
-msgid "To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."
-msgstr "Para añadir uno, crea un directorio con un pack.yaml en cualquiera de ellos; consulta relmu packs --help."
+msgid "To add one, make a directory with a pack.yaml in any of them; see relmu pack --help."
+msgstr "Para añadir uno, crea un directorio con un pack.yaml en cualquiera de ellos; consulta relmu pack --help."
 
 msgid "Tool commands:"
 msgstr "Comandos de la herramienta:"
@@ -363,6 +390,9 @@ msgstr "no se puede leer %q como opción"
 msgid "command"
 msgstr "comando"
 
+msgid "converting %s…"
+msgstr "convirtiendo %s…"
+
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
 msgstr "`directorio` de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/targets)"
 
@@ -398,9 +428,6 @@ msgstr "`espacio` de interpolación: srgb, oklab u oklch"
 
 msgid "it is a directory"
 msgstr "es un directorio"
-
-msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
-msgstr "carga cada destino, paquete de reglas y paleta de cada paquete, y falla en el primero roto"
 
 msgid "log each decision and every file read to stderr"
 msgstr "registra cada decisión y cada archivo leído en stderr"
@@ -477,6 +504,12 @@ msgstr "relmu %s es la última versión."
 msgid "relmu completes bash and zsh, not %q."
 msgstr "relmu completa bash y zsh, no %q."
 
+msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."
+msgstr "relmu no escribió estos archivos, así que los deja como están:\n%s\nApártalos o indica --force para reemplazarlos."
+
+msgid "relmu did not write these files:\n%s"
+msgstr "relmu no escribió estos archivos:\n%s"
+
 msgid "relmu failed unexpectedly: %v"
 msgstr "relmu falló de forma inesperada: %v"
 
@@ -497,6 +530,12 @@ msgstr "relmu no escribe el formato %q.\nEjecuta relmu convert --help para ver t
 
 msgid "render the targets and say which files would change, without writing"
 msgstr "renderiza los destinos e indica qué archivos cambiarían, sin escribir"
+
+msgid "replace output files relmu did not write, without asking"
+msgstr "reemplaza los archivos de salida que relmu no escribió, sin preguntar"
+
+msgid "replace target files relmu did not write, without asking"
+msgstr "reemplaza los archivos de destino que relmu no escribió, sin preguntar"
 
 msgid "report which files would change, write nothing"
 msgstr "informa de qué archivos cambiarían, sin escribir nada"
@@ -530,6 +569,9 @@ msgstr "cuándo colorear la salida"
 
 msgid "wrote %s"
 msgstr "escrito %s"
+
+msgid "yes"
+msgstr "sí"
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: añade la línea de abajo a ~/.zshrc, después de compinit."

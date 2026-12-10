@@ -928,8 +928,8 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "extra".
-Run relmu pack --help to see every command.
+relmu pack no tiene el comando "extra".
+Ejecuta relmu pack --help para ver todos los comandos.
 -- es pack 2 args --
 $ relmu pack list extra
 exit 2
@@ -1017,8 +1017,8 @@ $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "lst". Did you mean list?
-Run relmu pack --help to see every command.
+relmu pack no tiene el comando "lst". ¿Quisiste decir list?
+Ejecuta relmu pack --help para ver todos los comandos.
 -- uk color 0 args --
 $ relmu color
 exit 2
@@ -1286,8 +1286,8 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "extra".
-Run relmu pack --help to see every command.
+relmu pack не має команди "extra".
+Запустіть relmu pack --help, щоб побачити всі команди.
 -- uk pack 2 args --
 $ relmu pack list extra
 exit 2
@@ -1375,5 +1375,5 @@ $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "lst". Did you mean list?
-Run relmu pack --help to see every command.
+relmu pack не має команди "lst". Можливо, ви мали на увазі list?
+Запустіть relmu pack --help, щоб побачити всі команди.
