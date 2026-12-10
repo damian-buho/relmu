@@ -92,7 +92,7 @@ func TestBuild_BadInput(t *testing.T) {
 			data, _ := os.ReadFile(deus)
 			stdin = string(data)
 		}
-		code, _, errb := runStdin(t, env(), stdin, append([]string{"build", "-", flagRules, t.TempDir()}, c.args...)...)
+		code, _, errb := runStdin(t, env(), stdin, append([]string{cmdBuild, "-", flagRules, t.TempDir()}, c.args...)...)
 		if code != c.code || !strings.Contains(errb, c.want) {
 			t.Errorf("%v: %d %q, want %d %q", c.args, code, errb, c.code, c.want)
 		}

@@ -33,7 +33,7 @@ func TestBuild_ForeignTargetNeedsForce(t *testing.T) {
 	if err := os.WriteFile(target, []byte("{\"mine\": true}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{"build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
+	build := []string{cmdBuild, deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
 	code, _, errb := runCLI(t, getenv, append(build, "--dry-run")...)
 	if code != exitOK || !strings.Contains(errb, "would replace "+target+", which relmu did not write (needs --force)") {
 		t.Fatalf("dry run: %d %s", code, errb)
@@ -61,7 +61,7 @@ func TestBuild_IdenticalForeignTargetAdopted(t *testing.T) {
 	if err := os.WriteFile(target, []byte(readFile(t, "../../testdata/palette-lab/dist/deus.json")), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{"build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
+	build := []string{cmdBuild, deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
 	if code, _, errb := runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "unchanged") {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -78,7 +78,7 @@ func TestConvert_ForeignOutputNeedsForce(t *testing.T) {
 	if err := os.WriteFile(target, []byte("[General]\nDescription=mine\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	convert := []string{"convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir(), "--output", dir, "--quiet", flagNoInput}
+	convert := []string{cmdConvert, deusDark, flagTo, konsoleFormat, flagRules, t.TempDir(), "--output", dir, "--quiet", flagNoInput}
 	if code, _, errb := runCLI(t, getenv, convert...); code != exitForeign || !strings.Contains(errb, target) {
 		t.Fatalf("no --force: %d %s", code, errb)
 	}
@@ -110,6 +110,8 @@ func TestGuard_Allows(t *testing.T) {
 
 // Flags and fixtures the CLI tests repeat.
 const (
+	cmdBuild      = "build"
+	cmdConvert    = "convert"
 	flagTo        = "--to"
 	flagRules     = "--rules"
 	flagVocab     = "--vocabulary"

@@ -78,7 +78,7 @@ func TestConvert_BadInput(t *testing.T) {
 		{[]string{deusDark, "nope"}, `relmu writes no format "nope"`},
 		{[]string{deusDark, konsoleFormat, "--option", "prefix=x"}, "format konsole takes no options, got prefix"},
 	} {
-		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], flagTo}, append(tc.args[1:], flagRules, t.TempDir())...)...)
+		code, _, errb := runStdin(t, env(), "", append([]string{cmdConvert, tc.args[0], flagTo}, append(tc.args[1:], flagRules, t.TempDir())...)...)
 		if code != exitUsage || !strings.Contains(errb, tc.want) {
 			t.Errorf("%v: %d %q, want %q", tc.args, code, errb, tc.want)
 		}
@@ -136,7 +136,7 @@ func TestConvert_Templates(t *testing.T) {
 		}
 	}
 	for _, args := range [][]string{{flagTo, "base16", "--templates", repo}, {}} {
-		code, _, errb := runCLI(t, env(), append([]string{"convert", deusDark, flagRules, t.TempDir()}, args...)...)
+		code, _, errb := runCLI(t, env(), append([]string{cmdConvert, deusDark, flagRules, t.TempDir()}, args...)...)
 		if code != exitUsage || !strings.Contains(errb, "exactly one of --to and --templates") {
 			t.Errorf("%v: %d %q", args, code, errb)
 		}
