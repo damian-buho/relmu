@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/format/dircolors"
+	"kiota.ch/damian-buho/relmu/format/preview"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 )
 
@@ -52,6 +53,7 @@ func TestBuild_LabParityAllTargets(t *testing.T) {
 		t.Fatal(err)
 	}
 	all["report.md"] = []byte(strings.ReplaceAll(rep.Markdown(), ", srgb)", ")"))
+	all["preview.html"] = preview.WithoutSimulations(all["preview.html"])
 	entries, err := os.ReadDir(filepath.Join(labtest.Dir(), "dist"))
 	if err != nil {
 		t.Fatal(err)

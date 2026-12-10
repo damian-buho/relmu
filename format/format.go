@@ -151,6 +151,8 @@ func MustTable[T any](data []byte) T {
 type Picker struct {
 	V   *palette.Variant
 	Err error
+	// See, when set, transforms every picked colour (a colour-vision simulation).
+	See func(color.Color) color.Color
 }
 
 // Pick is the tag’s colour; after an error it returns the zero colour.
@@ -161,6 +163,9 @@ func (p *Picker) Pick(tag string) color.Color {
 	c, err := p.V.Pick(tag)
 	if err != nil {
 		p.Err = fmt.Errorf("variant %s: %w", p.V.Name, err)
+	}
+	if p.See != nil {
+		return p.See(c)
 	}
 	return c
 }
