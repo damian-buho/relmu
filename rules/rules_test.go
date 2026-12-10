@@ -288,7 +288,7 @@ func TestEnv_InGamutEverySpace(t *testing.T) {
 	red := color.MustParse("color(display-p3 1 0 0)")
 	for space, want := range map[string]bool{"srgb": false, "display-p3": true, "rec2020": false, "acescg": true} {
 		s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: map[string]string{"x": "inGamut(fg, '" + space + "') ? 1.0 : 0.0"}, Gates: map[string]GateSpec{
-			"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x > 0.0"},
+			"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x == 1.0"},
 		}}})
 		if err != nil {
 			t.Fatal(err)

@@ -153,14 +153,14 @@ func TestIsReal_LocusEdge(t *testing.T) {
 
 // One table point (L 50, h 120) holds on either side of its maximum chroma.
 func TestInPointer_Edge(t *testing.T) {
-	max := PointerChroma(50, 120)
-	if max != pointer[(50-pointerMinL)/pointerStepL][120/pointerStepH] {
-		t.Fatalf("PointerChroma off the grid point: %v", max)
+	top := PointerChroma(50, 120)
+	if top != pointer[(50-pointerMinL)/pointerStepL][120/pointerStepH] {
+		t.Fatalf("PointerChroma off the grid point: %v", top)
 	}
-	in := color.FromLChUnder(50, max-0.01, 120, IlluminantC)
-	out := color.FromLChUnder(50, max+0.01, 120, IlluminantC)
+	in := color.FromLChUnder(50, top-0.01, 120, IlluminantC)
+	out := color.FromLChUnder(50, top+0.01, 120, IlluminantC)
 	if !InPointer(in) || InPointer(out) {
-		t.Errorf("C %v: inside %v, outside %v", max, InPointer(in), InPointer(out))
+		t.Errorf("C %v: inside %v, outside %v", top, InPointer(in), InPointer(out))
 	}
 	if PointerChroma(50, 355) != (pointer[7][35]+pointer[7][0])/2 {
 		t.Error("hue does not wrap from 350 to 0")

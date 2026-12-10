@@ -14,7 +14,7 @@ import (
 
 // The pick passes its tier and the next lightness step toward the input fails it.
 func TestNearest_EdgeStep(t *testing.T) {
-	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#0d0d0d"}, {"#777", "#fff"}, {"gold", "white"}, {"navy", "#223344"}}
+	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
 	for _, p := range pairs {
 		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
 		for _, tier := range Tiers {
