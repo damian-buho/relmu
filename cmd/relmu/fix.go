@@ -44,7 +44,7 @@ func (a *app) fixCmd() *cobra.Command {
 					return err
 				}
 			}
-			im, p, origin, err := a.importFile(reg, args[0], from)
+			im, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
 			if err != nil {
 				return err
 			}

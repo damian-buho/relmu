@@ -200,3 +200,29 @@ func TestConvert_CSSRoundTrip(t *testing.T) {
 		t.Errorf("prefix: %d", code)
 	}
 }
+
+// --vocabulary reaches the importer: an untagged swatch file names its colours by that vocabulary’s hues.
+func TestConvert_VocabularyReachesImporter(t *testing.T) {
+	dir := t.TempDir()
+	gpl := filepath.Join(dir, "set.gpl")
+	vocab := filepath.Join(dir, "vocabulary.yaml")
+	def, err := os.ReadFile("../../palette/vocabulary/default.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	own := strings.Replace(string(def), "  - {name: orange, centre: 55}\n", "  - {name: vermilion, centre: 40}\n  - {name: orange, centre: 55}\n", 1)
+	for path, data := range map[string]string{gpl: "GIMP Palette\nName: Set\n16 16 16\n240 240 240\n255 90 30\n", vocab: own} {
+		if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, c := range []struct {
+		args []string
+		want string
+	}{{nil, "  red-"}, {[]string{flagVocab, vocab}, "  vermilion-"}} {
+		code, out, errb := runCLI(t, env(), append([]string{"convert", gpl, flagTo, "relmu", flagRules, t.TempDir(), "--quiet"}, c.args...)...)
+		if code != exitOK || !strings.Contains(out, c.want) {
+			t.Errorf("%v: %d, want %q in\n%s%s", c.args, code, c.want, out, errb)
+		}
+	}
+}

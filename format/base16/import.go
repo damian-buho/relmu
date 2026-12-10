@@ -19,6 +19,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 // systemBase16 is the base16 system name, also the format name.
@@ -40,7 +41,14 @@ var table = format.MustTable[struct {
 
 // Importer reads base16, base24 and Tinted8 YAML schemes.
 type Importer struct {
-	Log *slog.Logger
+	Log   *slog.Logger
+	Vocab *vocabulary.Vocabulary
+}
+
+// WithVocabulary maps Tinted8 syntax scopes through v.
+func (im Importer) WithVocabulary(v *vocabulary.Vocabulary) format.Importer {
+	im.Vocab = v
+	return im
 }
 
 // Name is the format name.
@@ -191,7 +199,7 @@ func (im Importer) tinted8(doc *document, log *slog.Logger) (*palette.Palette, e
 	if err != nil {
 		return nil, fmt.Errorf("tinted8: syntax: %w", err)
 	}
-	roles, _, err := format.Roles()
+	roles, _, err := format.Roles(im.Vocab)
 	if err != nil {
 		return nil, err
 	}

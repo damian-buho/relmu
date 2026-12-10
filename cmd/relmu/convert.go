@@ -23,6 +23,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 // relmuFormat is the --to name of relmu’s own palette YAML.
@@ -48,7 +49,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if (to == "") == (templates == "") {
 				return usageErr("Name exactly one of --to and --templates.")
 			}
-			im, p, origin, err := a.importFile(reg, args[0], from)
+			im, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
 			if err != nil {
 				return err
 			}
@@ -90,7 +91,7 @@ func (a *app) convertCmd() *cobra.Command {
 }
 
 // importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.
-func (a *app) importFile(reg *format.Registry, input, from string) (format.Importer, *palette.Palette, string, error) {
+func (a *app) importFile(reg *format.Registry, input, from, vocabPath string) (format.Importer, *palette.Palette, string, error) {
 	if input == "-" && from == "" {
 		return nil, nil, "", usageErr("Reading stdin needs --from <format>.")
 	}
@@ -101,6 +102,14 @@ func (a *app) importFile(reg *format.Registry, input, from string) (format.Impor
 	im, err := a.importer(reg, input, from, data)
 	if err != nil {
 		return nil, nil, "", err
+	}
+	if v, ok := im.(format.Vocabularied); ok && vocabPath != "" {
+		vocab, err := vocabulary.Load(vocabPath)
+		if err != nil {
+			return nil, nil, "", badInput(err)
+		}
+		im = v.WithVocabulary(vocab)
+		a.log.Debug("importer vocabulary", "format", im.Name(), "vocabulary", vocabPath)
 	}
 	p, err := im.Import(data)
 	if err != nil {

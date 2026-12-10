@@ -514,7 +514,8 @@ $ relmu convert ember-dark.colorscheme --to opencode > ember.json
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
 `--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
-configures the `--to` format, as `options` does a host-config target; a format taking none refuses any.
+configures the `--to` format, as `options` does a host-config target; a format taking none refuses any. `--vocabulary FILE`
+also reaches the importers that map roles or hues (`vscode`, Tinted8 `syntax`, untagged swatches).
 
 `--templates DIR` renders a [Tinted Theming](https://github.com/tinted-theming/home) template repository instead of
 `--to` (builder 0.11.2: `templates/config.yaml` and its `.mustache` files), such as `tinted-terminal` or `tinted-vim`.

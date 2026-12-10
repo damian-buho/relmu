@@ -19,6 +19,7 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 //go:embed table.json
@@ -48,7 +49,14 @@ type rule struct {
 
 // Importer reads a VS Code theme, JSON with comments and trailing commas.
 type Importer struct {
-	Log *slog.Logger
+	Log   *slog.Logger
+	Vocab *vocabulary.Vocabulary
+}
+
+// WithVocabulary maps roles through v.
+func (im Importer) WithVocabulary(v *vocabulary.Vocabulary) format.Importer {
+	im.Vocab = v
+	return im
 }
 
 // Name is the format name.
@@ -76,7 +84,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	if th.Include != "" {
 		log.Info("theme includes another file, not followed", "include", th.Include)
 	}
-	textmate, lsp, err := format.Roles()
+	textmate, lsp, err := format.Roles(im.Vocab)
 	if err != nil {
 		return nil, err
 	}

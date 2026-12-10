@@ -93,12 +93,17 @@ func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 	return p, nil
 }
 
-// Roles maps every TextMate scope and every LSP semantic token type the embedded vocabulary’s syntax roles list to
-// its role; the first role wins.
-func Roles() (textmate, lsp map[string]string, err error) {
-	v, err := vocabulary.Default()
-	if err != nil {
-		return nil, nil, err
+// Vocabularied is an importer mapping roles or hues through a vocabulary, the embedded one unless given one.
+type Vocabularied interface {
+	WithVocabulary(v *vocabulary.Vocabulary) Importer
+}
+
+// Roles maps every TextMate scope and LSP semantic token type v’s syntax roles list (nil: the embedded vocabulary) to its role; the first wins.
+func Roles(v *vocabulary.Vocabulary) (textmate, lsp map[string]string, err error) {
+	if v == nil {
+		if v, err = vocabulary.Default(); err != nil {
+			return nil, nil, err
+		}
 	}
 	textmate, lsp = map[string]string{}, map[string]string{}
 	for _, r := range v.Roles {

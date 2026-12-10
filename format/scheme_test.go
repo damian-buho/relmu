@@ -10,6 +10,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 // Words several format tests share.
@@ -70,7 +71,7 @@ func TestNewPalette_Schemes(t *testing.T) {
 
 // Roles maps TextMate scopes and LSP types of the embedded vocabulary; the first role listing one keeps it.
 func TestRoles(t *testing.T) {
-	tm, lsp, err := Roles()
+	tm, lsp, err := Roles(nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,6 +82,10 @@ func TestRoles(t *testing.T) {
 	}
 	if lsp["function"] != "function" || lsp["class"] != "type" {
 		t.Errorf("lsp function %q class %q", lsp["function"], lsp["class"])
+	}
+	own := &vocabulary.Vocabulary{Roles: []vocabulary.Role{{Name: "macro", TextMate: []string{keyword}}}}
+	if tm, _, err := Roles(own); err != nil || tm[keyword] != "macro" || len(tm) != 1 {
+		t.Errorf("a given vocabulary maps %v (%v), want only keyword → macro", tm, err)
 	}
 }
 

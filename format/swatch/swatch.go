@@ -35,12 +35,19 @@ type syntax struct {
 // Format exports and imports one swatch syntax.
 type Format struct {
 	syntax
-	Log *slog.Logger
+	Log   *slog.Logger
+	Vocab *vocabulary.Vocabulary
+}
+
+// WithVocabulary tags an untagged swatch file by v’s hue names.
+func (f Format) WithVocabulary(v *vocabulary.Vocabulary) format.Importer {
+	f.Vocab = v
+	return f
 }
 
 // Formats are the swatch formats, each logging to log.
 func Formats(log *slog.Logger) []Format {
-	return []Format{{gpl, log}, {aco, log}}
+	return []Format{{syntax: gpl, Log: log}, {syntax: aco, Log: log}}
 }
 
 // Name is the format name.
@@ -100,7 +107,10 @@ func (f Format) Import(data []byte) (*palette.Palette, error) {
 		p.Name = format.BaseName(title, v.Kind)
 		return p, nil
 	}
-	vocab, err := vocabulary.Default()
+	vocab, err := f.Vocab, error(nil)
+	if vocab == nil {
+		vocab, err = vocabulary.Default()
+	}
 	if err != nil {
 		return nil, err
 	}
