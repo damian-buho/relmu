@@ -39,6 +39,7 @@ const (
 	exitBelowTier   = 4
 	exitNetworkErr  = 5
 	exitFile        = 6
+	exitForeign     = 7
 	exitInterrupted = 130
 )
 
@@ -151,11 +152,7 @@ func fileMessage(pe *fs.PathError) string {
 // crash records a panic under $XDG_STATE_HOME/relmu and points to a pre-filled bug report.
 func (a *app) crash(root *cobra.Command, args []string, r any) int {
 	detail := fmt.Sprintf("relmu %s %s/%s\npanic: %v\n\n%s", buildVersion(), runtime.GOOS, runtime.GOARCH, r, debug.Stack())
-	state := a.getenv("XDG_STATE_HOME")
-	if state == "" {
-		state = filepath.Join(a.getenv("HOME"), ".local", "state")
-	}
-	file := filepath.Join(state, "relmu", "crash-"+time.Now().UTC().Format("20060102T150405.000000000")+".txt")
+	file := filepath.Join(a.stateDir(), "crash-"+time.Now().UTC().Format("20060102T150405.000000000")+".txt")
 	err := os.MkdirAll(filepath.Dir(file), 0o700)
 	if err == nil {
 		err = os.WriteFile(file, []byte(detail), 0o600)

@@ -33,7 +33,14 @@ func runCLI(t *testing.T, getenv func(string) string, args ...string) (int, stri
 func runStdin(t *testing.T, getenv func(string) string, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
-	code := run(t.Context(), args, strings.NewReader(stdin), &out, &errb, getenv)
+	state := t.TempDir()
+	inTemp := func(k string) string {
+		if v := getenv(k); v != "" || k != "XDG_STATE_HOME" {
+			return v
+		}
+		return state
+	}
+	code := run(t.Context(), args, strings.NewReader(stdin), &out, &errb, inTemp)
 	return code, out.String(), errb.String()
 }
 

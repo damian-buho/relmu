@@ -31,6 +31,7 @@ const relmuFormat = "relmu"
 func (a *app) convertCmd() *cobra.Command {
 	var from, to, templates, outDir, vocabPath, rulesDir, targetsDir string
 	var options map[string]string
+	var force bool
 	cmd := &cobra.Command{
 		Use:   "convert <theme-file>",
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
@@ -87,7 +88,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if err := a.convertReport(theme); err != nil {
 				return err
 			}
-			return a.writeConverted(files, outDir)
+			return a.writeConverted(files, outDir, force)
 		},
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
@@ -95,6 +96,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as `key=value`, such as prefix=ember for css (repeatable)"))
 	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))
+	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
@@ -181,7 +183,7 @@ func (a *app) convertReport(theme *palette.Theme) error {
 }
 
 // writeConverted prints a single file to stdout, or writes every file into dir at its relative path.
-func (a *app) writeConverted(files map[string][]byte, dir string) error {
+func (a *app) writeConverted(files map[string][]byte, dir string, force bool) error {
 	if dir == "" || dir == "-" || dir == "none" {
 		if len(files) != 1 {
 			return badInput(fmt.Errorf("%s", i18n.Tf("the output is %d files; name a directory with --output", len(files))))
@@ -191,15 +193,25 @@ func (a *app) writeConverted(files map[string][]byte, dir string) error {
 			return err
 		}
 	}
-	for _, name := range slices.Sorted(maps.Keys(files)) {
-		if a.ctx.Err() != nil {
-			return interrupted()
-		}
+	paths := map[string][]byte{}
+	for name, data := range files {
 		if !filepath.IsLocal(filepath.FromSlash(name)) {
 			return fmt.Errorf("output %q leaves %s", name, dir)
 		}
-		path := filepath.Join(dir, filepath.FromSlash(name))
-		changed, err := updateFile(path, true, false, func([]byte) ([]byte, error) { return files[name], nil })
+		paths[filepath.Join(dir, filepath.FromSlash(name))] = data
+	}
+	g, err := a.loadGuard()
+	if err != nil {
+		return err
+	}
+	if err := a.approve(a.ctx, g, paths, force, false); err != nil {
+		return err
+	}
+	for _, path := range slices.Sorted(maps.Keys(paths)) {
+		if a.ctx.Err() != nil {
+			return interrupted()
+		}
+		changed, err := updateFile(path, true, false, func(old []byte) ([]byte, error) { return g.replace(path, old, paths[path]) })
 		if err != nil {
 			return err
 		}
@@ -208,7 +220,7 @@ func (a *app) writeConverted(files map[string][]byte, dir string) error {
 			fmt.Fprintln(a.stderr, i18n.Tf("wrote %s", path))
 		}
 	}
-	return nil
+	return a.record(paths)
 }
 
 // formatList names every built-in format, one per line, marking those relmu also reads.

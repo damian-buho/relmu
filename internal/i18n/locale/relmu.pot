@@ -26,6 +26,9 @@ msgstr ""
 msgid "%s and every looser tier"
 msgstr ""
 
+msgid "%s changed while relmu ran; run the command again."
+msgstr ""
+
 msgid "%s has no command %q.\nRun %s --help to see every command."
 msgstr ""
 
@@ -66,6 +69,9 @@ msgid "%s: defaults names --%s, which no relmu command has."
 msgstr ""
 
 msgid "%s: rewritten (%d colours)"
+msgstr ""
+
+msgid "%s: would replace %s, which relmu did not write (needs --force)"
 msgstr ""
 
 msgid "%s: would rewrite (%d colours)"
@@ -245,6 +251,9 @@ msgstr ""
 msgid "No packs found. relmu searches:"
 msgstr ""
 
+msgid "Nothing written."
+msgstr ""
+
 msgid "Palette commands:"
 msgstr ""
 
@@ -267,6 +276,9 @@ msgid "Prints a summary with every tag and pair below its tier, the full Markdow
 msgstr ""
 
 msgid "Reading stdin needs --from <format>."
+msgstr ""
+
+msgid "Replace them? (yes/no)"
 msgstr ""
 
 msgid "Report a bug:"
@@ -491,6 +503,12 @@ msgstr ""
 msgid "relmu completes bash and zsh, not %q."
 msgstr ""
 
+msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."
+msgstr ""
+
+msgid "relmu did not write these files:\n%s"
+msgstr ""
+
 msgid "relmu failed unexpectedly: %v"
 msgstr ""
 
@@ -510,6 +528,12 @@ msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
 msgstr ""
 
 msgid "render the targets and say which files would change, without writing"
+msgstr ""
+
+msgid "replace output files relmu did not write, without asking"
+msgstr ""
+
+msgid "replace target files relmu did not write, without asking"
 msgstr ""
 
 msgid "report which files would change, write nothing"
@@ -543,6 +567,9 @@ msgid "when to colour the output"
 msgstr ""
 
 msgid "wrote %s"
+msgstr ""
+
+msgid "yes"
 msgstr ""
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."

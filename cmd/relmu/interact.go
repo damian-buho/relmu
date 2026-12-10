@@ -65,6 +65,22 @@ func (a *app) prompt(ctx context.Context, name string) (string, error) {
 	return v, nil
 }
 
+// confirm asks a yes/no question on the terminal; only y or yes, in any case, is a yes.
+func (a *app) confirm(ctx context.Context, question string) (bool, error) {
+	in := textinput.New()
+	in.Prompt = styleLabel.Render(question) + " "
+	in.Focus()
+	p := tea.NewProgram(promptModel{input: in}, tea.WithInput(a.stdin), tea.WithOutput(a.stderr.Forward), tea.WithContext(ctx), tea.WithColorProfile(a.stderr.Profile))
+	m, err := p.Run()
+	if err != nil {
+		return false, err
+	}
+	pm := m.(promptModel)
+	answer := strings.ToLower(strings.TrimSpace(pm.input.Value()))
+	a.log.Debug("confirm", "question", question, "answer", answer, "cancelled", pm.cancelled)
+	return !pm.cancelled && (answer == "y" || answer == "yes" || answer == strings.ToLower(i18n.T("yes"))), nil
+}
+
 // spinModel turns a spinner on stderr until its job sends done.
 type spinModel struct {
 	spin  spinner.Model

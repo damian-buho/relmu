@@ -38,7 +38,7 @@ const lockTries = 5
 
 func (a *app) buildCmd() *cobra.Command {
 	var vocabPath, rulesDir, targetsDir string
-	var dryRun, all bool
+	var dryRun, all, force bool
 	cmd := &cobra.Command{
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
@@ -107,7 +107,7 @@ func (a *app) buildCmd() *cobra.Command {
 				a.log.Info("targets not written", "palette", origin, "targets", len(outs), "failures", report.Failures)
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
-			if err := a.writeTargets(cmd.Context(), outs, dryRun); err != nil {
+			if err := a.writeTargets(cmd.Context(), outs, force, dryRun); err != nil {
 				return err
 			}
 			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.json {
@@ -117,6 +117,7 @@ func (a *app) buildCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("render the targets and say which files would change, without writing"))
+	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace target files relmu did not write, without asking"))
 	cmd.Flags().BoolVarP(&all, "all", "a", false, i18n.T("print the full report: every tag, pair, close hue pair and nudge"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
@@ -271,8 +272,21 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 	return outs, nil
 }
 
-// writeTargets writes each rendered target, whole or into its marker region.
-func (a *app) writeTargets(ctx context.Context, outs []rendered, dryRun bool) error {
+// writeTargets writes each rendered target, whole or into its marker region; a whole file relmu did not write needs approval.
+func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun bool) error {
+	whole := map[string][]byte{}
+	for _, r := range outs {
+		if r.target.Markers == nil {
+			whole[r.path] = r.data
+		}
+	}
+	g, err := a.loadGuard()
+	if err != nil {
+		return err
+	}
+	if err := a.approve(ctx, g, whole, force, dryRun); err != nil {
+		return err
+	}
 	for _, r := range outs {
 		if ctx.Err() != nil {
 			return interrupted()
@@ -281,23 +295,29 @@ func (a *app) writeTargets(ctx context.Context, outs []rendered, dryRun bool) er
 			if m := r.target.Markers; m != nil {
 				return format.WriteRegion(old, m.Start, m.End, r.data)
 			}
-			return r.data, nil
+			return g.replace(r.path, old, r.data)
 		})
 		if err != nil {
 			return fmt.Errorf("target %s: %w", r.target.Name, err)
 		}
 		a.log.Debug("target", "target", r.target.Name, "path", r.path, "changed", changed, "dryRun", dryRun)
+		_, foreign := g.approved[absolute(r.path)]
 		switch {
 		case a.quiet:
 		case !changed:
 			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s unchanged", r.target.Name, r.path))
+		case dryRun && foreign:
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: would replace %s, which relmu did not write (needs --force)", r.target.Name, r.path))
 		case dryRun:
 			fmt.Fprintln(a.stderr, i18n.Tf("%s: would write %s", r.target.Name, r.path))
 		default:
 			fmt.Fprintln(a.stderr, i18n.Tf("%s: wrote %s", r.target.Name, r.path))
 		}
 	}
-	return nil
+	if dryRun {
+		return nil
+	}
+	return a.record(whole)
 }
 
 func (a *app) fmtCmd() *cobra.Command {

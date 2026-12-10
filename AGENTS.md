@@ -23,7 +23,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)
 - Exit codes 0 ok, 1 internal (bug URL; a panic writes `$XDG_STATE_HOME/relmu/crash-*.txt`), 2 usage, 3 unreadable
-  colour, 4 below tier or unreachable ratio, 5 network, 6 missing or broken file (`badInput`), 130 Ctrl-C
+  colour, 4 below tier or unreachable ratio, 5 network, 6 missing or broken file (`badInput`), 7 would replace a file
+  relmu did not write, 130 Ctrl-C
+- Whole-file writes (`build` targets, `convert --output`) go through `guard` (`written.go`): a file is relmu’s when its
+  sha256 matches `$XDG_STATE_HOME/relmu/written.json` or the new content; any other needs a terminal `yes` or `--force`,
+  and the check repeats under the file lock. Tests get a fresh `XDG_STATE_HOME` per `runCLI` unless they pass one
 - CLI output goes through `charm.land/lipgloss/v2` and one `colorprofile.Writer` per stream (`style.go`): labels use
   only the 16 ANSI colours, swatches are the one literal colour; `rawOut` carries JSON and exported files untouched.
   cobra prints nothing of its own: `help.go` owns help, flag, arity and unknown-command text, and `guard` wraps every

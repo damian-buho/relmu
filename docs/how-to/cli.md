@@ -247,7 +247,7 @@ Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [-n|--dry-run] [-a|--all] [--vocabulary FILE] [--rules DIR] [--json|--plain] [--quiet]
+relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabulary FILE] [--rules DIR] [--json|--plain] [--quiet]
 ```
 
 ```console
@@ -308,7 +308,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
 ```
 
 ```console
@@ -371,7 +371,13 @@ target without `variant` renders the dark and the light variant into one file (O
 `relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
 the lines between `markers` inside it. A target rendering several files (JetBrains without `variant`, one `.icls` per
 variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
-the files that would change. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
+the files that would change.
+
+relmu replaces a whole `output` file only when it wrote that file itself, or when the file already holds the new
+content: it records a SHA-256 of every file it writes in `$XDG_STATE_HOME/relmu/written.json`. Any other existing
+file, such as a theme you edited by hand or one another tool made, is left alone: on a terminal relmu lists them and
+asks once, `yes` replaces them all; otherwise it exits 7 and `-f`/`--force` replaces them. A file edited while relmu
+runs is never replaced. `convert --output` follows the same rule; `markers` targets only rewrite their own region. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), `base16` and `base24` (Tinted Theming scheme YAML),
 `css`, `dtcg` and the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`.
 
@@ -499,6 +505,7 @@ Loads every target, rule pack and palette of every pack, exits 6 on the first br
 | 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, `build` left a tag or pair below its tier, or a `convert` exporter refused a colour | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
 | 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
 | 6 | a file is missing, unreadable or broken: palette, vocabulary, rule pack, pack, declared target or config | the message names the file and the fix |
+| 7 | `build` or `convert --output` would replace a file relmu did not write | move the file aside, or run the command again with `--force` |
 | 130 | stopped by Ctrl-C | run the command again; a second Ctrl-C quits at once and may leave a `.<name>.*` temporary file beside a target |
 
 From 0.3.0, a missing or broken file exits 6 instead of 2, `build` prints a summary instead of the full report and
