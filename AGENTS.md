@@ -25,6 +25,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `color/testdata/model-refs.tsv` holds pasted outputs of culori 4.0.2, hsluv 1.0.1, material-color-utilities 0.3.0,
   color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6 (sRGB matrix derived from primaries), with
   per-model tolerances and `skipRefs` reasons; RGB spaces derive their matrices from primaries and white (`rgbspace.go`)
+- `gamut.Spaces` are the checked gamuts sorted by xy triangle area (`Smallest` returns the first holding a colour);
+  the spaces do not nest (Display P3 red lies outside Rec.2020, A98 is smaller than P3 yet holds greens P3 lacks), so
+  membership is always tested per space, never inferred from order. CEL `inGamut` takes any of their names
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)

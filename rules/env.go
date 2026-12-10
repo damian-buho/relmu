@@ -7,6 +7,7 @@ package rules
 import (
 	"fmt"
 	"reflect"
+	"strings"
 
 	"cel.dev/cel-go/cel"
 	"cel.dev/cel-go/common/types"
@@ -43,10 +44,11 @@ func newEnv(doubles []string) (*cel.Env, error) {
 		pairFunc("deltaE00", colourT, contrast.DeltaE00),
 		cel.Function("inGamut", cel.Overload("inGamut_colour_string", []*cel.Type{colourT, cel.StringType}, cel.BoolType,
 			cel.BinaryBinding(func(c, space ref.Val) ref.Val {
-				if space.Value() != "srgb" {
-					return types.NewErr("inGamut: unknown space %q, expected srgb", space.Value())
+				s := gamut.Lookup(fmt.Sprint(space.Value()))
+				if s == nil {
+					return types.NewErr("inGamut: unknown space %q, expected one of %s", space.Value(), spaceNames())
 				}
-				return types.Bool(gamut.InSRGB(colourOf(c), gamut.Eps))
+				return types.Bool(gamut.In(colourOf(c), s, gamut.Eps))
 			}))),
 		cel.Function("mix",
 			cel.Overload("mix_colour_colour_double", []*cel.Type{colourT, colourT, cel.DoubleType}, colourT,
@@ -93,4 +95,13 @@ func colourOf(v ref.Val) color.Color {
 		return c.c
 	}
 	return color.Color{}
+}
+
+// spaceNames lists the gamut names inGamut accepts, comma-separated.
+func spaceNames() string {
+	names := make([]string, len(gamut.Spaces))
+	for i, s := range gamut.Spaces {
+		names[i] = s.Name
+	}
+	return strings.Join(names, ", ")
 }

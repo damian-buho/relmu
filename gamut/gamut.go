@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-// Package gamut tests sRGB membership and brings colours into sRGB by chroma clipping or CSS Color 4 gamut mapping.
+// Package gamut tests RGB gamut membership and brings colours into sRGB by chroma clipping or CSS Color 4 gamut mapping.
 package gamut
 
 import (
@@ -22,15 +22,7 @@ const JND = 0.02
 const mapEps = 1e-4
 
 // InSRGB reports whether every encoded sRGB channel lies within 0…1 widened by eps.
-func InSRGB(c color.Color, eps float64) bool {
-	r, g, b := c.SRGB()
-	for _, x := range [3]float64{r, g, b} {
-		if x < -eps || x > 1+eps {
-			return false
-		}
-	}
-	return true
-}
+func InSRGB(c color.Color, eps float64) bool { return In(c, color.SRGBSpace, eps) }
 
 // ClipChroma lowers chroma by 30-step bisection until the colour fits sRGB, keeping lightness and hue.
 func ClipChroma(c color.Color) color.Color {

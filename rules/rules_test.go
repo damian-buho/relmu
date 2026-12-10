@@ -283,6 +283,22 @@ func TestTiersPack_MatchesContrastTiers(t *testing.T) {
 	}
 }
 
+// inGamut takes every gamut.Spaces name; Display P3 red lies just outside Rec.2020’s red–green edge.
+func TestEnv_InGamutEverySpace(t *testing.T) {
+	red := color.MustParse("color(display-p3 1 0 0)")
+	for space, want := range map[string]bool{"srgb": false, "display-p3": true, "rec2020": false, "acescg": true} {
+		s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: map[string]string{"x": "inGamut(fg, '" + space + "') ? 1.0 : 0.0"}, Gates: map[string]GateSpec{
+			"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x > 0.0"},
+		}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if pass, _, err := s.Gates(AppliesHues)[0].Eval(red, red, nil); err != nil || pass != want {
+			t.Errorf("inGamut(p3 red, %s) = %v, %v; want %v", space, pass, err, want)
+		}
+	}
+}
+
 // CEL colour functions fail evaluation, not silently, on a bad space or share.
 func TestEnv_FunctionErrors(t *testing.T) {
 	for _, expr := range []string{"mix(fg, bg, 2.0).oklch.l", "mix(fg, bg, 0.5, 'lab').oklch.l", "inGamut(fg, 'p3') ? 1.0 : 0.0"} {
