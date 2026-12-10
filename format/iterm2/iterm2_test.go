@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/gamut"
 	"kiota.ch/damian-buho/relmu/internal/importtest"
 	"kiota.ch/damian-buho/relmu/palette"
 )
@@ -44,6 +46,24 @@ func TestImport_Single(t *testing.T) {
 	})
 }
 
+// P3 components read in Display P3: its white is sRGB white, its red lies outside sRGB.
+func TestComponent_P3(t *testing.T) {
+	read := func(r, g, b string) color.Color {
+		c, err := component(map[string]string{"Color Space": "P3", "Red Component": r, "Green Component": g, "Blue Component": b})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	if got := read("1", "1", "1").Hex(); got != "#ffffff" {
+		t.Errorf("P3 white is %s", got)
+	}
+	red := read("1", "0", "0")
+	if gamut.InSRGB(red, 1e-4) || !gamut.In(red, color.DisplayP3, 1e-9) {
+		t.Errorf("P3 red %v should leave sRGB and stay in Display P3", red)
+	}
+}
+
 // “ (Dark)” and “ (Light)” keys make two variants.
 func TestImport_Modes(t *testing.T) {
 	p, err := Importer{}.Import(plist(
@@ -66,7 +86,7 @@ func TestImport_Errors(t *testing.T) {
 		in   []byte
 		want string
 	}{
-		{plist(entry("Background Color", 1, 1, 1, "P3")), `colour space "P3"`},
+		{plist(entry("Background Color", 1, 1, 1, "Generic")), `colour space "Generic"`},
 		{plist(entry("Background Color", 1.01, 1, 1, "sRGB")), `Red Component is "1.01"`},
 		{plist(entry("Background Color", -0.01, 1, 1, "sRGB")), `Red Component is "-0.01"`},
 		{plist(), "no colour dictionaries"},

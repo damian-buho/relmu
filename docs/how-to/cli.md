@@ -512,7 +512,7 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | `foot` | foot `[colors-dark]`, `[colors-light]` and the older `[colors]` (dark) | `.ini` |
 | `ghostty` | Ghostty themes; they have no suffix, so name the format with `--from ghostty` | none |
 | `gpl` | GIMP and Inkscape palettes | `.gpl` |
-| `iterm2` | iTerm2 presets, one mode or a `(Dark)` and a `(Light)` one; sRGB only | `.itermcolors` |
+| `iterm2` | iTerm2 presets, one mode or a `(Dark)` and a `(Light)` one; sRGB and Display P3 | `.itermcolors` |
 | `jetbrains` | editor schemes; what a scheme leaves out comes from the bundled Default or Darcula | `.icls` |
 | `kitty` | kitty themes, named by their `## name:` line | `.conf` |
 | `konsole` | Konsole colour schemes | `.colorscheme` |

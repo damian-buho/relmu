@@ -89,12 +89,15 @@ func scheme(dict map[string]map[string]string, suffix, kind string) (format.Sche
 	return s, nil
 }
 
-// component reads Red/Green/Blue Component reals in sRGB; “Calibrated” and an absent space read as sRGB too.
+// component reads Red/Green/Blue Component reals in sRGB or Display P3; “Calibrated” and an absent space read as sRGB.
 func component(comps map[string]string) (color.Color, error) {
-	switch space := comps["Color Space"]; space {
+	space := color.SRGBSpace
+	switch name := comps["Color Space"]; name {
 	case "", "sRGB", "Calibrated", "Device":
+	case "P3":
+		space = color.DisplayP3
 	default:
-		return color.Color{}, fmt.Errorf("colour space %q is not read yet, only sRGB", space)
+		return color.Color{}, fmt.Errorf("colour space %q is not read yet, only sRGB and P3", name)
 	}
 	var rgb [3]float64
 	for i, k := range []string{"Red Component", "Green Component", "Blue Component"} {
@@ -104,7 +107,7 @@ func component(comps map[string]string) (color.Color, error) {
 		}
 		rgb[i] = f
 	}
-	return color.FromSRGB(rgb[0], rgb[1], rgb[2]), nil
+	return color.FromRGB(space, rgb[0], rgb[1], rgb[2]), nil
 }
 
 // parsePlist reads the top dictionary of colour dictionaries: key → component name → value text.
