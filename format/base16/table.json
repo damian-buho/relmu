@@ -26,8 +26,8 @@
     ["base0E", "bright-magenta"]
   ],
   "base24": [
-    ["base10"],
-    ["base11"],
+    ["base10", "bg-darker"],
+    ["base11", "bg-darkest"],
     ["base12", "bright-red"],
     ["base13", "bright-yellow"],
     ["base14", "bright-green"],
@@ -35,7 +35,7 @@
     ["base16", "bright-blue"],
     ["base17", "bright-magenta"]
   ],
-  "export": {"base0F": ["brown", "orange", "red"], "base10": ["bg"], "base11": ["bg"]},
+  "export": {"base0F": ["brown", "orange", "red"], "base10": ["bg"], "base11": ["bg-darker", "bg"]},
   "tinted8Anchors": {
     "dark": [["black", "bg", "ansi-black"], ["white", "fg", "ansi-white"]],
     "light": [["white", "bg", "ansi-white"], ["black", "fg", "ansi-black"]]
