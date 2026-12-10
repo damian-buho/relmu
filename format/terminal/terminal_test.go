@@ -128,6 +128,10 @@ func TestImport_HandWritten(t *testing.T) {
 			map[string]string{"bg": "#fdf6e3", "accent": "#268bd2", "ansi-black": "#073642", red: "#dc322f"},
 		},
 		{
+			warpF, "name: Dusk\ndetails: darker\naccent:\n  left: '#ff8800'\n  right: '#ffcc00'\nbackground:\n  top: '#101020'\n  bottom: '#202040'\nforeground: '#eeeeee'\nterminal_colors: {normal: {black: '#000000'}}\n", palette.KindDark,
+			map[string]string{"bg": "#101020", "accent": "#ff8800"},
+		},
+		{
 			"wezterm", "[colors]\nbackground = '#000000'\nforeground = '#ffffff'\nansi = ['#000000', '#ff0000']\nbrights = ['#808080', '#ff8080']\n[metadata]\nname = 'Ink'\n", palette.KindDark,
 			map[string]string{"bg": "#000000", red: "#ff0000", "bright-red": "#ff8080", "ansi-bright-black": "#808080"},
 		},

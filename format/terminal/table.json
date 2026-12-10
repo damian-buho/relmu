@@ -117,8 +117,10 @@
   ],
   "warp": [
     ["accent", "accent"],
+    ["accent.left", "accent", "import"],
     ["cursor", "cursor"],
     ["background", "bg"],
+    ["background.top", "bg", "import"],
     ["foreground", "fg"],
     ["terminal_colors.normal.black", "ansi-black"],
     ["terminal_colors.normal.red", "red"],

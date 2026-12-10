@@ -23,7 +23,7 @@ import (
 //go:embed table.json
 var tableJSON []byte
 
-// table maps each terminal’s key paths to the tag they answer, in file order; a third field `optional` writes the key only when the variant serves the tag.
+// table maps each terminal’s key paths to the tag they answer, in file order; a third field `optional` writes the key only when the variant serves the tag, `import` never writes it.
 var table = format.MustTable[map[string][][]string](tableJSON)
 
 // keywords are values terminals accept where a colour goes but that name none; import skips them.
@@ -114,7 +114,7 @@ func (f Format) Export(t *palette.Theme) (map[string][]byte, error) {
 		p := &format.Picker{V: v}
 		out := variant{Title: t.Name + " " + template.Title(v.Name), Stem: d.Slug + "-" + template.Slug(v.Name), Kind: v.Kind}
 		for _, row := range table[f.s.name] {
-			if len(row) > 2 && !v.Serves(row[1]) {
+			if len(row) > 2 && (row[2] == "import" || !v.Serves(row[1])) {
 				continue
 			}
 			out.Entries = append(out.Entries, entry{row[0], p.Hex(row[1])})

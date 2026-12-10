@@ -142,7 +142,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   it. `RELMU_NO_PACKS` turns packs off
 - Terminals (`alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm`, `windows-terminal`) share one package,
   `format/terminal`: `table.json` maps each terminal’s key paths to tags (third field `optional`: written only when the
-  variant serves the tag), one engine exports and imports, and each syntax adds only a writer and a reader. TOML is
+  variant serves the tag; `import`: read, never written, as Warp gradient starts), one engine exports and imports, and each syntax adds only a writer and a reader. TOML is
   read with `github.com/pelletier/go-toml/v2` and written by hand. Goldens are Deus under the embedded vocabulary in
   `testdata/terminal/<format>/` (`go test ./format/terminal -update`); every format round-trips byte for byte.
   `base16` sniffs, so `.yaml` reaches `warp`; the declared-target example is `fuzzel`, as `kitty` is built in
