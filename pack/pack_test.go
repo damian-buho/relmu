@@ -42,6 +42,8 @@ func TestFind(t *testing.T) {
 	write(t, b, "alpha/targets/kitty.mustache", "x")
 	write(t, b, "alpha/palettes/one.yaml", "x")
 	write(t, b, "alpha/palettes/two.yaml", "x")
+	write(t, b, "alpha/names/inks.tsv", "x")
+	write(t, b, "alpha/names/notes.yaml", "x")
 	got, err := Find([]string{filepath.Join(a, "missing"), a, b}, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -52,7 +54,7 @@ func TestFind(t *testing.T) {
 	if got[0].Root != b || got[0].Dir != filepath.Join(b, "alpha") || got[0].Version != "1.0.0" || got[0].Licence != "MIT" {
 		t.Errorf("alpha = %+v", got[0])
 	}
-	want := map[string]int{Targets: 1, Rules: 0, Names: 0, Palettes: 2}
+	want := map[string]int{Targets: 1, Rules: 0, Names: 1, Palettes: 2}
 	if c := got[0].Count(); !reflect.DeepEqual(c, want) {
 		t.Errorf("count = %v, want %v", c, want)
 	}

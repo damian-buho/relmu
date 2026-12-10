@@ -12,11 +12,15 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 
 - Module `kiota.ch/damian-buho/relmu` (v0, `v`-prefixed tags), CLI in `cmd/relmu`, cobra for flags
 - Licence `MIT OR Apache-2.0` everywhere; no GPL, AGPL or otherwise restricted dependency or copied code
-- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral` import only the standard library and log nothing
+- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names` import only the standard library and log nothing
 - `spectral` embeds the CIE 1931 2° CMFs unmodified (`cie-xyz-1931-2deg.csv`, CC BY-SA 4.0, sidecar holds DOI and
   sha256; code stays MIT OR Apache-2.0) and Pointer’s 1980 table (`pointer-1980.csv`, `LicenseRef-Facts`). Locus and
   purple line span 380–780 nm (CIE 015), `Display` 380–750 nm; goldens are colour-science 0.4.6 (Ohno 2013 CCT,
   dominant wavelength to its whole nanometre)
+- Named sets (`names`) are TSV files `name<TAB>CSS colour` whose `#` header carries `title`, `source` and the SPDX
+  tags REUSE reads, so the licence lives once; `names/sets/` is rewritten by `.scripts/build-named-sets.py` from the
+  pinned upstream packages its `source` lines name. ISCC–NBS is not bundled: its centroids reach sRGB only through
+  Munsell renotation data (RIT, research use only). A set id found twice (built in, user, pack) is an error
 - `color.Color` stores OKLCH; OKLab → sRGB uses Ottosson’s published matrices and sRGB → OKLab their exact float64
   inverse, so a round trip holds to 1e-12 and halves round up (`byte255`)
 - APCA is clean-room from the published formula; `apca-w3` (W3-only licence) is a black-box reference for
@@ -97,8 +101,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   name, declared target or user rule pack found in two places is an error naming both. The project root is the nearest
   ancestor holding `.relmu/`. `targets/` of every directory load as one set (`declarative.LoadDirs`, so `extends`
   crosses packs); `rules/` joins beside `--rules`; `palettes/` resolve as `pack:<pack>/<palette>` in `build` and
-  host-config paths; `names/` is only counted until M6. `relmu pack check` loads all of it. `RELMU_NO_PACKS` turns
-  packs off
+  host-config paths; `names/` holds named sets beside `$XDG_DATA_HOME/relmu/names`. `relmu pack check` loads all of
+  it. `RELMU_NO_PACKS` turns packs off
 - Terminals (`alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm`, `windows-terminal`) share one package,
   `format/terminal`: `table.json` maps each terminal’s key paths to tags (third field `optional`: written only when the
   variant serves the tag), one engine exports and imports, and each syntax adds only a writer and a reader. TOML is

@@ -131,9 +131,12 @@ func (a *app) listPacks(found []pack.Pack) error {
 	return nil
 }
 
-// checkPacks loads every declared target and rule pack, then parses and resolves every pack palette.
+// checkPacks loads every declared target, rule pack and named set, then parses and resolves every pack palette.
 func (a *app) checkPacks(found []pack.Pack) error {
 	if _, err := a.registry(""); err != nil {
+		return err
+	}
+	if _, err := a.namedSets(); err != nil {
 		return err
 	}
 	opt, err := a.engine("", "")

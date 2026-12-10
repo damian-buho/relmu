@@ -18,6 +18,8 @@ import (
 	"strings"
 
 	"go.yaml.in/yaml/v3"
+
+	"kiota.ch/damian-buho/relmu/names"
 )
 
 // Manifest is the file every pack is found by.
@@ -54,11 +56,15 @@ type Pack struct {
 // Sub is a content directory of the pack.
 func (p Pack) Sub(kind string) string { return filepath.Join(p.Dir, kind) }
 
-// Count is how many `*.yaml` files each content directory holds.
+// Count is how many files each content directory holds: `*.yaml`, named sets `*.tsv`.
 func (p Pack) Count() map[string]int {
 	out := map[string]int{}
 	for _, k := range Kinds {
-		files, _ := filepath.Glob(filepath.Join(p.Sub(k), "*.yaml"))
+		ext := ".yaml"
+		if k == Names {
+			ext = names.Ext
+		}
+		files, _ := filepath.Glob(filepath.Join(p.Sub(k), "*"+ext))
 		out[k] = len(files)
 	}
 	return out
@@ -66,18 +72,26 @@ func (p Pack) Count() map[string]int {
 
 // Roots are the search roots in order: config home, data home, then `.relmu/packs` of the project holding wd.
 func Roots(getenv func(string) string, wd string) []string {
-	home := getenv("HOME")
-	base := func(env, fallback string) string {
-		if v := getenv(env); v != "" {
-			return v
-		}
-		return filepath.Join(home, fallback)
-	}
 	return []string{
-		filepath.Join(base("XDG_CONFIG_HOME", ".config"), "relmu", "packs"),
-		filepath.Join(base("XDG_DATA_HOME", filepath.Join(".local", "share")), "relmu", "packs"),
+		filepath.Join(ConfigHome(getenv), "relmu", "packs"),
+		filepath.Join(DataHome(getenv), "relmu", "packs"),
 		filepath.Join(Project(wd), ".relmu", "packs"),
 	}
+}
+
+// ConfigHome is $XDG_CONFIG_HOME, defaulting to ~/.config.
+func ConfigHome(getenv func(string) string) string { return xdg(getenv, "XDG_CONFIG_HOME", ".config") }
+
+// DataHome is $XDG_DATA_HOME, defaulting to ~/.local/share.
+func DataHome(getenv func(string) string) string {
+	return xdg(getenv, "XDG_DATA_HOME", filepath.Join(".local", "share"))
+}
+
+func xdg(getenv func(string) string, env, fallback string) string {
+	if v := getenv(env); v != "" {
+		return v
+	}
+	return filepath.Join(getenv("HOME"), fallback)
 }
 
 // Project is the nearest of wd and its ancestors holding a `.relmu` directory, else wd.

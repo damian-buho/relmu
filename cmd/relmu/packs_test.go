@@ -174,6 +174,28 @@ func TestPacks_Check(t *testing.T) {
 	}
 }
 
+// relmu pack check loads named sets: a broken one fails, and an id found twice names both places.
+func TestPacks_CheckNamedSets(t *testing.T) {
+	inTempDir(t)
+	getenv, dir := packEnv(t)
+	putFile(t, dir, "names/inks.tsv", "ink\t#112233\n")
+	if code, _, errb := runCLI(t, getenv, "pack", "check", "--quiet"); code != exitOK {
+		t.Errorf("clean: %d %q", code, errb)
+	}
+	putFile(t, dir, "names/xkcd.tsv", "ink\t#112233\n")
+	if code, _, errb := runCLI(t, getenv, "pack", "check"); code != exitFile || !strings.Contains(errb, "built in and "+filepath.Join(dir, "names", "xkcd.tsv")) {
+		t.Errorf("clash: %d %q", code, errb)
+	}
+	putFile(t, getenv("XDG_DATA_HOME"), "relmu/names/inks.tsv", "ink\t#112233\n")
+	if code, _, errb := runCLI(t, getenv, "pack", "check"); code != exitFile || !strings.Contains(errb, "named set inks is in") {
+		t.Errorf("user and pack: %d %q", code, errb)
+	}
+	putFile(t, dir, "names/xkcd.tsv", "ink #112233\n")
+	if code, _, errb := runCLI(t, getenv, "pack", "check"); code != exitFile || !strings.Contains(errb, "line 1") {
+		t.Errorf("broken: %d %q", code, errb)
+	}
+}
+
 // The project root is the nearest ancestor holding .relmu, so packs are found from a subdirectory.
 func TestPacks_ProjectAncestor(t *testing.T) {
 	project := t.TempDir()
