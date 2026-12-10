@@ -11,13 +11,16 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/internal/importtest"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/swatch from the exporters")
@@ -178,5 +181,25 @@ func TestImport_ACOErrors(t *testing.T) {
 		} else if strings.Contains(err.Error(), "panic") {
 			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+// WithVocabulary names an untagged file’s colours by the given vocabulary’s hues.
+func TestImport_WithVocabulary(t *testing.T) {
+	data, err := os.ReadFile("../../palette/vocabulary/default.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	vocab, err := vocabulary.Parse([]byte(strings.Replace(string(data), "  - {name: orange, centre: 55}\n", "  - {name: vermilion, centre: 40}\n  - {name: orange, centre: 55}\n", 1)), "own")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var im format.Vocabularied = byName(t, "gpl")
+	p, err := im.WithVocabulary(vocab).Import([]byte("GIMP Palette\n16 16 16\n240 240 240\n255 90 30\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(p.Colors, func(e palette.Entry[string]) bool { return strings.HasPrefix(e.Key, "vermilion-") }) {
+		t.Errorf("colours %v", p.Colors)
 	}
 }

@@ -22,6 +22,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/internal/notices"
 )
 
 // Flags beat RELMU_<FLAG>, which beats the user config, which beats the system config.
@@ -319,5 +320,13 @@ func TestContrast_TierFromRulePacks(t *testing.T) {
 	}
 	if code, _, errb := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", "nope"); code != exitUsage || !strings.Contains(errb, "body, critical, structural") {
 		t.Errorf("unknown tier: %d %q", code, errb)
+	}
+}
+
+// notices prints the embedded third-party text untouched.
+func TestNotices_PrintsEmbeddedText(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "notices")
+	if code != exitOK || out != notices.Text {
+		t.Errorf("exit %d, %d bytes of %d", code, len(out), len(notices.Text))
 	}
 }

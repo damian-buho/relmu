@@ -12,6 +12,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/internal/importtest"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 )
 
 // ember is the fixture’s accent, keyword and selection colour.
@@ -82,7 +83,7 @@ func TestImport_Include(t *testing.T) {
 	write("themes/mid.json", `{"include": "./base.json", "colors": {"editor.foreground": "#bbbbbb"}}`)
 	own := `{"name": "Own", "include": "./themes/mid.json", "colors": {"editor.foreground": "#cccccc"},
 		"tokenColors": [{"scope": "keyword", "settings": {"foreground": "#0000ff"}}]}`
-	p, err := Importer{Dir: dir}.Import([]byte(own))
+	p, err := Importer{}.WithDir(dir).Import([]byte(own))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -100,5 +101,19 @@ func TestImport_Include(t *testing.T) {
 		if _, err := (Importer{Dir: dir}).Import([]byte(in)); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: %v, want %q", in, err, want)
 		}
+	}
+}
+
+// WithVocabulary maps token scopes through the given vocabulary’s roles.
+func TestImport_WithVocabulary(t *testing.T) {
+	own := &vocabulary.Vocabulary{Roles: []vocabulary.Role{{Name: "macro", TextMate: []string{"keyword"}}}}
+	in := `{"type": "dark", "colors": {"editor.background": "#101010", "editor.foreground": "#eeeeee"}, "tokenColors": [{"scope": "keyword", "settings": {"foreground": "#ff0000"}}]}`
+	p, err := Importer{}.WithVocabulary(own).Import([]byte(in))
+	if err != nil {
+		t.Fatal(err)
+	}
+	v, _ := p.Variants.Get(palette.KindDark)
+	if _, ok := v.Colors.Get("token-macro"); !ok {
+		t.Errorf("keyword did not map to the given vocabulary’s macro role: %+v", v.Colors)
 	}
 }
