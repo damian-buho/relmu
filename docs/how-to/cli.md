@@ -574,6 +574,26 @@ variants:
 …
 ```
 
+### `relmu recolor`
+
+```text
+relmu recolor -p|--palette FILE (IMAGE|- | --hald LEVEL) [--variant NAME] [--method gaussian|nearest] [--sigma D] [--keep-lightness] [--output DIR] [-f|--force]
+```
+
+Recolours an image to a palette: every distinct colour the variant resolves (default: the first variant) is a target.
+`gaussian` (default) gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/σ)²), `--sigma` 0.08 by
+default (smaller snaps harder); `nearest` takes the closest target. `--keep-lightness` keeps each pixel’s OKLab
+lightness, so a photo keeps its shading. `--hald LEVEL` (2…16) writes the same mapping as a Hald CLUT PNG of
+LEVEL³×LEVEL³ pixels (red fastest, then green, then blue), which GIMP, darktable, ImageMagick (`-hald-clut`) and
+ffmpeg (`haldclut`) apply; a level 8 CLUT applied by ImageMagick matches `recolor` within its interpolation. Images
+are PNG, JPEG or GIF; the PNG goes to stdout, or into `--output` as `<image>-<palette>-<variant>.png` or
+`<palette>-<variant>-hald<LEVEL>.png`.
+
+```console
+$ relmu recolor --palette ember.yaml --hald 8 --output luts/
+wrote luts/ember-dark-hald8.png
+```
+
 ### Host config
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means

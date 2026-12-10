@@ -257,6 +257,9 @@ msgstr ""
 msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
 msgstr ""
 
+msgid "Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG or GIF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
+msgstr ""
+
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr ""
 
@@ -332,6 +335,12 @@ msgstr ""
 msgid "Name exactly one of --to and --templates."
 msgstr ""
 
+msgid "Name exactly one of an image and --hald <level>."
+msgstr ""
+
+msgid "Name the palette with --palette <palette.yaml>."
+msgstr ""
+
 msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
 msgstr ""
 
@@ -381,6 +390,12 @@ msgid "RGB"
 msgstr ""
 
 msgid "Reading stdin needs --from <format>."
+msgstr ""
+
+msgid "Recolour an image to a palette, or write the mapping as a Hald CLUT"
+msgstr ""
+
+msgid "Recolour an image to a palette, or write the mapping as a Hald CLUT."
 msgstr ""
 
 msgid "Replace them? (yes/no)"
@@ -440,6 +455,9 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
+msgid "The palette has no variant %s; it has %s."
+msgstr ""
+
 msgid "This is a bug. Please report it: %s"
 msgstr ""
 
@@ -489,6 +507,9 @@ msgid "`directory` to write the output files into; - or none is stdout"
 msgstr ""
 
 msgid "`duration` each request may take, such as 10s"
+msgstr ""
+
+msgid "`method`: gaussian or nearest"
 msgstr ""
 
 msgid "`percent` of the second colour, 0 to 100"
@@ -575,6 +596,9 @@ msgstr ""
 msgid "gamut"
 msgstr ""
 
+msgid "gaussian width as an OKLab `distance`"
+msgstr ""
+
 msgid "generating from %s…"
 msgstr ""
 
@@ -594,6 +618,9 @@ msgid "interpolation `space`: srgb, oklab or oklch"
 msgstr ""
 
 msgid "it is a directory"
+msgstr ""
+
+msgid "keep each pixel’s lightness and map only its hue and chroma"
 msgstr ""
 
 msgid "last wavelength in `nm`"
@@ -689,7 +716,13 @@ msgstr ""
 msgid "palette %s"
 msgstr ""
 
+msgid "palette `file` whose colours are the targets"
+msgstr ""
+
 msgid "palette `name` (default: the image file name, else Seed and the seed’s hex digits)"
+msgstr ""
+
+msgid "palette `variant` (default: the first)"
 msgstr ""
 
 msgid "passes"
@@ -711,6 +744,9 @@ msgid "print the full report: every tag, pair, close hue pair and nudge"
 msgstr ""
 
 msgid "print the version and exit"
+msgstr ""
+
+msgid "recolouring %s…"
 msgstr ""
 
 msgid "release API to ask"
@@ -758,6 +794,9 @@ msgstr ""
 msgid "render the targets and say which files would change, without writing"
 msgstr ""
 
+msgid "rendering a level %d Hald CLUT…"
+msgstr ""
+
 msgid "replace output files relmu did not write, without asking"
 msgstr ""
 
@@ -765,6 +804,9 @@ msgid "replace target files relmu did not write, without asking"
 msgstr ""
 
 msgid "report which files would change, write nothing"
+msgstr ""
+
+msgid "resolving %s…"
 msgstr ""
 
 msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
@@ -816,6 +858,9 @@ msgid "wheel step"
 msgstr ""
 
 msgid "when to colour the output"
+msgstr ""
+
+msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"
 msgstr ""
 
 msgid "wrote %s"

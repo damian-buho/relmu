@@ -31,6 +31,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgenerate[m  Make a dark and light palette from a seed colour or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
+  [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -160,6 +161,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgenerate[m  Make a dark and light palette from a seed colour or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
+  [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -289,6 +291,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgenerate[m  Make a dark and light palette from a seed colour or an image
   [34minspect[m   Describe every colour of a palette and sum up each variant
   [34mpack[m      List and check the packs relmu finds
+  [34mrecolor[m   Recolour an image to a palette, or write the mapping as a Hald CLUT
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -418,6 +421,7 @@ Palette commands:
   generate  Make a dark and light palette from a seed colour or an image
   inspect   Describe every colour of a palette and sum up each variant
   pack      List and check the packs relmu finds
+  recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)

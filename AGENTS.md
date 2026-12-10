@@ -12,7 +12,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 
 - Module `kiota.ch/damian-buho/relmu` (v0, `v`-prefixed tags), CLI in `cmd/relmu`, cobra for flags
 - Licence `MIT OR Apache-2.0` everywhere; no GPL, AGPL or otherwise restricted dependency or copied code
-- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names` import only the standard library and log nothing
+- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names`, `recolor` import only the standard library and log nothing
 - `spectral` embeds the CIE 1931 2° CMFs unmodified (`cie-xyz-1931-2deg.csv`, CC BY-SA 4.0, sidecar holds DOI and
   sha256; code stays MIT OR Apache-2.0) and Pointer’s 1980 table (`pointer-1980.csv`, `LicenseRef-Facts`). Locus and
   purple line span 380–780 nm (CIE 015), `Display` 380–750 nm; goldens are colour-science 0.4.6 (Ohno 2013 CCT,
@@ -58,6 +58,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   clusters (black and white into grey), so `Seed` takes Wu clusters and counts each pixel towards its nearest in
   OKLab before Material’s scorer (with its chroma filter on, as upstream defaults; the port leaves it off). Warning and success are searched per variant against the `vision` status gates and
   the tiers (`Variant.Meets`), never with a threshold in Go
+- `recolor` maps colours to a palette variant’s resolved colours (Gaussian-weighted OKLab mean or nearest, optional
+  kept lightness), written here from the idea, never from lutgen-rs code; `Hald` lays a CLUT out red fastest, then
+  green, then blue, which ImageMagick’s `-hald-clut` reads (checked 2026-12-10: no pixel off by more than 2 %)
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; new messages ship English only until one i18n
   pass at the end of the relmu epic, so `TestCatalog_EveryLanguageComplete` logs a missing `es.po`/`uk.po` entry
