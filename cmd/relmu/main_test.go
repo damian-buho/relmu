@@ -14,6 +14,7 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+	"unicode/utf8"
 )
 
 func env(kv ...string) func(string) string {
@@ -203,5 +204,22 @@ func TestCheckUpdates_HonoursProxyVariables(t *testing.T) {
 	proxy := http.DefaultTransport.(*http.Transport).Proxy
 	if reflect.ValueOf(proxy).Pointer() != reflect.ValueOf(http.ProxyFromEnvironment).Pointer() {
 		t.Fatal("http.DefaultTransport no longer reads the proxy from the environment")
+	}
+}
+
+// Tables wrap to COLUMNS; 0, a negative or a non-number leaves the piped output unwrapped.
+func TestTable_WrapsToColumns(t *testing.T) {
+	widest := func(out string) int {
+		n := 0
+		for line := range strings.Lines(out) {
+			n = max(n, utf8.RuneCountInString(strings.TrimRight(line, "\n")))
+		}
+		return n
+	}
+	for cols, wrapped := range map[string]bool{"50": true, "0": false, "-3": false, "wide": false} {
+		code, out, _ := runCLI(t, env("COLUMNS", cols), "color", "oklch(70% 0.3 150)")
+		if got := widest(out); code != exitOK || (got <= 50) != wrapped {
+			t.Errorf("COLUMNS=%s: exit %d, widest line %d runes, wrapped want %v:\n%s", cols, code, got, wrapped, out)
+		}
 	}
 }

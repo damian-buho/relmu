@@ -7,11 +7,14 @@ package main
 import (
 	"fmt"
 	"io"
+	"os"
+	"strconv"
 	"strings"
 
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
 	"github.com/charmbracelet/colorprofile"
+	"github.com/charmbracelet/x/term"
 
 	"kiota.ch/damian-buho/relmu/color"
 )
@@ -90,7 +93,7 @@ func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	}
 	t := table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
 		BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
-		StyleFunc(func(row, col int) lipgloss.Style {
+		Width(a.columns()).StyleFunc(func(row, col int) lipgloss.Style {
 			s := lipgloss.NewStyle().PaddingLeft(2)
 			if style != nil {
 				s = style(row, col).PaddingLeft(2)
@@ -100,6 +103,19 @@ func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	for line := range strings.Lines(t.Render()) {
 		fmt.Fprintln(a.stdout, strings.TrimRight(line, " \n"))
 	}
+}
+
+// columns is the width tables wrap to: COLUMNS, else the stdout terminal’s width, else 0 for no wrapping.
+func (a *app) columns() int {
+	if n, err := strconv.Atoi(a.getenv("COLUMNS")); err == nil && n > 0 {
+		return n
+	}
+	if f, ok := a.stdout.Forward.(*os.File); ok && isTTY(f) {
+		if w, _, err := term.GetSize(f.Fd()); err == nil {
+			return w
+		}
+	}
+	return 0
 }
 
 // labelled styles the first column of a table as labels.
