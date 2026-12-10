@@ -363,9 +363,9 @@ func TestReport_MarkdownFlagsIndistinctHues(t *testing.T) {
 // HueNames lists the generated hue names in vocabulary order; brown (a dark sibling) and non-generated hues stay out.
 func TestTheme_HueNames(t *testing.T) {
 	th := &Theme{vocab: &vocabulary.Vocabulary{Hues: []vocabulary.Hue{
-		{Name: "red", Centre: 27}, {Name: "brown", Centre: 55, Below: 0.5}, {Name: "olive", Centre: 100, Generate: new(false)}, {Name: "blue", Centre: 250},
+		{Name: "crimson", Centre: 27}, {Name: "brown", Centre: 55, Below: 0.5}, {Name: "olive", Centre: 100, Generate: new(false)}, {Name: "azure", Centre: 250},
 	}}}
-	if got := strings.Join(th.HueNames(), " "); got != "red blue" {
+	if got := strings.Join(th.HueNames(), " "); got != "crimson azure" {
 		t.Errorf("hue names %q", got)
 	}
 }

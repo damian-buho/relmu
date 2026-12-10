@@ -106,14 +106,14 @@ func TestImport_Include(t *testing.T) {
 
 // WithVocabulary maps token scopes through the given vocabulary’s roles.
 func TestImport_WithVocabulary(t *testing.T) {
-	own := &vocabulary.Vocabulary{Roles: []vocabulary.Role{{Name: "macro", TextMate: []string{"keyword"}}}}
-	in := `{"type": "dark", "colors": {"editor.background": "#101010", "editor.foreground": "#eeeeee"}, "tokenColors": [{"scope": "keyword", "settings": {"foreground": "#ff0000"}}]}`
+	own := &vocabulary.Vocabulary{Roles: []vocabulary.Role{{Name: "macro", TextMate: []string{"storage.type"}}}}
+	in := `{"type": "dark", "colors": {"editor.background": "#101010", "editor.foreground": "#eeeeee"}, "tokenColors": [{"scope": "storage.type", "settings": {"foreground": "#ff0000"}}]}`
 	p, err := Importer{}.WithVocabulary(own).Import([]byte(in))
 	if err != nil {
 		t.Fatal(err)
 	}
 	v, _ := p.Variants.Get(palette.KindDark)
 	if _, ok := v.Colors.Get("token-macro"); !ok {
-		t.Errorf("keyword did not map to the given vocabulary’s macro role: %+v", v.Colors)
+		t.Errorf("storage.type did not map to the given vocabulary’s macro role: %+v", v.Colors)
 	}
 }
