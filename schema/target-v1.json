@@ -23,6 +23,7 @@
     "name": { "type": "string", "minLength": 1, "description": "Format name; unique across target files and built-in formats." },
     "description": { "type": "string" },
     "extends": { "type": "string", "description": "Target whose artifacts this one inherits; an artifact with the same file replaces the inherited one." },
+    "gamut": { "enum": ["srgb", "display-p3", "a98-rgb", "dci-p3", "rec2020", "prophoto-rgb", "acescg"], "description": "Widest gamut the app shows; out-of-gamut colours are mapped into it before the contrast gate. Omitted, the parent’s, else srgb." },
     "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
   }
 }

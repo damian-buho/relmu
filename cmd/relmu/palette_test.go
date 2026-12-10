@@ -12,6 +12,10 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/gamut"
+	"kiota.ch/damian-buho/relmu/palette"
 )
 
 const deus = "../../testdata/palette-lab/deus.yaml"
@@ -361,5 +365,56 @@ func TestBuild_VisionPairBelow(t *testing.T) {
 	}
 	if code, _, errb := runStdin(t, env(), ember, "build", "-", flagRules, t.TempDir(), "--quiet"); code != exitOK {
 		t.Errorf("ember: %d %s", code, errb)
+	}
+}
+
+// Each target resolves in its own gamut: css keeps a Display P3 colour, kitty gets it mapped into sRGB.
+func TestBuild_TargetGamut(t *testing.T) {
+	dir, cfg := t.TempDir(), t.TempDir()
+	pal := filepath.Join(dir, "wide.yaml")
+	src := strings.Replace(readFile(t, "../../testdata/ember.yaml"), "ember: oklch(68% 0.16 45)", "ember: color(display-p3 1 0.4 0)", 1)
+	doc := "version: 1\npalettes: {wide: {path: " + pal + "}}\ntargets:\n" +
+		"  - {name: web, palette: wide, format: css, output: " + filepath.Join(dir, "wide.css") + "}\n" +
+		"  - {name: term, palette: wide, variant: dark, format: kitty, output: " + filepath.Join(dir, "wide.conf") + "}\n"
+	for path, data := range map[string]string{pal: src, filepath.Join(cfg, "relmu", "config.yaml"): doc} {
+		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	code, out, errb := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", pal, "--all", flagRules, t.TempDir())
+	if code != exitOK {
+		t.Fatalf("%d %s", code, errb)
+	}
+	if !strings.Contains(out, "Mapped into srgb before the contrast gate") || !strings.Contains(out, "- accent: oklch(71% 0.2411 42.31) → ") {
+		t.Errorf("report lacks the sRGB mapping:\n%s", out)
+	}
+	wide := color.MustParse("color(display-p3 1 0.4 0)")
+	beyond := false
+	for _, line := range strings.Split(readFile(t, filepath.Join(dir, "wide.css")), "\n") {
+		if v, ok := strings.CutPrefix(strings.TrimSpace(line), "--ember-accent: "); ok {
+			c := color.MustParse(strings.TrimSuffix(v, ";"))
+			if !gamut.In(c, color.DisplayP3, gamut.Eps) {
+				t.Errorf("css accent %s leaves Display P3", c)
+			}
+			beyond = beyond || !gamut.In(c, color.SRGBSpace, gamut.Eps)
+		}
+	}
+	if !beyond {
+		t.Error("css accent never leaves sRGB, so the P3 theme was not used")
+	}
+	_, js, _ := runCLI(t, env("XDG_CONFIG_HOME", t.TempDir()), "build", pal, "--json", flagRules, t.TempDir())
+	var r palette.Report
+	if err := json.Unmarshal([]byte(js), &r); err != nil {
+		t.Fatal(err)
+	}
+	if m := r.Variants[0].Mapped; len(m) != 1 || m[0].ToHex != gamut.MapCSS(wide).Hex() {
+		t.Errorf("sRGB mapping %+v, want %s", m, gamut.MapCSS(wide).Hex())
+	}
+	accent := r.Variants[0].Tags[0]
+	if conf := readFile(t, filepath.Join(dir, "wide.conf")); accent.Tag != "accent" || !strings.Contains(conf, "cursor "+accent.Hex) {
+		t.Errorf("kitty cursor is not the sRGB theme’s %s %s:\n%s", accent.Tag, accent.Hex, conf)
 	}
 }

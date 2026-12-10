@@ -31,6 +31,8 @@ type Options struct {
 	Log        *slog.Logger
 	// Faithful keeps every colour as declared: nothing is nudged, the report still measures.
 	Faithful bool
+	// Gamut is the space every colour is mapped into before the contrast gate; nil is sRGB.
+	Gamut *color.RGBSpace
 }
 
 // Theme is a resolved palette: every variant, ready to answer tags.
@@ -47,6 +49,7 @@ type Theme struct {
 	status            []*rules.Gate
 	log               *slog.Logger
 	faithful          bool
+	space             *color.RGBSpace
 }
 
 // RulePair is a contrast pair; vocabulary pairs are soft, palette pairs hard.
@@ -72,10 +75,19 @@ func (n Nudge) String() string {
 	return fmt.Sprintf("%s: L %.1f%% → %.1f%% for %s%s", n.Tag, n.From.L*100, n.To.L*100, strings.Join(n.Tiers, ", "), n.Note)
 }
 
+// Mapping records one colour moved into the theme’s gamut before the contrast gate.
+type Mapping struct {
+	Tag    string      `json:"tag"`
+	From   color.Color `json:"-"`
+	To     color.Color `json:"-"`
+	DeltaE float64     `json:"deltaE"`
+}
+
 // Variant resolves tags for one variant.
 type Variant struct {
 	Name, Kind string
 	Nudges     []Nudge
+	Mappings   []Mapping
 	names      []string
 	colors     map[string]color.Color
 	origin     map[string]string
@@ -109,7 +121,10 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	t := &Theme{
 		Name: p.Name, Description: p.Description, Author: p.Author, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
 		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
-		status: opt.Rules.Gates(rules.AppliesStatus),
+		status: opt.Rules.Gates(rules.AppliesStatus), space: opt.Gamut,
+	}
+	if t.space == nil {
+		t.space = color.SRGBSpace
 	}
 	t.floors = opt.Rules.Floors()
 	for name, f := range p.Floors {
@@ -327,6 +342,7 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 	if v.theme.faithful {
 		return col, nil
 	}
+	col = v.mapInto(label, col)
 	hp, _, err := v.verdict(col, hard)
 	if err != nil {
 		return col, err
@@ -345,7 +361,7 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 	}
 	cands := make([]cand, 0, lightnessSteps-1)
 	for i := 1; i < lightnessSteps; i++ {
-		c := gamut.ClipChroma(color.OKLCH(float64(i)/lightnessSteps, col.C, col.H))
+		c := v.theme.clip(color.OKLCH(float64(i)/lightnessSteps, col.C, col.H))
 		h, hm, err := v.verdict(c, hard)
 		if err != nil {
 			return col, err
@@ -395,6 +411,29 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 	v.theme.log.Info("nudged", "variant", v.Name, "tag", label, "from", col.Hex(), "to", best.c.Hex(), "tiers", strings.Join(n.Tiers, ","), "note", strings.TrimSpace(note))
 	return best.c, nil
 }
+
+// mapInto moves a colour outside the theme’s gamut into it (CSS Color 4 mapping) and records the move.
+func (v *Variant) mapInto(label string, c color.Color) color.Color {
+	if gamut.In(c, v.theme.space, gamut.Eps) {
+		return c
+	}
+	m := gamut.MapInto(c, v.theme.space)
+	d := gamut.DeltaEOK(c, m)
+	v.Mappings = append(v.Mappings, Mapping{Tag: label, From: c, To: m, DeltaE: d})
+	v.theme.log.Info("mapped into gamut", "variant", v.Name, "tag", label, "gamut", v.theme.space.Name, "from", c.String(), "to", m.String(), "deltaE", d)
+	return m
+}
+
+// clip brings a solver candidate into the theme’s gamut: palette-lab’s chroma clip for sRGB, CSS mapping otherwise.
+func (t *Theme) clip(c color.Color) color.Color {
+	if t.space == color.SRGBSpace {
+		return gamut.ClipChroma(c)
+	}
+	return gamut.MapInto(c, t.space)
+}
+
+// Gamut is the space the theme maps every colour into before its contrast gate.
+func (t *Theme) Gamut() *color.RGBSpace { return t.space }
 
 // Pick answers a tag: an explicit server first, then the vocabulary fallback chain, held to the tag’s own tier and pairs.
 func (v *Variant) Pick(tag string) (color.Color, error) { return v.pick(tag, nil) }
@@ -515,6 +554,16 @@ func (v *Variant) Picked() []string {
 func (v *Variant) Get(tag string) (Picked, bool) {
 	p, ok := v.picked[tag]
 	return p, ok
+}
+
+// PickAll picks every tag build resolves (Tags) in every variant and returns the first error.
+func (t *Theme) PickAll() error {
+	for _, v := range t.Variants {
+		if err := v.PickAll(t.Tags()); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Roles are the syntax roles of the theme’s vocabulary, in vocabulary order.

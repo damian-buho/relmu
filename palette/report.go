@@ -28,19 +28,29 @@ const closestShown = 4
 // Report is the machine form of a build: every picked tag, pair, close hue pair and nudge.
 type Report struct {
 	Name     string          `json:"name"`
+	Gamut    string          `json:"gamut"`
 	Variants []VariantReport `json:"variants"`
 	Failures int             `json:"failures"`
 }
 
 // VariantReport is one variant of a Report.
 type VariantReport struct {
-	Name    string        `json:"name"`
-	Kind    string        `json:"kind"`
-	Tags    []TagReport   `json:"tags"`
-	Pairs   []PairReport  `json:"pairs"`
-	Closest []HuePair     `json:"closest"`
-	Vision  []VisionPair  `json:"vision"`
-	Nudges  []NudgeReport `json:"nudges"`
+	Name    string          `json:"name"`
+	Kind    string          `json:"kind"`
+	Tags    []TagReport     `json:"tags"`
+	Pairs   []PairReport    `json:"pairs"`
+	Closest []HuePair       `json:"closest"`
+	Vision  []VisionPair    `json:"vision"`
+	Nudges  []NudgeReport   `json:"nudges"`
+	Mapped  []MappingReport `json:"mapped"`
+}
+
+// MappingReport is a Mapping with its colours spelled out.
+type MappingReport struct {
+	Mapping
+	FromOKLCH string `json:"fromOKLCH"`
+	ToOKLCH   string `json:"toOKLCH"`
+	ToHex     string `json:"toHex"`
 }
 
 // TagReport is one picked tag measured on the variant background.
@@ -100,7 +110,7 @@ type NudgeReport struct {
 
 // Report measures every picked tag and pair; a failure is a tiered tag or hard pair below its tier.
 func (t *Theme) Report() (*Report, error) {
-	r := &Report{Name: t.Name}
+	r := &Report{Name: t.Name, Gamut: t.space.Name}
 	for _, v := range t.Variants {
 		vr := VariantReport{Name: v.Name, Kind: v.Kind}
 		bg, _ := v.Background()
@@ -156,6 +166,9 @@ func (t *Theme) Report() (*Report, error) {
 		}
 		for _, n := range v.Nudges {
 			vr.Nudges = append(vr.Nudges, NudgeReport{n, n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
+		}
+		for _, m := range v.Mappings {
+			vr.Mapped = append(vr.Mapped, MappingReport{m, m.From.String(), m.To.String(), m.To.Hex()})
 		}
 		r.Variants = append(r.Variants, vr)
 	}
@@ -322,6 +335,12 @@ func (r *Report) Markdown() string {
 		lines = append(lines, "", "Lightness nudges:", "")
 		for _, n := range v.Nudges {
 			lines = append(lines, "- "+n.String())
+		}
+		if len(v.Mapped) > 0 {
+			lines = append(lines, "", fmt.Sprintf("Mapped into %s before the contrast gate (OKLab ΔE):", r.Gamut), "")
+			for _, m := range v.Mapped {
+				lines = append(lines, fmt.Sprintf("- %s: %s → %s (`%s`), %.3f", m.Tag, m.FromOKLCH, m.ToOKLCH, m.ToHex, m.DeltaE))
+			}
 		}
 		lines = append(lines, "")
 	}

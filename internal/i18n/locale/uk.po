@@ -72,6 +72,9 @@ msgstr "%s задає --%s як %q, а це неприпустиме значе�
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr "%s не приймає аргументів (отримано %d).\nЗапустіть %s --help, щоб побачити всі прапорці."
 
+msgid "%s: %d tags or pairs stay below their tier in %s."
+msgstr "%s: %d тегів або пар залишаються нижче свого рівня у %s."
+
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d тегів або пар залишаються нижче свого рівня."
 

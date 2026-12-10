@@ -48,6 +48,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   Go structs); `relmu color --json` prints it and `relmu inspect` gives one per declared palette colour. Perception
   is measured on the sRGB-mapped colour; photon units derive from the printed wavelength. Press-profile fit waits for
   M8’s ICC engine
+- Exporters declare the gamut their files show (`format.Gamuted`; `css`, `dtcg` Display P3; declared targets `gamut:`,
+  inherited through `extends`); every other is sRGB. `build` resolves once per gamut (`palette.Options.Gamut`), the
+  engine maps an out-of-gamut colour with `gamut.MapInto` before the gate and records it in `Variant.Mappings`; solver
+  candidates keep palette-lab’s `ClipChroma` in sRGB (parity) and use `MapInto` in wider gamuts. `convert` is faithful
+  and maps nothing
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)

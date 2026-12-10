@@ -72,6 +72,9 @@ msgstr "%s fija --%s en %q, que no admite."
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr "%s no admite argumentos (recibidos: %d).\nEjecuta %s --help para ver todas las opciones."
 
+msgid "%s: %d tags or pairs stay below their tier in %s."
+msgstr "%s: %d etiquetas o pares quedan por debajo de su nivel en %s."
+
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d etiquetas o pares quedan por debajo de su nivel."
 

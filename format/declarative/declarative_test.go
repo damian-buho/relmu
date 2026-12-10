@@ -13,6 +13,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 	"kiota.ch/damian-buho/relmu/palette"
 )
@@ -161,6 +162,18 @@ func TestLoad_ExtendsReplacesSameFile(t *testing.T) {
 	}
 }
 
+// A target’s gamut is its own, else its parent’s, else sRGB.
+func TestLoad_GamutInherits(t *testing.T) {
+	const art = "artifacts:\n  - {file: a, template: t.tmpl}\n"
+	dir := files("base.yaml", "version: 1\nname: base\ngamut: display-p3\n"+art, "kid.yaml", "version: 1\nname: kid\nextends: base\n"+art,
+		"own.yaml", "version: 1\nname: own\nextends: base\ngamut: rec2020\n"+art, "plain.yaml", "version: 1\nname: plain\n"+art, "t.tmpl", "")
+	for name, want := range map[string]string{"base": "display-p3", "kid": "display-p3", "own": "rec2020", "plain": "srgb"} {
+		if got := format.GamutOf(one(t, dir, name)).Name; got != want {
+			t.Errorf("%s: gamut %s, want %s", name, got, want)
+		}
+	}
+}
+
 // extends crosses directories, each template read from its own; one name in two directories names both files.
 func TestLoadDirs_AcrossDirs(t *testing.T) {
 	user := Dir{"user", files("base.yaml", "version: 1\nname: base\nartifacts:\n  - {file: a.txt, template: a.tmpl, kind: dark}\n", "a.tmpl", "user a")}
@@ -197,6 +210,7 @@ func TestLoad_Errors(t *testing.T) {
 		"no name":     {files("a.yaml", "version: 1\n"+art), "needs a name"},
 		"no file":     {files("a.yaml", "version: 1\nname: a\nartifacts:\n  - {template: t.tmpl}\n"), "needs file and template"},
 		"unknown key": {files("a.yaml", "version: 1\nname: a\nformat: x\n"+art), "format"},
+		"bad gamut":   {files("a.yaml", "version: 1\nname: a\ngamut: p3\n"+art, "t.tmpl", ""), `gamut "p3"`},
 	} {
 		if _, err := Load(c.dir, nil); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%s: err = %v, want %q", name, err, c.want)

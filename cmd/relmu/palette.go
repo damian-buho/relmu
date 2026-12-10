@@ -19,9 +19,11 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/format/declarative"
+	"kiota.ch/damian-buho/relmu/gamut"
 	"kiota.ch/damian-buho/relmu/hostconfig"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/pack"
@@ -72,8 +74,23 @@ func (a *app) buildCmd() *cobra.Command {
 				if err != nil {
 					return badInput(err)
 				}
+				themes := map[*color.RGBSpace]*palette.Theme{theme.Gamut(): theme}
+				themeIn := func(s *color.RGBSpace) (*palette.Theme, error) {
+					if th, ok := themes[s]; ok {
+						return th, nil
+					}
+					o := opt
+					o.Gamut = s
+					th, err := palette.Resolve(p, o)
+					if err != nil {
+						return nil, badInput(err)
+					}
+					a.log.Debug("theme resolved", "palette", origin, "gamut", s.Name)
+					themes[s] = th
+					return th, nil
+				}
 				if args[0] != "-" {
-					if outs, err = a.renderTargets(origin, targetsDir, p, theme); err != nil {
+					if outs, err = a.renderTargets(origin, targetsDir, p, themeIn); err != nil {
 						return err
 					}
 				}
@@ -83,8 +100,28 @@ func (a *app) buildCmd() *cobra.Command {
 					}
 					a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "nudges", len(v.Nudges))
 				}
-				report, err = theme.Report()
-				return err
+				if report, err = theme.Report(); err != nil {
+					return err
+				}
+				for _, s := range gamut.Spaces {
+					wide, ok := themes[s]
+					if !ok || wide == theme {
+						continue
+					}
+					if err := wide.PickAll(); err != nil {
+						return badInput(err)
+					}
+					r, err := wide.Report()
+					if err != nil {
+						return err
+					}
+					a.log.Debug("gamut report", "gamut", s.Name, "failures", r.Failures)
+					if r.Failures > 0 {
+						fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier in %s.", origin, r.Failures, s.Name))
+					}
+					report.Failures += r.Failures
+				}
+				return nil
 			})
 			if err != nil {
 				return err
@@ -200,7 +237,7 @@ type rendered struct {
 }
 
 // renderTargets exports every host-config target of the palette at origin, in config order; a target rendering several files writes them under output as a directory.
-func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
+func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error)) ([]rendered, error) {
 	cfgPath := hostconfig.DefaultPath(a.getenv)
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
 	a.log.Debug("host config read", "file", cfgPath, "error", err)
@@ -235,6 +272,10 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 		if err != nil {
 			return nil, badInput(fmt.Errorf("target %s: %w", t.Name, err))
 		}
+		theme, err := themeIn(format.GamutOf(e))
+		if err != nil {
+			return nil, fmt.Errorf("target %s: %w", t.Name, err)
+		}
 		sub := *theme
 		sub.Variants = nil
 		for _, v := range theme.Variants {
@@ -267,7 +308,7 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 				outs = append(outs, rendered{t, filepath.Join(t.Output, filepath.FromSlash(name)), files[name]})
 			}
 		}
-		a.log.Debug("target rendered", "target", t.Name, "format", t.Format, "variants", names, "output", t.Output)
+		a.log.Debug("target rendered", "target", t.Name, "format", t.Format, "gamut", theme.Gamut().Name, "variants", names, "output", t.Output)
 	}
 	return outs, nil
 }

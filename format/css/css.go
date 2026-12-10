@@ -36,6 +36,9 @@ type Exporter struct {
 // Name is the format name.
 func (Exporter) Name() string { return formatName }
 
+// Gamut is Display P3: the files carry oklch(), which browsers and design tools show past sRGB.
+func (Exporter) Gamut() *color.RGBSpace { return color.DisplayP3 }
+
 // Configure takes the option `prefix`.
 func (e Exporter) Configure(options map[string]string) (format.Exporter, error) {
 	for k, v := range options {

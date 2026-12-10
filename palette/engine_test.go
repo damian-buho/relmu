@@ -234,3 +234,47 @@ func TestResolve_Wheel(t *testing.T) {
 		t.Errorf("h240 = %v from %q", c, p.Source)
 	}
 }
+
+// A colour outside the theme’s gamut is mapped and recorded before the gate; one on its edge is kept.
+func TestResolve_GamutMapping(t *testing.T) {
+	src := "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n" +
+		"      edge: {value: 'color(srgb 1 0 0)'}\n      past: {value: 'color(srgb 1.001 0 0)'}\n      p3: {value: 'color(display-p3 1 0 0)'}\n"
+	vocab, err := vocabulary.Parse([]byte(bare), "test-vocabulary")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Parse([]byte(src), "test-palette")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		space  *color.RGBSpace
+		mapped []string
+	}{{nil, []string{"past", "p3"}}, {color.DisplayP3, nil}} {
+		th, err := Resolve(p, Options{Vocabulary: vocab, Rules: rs, Gamut: tc.space})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, m := range th.Variants[0].Mappings {
+			got = append(got, m.Tag)
+			if m.DeltaE <= 0 {
+				t.Errorf("%s: mapping %s has ΔE %v", th.Gamut().Name, m.Tag, m.DeltaE)
+			}
+		}
+		if strings.Join(got, ",") != strings.Join(tc.mapped, ",") {
+			t.Errorf("%s: mapped %v, want %v", th.Gamut().Name, got, tc.mapped)
+		}
+		r, err := th.Report()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if md := r.Markdown(); strings.Contains(md, "Mapped into") != (len(tc.mapped) > 0) {
+			t.Errorf("%s: report mapping section wrong:\n%s", th.Gamut().Name, md)
+		}
+	}
+}

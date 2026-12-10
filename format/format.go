@@ -43,6 +43,19 @@ func Configure(e Exporter, options map[string]string) (Exporter, error) {
 	return e, nil
 }
 
+// Gamuted is an exporter whose files show a gamut wider than sRGB.
+type Gamuted interface {
+	Gamut() *color.RGBSpace
+}
+
+// GamutOf is the gamut an exporter’s files show: the declared one, else sRGB.
+func GamutOf(e Exporter) *color.RGBSpace {
+	if g, ok := e.(Gamuted); ok && g.Gamut() != nil {
+		return g.Gamut()
+	}
+	return color.SRGBSpace
+}
+
 // Importer reads one app’s theme file into a palette; Extensions are the file suffixes it claims, dot included.
 type Importer interface {
 	Name() string

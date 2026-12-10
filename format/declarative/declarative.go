@@ -20,6 +20,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/gamut"
 	"kiota.ch/damian-buho/relmu/palette"
 	"kiota.ch/damian-buho/relmu/template"
 )
@@ -37,6 +38,7 @@ type Target struct {
 	Name        string     `yaml:"name" json:"name"`
 	Description string     `yaml:"description,omitempty" json:"description,omitempty"`
 	Extends     string     `yaml:"extends,omitempty" json:"extends,omitempty"`
+	Gamut       string     `yaml:"gamut,omitempty" json:"gamut,omitempty"`
 	Artifacts   []Artifact `yaml:"artifacts,omitempty" json:"artifacts,omitempty"`
 }
 
@@ -51,8 +53,12 @@ type artifact struct {
 type Exporter struct {
 	name, origin string
 	artifacts    []artifact
+	space        *color.RGBSpace
 	log          *slog.Logger
 }
+
+// Gamut is the declared gamut, inherited through extends; nil means sRGB.
+func (e Exporter) Gamut() *color.RGBSpace { return e.space }
 
 // Origin is the file that declared the target.
 func (e Exporter) Origin() string { return e.origin }
@@ -111,7 +117,17 @@ func LoadDirs(log *slog.Logger, dirs ...Dir) ([]Exporter, error) {
 		if len(arts) == 0 {
 			return nil, fmt.Errorf("target %s (%s) has no artifacts", name, from[name].shown)
 		}
-		out = append(out, Exporter{name: name, origin: from[name].shown, artifacts: arts, log: log})
+		var space *color.RGBSpace
+		for t := defs[name]; space == nil; t = defs[t.Extends] {
+			if t.Gamut != "" {
+				space = gamut.Lookup(t.Gamut)
+			}
+			if t.Extends == "" {
+				break
+			}
+		}
+		log.Debug("target gamut", "target", name, "gamut", space)
+		out = append(out, Exporter{name: name, origin: from[name].shown, artifacts: arts, space: space, log: log})
 	}
 	return out, nil
 }
@@ -134,6 +150,9 @@ func parse(dir fs.FS, file, shown string) (Target, error) {
 		return Target{}, fmt.Errorf("target file %s: version %d, expected 1", file, t.Version)
 	case t.Name == "":
 		return Target{}, fmt.Errorf("target file %s needs a name", file)
+	}
+	if t.Gamut != "" && gamut.Lookup(t.Gamut) == nil {
+		return Target{}, fmt.Errorf("target file %s: gamut %q is not one of %s", file, t.Gamut, strings.Join(spaceNames(), ", "))
 	}
 	for i, a := range t.Artifacts {
 		switch {
@@ -248,4 +267,13 @@ func render(origin string, mustache bool, text string, ctx map[string]any, tag f
 		return "", fmt.Errorf("%s: %w", origin, err)
 	}
 	return out, nil
+}
+
+// spaceNames lists the gamuts a target may declare, narrowest first.
+func spaceNames() []string {
+	out := make([]string, 0, len(gamut.Spaces))
+	for _, s := range gamut.Spaces {
+		out = append(out, s.Name)
+	}
+	return out
 }

@@ -567,6 +567,11 @@ OS), each block with its `color-scheme`, values in `oklch()` and an sRGB hex fal
 writes `<slug>-<variant>.tokens.json` per variant (`colorSpace: oklch` with a `hex` fallback) and, for several
 variants, `<slug>.resolver.json` whose `theme` modifier switches them.
 
+Every target shows a gamut: `css` and `dtcg` Display P3, every other format sRGB. `build` resolves the palette once per
+gamut its targets show, and maps a colour outside it into it (CSS Color 4 gamut mapping) before the contrast gate, so
+the gate judges the colour the app shows; the report lists each move with its OKLab ΔE under “Mapped into”. The
+printed report is the sRGB one; a tag below its tier in a wider gamut fails the build too.
+
 ```yaml
 version: 1
 palettes:
@@ -587,7 +592,9 @@ DIR` on `build` and `convert`) names the files it renders, and its `name` then w
 and in `convert --to`. Each artifact’s `template` sits beside the target file; a `.mustache` suffix selects Mustache,
 any other Go `text/template`. The `file` name is a template too, so one artifact can write a file per variant; `kind:
 dark` or `light` limits it to those variants. `extends` inherits another target’s artifacts, and an artifact with the
-same `file` replaces the inherited one. The schema is `schema/target-v1.json`.
+same `file` replaces the inherited one. `gamut` (`srgb` by default, inherited through `extends`) names the widest gamut
+the app shows, one of `srgb`, `display-p3`, `dci-p3`, `a98-rgb`, `rec2020`, `prophoto-rgb` and `acescg`. The schema
+is `schema/target-v1.json`.
 
 ```yaml
 # ~/.config/relmu/targets/fuzzel.yaml

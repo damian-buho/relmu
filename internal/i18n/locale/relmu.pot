@@ -71,6 +71,9 @@ msgstr ""
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr ""
 
+msgid "%s: %d tags or pairs stay below their tier in %s."
+msgstr ""
+
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr ""
 
