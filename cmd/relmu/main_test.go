@@ -230,3 +230,19 @@ func TestTable_WrapsToColumns(t *testing.T) {
 		}
 	}
 }
+
+// RELMU_VERBOSE turns on the log; a flag beats the opposite default, and two clashing defaults are a usage error.
+func TestDefaults_QuietVerbose(t *testing.T) {
+	if _, _, errb := runCLI(t, env("RELMU_VERBOSE", "1"), "color", "red"); !strings.Contains(errb, "msg=parsed") {
+		t.Errorf("RELMU_VERBOSE=1 logged nothing: %q", errb)
+	}
+	if code, _, errb := runCLI(t, env("RELMU_QUIET", "1"), "color", "red", "-v"); code != exitOK || !strings.Contains(errb, "msg=parsed") {
+		t.Errorf("-v over RELMU_QUIET: %d %q", code, errb)
+	}
+	if code, out, errb := runCLI(t, env("RELMU_VERBOSE", "1"), "color", "red", "-q"); code != exitOK || errb != "" || out != "oklch(62.8% 0.2577 29.23)\n" {
+		t.Errorf("-q over RELMU_VERBOSE: %d %q %q", code, out, errb)
+	}
+	if code, _, _ := runCLI(t, env("RELMU_VERBOSE", "1", "RELMU_QUIET", "1"), "color", "red"); code != exitUsage {
+		t.Errorf("both defaults: %d, want %d", code, exitUsage)
+	}
+}

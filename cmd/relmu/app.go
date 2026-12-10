@@ -60,13 +60,23 @@ func (a *app) root() *cobra.Command {
 		SilenceErrors: true,
 		RunE:          a.rootRun,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
-			if a.quiet && a.verbose {
+			quiet, verbose := a.quiet, a.verbose
+			if quiet && verbose {
 				return usageErr("--quiet and --verbose cancel each other; pass one.")
 			}
 			a.log = newLogger(a.stderr, a.verbose, a.json)
 			if err := a.applyDefaults(cmd); err != nil {
 				return err
 			}
+			switch {
+			case !quiet && !verbose && a.quiet && a.verbose:
+				return usageErr("--quiet and --verbose cancel each other; pass one.")
+			case quiet:
+				a.verbose = false
+			case verbose:
+				a.quiet = false
+			}
+			a.log = newLogger(a.stderr, a.verbose, a.json)
 			a.log.Debug("flags", "command", cmd.Name(), "json", a.json, "plain", a.plain, "color", a.colorMode, "quiet", a.quiet, "noInput", a.noInput)
 			switch a.colorMode {
 			case "auto", "always", "never":
