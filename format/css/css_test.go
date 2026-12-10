@@ -137,6 +137,28 @@ func TestImport_HandWritten(t *testing.T) {
 	importtest.Expect(t, th, "light", map[string]string{"bg": "#fafafa", "fg": "#202020"})
 }
 
+// Two [data-theme] variants of one kind keep their own names; kind comes from color-scheme, else the bg lightness.
+func TestImport_TwoVariantsOfOneKind(t *testing.T) {
+	sheet := `[data-theme="dark"] { --app-bg: #101010; --app-fg: #d0d0d0; }
+[data-theme="dark-high-contrast"] { color-scheme: dark; --app-bg: #000000; --app-fg: #ffffff; }
+[data-theme="dim"] { --app-bg: #202020; --app-fg: #c0c0c0; }
+[data-theme="light"] { --app-bg: #fafafa; --app-fg: #202020; }`
+	p, err := Importer{}.Import([]byte(sheet))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, v := range p.Variants {
+		got = append(got, v.Key+":"+v.Value.Kind)
+	}
+	if strings.Join(got, " ") != "dark:dark dark-high-contrast:dark dim:dark light:light" {
+		t.Errorf("variants %v", got)
+	}
+	th := importtest.Resolve(t, p)
+	importtest.Expect(t, th, "dark-high-contrast", map[string]string{"bg": "#000000", "fg": "#ffffff"})
+	importtest.Expect(t, th, "dark", map[string]string{"bg": "#101010"})
+}
+
 // Broken sheets name what is wrong.
 func TestImport_Errors(t *testing.T) {
 	for sheet, want := range map[string]string{

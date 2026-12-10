@@ -516,7 +516,7 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | `alacritty` | Alacritty TOML colours; `0x` hex read, `CellForeground`-style keywords left to fallback | `.toml` |
 | `aco` | Adobe Color Swatch, versions 1 and 2; RGB, HSB and Lab swatches (CMYK needs a profile, not read) | `.aco` |
 | `base16` | base16, base24 and Tinted8 schemes (YAML) | `.yaml`, `.yml` |
-| `css` | custom properties: `[data-theme]` blocks, else `:root` and its `prefers-color-scheme` twin; `var()` followed | `.css` |
+| `css` | custom properties: `[data-theme]` blocks (one variant each, by name), else `:root` and its `prefers-color-scheme` twin; `var()` followed | `.css` |
 | `dtcg` | one Design Tokens (2025.10) file: every `color` token, aliases followed, named by its path less shared groups | `.tokens.json`, `.tokens` |
 | `foot` | foot `[colors-dark]`, `[colors-light]` and the older `[colors]` (dark) | `.ini` |
 | `ghostty` | Ghostty themes; they have no suffix, so name the format with `--from ghostty` | none |
@@ -531,7 +531,7 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | `vscode` | VS Code colour themes: workbench colours, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
 | `warp` | Warp themes; `details` gives the kind | `.yaml`, `.yml` |
 | `wezterm` | WezTerm colour scheme files, named by `[metadata]` | `.toml` |
-| `windows-terminal` | every scheme of a JSON fragment or `settings.json` (comments allowed), or one scheme object | `.json` |
+| `windows-terminal` | every scheme of a JSON fragment or `settings.json` (comments allowed), or one scheme object; schemes of one kind are variants named by their title | `.json` |
 
 The formats sharing a suffix (`.json`, `.toml`, `.yaml`) are told apart by their keys. Each slot serves the tags its use implies (a background `bg`,
 ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds and exports without hand edits. A theme

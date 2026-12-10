@@ -91,7 +91,7 @@ var windowsTerminal = syntax{
 			if name == "" {
 				name = flat["name"]
 			}
-			out = append(out, raw{Values: flat})
+			out = append(out, raw{Name: flat["name"], Values: flat})
 		}
 		return meta{Name: name}, out, nil
 	},

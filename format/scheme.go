@@ -5,6 +5,7 @@
 package format
 
 import (
+	"cmp"
 	"fmt"
 	"strings"
 
@@ -24,21 +25,23 @@ type Slot struct {
 
 // Scheme is one variant an importer read; an empty Kind, allowed for a lone scheme, is taken from the lightness of the colour serving bg.
 type Scheme struct {
+	// Name keys the variant (`dark-high-contrast`); empty means its kind.
+	Name  string
 	Kind  string
 	Slots []Slot
 }
 
-// NewPalette builds a palette of one variant per scheme, keyed by kind; each needs a bg and an fg, and its soul is the
+// NewPalette builds a palette of one variant per scheme, keyed by name, else kind; each needs a bg and an fg, and its soul is the
 // colour serving red (bright-red), else the most chromatic one.
 func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 	p := &palette.Palette{Version: 1, Name: name}
 	for _, s := range schemes {
-		prefix := ""
+		key, prefix := cmp.Or(s.Name, s.Kind), ""
 		if len(schemes) > 1 {
-			if _, dup := p.Variants.Get(s.Kind); dup || s.Kind == "" {
-				return nil, fmt.Errorf("%s: %d schemes need distinct kinds, got %q twice or empty", name, len(schemes), s.Kind)
+			if _, dup := p.Variants.Get(key); dup || key == "" {
+				return nil, fmt.Errorf("%s: %d schemes need distinct names or kinds, got %q twice or empty", name, len(schemes), key)
 			}
-			prefix = s.Kind + "-"
+			prefix = key + "-"
 		}
 		var colors palette.Ordered[palette.ColorSpec]
 		serving, colorOf := map[string]string{}, map[string]color.Color{}
@@ -83,7 +86,7 @@ func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 		if !ok {
 			bright = normal
 		}
-		p.Variants = append(p.Variants, palette.Entry[palette.VariantSpec]{Key: kind, Value: palette.VariantSpec{
+		p.Variants = append(p.Variants, palette.Entry[palette.VariantSpec]{Key: cmp.Or(key, kind), Value: palette.VariantSpec{
 			Kind: kind, Soul: palette.Soul{Normal: normal, Bright: bright}, Colors: colors,
 		}})
 	}

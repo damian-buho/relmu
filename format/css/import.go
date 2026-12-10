@@ -59,19 +59,20 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	}
 	var base *rule
 	type named struct {
-		kind string
-		r    *rule
+		kind   string
+		r      *rule
+		themed bool
 	}
 	var themed, schemed []named
 	for i := range rules {
 		r := &rules[i]
 		switch {
 		case len(r.at) == 0 && themeSel.MatchString(r.selector):
-			themed = append(themed, named{themeSel.FindStringSubmatch(r.selector)[1], r})
+			themed = append(themed, named{themeSel.FindStringSubmatch(r.selector)[1], r, true})
 		case len(r.at) == 0 && (r.selector == root || r.selector == "html") && base == nil:
 			base = r
 		case len(r.at) == 1 && r.selector == root && schemeAt.MatchString(r.at[0]):
-			schemed = append(schemed, named{schemeAt.FindStringSubmatch(r.at[0])[1], r})
+			schemed = append(schemed, named{schemeAt.FindStringSubmatch(r.at[0])[1], r, false})
 		default:
 			log.Debug("css rule skipped", "selector", r.selector, "at", r.at)
 		}
@@ -81,7 +82,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		if base == nil {
 			return nil, fmt.Errorf("%s: no :root or [data-theme] block", formatName)
 		}
-		blocks = append([]named{{"", base}}, schemed...)
+		blocks = append([]named{{"", base, false}}, schemed...)
 	}
 	prefix, ok := findPrefix(blocks[0].r.decls)
 	if !ok {
@@ -93,7 +94,13 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s: %s: %w", formatName, b.r.selector, err)
 		}
-		if s.Kind == "" && b.kind != "" {
+		switch {
+		case b.themed:
+			s.Name = b.kind
+			if s.Kind == "" && (b.kind == palette.KindDark || b.kind == palette.KindLight) {
+				s.Kind = b.kind
+			}
+		case s.Kind == "" && b.kind != "":
 			s.Kind = b.kind
 		}
 		schemes = append(schemes, s)

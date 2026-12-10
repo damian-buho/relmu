@@ -145,6 +145,27 @@ func TestImport_HandWritten(t *testing.T) {
 	}
 }
 
+// Windows Terminal schemes sharing a kind become variants named by their title less the palette name; distinct kinds stay keyed by kind.
+func TestImport_WindowsTerminalSameKind(t *testing.T) {
+	in := `{"schemes": [
+  {"name": "Deus Dark", "background": "#101010", "foreground": "#d0d0d0", "brightPurple": "#ff00ff"},
+  {"name": "Deus Dark High Contrast", "background": "#000000", "foreground": "#ffffff", "brightPurple": "#ff00ff"},
+  {"name": "Deus Light", "background": "#fafafa", "foreground": "#202020", "brightPurple": "#ff00ff"}
+]}`
+	p, err := byName(t, wtF).Import([]byte(in))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, v := range p.Variants {
+		got = append(got, v.Key+":"+v.Value.Kind)
+	}
+	if p.Name != "Deus" || strings.Join(got, " ") != "dark:dark dark-high-contrast:dark light:light" {
+		t.Errorf("%q %v", p.Name, got)
+	}
+	importtest.Expect(t, importtest.Resolve(t, p), "dark-high-contrast", map[string]string{"bg": "#000000", "fg": "#ffffff"})
+}
+
 // A name ending in the variant kind names the palette without it.
 func TestImport_Names(t *testing.T) {
 	for format, in := range map[string]string{

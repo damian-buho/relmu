@@ -6,6 +6,7 @@
 package terminal
 
 import (
+	"cmp"
 	_ "embed"
 	"fmt"
 	"io"
@@ -66,6 +67,7 @@ type meta struct {
 // raw is one scheme a reader found: its kind when the file says it, and colour text by key path.
 type raw struct {
 	Kind   string
+	Name   string
 	Values map[string]string
 }
 
@@ -137,7 +139,7 @@ func (f Format) Import(data []byte) (*palette.Palette, error) {
 	}
 	var schemes []format.Scheme
 	for _, r := range raws {
-		s := format.Scheme{Kind: r.Kind}
+		s := format.Scheme{Name: r.Name, Kind: r.Kind}
 		claimed := map[string]bool{}
 		for _, row := range table[f.s.name] {
 			text, ok := r.Values[row[0]]
@@ -164,6 +166,7 @@ func (f Format) Import(data []byte) (*palette.Palette, error) {
 	if len(schemes) == 0 {
 		return nil, fmt.Errorf("%s: no colour scheme in the file", f.s.name)
 	}
+	nameVariants(m.Name, schemes, log)
 	p, err := format.NewPalette(m.Name, schemes...)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", f.s.name, err)
@@ -171,6 +174,23 @@ func (f Format) Import(data []byte) (*palette.Palette, error) {
 	p.Name, p.Author, p.Description = format.BaseName(m.Name, p.Variants[0].Key), m.Author, m.Description
 	log.Debug("terminal scheme read", "format", f.s.name, "name", p.Name, "variants", len(p.Variants), "colours", len(p.Colors))
 	return p, nil
+}
+
+// nameVariants keys schemes by kind unless two share one; then each is named by its title less the palette name.
+func nameVariants(title string, schemes []format.Scheme, log *slog.Logger) {
+	kinds := map[string]int{}
+	for _, s := range schemes {
+		kinds[s.Kind]++
+	}
+	base := format.BaseName(title, schemes[0].Kind)
+	for i, s := range schemes {
+		name := ""
+		if kinds[s.Kind] > 1 && s.Name != "" {
+			name = template.Slug(cmp.Or(strings.TrimPrefix(s.Name, base+" "), s.Name))
+		}
+		log.Debug("variant named", "title", s.Name, "kind", s.Kind, "name", name)
+		schemes[i].Name = name
+	}
 }
 
 // parse reads a colour, taking Alacritty’s `0xrrggbb` and bare hex digits too.
