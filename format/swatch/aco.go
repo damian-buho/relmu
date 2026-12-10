@@ -9,6 +9,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"math"
 	"unicode/utf16"
 
 	"kiota.ch/damian-buho/relmu/color"
@@ -25,7 +26,11 @@ const (
 )
 
 // writeACO writes every swatch as RGB at 8 bits scaled to 16 (×257), so a read-back is exact; ACO holds no title.
-func writeACO(_ string, es []entry) []byte {
+func writeACO(_ string, es []entry) ([]byte, error) {
+	n := len(es)
+	if n < 0 || n > math.MaxUint16 {
+		return nil, fmt.Errorf("%d swatches, ACO holds at most %d", n, math.MaxUint16)
+	}
 	var b bytes.Buffer
 	put := func(v ...any) {
 		for _, x := range v {
@@ -33,17 +38,21 @@ func writeACO(_ string, es []entry) []byte {
 		}
 	}
 	for _, version := range []uint16{1, 2} {
-		put(version, uint16(len(es)))
+		put(version, uint16(n))
 		for _, e := range es {
 			r, g, bl := e.c.RGB255()
 			put(uint16(acoRGB), uint16(r)*257, uint16(g)*257, uint16(bl)*257, uint16(0))
 			if version == 2 {
 				name := utf16.Encode([]rune(e.name))
-				put(uint32(len(name)+1), name, uint16(0))
+				size := len(name) + 1
+				if size < 1 || size > math.MaxUint16 {
+					return nil, fmt.Errorf("swatch name %.20q… is too long", e.name)
+				}
+				put(uint32(size), name, uint16(0))
 			}
 		}
 	}
-	return b.Bytes()
+	return b.Bytes(), nil
 }
 
 func readACO(data []byte) (string, []entry, error) {
@@ -102,7 +111,10 @@ func acoColor(space uint16, w [4]uint16) (color.Color, error) {
 	case acoHSB:
 		return color.FromHSV(float64(w[0])/65535*360, float64(w[1])/65535, float64(w[2])/65535), nil
 	case acoLab:
-		return color.FromLab(float64(w[0])/100, float64(int16(w[1]))/100, float64(int16(w[2]))/100), nil
+		return color.FromLab(float64(w[0])/100, signed(w[1])/100, signed(w[2])/100), nil
 	}
 	return color.Color{}, fmt.Errorf("colour space %d is not read (RGB, HSB and Lab are)", space)
 }
+
+// signed reads a word as two’s complement, as ACO stores Lab’s a and b.
+func signed(w uint16) float64 { return float64(w) - 65536*float64(w>>15) }

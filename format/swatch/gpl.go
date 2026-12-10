@@ -17,14 +17,14 @@ import (
 // gpl is the GIMP palette, also Inkscape’s: a header, then `R G B<TAB>name` per line, 8-bit sRGB.
 var gpl = syntax{name: "gpl", ext: ".gpl", write: writeGPL, read: readGPL}
 
-func writeGPL(title string, es []entry) []byte {
+func writeGPL(title string, es []entry) ([]byte, error) {
 	var b bytes.Buffer
 	fmt.Fprintf(&b, "GIMP Palette\nName: %s\nColumns: 0\n#\n", title)
 	for _, e := range es {
 		r, g, bl := e.c.RGB255()
 		fmt.Fprintf(&b, "%3d %3d %3d\t%s\n", r, g, bl, e.name)
 	}
-	return b.Bytes()
+	return b.Bytes(), nil
 }
 
 func readGPL(data []byte) (string, []entry, error) {

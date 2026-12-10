@@ -28,7 +28,7 @@ type entry struct {
 // syntax is one swatch file format: its name, suffix, writer and reader.
 type syntax struct {
 	name, ext string
-	write     func(title string, es []entry) []byte
+	write     func(title string, es []entry) ([]byte, error)
 	read      func(data []byte) (title string, es []entry, err error)
 }
 
@@ -65,7 +65,11 @@ func (f Format) Export(t *palette.Theme) (map[string][]byte, error) {
 		if _, dup := out[name]; dup {
 			return nil, fmt.Errorf("%s: two variants write %s", f.name, name)
 		}
-		out[name] = f.write(t.Name+" "+format.Title(v.Name), es)
+		data, err := f.write(t.Name+" "+format.Title(v.Name), es)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", f.name, err)
+		}
+		out[name] = data
 	}
 	return out, nil
 }

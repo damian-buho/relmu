@@ -43,7 +43,7 @@ func TestGenerate_FromImage(t *testing.T) {
 
 // A colour list prints a palette keeping every colour as given.
 func TestGenerate_FromColors(t *testing.T) {
-	code, out, errb := runCLI(t, env(), cmdGenerate, "--from-colors", "#1b1b1f, #f7f3ea #8a8178 oklch(68% 0.16 45)", "--name", "Ember", flagRules, t.TempDir())
+	code, out, errb := runCLI(t, env(), cmdGenerate, flagFromColors, "#1b1b1f, #f7f3ea #8a8178 oklch(68% 0.16 45)", "--name", "Ember", flagRules, t.TempDir())
 	p, err := palette.Parse([]byte(out), "stdout")
 	if code != exitOK || err != nil || p.Name != "Ember" || strings.Contains(errb, "seed") {
 		t.Fatalf("%d %v %q", code, err, errb)
@@ -52,6 +52,9 @@ func TestGenerate_FromColors(t *testing.T) {
 		t.Errorf("orange %q", v)
 	}
 }
+
+// blackWhite is the smallest colour set generate takes.
+const blackWhite = "#000 #fff"
 
 func TestGenerate_Errors(t *testing.T) {
 	notImage := filepath.Join(t.TempDir(), "x.png")
@@ -68,11 +71,11 @@ func TestGenerate_Errors(t *testing.T) {
 		{[]string{cmdGenerate, flagFromColor, "not-a-colour"}, exitBadColour},
 		{[]string{cmdGenerate, flagFromColor, "#eab308", "--chroma", "loud"}, exitUsage},
 		{[]string{cmdGenerate, "--from-image", notImage}, exitFile},
-		{[]string{cmdGenerate, flagFromColor, "#ff0000", "--from-colors", "#000 #fff"}, exitUsage},
-		{[]string{cmdGenerate, "--from-colors", "#000 #fff", "--style", "vibrant"}, exitUsage},
-		{[]string{cmdGenerate, "--from-colors", "#000 #fff", "--chroma", "muted"}, exitUsage},
-		{[]string{cmdGenerate, "--from-colors", "#000"}, exitUsage},
-		{[]string{cmdGenerate, "--from-colors", "#000 nope"}, exitBadColour},
+		{[]string{cmdGenerate, flagFromColor, "#ff0000", flagFromColors, blackWhite}, exitUsage},
+		{[]string{cmdGenerate, flagFromColors, blackWhite, "--style", "vibrant"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColors, blackWhite, "--chroma", "muted"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColors, "#000"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColors, "#000 nope"}, exitBadColour},
 	} {
 		if code, _, errb := runCLI(t, env(), append(tc.args, flagRules, t.TempDir())...); code != tc.code {
 			t.Errorf("%v: %d, want %d (%q)", tc.args, code, tc.code, errb)

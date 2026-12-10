@@ -110,20 +110,21 @@ func TestGuard_Allows(t *testing.T) {
 
 // Flags and fixtures the CLI tests repeat.
 const (
-	cmdBuild      = "build"
-	cmdConvert    = "convert"
-	flagTo        = "--to"
-	flagRules     = "--rules"
-	flagVocab     = "--vocabulary"
-	flagNoInput   = "--no-input"
-	labVocabulary = "../../testdata/palette-lab/vocabulary.yaml"
-	cmdGenerate   = "generate"
-	cmdRecolor    = "recolor"
-	flagFrom      = "--from"
-	flagFromColor = "--from-color"
-	flagHald      = "--hald"
-	flagVariant   = "--variant"
-	wallpaperPNG  = "../../testdata/wallpaper.png"
+	cmdBuild       = "build"
+	cmdConvert     = "convert"
+	flagTo         = "--to"
+	flagRules      = "--rules"
+	flagVocab      = "--vocabulary"
+	flagNoInput    = "--no-input"
+	labVocabulary  = "../../testdata/palette-lab/vocabulary.yaml"
+	cmdGenerate    = "generate"
+	cmdRecolor     = "recolor"
+	flagFrom       = "--from"
+	flagFromColor  = "--from-color"
+	flagFromColors = "--from-colors"
+	flagHald       = "--hald"
+	flagVariant    = "--variant"
+	wallpaperPNG   = "../../testdata/wallpaper.png"
 )
 
 // confirm takes only y or yes, in any case; anything else, Esc or an empty line is a no.
