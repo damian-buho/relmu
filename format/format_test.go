@@ -83,14 +83,6 @@ func TestConfigure(t *testing.T) {
 	}
 }
 
-func TestTitle(t *testing.T) {
-	for in, want := range map[string]string{"dark": dark, "dark-high-contrast": "Dark-High-Contrast", "LIGHT": "Light", "": "", "2nd": "2Nd"} {
-		if got := Title(in); got != want {
-			t.Errorf("Title(%q) = %q, want %q", in, got, want)
-		}
-	}
-}
-
 func TestWriteRegion(t *testing.T) {
 	const s, e = "# relmu start", "# relmu end"
 	cases := []struct{ name, in, content, want, err string }{

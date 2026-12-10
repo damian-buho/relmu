@@ -57,7 +57,7 @@ type View struct {
 func Views(t *palette.Theme) []View {
 	var out []View
 	for _, v := range t.Variants {
-		title := strings.ReplaceAll(t.Name+" "+format.Title(v.Name), "\n", " ")
+		title := strings.ReplaceAll(t.Name+" "+template.Title(v.Name), "\n", " ")
 		out = append(out, View{Title: title, Stem: template.Slug(t.Name) + "-" + template.Slug(v.Name), Kind: v.Kind, P: &format.Picker{V: v}, Roles: t.Roles()})
 	}
 	return out

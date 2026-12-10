@@ -65,7 +65,7 @@ func (f Format) Export(t *palette.Theme) (map[string][]byte, error) {
 		if _, dup := out[name]; dup {
 			return nil, fmt.Errorf("%s: two variants write %s", f.name, name)
 		}
-		data, err := f.write(t.Name+" "+format.Title(v.Name), es)
+		data, err := f.write(t.Name+" "+template.Title(v.Name), es)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", f.name, err)
 		}

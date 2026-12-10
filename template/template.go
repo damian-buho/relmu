@@ -13,7 +13,6 @@ import (
 	"strings"
 	gotemplate "text/template"
 	"unicode"
-	"unicode/utf8"
 
 	"github.com/cbroglie/mustache"
 	"golang.org/x/text/unicode/norm"
@@ -194,15 +193,18 @@ func render(t *mustache.Template, ctx any) (string, error) {
 	return out, nil
 }
 
-// Title upper-cases the first letter of every space-separated word: `Deus dark` reads `Deus Dark`.
+// Title capitalises each word of a variant name, as Python’s str.title does for ASCII names.
 func Title(s string) string {
-	words := strings.Split(s, " ")
-	for i, w := range words {
-		if r, size := utf8.DecodeRuneInString(w); size > 0 {
-			words[i] = string(unicode.ToUpper(r)) + w[size:]
+	out, start := []rune(s), true
+	for i, r := range out {
+		if start {
+			out[i] = unicode.ToUpper(r)
+		} else {
+			out[i] = unicode.ToLower(r)
 		}
+		start = !unicode.IsLetter(r)
 	}
-	return strings.Join(words, " ")
+	return string(out)
 }
 
 // Go renders a text/template over data with every filter, `title` and each extra as a function; a missing key is an error.

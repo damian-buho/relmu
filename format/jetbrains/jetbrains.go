@@ -12,6 +12,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/template"
 )
 
 //go:embed table.json
@@ -37,7 +38,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	for _, v := range t.Variants {
 		p := &format.Picker{V: v}
 		hx := func(tag string) string { return p.Hex(tag)[1:] }
-		name := t.Name + " " + format.Title(v.Name)
+		name := t.Name + " " + template.Title(v.Name)
 		parent := table.Parents[v.Kind]
 		var b strings.Builder
 		fmt.Fprintf(&b, "<scheme name=%s version=\"142\" parent_scheme=\"%s\">\n  <colors>\n", quoteAttr(name), parent)

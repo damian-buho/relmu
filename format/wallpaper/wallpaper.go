@@ -25,7 +25,6 @@ const formatName = "wallpaper"
 // Styles lists the pictures, the default first.
 var Styles = []string{"ridges", "bands"}
 
-
 // maxSide bounds width and height, so an option typo cannot ask for a gigapixel file.
 const maxSide = 16384
 

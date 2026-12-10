@@ -12,7 +12,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"unicode"
 
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/palette"
@@ -185,20 +184,6 @@ func (p *Picker) Pick(tag string) color.Color {
 
 // Hex is the tag’s colour as lowercase #rrggbb.
 func (p *Picker) Hex(tag string) string { return p.Pick(tag).Hex() }
-
-// Title capitalises each word of a variant name, as Python’s str.title does for ASCII names.
-func Title(s string) string {
-	out, start := []rune(s), true
-	for i, r := range out {
-		if start {
-			out[i] = unicode.ToUpper(r)
-		} else {
-			out[i] = unicode.ToLower(r)
-		}
-		start = !unicode.IsLetter(r)
-	}
-	return string(out)
-}
 
 // WriteRegion replaces the lines between the start and end marker lines of existing with content; without markers it appends them.
 func WriteRegion(existing []byte, start, end string, content []byte) ([]byte, error) {

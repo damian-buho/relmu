@@ -12,6 +12,7 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/template"
 )
 
 // faint is how far SGR 2 moves each colour towards the background.
@@ -63,7 +64,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 				fmt.Fprintf(&b, "[%s%s]\nColor=%d,%d,%d\n\n", s.key, part.suffix, r, g, bl)
 			}
 		}
-		name := t.Name + " " + format.Title(v.Name)
+		name := t.Name + " " + template.Title(v.Name)
 		fmt.Fprintf(&b, "[General]\nBlur=false\nDescription=%s\nOpacity=1\nWallpaper=\n", name)
 		files[name+".colorscheme"] = []byte(b.String())
 	}

@@ -110,7 +110,7 @@ func (f Format) Export(t *palette.Theme) (map[string][]byte, error) {
 	d := doc{Name: t.Name, Slug: template.Slug(t.Name), Author: t.Author, Description: t.Description}
 	for _, v := range t.Variants {
 		p := &format.Picker{V: v}
-		out := variant{Title: t.Name + " " + format.Title(v.Name), Stem: d.Slug + "-" + template.Slug(v.Name), Kind: v.Kind}
+		out := variant{Title: t.Name + " " + template.Title(v.Name), Stem: d.Slug + "-" + template.Slug(v.Name), Kind: v.Kind}
 		for _, row := range table[f.s.name] {
 			if len(row) > 2 && !v.Serves(row[1]) {
 				continue

@@ -85,7 +85,7 @@ func Schemes(t *palette.Theme, system string) ([]Scheme, error) {
 	for _, v := range t.Variants {
 		s := Scheme{System: system, Name: t.Name, Author: t.Author, Description: t.Description, Variant: v.Kind}
 		if len(t.Variants) > 1 {
-			s.Name = format.BaseName(t.Name, v.Kind) + " " + format.Title(v.Name)
+			s.Name = format.BaseName(t.Name, v.Kind) + " " + template.Title(v.Name)
 		}
 		p := &format.Picker{V: v}
 		for _, r := range rows {
