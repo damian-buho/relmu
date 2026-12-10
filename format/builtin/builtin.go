@@ -23,6 +23,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/terminal"
 	"kiota.ch/damian-buho/relmu/format/termsvg"
 	"kiota.ch/damian-buho/relmu/format/vscode"
+	"kiota.ch/damian-buho/relmu/format/wallpaper"
 )
 
 // Registry holds every compiled-in format plus extra exporters; log receives exporter diagnostics.
@@ -38,6 +39,7 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		opencode.Exporter{},
 		preview.Exporter{},
 		termsvg.Exporter{},
+		wallpaper.Exporter{},
 		vscode.Exporter{},
 	}
 	importers := []format.Importer{

@@ -145,6 +145,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   as one SVG window per variant; each space-free word is its own `<text>` at its column, since Chromium collapses
   spaces inside SVG text. Goldens `testdata/term-svg/` and the copies in `docs/images/` are Deus, rewritten together
   with `go test ./format/termsvg -update`
+- `wallpaper` (`format/wallpaper`) draws SVG wallpapers (`ridges`, `bands`) seeded by FNV of palette and variant name
+  (SplitMix64), so output is deterministic; goldens `testdata/wallpaper/` are Deus at 1920×1080 per style (`-update`)
 - Editors (`helix`, `neovim`, `sublime`, `vim`, `zed`) share `format/editor`: `table.json` holds each editor’s UI and
   classic groups, the ANSI order and the font style per tag (keyword bold; comment, doc-comment, constant italic);
   Neovim Tree-sitter and `@lsp.type.*` groups and Sublime/VS Code TextMate scopes come from the theme’s vocabulary roles
