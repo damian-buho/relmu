@@ -234,6 +234,9 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		}
 		v.colors[cn] = c
 	}
+	if err := v.spread(); err != nil {
+		return nil, err
+	}
 	return v, nil
 }
 

@@ -87,6 +87,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   palette ones on `testdata/ember.yaml`)
 - CEL is `cel.dev/cel-go` (the repo moved to `github.com/cel-expr/cel-go`; the old `github.com/google/cel-go` path is
   frozen); YAML is `go.yaml.in/yaml/v3`, strict (`KnownFields`) everywhere
+- Generated hue pairs failing a `hues` gate marked `solve: chroma` (only `distinctness`: OKLab 0.02 and ΔE00 1) get
+  the least chroma that parts them (`palette/spread.go`, 0.001 steps, after the contrast fix, refixed after); declared
+  colours and `Faithful` never move. The `vision` hue gate stays report-only: chroma cannot part dichromat confusions
 - Contrast floors, surfaces and distinctness are CEL rule packs in `rules/packs/`, never thresholds in Go; the gate
   reads metrics as `m.<name>` and the floor row as `floor.<column>`, declared per pack so typos fail at load.
   `contrast.Tiers` still serves `relmu contrast --tier`; `TestTiersPack_MatchesContrastTiers` keeps the two equal

@@ -541,10 +541,10 @@
       "colorSpace": "oklch",
       "components": [
         0.8334,
-        0.0552,
+        0.0582,
         180
       ],
-      "hex": "#a2d5ca"
+      "hex": "#9fd5ca"
     }
   },
   "bright-cyan": {
@@ -553,10 +553,10 @@
       "colorSpace": "oklch",
       "components": [
         0.8334,
-        0.0552,
+        0.0582,
         200
       ],
-      "hex": "#9ed4d7"
+      "hex": "#9cd4d7"
     }
   },
   "bright-blue": {
@@ -853,10 +853,10 @@
       "colorSpace": "oklch",
       "components": [
         0.8334,
-        0.0552,
+        0.0582,
         200
       ],
-      "hex": "#9ed4d7"
+      "hex": "#9cd4d7"
     }
   },
   "label": {

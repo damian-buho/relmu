@@ -42,7 +42,7 @@
     {"name": "boolean", "scope": "constant.language.boolean", "foreground": "#debcda"},
     {"name": "escape", "scope": "constant.character.escape", "foreground": "#d9cca4"},
     {"name": "regexp", "scope": "string.regexp", "foreground": "#d9cca4"},
-    {"name": "decorator", "scope": "meta.decorator, entity.name.function.decorator", "foreground": "#9ed4d7"},
+    {"name": "decorator", "scope": "meta.decorator, entity.name.function.decorator", "foreground": "#9cd4d7"},
     {"name": "label", "scope": "entity.name.label", "foreground": "#e3b460"},
     {"name": "parameter", "scope": "variable.parameter", "foreground": "#aeccec"},
     {"name": "field", "scope": "variable.other.property, variable.other.member", "foreground": "#77b7f9"},

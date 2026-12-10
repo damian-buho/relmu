@@ -31,7 +31,7 @@
 "diff.plus" = "#77c488"
 "diff.minus" = "#fa9b90"
 "diff.delta" = "#77b7f9"
-"attribute" = "#9ed4d7"
+"attribute" = "#9cd4d7"
 "type" = "#42cdd4"
 "constructor" = "#42cdd4"
 "constant" = { fg = "#debcda", modifiers = ["italic"] }

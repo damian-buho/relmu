@@ -412,6 +412,11 @@ Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible
 keywords. The tiers, the surfaces, the distinctness check and the colour-vision check are CEL rule packs: a pack of
 the same name in `$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
 
+Distinctness: two generated hue names must stay one just-noticeable difference apart (OKLab ΔE 0.02 and CIEDE2000 1).
+A pair below gets the least extra chroma that parts it, lightness and hue kept, and the report lists the move as a
+nudge (`bright-teal: … for distinct from bright-cyan (chroma 0.055 → 0.058)`). Colours you declare never move. A hue
+gate opts in with `solve: chroma`; drop it in your own `distinctness` pack to keep the soul’s chroma everywhere.
+
 Colour vision: the status tags of each vocabulary `status` group (`error`, `warning`, `success`; `diff-added`,
 `diff-removed`) must stay apart as people with protanopia, deuteranopia and tritanopia see them, simulated after
 [Machado, Oliveira and Fernandes 2009](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html)

@@ -32,6 +32,8 @@ const (
 	AppliesHues = "hues"
 	// AppliesStatus checks every two tags of each vocabulary status group.
 	AppliesStatus = "status"
+	// SolveChroma lets the solver raise generated hues’ chroma to pass a hues gate.
+	SolveChroma = "chroma"
 )
 
 //go:embed packs/*.yaml
@@ -53,6 +55,7 @@ type GateSpec struct {
 	Applies string `yaml:"applies" json:"applies"`
 	Pass    string `yaml:"pass" json:"pass"`
 	Margin  string `yaml:"margin,omitempty" json:"margin,omitempty"`
+	Solve   string `yaml:"solve,omitempty" json:"solve,omitempty"`
 	Doc     string `yaml:"doc,omitempty" json:"doc,omitempty"`
 }
 
@@ -69,8 +72,10 @@ type Pack struct {
 // Gate is a compiled gate with the metrics of its pack.
 type Gate struct {
 	Pack, Name, Level, Applies string
-	metrics                    []metric
-	pass, margin               cel.Program
+	// Solve names what the solver may move to pass a hues gate (`chroma`), or is empty.
+	Solve        string
+	metrics      []metric
+	pass, margin cel.Program
 }
 
 type metric struct {
@@ -181,11 +186,14 @@ func Compile(packs map[string]*Pack) (*Set, error) {
 			if g.Applies != AppliesTiered && g.Applies != AppliesHues && g.Applies != AppliesStatus {
 				return nil, fmt.Errorf("rule pack %s, gate %s: applies %q, expected tiered, hues or status", pn, gn, g.Applies)
 			}
+			if g.Solve != "" && (g.Solve != SolveChroma || g.Applies != AppliesHues) {
+				return nil, fmt.Errorf("rule pack %s, gate %s: solve %q, expected chroma on a hues gate", pn, gn, g.Solve)
+			}
 			pass, err := program(env, g.Pass, cel.BoolType)
 			if err != nil {
 				return nil, fmt.Errorf("rule pack %s, gate %s, pass: %w", pn, gn, err)
 			}
-			cg := &Gate{Pack: pn, Name: gn, Level: g.Level, Applies: g.Applies, metrics: metrics, pass: pass}
+			cg := &Gate{Pack: pn, Name: gn, Level: g.Level, Applies: g.Applies, Solve: g.Solve, metrics: metrics, pass: pass}
 			if g.Margin != "" {
 				if cg.margin, err = program(env, g.Margin, cel.DoubleType); err != nil {
 					return nil, fmt.Errorf("rule pack %s, gate %s, margin: %w", pn, gn, err)

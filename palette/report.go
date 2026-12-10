@@ -200,38 +200,26 @@ func (t *Theme) passes(fg, bg color.Color, floor map[string]float64) (bool, erro
 
 // closest lists every pair of different generated hue names, nearest first.
 func (t *Theme) closest(v *Variant) ([]HuePair, error) {
-	var hues []string
-	for _, pre := range []string{"", "bright-"} {
-		for _, h := range t.vocab.Hues {
-			if h.Generated() {
-				hues = append(hues, pre+h.Name)
-			}
-		}
-	}
 	var out []HuePair
-	for i, a := range hues {
-		for _, b := range hues[i+1:] {
-			if strings.TrimPrefix(a, "bright-") == strings.TrimPrefix(b, "bright-") {
-				continue
-			}
-			ca, err := v.Pick(a)
-			if err != nil {
-				return nil, err
-			}
-			cb, err := v.Pick(b)
-			if err != nil {
-				return nil, err
-			}
-			hp := HuePair{A: a, B: b, DeltaE: gamut.DeltaEOK(ca, cb), Distinct: true}
-			for _, g := range t.hues {
-				ok, _, err := g.Eval(ca, cb, nil)
-				if err != nil {
-					return nil, err
-				}
-				hp.Distinct = hp.Distinct && ok
-			}
-			out = append(out, hp)
+	for _, p := range t.huePairs() {
+		a, b := p[0], p[1]
+		ca, err := v.Pick(a)
+		if err != nil {
+			return nil, err
 		}
+		cb, err := v.Pick(b)
+		if err != nil {
+			return nil, err
+		}
+		hp := HuePair{A: a, B: b, DeltaE: gamut.DeltaEOK(ca, cb), Distinct: true}
+		for _, g := range t.hues {
+			ok, _, err := g.Eval(ca, cb, nil)
+			if err != nil {
+				return nil, err
+			}
+			hp.Distinct = hp.Distinct && ok
+		}
+		out = append(out, hp)
 	}
 	slices.SortStableFunc(out, func(x, y HuePair) int {
 		if math.Abs(x.DeltaE-y.DeltaE) > tieDeltaE {

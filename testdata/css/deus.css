@@ -50,8 +50,8 @@
   --deus-bright-orange: oklch(83.34% 0.0552 55);
   --deus-bright-yellow: oklch(84.5% 0.0552 92.18);
   --deus-bright-green: oklch(83.34% 0.0552 150);
-  --deus-bright-teal: oklch(83.34% 0.0552 180);
-  --deus-bright-cyan: oklch(83.34% 0.0552 200);
+  --deus-bright-teal: oklch(83.34% 0.0582 180);
+  --deus-bright-cyan: oklch(83.34% 0.0582 200);
   --deus-bright-blue: oklch(83.34% 0.0552 250);
   --deus-bright-indigo: oklch(83.34% 0.0552 275);
   --deus-bright-purple: oklch(83.34% 0.0552 305);
@@ -76,7 +76,7 @@
   --deus-boolean: oklch(83.34% 0.0552 330);
   --deus-escape: oklch(84.5% 0.0552 92.18);
   --deus-regexp: oklch(84.5% 0.0552 92.18);
-  --deus-decorator: oklch(83.34% 0.0552 200);
+  --deus-decorator: oklch(83.34% 0.0582 200);
   --deus-label: oklch(79.5% 0.1158 80.34);
   --deus-parameter: oklch(83.34% 0.0552 250);
   --deus-field: oklch(76.25% 0.1158 250);
@@ -220,8 +220,8 @@
   --deus-bright-orange: oklch(83.34% 0.0552 55);
   --deus-bright-yellow: oklch(84.5% 0.0552 92.18);
   --deus-bright-green: oklch(83.34% 0.0552 150);
-  --deus-bright-teal: oklch(83.34% 0.0552 180);
-  --deus-bright-cyan: oklch(83.34% 0.0552 200);
+  --deus-bright-teal: oklch(83.34% 0.0582 180);
+  --deus-bright-cyan: oklch(83.34% 0.0582 200);
   --deus-bright-blue: oklch(83.34% 0.0552 250);
   --deus-bright-indigo: oklch(83.34% 0.0552 275);
   --deus-bright-purple: oklch(83.34% 0.0552 305);
@@ -246,7 +246,7 @@
   --deus-boolean: oklch(83.34% 0.0552 330);
   --deus-escape: oklch(84.5% 0.0552 92.18);
   --deus-regexp: oklch(84.5% 0.0552 92.18);
-  --deus-decorator: oklch(83.34% 0.0552 200);
+  --deus-decorator: oklch(83.34% 0.0582 200);
   --deus-label: oklch(79.5% 0.1158 80.34);
   --deus-parameter: oklch(83.34% 0.0552 250);
   --deus-field: oklch(76.25% 0.1158 250);
@@ -389,8 +389,8 @@
     --deus-bright-orange: #e6c0a7;
     --deus-bright-yellow: #d9cca4;
     --deus-bright-green: #b0d3b6;
-    --deus-bright-teal: #a2d5ca;
-    --deus-bright-cyan: #9ed4d7;
+    --deus-bright-teal: #9fd5ca;
+    --deus-bright-cyan: #9cd4d7;
     --deus-bright-blue: #aeccec;
     --deus-bright-indigo: #bdc6ed;
     --deus-bright-purple: #d1c0e6;
@@ -415,7 +415,7 @@
     --deus-boolean: #debcda;
     --deus-escape: #d9cca4;
     --deus-regexp: #d9cca4;
-    --deus-decorator: #9ed4d7;
+    --deus-decorator: #9cd4d7;
     --deus-label: #e3b460;
     --deus-parameter: #aeccec;
     --deus-field: #77b7f9;
@@ -559,8 +559,8 @@
     --deus-bright-orange: #e6c0a7;
     --deus-bright-yellow: #d9cca4;
     --deus-bright-green: #b0d3b6;
-    --deus-bright-teal: #a2d5ca;
-    --deus-bright-cyan: #9ed4d7;
+    --deus-bright-teal: #9fd5ca;
+    --deus-bright-cyan: #9cd4d7;
     --deus-bright-blue: #aeccec;
     --deus-bright-indigo: #bdc6ed;
     --deus-bright-purple: #d1c0e6;
@@ -585,7 +585,7 @@
     --deus-boolean: #debcda;
     --deus-escape: #d9cca4;
     --deus-regexp: #d9cca4;
-    --deus-decorator: #9ed4d7;
+    --deus-decorator: #9cd4d7;
     --deus-label: #e3b460;
     --deus-parameter: #aeccec;
     --deus-field: #77b7f9;

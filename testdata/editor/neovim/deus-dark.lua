@@ -107,7 +107,7 @@ hl(0, "@constant", { fg = "#debcda", italic = true })
 hl(0, "@boolean", { fg = "#debcda" })
 hl(0, "@string.escape", { fg = "#d9cca4" })
 hl(0, "@string.regexp", { fg = "#d9cca4" })
-hl(0, "@attribute", { fg = "#9ed4d7" })
+hl(0, "@attribute", { fg = "#9cd4d7" })
 hl(0, "@label", { fg = "#e3b460" })
 hl(0, "@variable.parameter", { fg = "#aeccec" })
 hl(0, "@property", { fg = "#77b7f9" })
@@ -135,7 +135,7 @@ hl(0, "@lsp.type.string", { fg = "#76c387" })
 hl(0, "@lsp.type.number", { fg = "#e19bda" })
 hl(0, "@lsp.type.enumMember", { fg = "#debcda", italic = true })
 hl(0, "@lsp.type.regexp", { fg = "#d9cca4" })
-hl(0, "@lsp.type.decorator", { fg = "#9ed4d7" })
+hl(0, "@lsp.type.decorator", { fg = "#9cd4d7" })
 hl(0, "@lsp.type.parameter", { fg = "#aeccec" })
 hl(0, "@lsp.type.property", { fg = "#77b7f9" })
 hl(0, "@lsp.type.comment", { fg = "#cfae74", italic = true })
@@ -153,5 +153,5 @@ vim.g.terminal_color_10 = "#b0d3b6"
 vim.g.terminal_color_11 = "#d9cca4"
 vim.g.terminal_color_12 = "#aeccec"
 vim.g.terminal_color_13 = "#debcda"
-vim.g.terminal_color_14 = "#9ed4d7"
+vim.g.terminal_color_14 = "#9cd4d7"
 vim.g.terminal_color_15 = "#eee9d9"

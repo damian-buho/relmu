@@ -5,6 +5,7 @@
 package palette
 
 import (
+	"math"
 	"strings"
 	"testing"
 
@@ -276,5 +277,73 @@ func TestResolve_GamutMapping(t *testing.T) {
 		if md := r.Markdown(); strings.Contains(md, "Mapped into") != (len(tc.mapped) > 0) {
 			t.Errorf("%s: report mapping section wrong:\n%s", th.Gamut().Name, md)
 		}
+	}
+}
+
+const closeHues = bare + "hues:\n  - {name: teal, centre: 180}\n  - {name: cyan, centre: 200}\n"
+
+func closePalette(colors string) string {
+	return "version: 1\nname: t\ncolors: {s: 'oklch(80% 0.03 90)'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n" + colors
+}
+
+// distinct reports whether the distinctness gate passes two colours.
+func distinct(t *testing.T, th *Theme, a, b color.Color) bool {
+	t.Helper()
+	n, err := th.failing(a, b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n == 0
+}
+
+// Generated hues closer than the JND gain the least chroma that parts them: one step less still fails.
+func TestSpread_RaisesGeneratedChromaToTheEdge(t *testing.T) {
+	th, err := theme(t, closeHues, closePalette("      fg: {value: '#cccccc'}\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := th.Variants[0]
+	teal, cyan := v.colors["teal"], v.colors["cyan"]
+	if teal.C <= 0.03 || teal.C != cyan.C || !distinct(t, th, teal, cyan) {
+		t.Fatalf("teal %v, cyan %v", teal, cyan)
+	}
+	less := func(c color.Color) color.Color { return color.OKLCH(c.L, c.C-spreadStep, c.H) }
+	if distinct(t, th, less(teal), less(cyan)) {
+		t.Errorf("chroma %.4f also passes: not the least", teal.C-spreadStep)
+	}
+	if len(v.Nudges) == 0 || !strings.Contains(v.Nudges[0].String(), "distinct from") {
+		t.Errorf("nudges %v", v.Nudges)
+	}
+}
+
+// Declared colours never move, and a faithful resolve spreads nothing.
+func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
+	th, err := theme(t, closeHues, closePalette("      teal: {value: 'oklch(80% 0.03 180)'}\n      cyan: {value: 'oklch(80% 0.03 200)'}\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := th.Variants[0]
+	for _, n := range v.Nudges {
+		if n.Tag == "teal" || n.Tag == "cyan" {
+			t.Errorf("declared %s nudged: %v", n.Tag, n)
+		}
+	}
+	if v.colors["teal"].C != 0.03 || v.colors["cyan"].C != 0.03 {
+		t.Errorf("declared teal %v, cyan %v", v.colors["teal"], v.colors["cyan"])
+	}
+	vocab, err := vocabulary.Parse([]byte(closeHues), "test-vocabulary")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Parse([]byte(closePalette("      fg: {value: '#cccccc'}\n")), "test-palette")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ft, err := Resolve(p, Options{Vocabulary: vocab, Rules: mustRules(t), Faithful: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v := ft.Variants[0]; math.Abs(v.colors["teal"].C-0.03) > 1e-9 || len(v.Nudges) != 0 {
+		t.Errorf("faithful teal %v, nudges %v", v.colors["teal"], v.Nudges)
 	}
 }

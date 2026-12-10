@@ -42,7 +42,7 @@
     "terminal.ansiBrightYellow": "#d9cca4",
     "terminal.ansiBrightBlue": "#aeccec",
     "terminal.ansiBrightMagenta": "#debcda",
-    "terminal.ansiBrightCyan": "#9ed4d7",
+    "terminal.ansiBrightCyan": "#9cd4d7",
     "terminal.ansiBrightWhite": "#eee9d9"
   },
   "tokenColors": [
@@ -65,7 +65,7 @@
     {"name": "boolean", "scope": ["constant.language.boolean"], "settings": {"foreground": "#debcda"}},
     {"name": "escape", "scope": ["constant.character.escape"], "settings": {"foreground": "#d9cca4"}},
     {"name": "regexp", "scope": ["string.regexp"], "settings": {"foreground": "#d9cca4"}},
-    {"name": "decorator", "scope": ["meta.decorator", "entity.name.function.decorator"], "settings": {"foreground": "#9ed4d7"}},
+    {"name": "decorator", "scope": ["meta.decorator", "entity.name.function.decorator"], "settings": {"foreground": "#9cd4d7"}},
     {"name": "label", "scope": ["entity.name.label"], "settings": {"foreground": "#e3b460"}},
     {"name": "parameter", "scope": ["variable.parameter"], "settings": {"foreground": "#aeccec"}},
     {"name": "field", "scope": ["variable.other.property", "variable.other.member"], "settings": {"foreground": "#77b7f9"}},
@@ -92,7 +92,7 @@
     "number": "#e19bda",
     "enumMember": {"foreground": "#debcda", "italic": true},
     "regexp": "#d9cca4",
-    "decorator": "#9ed4d7",
+    "decorator": "#9cd4d7",
     "parameter": "#aeccec",
     "property": "#77b7f9",
     "comment": {"foreground": "#cfae74", "italic": true}

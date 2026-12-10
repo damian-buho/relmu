@@ -165,7 +165,7 @@
 <text x="326.8" y="706.25" fill="#e4cda2" textLength="16.8">12</text>
 <rect x="394" y="692" width="75.6" height="19" fill="#debcda"/>
 <text x="402.4" y="706.25" fill="#e4cda2" textLength="16.8">13</text>
-<rect x="469.6" y="692" width="75.6" height="19" fill="#9ed4d7"/>
+<rect x="469.6" y="692" width="75.6" height="19" fill="#9cd4d7"/>
 <text x="478" y="706.25" fill="#e4cda2" textLength="16.8">14</text>
 <rect x="545.2" y="692" width="75.6" height="19" fill="#eee9d9"/>
 <text x="553.6" y="706.25" fill="#e4cda2" textLength="16.8">15</text>
@@ -183,7 +183,7 @@
 <text x="242.8" y="744.25" fill="#d9cca4" textLength="67.2">bright11</text>
 <text x="318.4" y="744.25" fill="#aeccec" textLength="67.2">bright12</text>
 <text x="394" y="744.25" fill="#debcda" textLength="67.2">bright13</text>
-<text x="469.6" y="744.25" fill="#9ed4d7" textLength="67.2">bright14</text>
+<text x="469.6" y="744.25" fill="#9cd4d7" textLength="67.2">bright14</text>
 <text x="545.2" y="744.25" fill="#eee9d9" textLength="67.2">bright15</text>
 <text x="16" y="763.25" fill="#e4cda2" textLength="33.6" font-weight="bold">bold</text>
 <text x="58" y="763.25" fill="#9d8e71" textLength="25.2">dim</text>

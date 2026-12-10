@@ -73,11 +73,11 @@
         "terminal.ansi.bright_yellow": "#d9cca4",
         "terminal.ansi.bright_blue": "#aeccec",
         "terminal.ansi.bright_magenta": "#debcda",
-        "terminal.ansi.bright_cyan": "#9ed4d7",
+        "terminal.ansi.bright_cyan": "#9cd4d7",
         "terminal.ansi.bright_white": "#eee9d9",
         "players": [{"cursor": "#d9cca4", "selection": "#3e3116", "background": "#d9cca4"}],
         "syntax": {
-          "attribute": {"color": "#9ed4d7"},
+          "attribute": {"color": "#9cd4d7"},
           "boolean": {"color": "#debcda"},
           "comment": {"color": "#cfae74", "font_style": "italic"},
           "comment.doc": {"color": "#cfae74", "font_style": "italic"},

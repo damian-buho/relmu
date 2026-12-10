@@ -123,8 +123,8 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
@@ -253,8 +253,8 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
@@ -383,8 +383,8 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
@@ -513,8 +513,8 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color auto
 exit 0
 --- stdout
 Ember palette
-  dark   80 tags, 13 pairs, 17 nudges  all pass
-  light  80 tags, 13 pairs, 27 nudges  all pass
+  dark   80 tags, 13 pairs, 31 nudges  all pass
+  light  80 tags, 13 pairs, 47 nudges  all pass
 --- stderr
 building ../../testdata/ember.yaml…
 Run relmu build ../../testdata/ember.yaml --all for the full report.

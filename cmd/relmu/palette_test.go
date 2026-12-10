@@ -23,7 +23,7 @@ const deus = "../../testdata/palette-lab/deus.yaml"
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
 	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules)
-	if code != exitOK || out != "Deus palette\n  dark   80 tags, 18 pairs, 23 nudges  all pass\n  light  80 tags, 18 pairs, 33 nudges  all pass\n" || !strings.Contains(errb, "--all for the full report") {
+	if code != exitOK || out != "Deus palette\n  dark   80 tags, 18 pairs, 25 nudges  all pass\n  light  80 tags, 18 pairs, 33 nudges  all pass\n" || !strings.Contains(errb, "--all for the full report") {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
 	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")

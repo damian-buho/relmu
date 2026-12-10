@@ -111,11 +111,28 @@ func TestTierGate_Colours(t *testing.T) {
 func TestDistinctGate_JND(t *testing.T) {
 	g := mustLoad(t, "").Gates(AppliesHues)[0]
 	for _, c := range []struct {
-		de   float64
-		pass bool
-	}{{0.02, true}, {0.0199, false}} {
-		if pass, _, err := g.EvalMetrics(map[string]float64{"de": c.de}, nil); err != nil || pass != c.pass {
-			t.Errorf("ΔE %v: pass %v err %v, want %v", c.de, pass, err, c.pass)
+		de, de00 float64
+		pass     bool
+	}{{0.02, 1, true}, {0.0199, 1, false}, {0.02, 0.999, false}} {
+		if pass, _, err := g.EvalMetrics(map[string]float64{"de": c.de, "de00": c.de00}, nil); err != nil || pass != c.pass {
+			t.Errorf("ΔE %v, ΔE00 %v: pass %v err %v, want %v", c.de, c.de00, pass, err, c.pass)
+		}
+	}
+	if g.Solve != SolveChroma {
+		t.Errorf("distinct solve %q, want chroma", g.Solve)
+	}
+}
+
+// `solve` takes only chroma, and only on a hues gate.
+func TestLoad_SolveRefused(t *testing.T) {
+	for name, gate := range map[string]string{"lightness": "applies: hues\n    solve: lightness", "tiered": "applies: tiered\n    solve: chroma"} {
+		dir := t.TempDir()
+		pack := "version: 1\nname: mine\nsource: {citation: c}\nmetrics: {de: 'deltaE(fg, bg)'}\ngates:\n  g:\n    level: soft\n    " + gate + "\n    pass: m.de >= 0.02\n"
+		if err := os.WriteFile(filepath.Join(dir, "mine.yaml"), []byte(pack), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Load(dir); err == nil || !strings.Contains(err.Error(), "expected chroma on a hues gate") {
+			t.Errorf("%s: %v", name, err)
 		}
 	}
 }
