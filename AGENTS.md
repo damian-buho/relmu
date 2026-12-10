@@ -80,7 +80,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   name, declared target or user rule pack found in two places is an error naming both. The project root is the nearest
   ancestor holding `.relmu/`. `targets/` of every directory load as one set (`declarative.LoadDirs`, so `extends`
   crosses packs); `rules/` joins beside `--rules`; `palettes/` resolve as `pack:<pack>/<palette>` in `build` and
-  host-config paths; `names/` is only counted until M6. `relmu packs --check` loads all of it. `RELMU_NO_PACKS` turns
+  host-config paths; `names/` is only counted until M6. `relmu pack check` loads all of it. `RELMU_NO_PACKS` turns
   packs off
 - Terminals (`alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm`, `windows-terminal`) share one package,
   `format/terminal`: `table.json` maps each terminal’s key paths to tags (third field `optional`: written only when the

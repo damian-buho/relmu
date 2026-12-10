@@ -54,7 +54,8 @@ build a.yaml b.yaml
 convert
 convert a b
 fmt
-packs extra
+pack extra
+pack list extra
 check-updates extra
 completion
 completion fish
@@ -77,7 +78,7 @@ func goldenCases() []goldenCase {
 			args := strings.Fields(line)
 			cases = append(cases, goldenCase{fmt.Sprintf("%s %s %d args", lang, args[0], len(args)-1), []string{"LANGUAGE", lang}, args})
 		}
-		for _, line := range []string{"colr", "color red --plian", "mix red blue --amount", "mix red blue --amount lots", "color red -q -v", "color nope"} {
+		for _, line := range []string{"colr", "color red --plian", "mix red blue --amount", "mix red blue --amount lots", "color red -q -v", "color nope", "pack lst"} {
 			cases = append(cases, goldenCase{lang + " " + line, []string{"LANGUAGE", lang}, strings.Fields(line)})
 		}
 	}

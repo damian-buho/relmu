@@ -25,7 +25,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34mpacks[m    List the packs relmu finds and where each comes from
+  [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -100,7 +100,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34mpacks[m    List the packs relmu finds and where each comes from
+  [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -175,7 +175,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34mpacks[m    List the packs relmu finds and where each comes from
+  [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -250,7 +250,7 @@ Palette commands:
   build    Resolve every tag of a palette, hold each to its contrast tier and report
   convert  Convert an app’s theme to another format, colour for colour
   fmt      Rewrite every colour of a palette as canonical oklch()
-  packs    List the packs relmu finds and where each comes from
+  pack     List and check the packs relmu finds
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -561,13 +561,20 @@ Common flags:
 
 Run relmu fmt --help for every flag.
 relmu fmt needs <palette.yaml>....
--- en packs 1 args --
-$ relmu packs extra
+-- en pack 1 args --
+$ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu packs takes no arguments (got 1).
-Run relmu packs --help for every flag.
+relmu pack has no command "extra".
+Run relmu pack --help to see every command.
+-- en pack 2 args --
+$ relmu pack list extra
+exit 2
+--- stdout
+--- stderr
+relmu pack list takes no arguments (got 1).
+Run relmu pack list --help for every flag.
 -- en check-updates 1 args --
 $ relmu check-updates extra
 exit 2
@@ -905,13 +912,20 @@ Opciones comunes:
 
 Ejecuta relmu fmt --help para ver todas las opciones.
 relmu fmt requiere <palette.yaml>....
--- es packs 1 args --
-$ relmu packs extra
+-- es pack 1 args --
+$ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu packs no admite argumentos (recibidos: 1).
-Ejecuta relmu packs --help para ver todas las opciones.
+relmu pack has no command "extra".
+Run relmu pack --help to see every command.
+-- es pack 2 args --
+$ relmu pack list extra
+exit 2
+--- stdout
+--- stderr
+relmu pack list no admite argumentos (recibidos: 1).
+Ejecuta relmu pack list --help para ver todas las opciones.
 -- es check-updates 1 args --
 $ relmu check-updates extra
 exit 2
@@ -1249,13 +1263,20 @@ exit 2
 
 Запустіть relmu fmt --help, щоб побачити всі прапорці.
 relmu fmt потребує <palette.yaml>....
--- uk packs 1 args --
-$ relmu packs extra
+-- uk pack 1 args --
+$ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu packs не приймає аргументів (отримано 1).
-Запустіть relmu packs --help, щоб побачити всі прапорці.
+relmu pack has no command "extra".
+Run relmu pack --help to see every command.
+-- uk pack 2 args --
+$ relmu pack list extra
+exit 2
+--- stdout
+--- stderr
+relmu pack list не приймає аргументів (отримано 1).
+Запустіть relmu pack list --help, щоб побачити всі прапорці.
 -- uk check-updates 1 args --
 $ relmu check-updates extra
 exit 2

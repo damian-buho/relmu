@@ -175,7 +175,7 @@ func TestParseFormats_CoverParser(t *testing.T) {
 }
 
 func TestPlaceholders_FromUseLine(t *testing.T) {
-	for use, want := range map[string]string{"fmt <palette.yaml>...": "palette.yaml", "contrast <foreground> <background>": "foreground background", "packs": "", "help [command]": ""} {
+	for use, want := range map[string]string{"fmt <palette.yaml>...": "palette.yaml", "contrast <foreground> <background>": "foreground background", "list": "", "help [command]": ""} {
 		if got := strings.Join(placeholders(&cobra.Command{Use: use}), " "); got != want {
 			t.Errorf("%q: %q, want %q", use, got, want)
 		}
@@ -258,4 +258,28 @@ func TestParseMessage_FallsBackToEnglish(t *testing.T) {
 	if got := parseMessage(&color.ParseError{Msg: "new reason", Format: "new %s"}); got != "new reason" {
 		t.Errorf("%q", got)
 	}
+}
+
+// Every help screen links a heading of the English usage page that exists.
+func TestDocsLink_AnchorExists(t *testing.T) {
+	doc, err := os.ReadFile(filepath.Join("..", "..", "docs", "how-to", "cli.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	anchors := map[string]bool{}
+	for line := range strings.Lines(string(doc)) {
+		if title, ok := strings.CutPrefix(strings.TrimLeft(line, "#"), " "); ok && strings.HasPrefix(line, "#") {
+			anchors[strings.ReplaceAll(strings.ToLower(strings.Trim(strings.TrimSpace(title), "`")), " ", "-")] = true
+		}
+	}
+	var walk func(*cobra.Command)
+	walk = func(c *cobra.Command) {
+		if _, anchor, ok := strings.Cut(docsLink(c), "#"); ok && c.Name() != helpName && !anchors[anchor] {
+			t.Errorf("%s links #%s, which no heading of docs/how-to/cli.md makes", c.CommandPath(), anchor)
+		}
+		for _, sub := range c.Commands() {
+			walk(sub)
+		}
+	}
+	walk(newApp(nil, &bytes.Buffer{}, &bytes.Buffer{}, env()).root())
 }

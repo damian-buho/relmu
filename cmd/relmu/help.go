@@ -186,7 +186,7 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 	}
 	section(i18n.T("Usage:"))
 	if c.HasAvailableSubCommands() {
-		b.WriteString("  relmu <" + i18n.T("command") + "> [" + i18n.T("flags") + "]\n")
+		b.WriteString("  " + c.CommandPath() + " <" + i18n.T("command") + "> [" + i18n.T("flags") + "]\n")
 	} else {
 		b.WriteString("  " + c.UseLine() + "\n")
 	}
@@ -195,15 +195,13 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 		b.WriteString("  " + strings.Join(c.Aliases, ", ") + "\n")
 	}
 	if !concise && c.HasAvailableSubCommands() {
+		if len(c.Groups()) == 0 {
+			section(i18n.T("Commands:"))
+			b.WriteString(aligned(commandRows(c, "")))
+		}
 		for _, g := range c.Groups() {
 			section(g.Title)
-			var rows [][2]string
-			for _, sub := range c.Commands() {
-				if sub.GroupID == g.ID && (sub.IsAvailableCommand() || sub.Name() == helpName) {
-					rows = append(rows, [2]string{styleLabel.Render(sub.Name()), sub.Short})
-				}
-			}
-			b.WriteString(aligned(rows))
+			b.WriteString(aligned(commandRows(c, g.ID)))
 		}
 	}
 	local, inherited := flagRows(c.LocalFlags(), concise), flagRows(c.InheritedFlags(), concise)
@@ -231,7 +229,7 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 	section(i18n.T("Report a bug:"))
 	b.WriteString("  " + issuesURL + "\n")
 	if c.HasAvailableSubCommands() {
-		b.WriteString("\n" + i18n.T("Run relmu <command> --help for a command’s flags.") + "\n")
+		b.WriteString("\n" + i18n.Tf("Run %s <command> --help for a command’s flags.", c.CommandPath()) + "\n")
 	}
 	return b.String()
 }
@@ -245,7 +243,18 @@ func docsLink(c *cobra.Command) string {
 	if !c.HasParent() {
 		return page
 	}
-	return page + "#relmu-" + c.Name()
+	return page + "#" + strings.ReplaceAll(c.CommandPath(), " ", "-")
+}
+
+// commandRows lists the subcommands of c in group, with their one-line description.
+func commandRows(c *cobra.Command, group string) [][2]string {
+	var rows [][2]string
+	for _, sub := range c.Commands() {
+		if sub.GroupID == group && (sub.IsAvailableCommand() || sub.Name() == helpName) {
+			rows = append(rows, [2]string{styleLabel.Render(sub.Name()), sub.Short})
+		}
+	}
+	return rows
 }
 
 // flagRows lists flags as label and usage, common ones first; concise keeps only the common ones.

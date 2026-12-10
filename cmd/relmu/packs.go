@@ -34,62 +34,101 @@ func (a *app) packs() ([]pack.Pack, error) {
 	return found, nil
 }
 
-func (a *app) packsCmd() *cobra.Command {
-	var check bool
+func (a *app) packCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "packs",
-		Short: i18n.T("List the packs relmu finds and where each comes from"),
-		Long: i18n.T("List the packs relmu finds and where each comes from.") + "\n\n" +
+		Use:   "pack",
+		Short: i18n.T("List and check the packs relmu finds"),
+		Long: i18n.T("List and check the packs relmu finds.") + "\n\n" +
 			i18n.T("A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."),
-		Example: "  relmu packs\n  relmu packs --check\n  relmu packs --json",
+		Example: "  relmu pack list\n  relmu pack check",
+		Args:    cobra.ArbitraryArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if len(args) == 0 {
+				_, err := fmt.Fprint(a.stdout, a.helpText(cmd, true))
+				return err
+			}
+			a.log.Debug("unknown command", "command", cmd.CommandPath(), "argument", args[0])
+			if near := cmd.SuggestionsFor(args[0]); len(near) > 0 {
+				return usageErr("%s has no command %q. Did you mean %s?\nRun %s --help to see every command.", cmd.CommandPath(), args[0], strings.Join(near, ", "), cmd.CommandPath())
+			}
+			return usageErr("%s has no command %q.\nRun %s --help to see every command.", cmd.CommandPath(), args[0], cmd.CommandPath())
+		},
+	}
+	cmd.SuggestionsMinimumDistance = 2
+	cmd.AddCommand(a.packListCmd(), a.packCheckCmd())
+	return cmd
+}
+
+func (a *app) packListCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:     "list",
+		Short:   i18n.T("List the packs relmu finds and where each comes from"),
+		Example: "  relmu pack list\n  relmu pack list --json",
 		Args:    cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			found, err := a.packs()
 			if err != nil {
 				return err
 			}
-			if check {
-				if err := a.checkPacks(found); err != nil {
-					return err
-				}
-			}
-			type listed struct {
-				pack.Pack
-				Contents map[string]int `json:"contents"`
-			}
-			out := make([]listed, 0, len(found))
-			for _, p := range found {
-				out = append(out, listed{p, p.Count()})
-				a.log.Debug("pack listed", "pack", p.Name, "dir", p.Dir, "contents", out[len(out)-1].Contents)
-			}
-			switch {
-			case a.json:
-				return a.printJSON(out)
-			case len(out) == 0 && !a.quiet:
-				wd, _ := os.Getwd()
-				fmt.Fprintln(a.stdout, i18n.T("No packs found. relmu searches:"))
-				for _, root := range pack.Roots(a.getenv, wd) {
-					fmt.Fprintln(a.stdout, "  "+root)
-				}
-				fmt.Fprintln(a.stdout, i18n.T("To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."))
-				return nil
-			}
-			for _, p := range out {
-				if a.quiet {
-					fmt.Fprintln(a.stdout, p.Name)
-					continue
-				}
-				counts := make([]string, 0, len(pack.Kinds))
-				for _, k := range pack.Kinds {
-					counts = append(counts, fmt.Sprintf("%s %d", k, p.Contents[k]))
-				}
-				fmt.Fprintf(a.stdout, "%s %s (%s)  %s\n  %s\n", p.Name, p.Version, p.Licence, strings.Join(counts, ", "), p.Dir)
-			}
-			return nil
+			return a.listPacks(found)
 		},
 	}
-	cmd.Flags().BoolVar(&check, "check", false, i18n.T("load every target, rule pack and palette of every pack, failing on the first broken one"))
-	return common(cmd, "check")
+}
+
+func (a *app) packCheckCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:     "check",
+		Short:   i18n.T("Load every target, rule pack and palette of every pack, failing on the first broken one"),
+		Example: "  relmu pack check",
+		Args:    cobra.NoArgs,
+		RunE: func(_ *cobra.Command, _ []string) error {
+			found, err := a.packs()
+			if err != nil {
+				return err
+			}
+			if err := a.checkPacks(found); err != nil {
+				return err
+			}
+			return a.listPacks(found)
+		},
+	}
+}
+
+// listPacks prints each pack with its version, licence, contents and directory, or where relmu searched when there is none.
+func (a *app) listPacks(found []pack.Pack) error {
+	type listed struct {
+		pack.Pack
+		Contents map[string]int `json:"contents"`
+	}
+	out := make([]listed, 0, len(found))
+	for _, p := range found {
+		out = append(out, listed{p, p.Count()})
+		a.log.Debug("pack listed", "pack", p.Name, "dir", p.Dir, "contents", out[len(out)-1].Contents)
+	}
+	switch {
+	case a.json:
+		return a.printJSON(out)
+	case len(out) == 0 && !a.quiet:
+		wd, _ := os.Getwd()
+		fmt.Fprintln(a.stdout, i18n.T("No packs found. relmu searches:"))
+		for _, root := range pack.Roots(a.getenv, wd) {
+			fmt.Fprintln(a.stdout, "  "+root)
+		}
+		fmt.Fprintln(a.stdout, i18n.T("To add one, make a directory with a pack.yaml in any of them; see relmu pack --help."))
+		return nil
+	}
+	for _, p := range out {
+		if a.quiet {
+			fmt.Fprintln(a.stdout, p.Name)
+			continue
+		}
+		counts := make([]string, 0, len(pack.Kinds))
+		for _, k := range pack.Kinds {
+			counts = append(counts, fmt.Sprintf("%s %d", k, p.Contents[k]))
+		}
+		fmt.Fprintf(a.stdout, "%s %s (%s)  %s\n  %s\n", p.Name, p.Version, p.Licence, strings.Join(counts, ", "), p.Dir)
+	}
+	return nil
 }
 
 // checkPacks loads every declared target and rule pack, then parses and resolves every pack palette.

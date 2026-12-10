@@ -29,7 +29,8 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
-| `relmu packs` | lists the packs relmu finds and where each comes from |
+| `relmu pack list` | lists the packs relmu finds and where each comes from |
+| `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints the bash or zsh completion script |
 | `relmu help` | shows the help of relmu or of one command, like `--help` |
@@ -73,7 +74,7 @@ defaults:
 
 A key that names no flag of any command is an error naming the file (exit 6), so a typo never passes silently.
 
-### Shell completion
+### `relmu completion`
 
 ```console
 $ relmu completion bash > ~/.local/share/bash-completion/completions/relmu
@@ -81,6 +82,23 @@ $ relmu completion zsh > "${fpath[1]}/_relmu"
 ```
 
 bash needs the `bash-completion` package; zsh needs `compinit` in `~/.zshrc`. Open a new shell afterwards.
+
+### `relmu check-updates`
+
+```text
+relmu check-updates [--timeout <duration>]
+```
+
+Asks kiota.ch for the latest release, one HTTPS request, and compares it with the installed version; it never runs on
+its own. `--timeout` bounds each attempt (default `10s`); a failed attempt is retried twice with backoff, then the
+command exits 5. The request honours `HTTPS_PROXY` and `NO_PROXY`. Progress and the request count go to stderr.
+
+```console
+$ relmu check-updates
+Asking https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest for the latest release…
+1 request(s) in 703ms.
+relmu v0.1.0 is the latest release.
+```
 
 ### `relmu color`
 
@@ -417,7 +435,12 @@ picks any tag through its fallback chain, and every colour filter: `hex`, `hex_n
 ALPHA`, `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
 `relmu` is reserved for `convert --to relmu`.
 
-### Packs
+### `relmu pack`
+
+```text
+relmu pack list
+relmu pack check
+```
 
 A pack bundles targets, their templates, rule packs, named sets and palettes in one directory, so they are shared and
 versioned together. relmu finds every directory holding a `pack.yaml` in `$XDG_CONFIG_HOME/relmu/packs/`,
@@ -431,7 +454,6 @@ holding `.relmu/`; a pack name found in two places is an error naming both. Cont
   palette `path`.
 - `names/` is counted only, until relmu reads named sets.
 
-`relmu packs --check` loads every target, rule pack and palette and exits 6 on the first broken one.
 `RELMU_NO_PACKS=1` turns packs off. The schema is `schema/pack-v1.json`.
 
 ```yaml
@@ -443,11 +465,21 @@ licence: MIT
 homepage: https://example.org/kitty-extras
 ```
 
+#### `relmu pack list`
+
+Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--json` all of it.
+With no pack it names the directories it searched.
+
 ```console
-$ relmu packs
+$ relmu pack list
 kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
   /home/me/.local/share/relmu/packs/kitty-extras
 ```
+
+#### `relmu pack check`
+
+Loads every target, rule pack and palette of every pack, exits 6 on the first broken one, then lists the packs like
+`relmu pack list`. Run it after editing a pack, before `relmu build` uses it.
 
 ## Exit codes
 
@@ -463,7 +495,8 @@ kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
 | 130 | stopped by Ctrl-C | run the command again; a second Ctrl-C quits at once and may leave a `.<name>.*` temporary file beside a target |
 
 From 0.3.0, a missing or broken file exits 6 instead of 2, `build` prints a summary instead of the full report and
-nothing with `--quiet`, and `completion` offers bash and zsh only.
+nothing with `--quiet`, `completion` offers bash and zsh only, and `relmu packs` and `relmu packs --check` become
+`relmu pack list` and `relmu pack check`.
 
 relmu collects no telemetry: it sends nothing anywhere except the one request `check-updates` makes when you run it.
 
