@@ -111,7 +111,8 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 		if t.Description != "" {
 			doc = append(doc, member{"description", t.Description})
 		}
-		doc = append(doc,
+		doc = append(
+			doc,
 			member{"modifiers", object{{modifier, object{{"contexts", contexts}, {"default", t.Variants[0].Name}}}}},
 			member{"resolutionOrder", []object{{{"$ref", "#/modifiers/" + modifier}}}},
 		)
