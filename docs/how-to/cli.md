@@ -198,7 +198,14 @@ oklch(56.93% 0 0) on oklch(62.68% 0 0)
   APCA Lc       0.0
   passes        no tier
   FAILS         legible (needs WCAG 3 and Lc 30)
+  for body      unreachable
+  for text      unreachable
+  for dim       oklch(94.5% 0 0) #ededed
+  for legible   oklch(36% 0 0) #3d3d3d
 ```
+
+Each `for` row is the foreground at the nearest lightness reaching a tier the pair misses, hue and chroma kept
+(`nearest` in `--json`, `null` when no lightness reaches it).
 
 A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor:
 

@@ -441,6 +441,9 @@ msgstr "se esperaban %d valores, se obtuvieron %d"
 msgid "flags"
 msgstr "opciones"
 
+msgid "for %s"
+msgstr "para %s"
+
 msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
 msgstr "opción del formato como `clave=valor`, por ejemplo prefix=ember para css (repetible)"
 
@@ -599,6 +602,9 @@ msgstr "espacio de color %q desconocido en color()"
 
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr "función %q desconocida, se esperaba un modelo de color como rgb, hsl, oklch o lab"
+
+msgid "unreachable"
+msgstr "inalcanzable"
 
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`archivo` de vocabulario en lugar del integrado"

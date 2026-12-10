@@ -191,14 +191,30 @@ func (a *app) contrastCmd() *cobra.Command {
 			m := measured(fg, bg)
 			best, ok := contrast.Strictest(fg, bg)
 			out := struct {
-				Foreground string  `json:"foreground"`
-				Background string  `json:"background"`
-				WCAG       float64 `json:"wcag"`
-				APCA       float64 `json:"apca"`
-				Strictest  string  `json:"strictest"`
-				Required   string  `json:"required,omitempty"`
-				Pass       *bool   `json:"pass,omitempty"`
-			}{Foreground: fg.String(), Background: bg.String(), WCAG: m.WCAG, APCA: m.APCA}
+				Foreground string             `json:"foreground"`
+				Background string             `json:"background"`
+				WCAG       float64            `json:"wcag"`
+				APCA       float64            `json:"apca"`
+				Strictest  string             `json:"strictest"`
+				Required   string             `json:"required,omitempty"`
+				Pass       *bool              `json:"pass,omitempty"`
+				Nearest    map[string]*string `json:"nearest"`
+			}{Foreground: fg.String(), Background: bg.String(), WCAG: m.WCAG, APCA: m.APCA, Nearest: map[string]*string{}}
+			var nearRows [][]string
+			for _, t := range contrast.Tiers {
+				c, reached := contrast.Nearest(fg, bg, t)
+				a.log.Debug("nearest", "tier", t.Name, "reached", reached, "colour", c.String())
+				if !reached {
+					out.Nearest[t.Name] = nil
+					nearRows = append(nearRows, []string{i18n.Tf("for %s", t.Name), i18n.T("unreachable")})
+					continue
+				}
+				s := c.String()
+				out.Nearest[t.Name] = &s
+				if !t.Passes(fg, bg) {
+					nearRows = append(nearRows, []string{i18n.Tf("for %s", t.Name), s + " " + c.Hex()})
+				}
+			}
 			if ok {
 				out.Strictest = best.Name
 			}
@@ -228,11 +244,14 @@ func (a *app) contrastCmd() *cobra.Command {
 					{i18n.T("APCA Lc"), fmt.Sprintf("%.1f", out.APCA)},
 					{i18n.T("passes"), verdict},
 				}
+				failRow := -1
 				if want != nil && !pass {
+					failRow = len(rows)
 					rows = append(rows, []string{i18n.T("FAILS"), i18n.Tf("%s (needs WCAG %v and Lc %v)", want.Name, want.WCAG, want.APCA)})
 				}
+				rows = append(rows, nearRows...)
 				a.table(rows, func(row, col int) lipgloss.Style {
-					if row == 3 && col == 0 {
+					if row == failRow && col == 0 {
 						return styleFail
 					}
 					return labelled(row, col)

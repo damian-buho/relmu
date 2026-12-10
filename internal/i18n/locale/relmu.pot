@@ -440,6 +440,9 @@ msgstr ""
 msgid "flags"
 msgstr ""
 
+msgid "for %s"
+msgstr ""
+
 msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
 msgstr ""
 
@@ -597,6 +600,9 @@ msgid "unknown colour space %q in color()"
 msgstr ""
 
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
+msgstr ""
+
+msgid "unreachable"
 msgstr ""
 
 msgid "vocabulary `file` instead of the embedded one"

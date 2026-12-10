@@ -15,6 +15,8 @@ import (
 	"testing"
 	"time"
 	"unicode/utf8"
+
+	"kiota.ch/damian-buho/relmu/color"
 )
 
 func env(kv ...string) func(string) string {
@@ -117,6 +119,20 @@ func TestContrast_TierExitCodes(t *testing.T) {
 	code, out, _ = runCLI(t, env(), "contrast", "#7a5c21", "#fcf9f0", "-q")
 	if code != exitOK || out != "5.90 77.3\n" {
 		t.Fatalf("quiet: %d %q", code, out)
+	}
+}
+
+// #767676 is the lightest grey reaching WCAG 4.5 on white; #777 misses it by 0.02.
+func TestContrast_NearestJSON(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "contrast", "#777", "#fff", "--json")
+	if code != exitOK || !strings.Contains(out, `"text": "oklch(56.75% 0 0)"`) || !strings.Contains(out, `"dim": "oklch(56.93% 0 0)"`) {
+		t.Fatalf("%d %q", code, out)
+	}
+	if code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--json"); !strings.Contains(out, `"body": null`) {
+		t.Fatalf("unreachable: %d %q", code, out)
+	}
+	if hex := color.MustParse("oklch(56.75% 0 0)").Hex(); hex != "#767676" {
+		t.Errorf("nearest text grey is %s", hex)
 	}
 }
 

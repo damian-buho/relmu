@@ -441,6 +441,9 @@ msgstr "очікувалося значень: %d, отримано: %d"
 msgid "flags"
 msgstr "прапорці"
 
+msgid "for %s"
+msgstr "для %s"
+
 msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
 msgstr "параметр формату як `ключ=значення`, наприклад prefix=ember для css (можна повторювати)"
 
@@ -599,6 +602,9 @@ msgstr "невідомий колірний простір %q у color()"
 
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr "невідома функція %q, очікувалася колірна модель, наприклад rgb, hsl, oklch або lab"
+
+msgid "unreachable"
+msgstr "недосяжно"
 
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`файл` словника замість убудованого"
