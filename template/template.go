@@ -13,6 +13,7 @@ import (
 	"strings"
 	gotemplate "text/template"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/cbroglie/mustache"
 	"golang.org/x/text/unicode/norm"
@@ -193,9 +194,20 @@ func render(t *mustache.Template, ctx any) (string, error) {
 	return out, nil
 }
 
-// Go renders a text/template over data with every filter and each extra as a function; a missing key is an error.
+// Title upper-cases the first letter of every space-separated word: `Deus dark` reads `Deus Dark`.
+func Title(s string) string {
+	words := strings.Split(s, " ")
+	for i, w := range words {
+		if r, size := utf8.DecodeRuneInString(w); size > 0 {
+			words[i] = string(unicode.ToUpper(r)) + w[size:]
+		}
+	}
+	return strings.Join(words, " ")
+}
+
+// Go renders a text/template over data with every filter, `title` and each extra as a function; a missing key is an error.
 func Go(name, text string, data any, extra ...gotemplate.FuncMap) (string, error) {
-	t := gotemplate.New(name).Option("missingkey=error").Funcs(Filters)
+	t := gotemplate.New(name).Option("missingkey=error").Funcs(Filters).Funcs(gotemplate.FuncMap{"title": Title})
 	for _, f := range extra {
 		t = t.Funcs(f)
 	}

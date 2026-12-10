@@ -112,7 +112,7 @@ ForegroundVisited={{tag "purple" | rgb_csv}}
 
 [General]
 ColorScheme={{.slug}}-{{.variant_slug}}
-Name={{.name}} {{.variant}}
+Name={{title (print .name " " .variant)}}
 
 [KDE]
 contrast=4

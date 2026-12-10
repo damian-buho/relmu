@@ -122,3 +122,16 @@ func TestMustacheStrict(t *testing.T) {
 		}
 	}
 }
+
+// title upper-cases each word’s first letter, non-ASCII included, and keeps the rest and empty words.
+func TestTitle(t *testing.T) {
+	for in, want := range map[string]string{"Deus dark": "Deus Dark", "émber  light": "Émber  Light", "": "", "x": "X", "dark-high-contrast": "Dark-high-contrast"} {
+		if got := Title(in); got != want {
+			t.Errorf("Title(%q) = %q, want %q", in, got, want)
+		}
+	}
+	out, err := Go("t", `{{title "deus dark"}}`, nil)
+	if err != nil || out != "Deus Dark" {
+		t.Errorf("Go title: %q %v", out, err)
+	}
+}
