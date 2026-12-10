@@ -120,6 +120,9 @@ func (r *Registry) ImporterFor(path string, data []byte) (Importer, error) {
 	return nil, fmt.Errorf("no importer claims %q; name the format with --from (known: %s)", path, strings.Join(slices.Sorted(keys(r.importers)), ", "))
 }
 
+// ImporterNames lists the importers by name, sorted.
+func (r *Registry) ImporterNames() []string { return slices.Sorted(keys(r.importers)) }
+
 // ExporterNames lists the exporters by name, sorted.
 func (r *Registry) ExporterNames() []string { return slices.Sorted(keys(r.exporters)) }
 
