@@ -78,7 +78,7 @@ func TestPacks_List(t *testing.T) {
 func TestPacks_TargetsJoinConvert(t *testing.T) {
 	deus := inTempDir(t)
 	getenv, _ := packEnv(t)
-	code, out, errb := runCLI(t, getenv, "convert", deus, "--to", "bg", "--quiet")
+	code, out, errb := runCLI(t, getenv, "convert", deus, flagTo, "bg", "--quiet")
 	if code != exitOK || out != "Deus #0d0d0d\n" {
 		t.Errorf("pack target: %d %q %q", code, out, errb)
 	}
@@ -88,7 +88,7 @@ func TestPacks_TargetsJoinConvert(t *testing.T) {
 		}
 		return getenv(k)
 	}
-	if code, _, errb = runCLI(t, off, "convert", deus, "--to", "bg"); code != exitUsage || !strings.Contains(errb, "bg") {
+	if code, _, errb = runCLI(t, off, "convert", deus, flagTo, "bg"); code != exitUsage || !strings.Contains(errb, "bg") {
 		t.Errorf("packs off: %d %q", code, errb)
 	}
 	if code, out, _ = runCLI(t, off, "pack", "list", "--quiet"); code != exitOK || out != "" {
@@ -103,13 +103,13 @@ func TestPacks_ClashWithUserDirs(t *testing.T) {
 	user := t.TempDir()
 	putFile(t, user, "bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: x, template: x.mustache}\n")
 	putFile(t, user, "x.mustache", "x\n")
-	code, _, errb := runCLI(t, getenv, "convert", deus, "--to", "bg", "--targets", user)
+	code, _, errb := runCLI(t, getenv, "convert", deus, flagTo, "bg", "--targets", user)
 	if code != exitFile || !strings.Contains(errb, "target bg is declared in both "+user) || !strings.Contains(errb, filepath.Join(dir, "targets")) {
 		t.Errorf("targets: %d %q", code, errb)
 	}
 	user = t.TempDir()
 	putFile(t, user, "mine.yaml", "version: 1\nname: mine\nsource: {citation: y}\nmetrics: {wcag: 'wcag(fg, bg)'}\n")
-	code, _, errb = runCLI(t, getenv, "convert", deus, "--to", "konsole", "--rules", user)
+	code, _, errb = runCLI(t, getenv, "convert", deus, flagTo, "konsole", flagRules, user)
 	if code != exitFile || !strings.Contains(errb, "rule pack mine is declared in both") || !strings.Contains(errb, filepath.Join(dir, "rules")) {
 		t.Errorf("rules: %d %q", code, errb)
 	}
@@ -197,4 +197,14 @@ func repoRoot(t *testing.T) string {
 		t.Fatal(err)
 	}
 	return root
+}
+
+// relmu pack alone prints its concise help; an unknown verb is a usage error suggesting the nearest.
+func TestPack_ParentHelpAndUnknown(t *testing.T) {
+	if code, out, _ := runCLI(t, env(), "pack"); code != exitOK || !strings.Contains(out, "relmu pack list") || !strings.Contains(out, "relmu pack <command>") {
+		t.Errorf("no args: %d %q", code, out)
+	}
+	if code, _, errb := runCLI(t, env(), "pack", "nope"); code != exitUsage || strings.Contains(errb, "Did you mean") {
+		t.Errorf("unknown: %d %q", code, errb)
+	}
 }

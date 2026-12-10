@@ -18,11 +18,11 @@ const deus = "../../testdata/palette-lab/deus.yaml"
 
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
-	code, out, errb := runCLI(t, env(), "build", deus, "--rules", rules)
+	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules)
 	if code != exitOK || out != "Deus palette\n  dark   80 tags, 18 pairs, 23 nudges  all pass\n  light  80 tags, 18 pairs, 33 nudges  all pass\n" || !strings.Contains(errb, "--all for the full report") {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
-	code, out, errb = runCLI(t, env(), "build", deus, "--rules", rules, "--all")
+	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")
 	if code != exitOK || !strings.HasPrefix(out, "# Deus palette report\n\n## dark\n") || !strings.Contains(out, "\n## light\n") {
 		t.Fatalf("%d %q %s", code, out[:min(len(out), 200)], errb)
 	}
@@ -31,7 +31,7 @@ func TestBuild_Deus(t *testing.T) {
 			t.Errorf("report lacks %q", row)
 		}
 	}
-	code, out, _ = runCLI(t, env(), "build", deus, "--rules", rules, "--json")
+	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, "--json")
 	var r struct {
 		Name     string `json:"name"`
 		Failures int    `json:"failures"`
@@ -50,7 +50,7 @@ func TestBuild_Deus(t *testing.T) {
 
 // palette-lab’s vocabulary through the CLI reproduces its report, up to nudge order and the spelled-out mix space.
 func TestBuild_LabVocabulary(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir(), "--all")
+	code, out, _ := runCLI(t, env(), "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), "--all")
 	want, err := os.ReadFile("../../testdata/palette-lab/dist/report.md")
 	if err != nil {
 		t.Fatal(err)
@@ -69,7 +69,7 @@ func sortedLines(s string) string {
 
 func TestBuild_BelowTier(t *testing.T) {
 	pal := "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
-	code, out, errb := runStdin(t, env(), pal, "build", "-", "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--quiet")
 	if code != exitBelowTier || strings.TrimSpace(out) == "0" || !strings.Contains(errb, "stdin: ") || !strings.Contains(errb, "below their tier") {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
@@ -83,7 +83,7 @@ func TestBuild_BadInput(t *testing.T) {
 		want  string
 	}{
 		{"version: 2\n", nil, exitFile, "version 2"},
-		{"", []string{"--vocabulary", "/nonexistent/v.yaml"}, exitFile, "Can’t open /nonexistent/v.yaml: no such file."},
+		{"", []string{flagVocab, "/nonexistent/v.yaml"}, exitFile, "Can’t open /nonexistent/v.yaml: no such file."},
 		{"version: 1\nname: x\ncolors: {s: 'oklch(1 2'}\nvariants: {d: {kind: dark, soul: {normal: s, bright: s}, colors: {}}}\n", nil, exitBadColour, "as a colour"},
 	}
 	for _, c := range cases {
@@ -92,7 +92,7 @@ func TestBuild_BadInput(t *testing.T) {
 			data, _ := os.ReadFile(deus)
 			stdin = string(data)
 		}
-		code, _, errb := runStdin(t, env(), stdin, append([]string{"build", "-", "--rules", t.TempDir()}, c.args...)...)
+		code, _, errb := runStdin(t, env(), stdin, append([]string{"build", "-", flagRules, t.TempDir()}, c.args...)...)
 		if code != c.code || !strings.Contains(errb, c.want) {
 			t.Errorf("%v: %d %q, want %d %q", c.args, code, errb, c.code, c.want)
 		}
@@ -154,7 +154,7 @@ func TestFmt_Concurrent(t *testing.T) {
 
 // The Ember examples in docs/how-to/cli.md are this output.
 func TestDocs_EmberExamples(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", "--rules", t.TempDir(), "--all")
+	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", flagRules, t.TempDir(), "--all")
 	for _, want := range []string{
 		"| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |\n| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |\n| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |\n",
 		"Lightness nudges:\n\n- accent: L 68.0% → 78.5% for text\n- comment: L 60.9% → 64.2% for ambient\n",
@@ -216,12 +216,12 @@ func TestBuild_WritesTargets(t *testing.T) {
 	if err := os.WriteFile(region, []byte("before\n# relmu start\nold\n# relmu end\nafter\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	vocab := "../../testdata/palette-lab/vocabulary.yaml"
-	code, _, errb := runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir(), "--dry-run")
+	vocab := labVocabulary
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir(), "--dry-run")
 	if _, err := os.Stat(filepath.Join(out, "opencode.json")); code != exitOK || err == nil || !strings.Contains(errb, "opencode: would write") {
 		t.Fatalf("dry run: %d %v %s", code, err, errb)
 	}
-	code, _, errb = runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir())
+	code, _, errb = runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir())
 	if code != exitOK || strings.Count(errb, ": wrote ") != 3 {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -236,7 +236,7 @@ func TestBuild_WritesTargets(t *testing.T) {
 	if got, want := readFile(t, region), "before\n# relmu start\n"+json+"# relmu end\nafter\n"; got != want {
 		t.Errorf("region target:\n%s", got)
 	}
-	code, _, errb = runCLI(t, getenv, "build", deus, "--vocabulary", vocab, "--rules", t.TempDir())
+	code, _, errb = runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir())
 	if code != exitOK || strings.Count(errb, " unchanged") != 3 {
 		t.Errorf("second build: %d %s", code, errb)
 	}
@@ -245,7 +245,7 @@ func TestBuild_WritesTargets(t *testing.T) {
 // A target rendering several files writes each under output as a directory, byte-identical to palette-lab’s dist.
 func TestBuild_MultiFileTargetIsDirectory(t *testing.T) {
 	getenv, out := hostConfig(t, "  - {name: both, palette: deus, format: jetbrains, output: OUT/icls}\n")
-	code, _, errb := runCLI(t, getenv, "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir())
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir())
 	if code != exitOK || strings.Count(errb, ": wrote ") != 2 {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -271,7 +271,7 @@ func TestBuild_TargetErrors(t *testing.T) {
 	}
 	for targets, want := range cases {
 		getenv, out := hostConfig(t, targets)
-		code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
+		code, _, errb := runCLI(t, getenv, "build", deus, flagRules, t.TempDir())
 		entries, _ := os.ReadDir(out)
 		if code != exitFile || !strings.Contains(errb, want) || len(entries) != 0 {
 			t.Errorf("%s: %d %q, %d files left", want, code, errb, len(entries))
@@ -294,7 +294,7 @@ func TestBuild_BelowTierWritesNothing(t *testing.T) {
 	if err := os.WriteFile(cfg, []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", dir), "build", pal, "--rules", t.TempDir())
+	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", dir), "build", pal, flagRules, t.TempDir())
 	if _, err := os.Stat(filepath.Join(dir, "p.html")); code != exitBelowTier || err == nil {
 		t.Errorf("%d %v %s", code, err, errb)
 	}
@@ -320,7 +320,7 @@ func TestBuild_DeclaredTarget(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", ember, "--rules", t.TempDir(), "--quiet")
+	code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", ember, flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || errb != "" {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -344,7 +344,7 @@ func TestBuild_TargetRendersNoFile(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
+	code, _, errb := runCLI(t, getenv, "build", deus, flagRules, t.TempDir())
 	entries, _ := os.ReadDir(out)
 	if code != exitFile || !strings.Contains(errb, "renders no file for variants") || len(entries) != 0 {
 		t.Errorf("%d %q, %d files", code, errb, len(entries))

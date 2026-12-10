@@ -80,7 +80,7 @@ func TestPlain_OneRecordPerLine(t *testing.T) {
 }
 
 func TestBuild_QuietPrintsNothing(t *testing.T) {
-	code, out, errb := runCLI(t, env(), "build", deus, "--rules", t.TempDir(), "-q")
+	code, out, errb := runCLI(t, env(), "build", deus, flagRules, t.TempDir(), "-q")
 	if code != exitOK || out != "" || errb != "" {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
@@ -141,7 +141,7 @@ func TestCompletion_BashAndZsh(t *testing.T) {
 }
 
 func TestConvert_OutputDashIsStdout(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "-o", "-", "--rules", t.TempDir(), "-q")
+	code, out, _ := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, "-o", "-", flagRules, t.TempDir(), "-q")
 	if code != exitOK || !strings.Contains(out, "[Background]") {
 		t.Errorf("%d %q", code, out[:min(len(out), 80)])
 	}

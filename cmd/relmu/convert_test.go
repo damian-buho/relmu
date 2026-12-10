@@ -24,7 +24,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "--rules", t.TempDir())
+	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir())
 	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "converting "+deusDark+"…\n# Deus palette report\n") {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
@@ -32,7 +32,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 
 // --to relmu prints a palette that parses back with every imported colour.
 func TestConvert_ToRelmu(t *testing.T) {
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "relmu", "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, "relmu", flagRules, t.TempDir(), "--quiet")
 	p, err := palette.Parse([]byte(out), "stdout")
 	if code != exitOK || err != nil || errb != "" {
 		t.Fatalf("%d %v %q", code, err, errb)
@@ -45,7 +45,7 @@ func TestConvert_ToRelmu(t *testing.T) {
 // --output writes the exporter’s file name into the directory, creating it.
 func TestConvert_OutputDir(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "out")
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "--output", dir, "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, "--output", dir, flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || out != "" || errb != "" {
 		t.Fatalf("%d %q %q", code, out, errb)
 	}
@@ -57,7 +57,7 @@ func TestConvert_OutputDir(t *testing.T) {
 // A scheme below every tier still converts: convert is faithful and exits 0.
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
-	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, "--to", konsoleFormat, "--rules", t.TempDir(), "--json")
+	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir(), "--json")
 	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, `"failures": `) || strings.Contains(errb, `"failures": 0`) {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
@@ -78,7 +78,7 @@ func TestConvert_BadInput(t *testing.T) {
 		{[]string{deusDark, "nope"}, `relmu writes no format "nope"`},
 		{[]string{deusDark, konsoleFormat, "--option", "prefix=x"}, "format konsole takes no options, got prefix"},
 	} {
-		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], "--to"}, append(tc.args[1:], "--rules", t.TempDir())...)...)
+		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], flagTo}, append(tc.args[1:], flagRules, t.TempDir())...)...)
 		if code != exitUsage || !strings.Contains(errb, tc.want) {
 			t.Errorf("%v: %d %q, want %q", tc.args, code, errb, tc.want)
 		}
@@ -98,7 +98,7 @@ func TestConvert_JSONSniffing(t *testing.T) {
 		if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		code, out, errb := runCLI(t, env(), "convert", path, "--to", "relmu", "--rules", t.TempDir(), "--quiet")
+		code, out, errb := runCLI(t, env(), "convert", path, flagTo, "relmu", flagRules, t.TempDir(), "--quiet")
 		p, err := palette.Parse([]byte(out), file)
 		if code != exitOK || err != nil {
 			t.Errorf("%s: %d %v %s", file, code, err, errb)
@@ -126,7 +126,7 @@ func TestConvert_Templates(t *testing.T) {
 		}
 	}
 	dir := t.TempDir()
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--templates", repo, "--output", dir, "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, "--templates", repo, "--output", dir, flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || out != "" || errb != "" {
 		t.Fatalf("%d %q %q", code, out, errb)
 	}
@@ -135,13 +135,13 @@ func TestConvert_Templates(t *testing.T) {
 			t.Errorf("%s: %q %v, want %q", file, got, err, want)
 		}
 	}
-	for _, args := range [][]string{{"--to", "base16", "--templates", repo}, {}} {
-		code, _, errb := runCLI(t, env(), append([]string{"convert", deusDark, "--rules", t.TempDir()}, args...)...)
+	for _, args := range [][]string{{flagTo, "base16", "--templates", repo}, {}} {
+		code, _, errb := runCLI(t, env(), append([]string{"convert", deusDark, flagRules, t.TempDir()}, args...)...)
 		if code != exitUsage || !strings.Contains(errb, "exactly one of --to and --templates") {
 			t.Errorf("%v: %d %q", args, code, errb)
 		}
 	}
-	code, _, errb = runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--output", dir, "--rules", t.TempDir())
+	code, _, errb = runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--output", dir, flagRules, t.TempDir())
 	if code != exitFile || !strings.Contains(errb, "templates/config.yaml") {
 		t.Errorf("empty repository: %d %q", code, errb)
 	}
@@ -157,12 +157,12 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	}
 	write("bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: bg.txt, template: bg.mustache}\n")
 	write("bg.mustache", "{{name}} {{kind}} {{colors.bg.hex}}\n")
-	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, "bg", "--targets", dir, flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || out != "Deus dark #0d0d0d\n" || errb != "" {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
 	write("reserved.yaml", "version: 1\nname: relmu\nartifacts:\n  - {file: r, template: bg.mustache}\n")
-	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
+	code, _, errb = runCLI(t, env(), "convert", deusDark, flagTo, "bg", "--targets", dir, flagRules, t.TempDir())
 	if code != exitFile || !strings.Contains(errb, "target name relmu is reserved") {
 		t.Errorf("reserved: %d %q", code, errb)
 	}
@@ -170,7 +170,7 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 		t.Fatal(err)
 	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
-	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
+	code, _, errb = runCLI(t, env(), "convert", deusDark, flagTo, "bg", "--targets", dir, flagRules, t.TempDir())
 	if code != exitFile || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
 		t.Errorf("clash: %d %q", code, errb)
 	}
@@ -178,7 +178,7 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 
 // --option configures an exporter, so a template repository refuses it.
 func TestConvert_OptionNotForTemplates(t *testing.T) {
-	code, _, errb := runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--option", "prefix=x", "--rules", t.TempDir())
+	code, _, errb := runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--option", "prefix=x", flagRules, t.TempDir())
 	if code != exitUsage || !strings.Contains(errb, "--option applies to --to, not --templates") {
 		t.Errorf("%d %q", code, errb)
 	}
@@ -191,11 +191,11 @@ func TestConvert_CSSRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	code, out, errb := runCLI(t, env(), "convert", deusCSS, "--to", "css", "--rules", t.TempDir(), "--quiet")
+	code, out, errb := runCLI(t, env(), "convert", deusCSS, flagTo, "css", flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || out != string(want) {
 		t.Errorf("%d %q", code, errb)
 	}
-	code, out, _ = runCLI(t, env(), "convert", deusCSS, "--to", "css", "--option", "prefix=ui", "--rules", t.TempDir(), "--quiet")
+	code, out, _ = runCLI(t, env(), "convert", deusCSS, flagTo, "css", "--option", "prefix=ui", flagRules, t.TempDir(), "--quiet")
 	if code != exitOK || !strings.Contains(out, "\n  --ui-bg: ") {
 		t.Errorf("prefix: %d", code)
 	}

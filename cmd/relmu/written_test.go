@@ -5,6 +5,8 @@
 package main
 
 import (
+	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -31,7 +33,7 @@ func TestBuild_ForeignTargetNeedsForce(t *testing.T) {
 	if err := os.WriteFile(target, []byte("{\"mine\": true}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{"build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir(), "--no-input"}
+	build := []string{"build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
 	code, _, errb := runCLI(t, getenv, append(build, "--dry-run")...)
 	if code != exitOK || !strings.Contains(errb, "would replace "+target+", which relmu did not write (needs --force)") {
 		t.Fatalf("dry run: %d %s", code, errb)
@@ -59,7 +61,7 @@ func TestBuild_IdenticalForeignTargetAdopted(t *testing.T) {
 	if err := os.WriteFile(target, []byte(readFile(t, "../../testdata/palette-lab/dist/deus.json")), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{"build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir(), "--no-input"}
+	build := []string{"build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
 	if code, _, errb := runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "unchanged") {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -76,7 +78,7 @@ func TestConvert_ForeignOutputNeedsForce(t *testing.T) {
 	if err := os.WriteFile(target, []byte("[General]\nDescription=mine\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	convert := []string{"convert", deusDark, "--to", konsoleFormat, "--rules", t.TempDir(), "--output", dir, "--quiet", "--no-input"}
+	convert := []string{"convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir(), "--output", dir, "--quiet", flagNoInput}
 	if code, _, errb := runCLI(t, getenv, convert...); code != exitForeign || !strings.Contains(errb, target) {
 		t.Fatalf("no --force: %d %s", code, errb)
 	}
@@ -102,6 +104,86 @@ func TestGuard_Allows(t *testing.T) {
 	} {
 		if got := g.allows(c.path, []byte(c.old), []byte(c.next)); got != c.want {
 			t.Errorf("%s %q → %q: %v, want %v", c.path, c.old, c.next, got, c.want)
+		}
+	}
+}
+
+// Flags and fixtures the CLI tests repeat.
+const (
+	flagTo        = "--to"
+	flagRules     = "--rules"
+	flagVocab     = "--vocabulary"
+	flagNoInput   = "--no-input"
+	labVocabulary = "../../testdata/palette-lab/vocabulary.yaml"
+)
+
+// confirm takes only y or yes, in any case; anything else, Esc or an empty line is a no.
+func TestConfirm_OnlyYesIsYes(t *testing.T) {
+	for in, want := range map[string]bool{"yes\r": true, "Y\r": true, "no\r": false, "yess\r": false, "\r": false, "\x1b": false} {
+		a := newApp(strings.NewReader(in), &bytes.Buffer{}, &bytes.Buffer{}, env())
+		got, err := a.confirm(t.Context(), "Replace them? (yes/no)")
+		if err != nil || got != want {
+			t.Errorf("%q: %v %v, want %v", in, got, err, want)
+		}
+	}
+}
+
+// A file changed after the run approved it is refused with exit 7, naming the file.
+func TestGuard_ReplaceRefusesChangedFile(t *testing.T) {
+	g := &guard{written: map[string]string{}, approved: map[string]string{absolute("f"): digest([]byte("seen"))}}
+	if _, err := g.replace("f", []byte("edited"), []byte("new")); exitCodeOf(err) != exitForeign || !strings.Contains(err.Error(), "f changed while relmu ran") {
+		t.Fatalf("%v", err)
+	}
+	if out, err := g.replace("f", []byte("seen"), []byte("new")); err != nil || string(out) != "new" {
+		t.Fatalf("%q %v", out, err)
+	}
+}
+
+// A broken state file is a file error naming it and the fix.
+func TestBuild_BrokenStateFile(t *testing.T) {
+	getenv, out := hostConfig(t, "  - {name: opencode, palette: deus, format: opencode, output: OUT/opencode.json}\n")
+	getenv = withState(t, getenv)
+	putFile(t, filepath.Join(getenv("XDG_STATE_HOME"), "relmu"), writtenFile, "{not json")
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput)
+	if code != exitFile || !strings.Contains(errb, writtenFile) || !strings.Contains(errb, "delete it") {
+		t.Fatalf("%d %s", code, errb)
+	}
+	if _, err := os.Stat(filepath.Join(out, "opencode.json")); err == nil {
+		t.Fatal("target written despite the broken state file")
+	}
+}
+
+// exitCodeOf is the exit code an error carries, 0 for none.
+func exitCodeOf(err error) int {
+	var ee *exitError
+	if errors.As(err, &ee) {
+		return ee.code
+	}
+	return 0
+}
+
+// On a terminal, approve lists the foreign files and replaces them only after a yes.
+func TestApprove_AsksOnTerminal(t *testing.T) {
+	target := filepath.Join(t.TempDir(), "theme.conf")
+	putFile(t, filepath.Dir(target), "theme.conf", "mine\n")
+	for in, want := range map[string]int{"yes\r": exitOK, "no\r": exitForeign} {
+		var errb bytes.Buffer
+		a := newApp(strings.NewReader(in), &bytes.Buffer{}, &errb, env())
+		a.terminal = func(any) bool { return true }
+		err := a.approve(t.Context(), &guard{written: map[string]string{}, approved: map[string]string{}}, map[string][]byte{target: []byte("new\n")}, false, false)
+		if exitCodeOf(err) != want || !strings.Contains(errb.String(), "  "+target+"\n") {
+			t.Errorf("%q: %v, want exit %d; stderr %q", in, err, want, errb.String())
+		}
+	}
+}
+
+// On a terminal, a missing argument is asked for; an empty answer is a usage error.
+func TestPrompt_ReadsArgument(t *testing.T) {
+	for in, want := range map[string]string{"red\r": "red", "\r": ""} {
+		a := newApp(strings.NewReader(in), &bytes.Buffer{}, &bytes.Buffer{}, env())
+		got, err := a.prompt(t.Context(), "colour")
+		if got != want || (want == "") != (exitCodeOf(err) == exitUsage) {
+			t.Errorf("%q: %q %v", in, got, err)
 		}
 	}
 }

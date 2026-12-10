@@ -34,11 +34,12 @@ type app struct {
 	noInput        bool
 	colorMode      string
 	quiet, verbose bool
+	terminal       func(any) bool
 }
 
 func newApp(stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) *app {
 	a := &app{
-		ctx: context.Background(), stdin: stdin, rawOut: stdout, getenv: getenv, colorMode: "auto",
+		ctx: context.Background(), stdin: stdin, rawOut: stdout, getenv: getenv, colorMode: "auto", terminal: isTTY,
 		stdout: &colorprofile.Writer{Forward: stdout, Profile: colorprofile.NoTTY},
 		stderr: &colorprofile.Writer{Forward: stderr, Profile: colorprofile.NoTTY},
 	}

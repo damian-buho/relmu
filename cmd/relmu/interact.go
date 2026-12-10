@@ -19,7 +19,7 @@ import (
 
 // canPrompt holds when stdin and stderr are terminals and --no-input is off.
 func (a *app) canPrompt() bool {
-	return !a.noInput && isTTY(a.stdin) && isTTY(a.stderr.Forward)
+	return !a.noInput && a.terminal(a.stdin) && a.terminal(a.stderr.Forward)
 }
 
 // promptModel asks for one argument on stderr.
