@@ -60,7 +60,8 @@ func SplitColors(s string) []string {
 
 // FromColors builds a dark and a light variant keeping every given colour exactly: the extremes of lightness are bg
 // and fg, neutrals within surfaceWindow of bg serve the surface tags, other neutrals the text tags nearest fg, chromatic colours their nearest hue name, and the
-// most chromatic one is the accent and the soul every missing hue is generated from.
+// most chromatic one is the accent and the soul every missing hue is generated from. Without rule packs
+// (Engine.Rules nil, as importers call it) warning and success are not searched.
 func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 	vocab, log := opt.Engine.Vocabulary, opt.Engine.Log
 	if vocab == nil {
@@ -177,7 +178,7 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 		spec.Soul = palette.Soul{Normal: keys[soul], Bright: brightKey}
 		p.Variants = append(p.Variants, palette.Entry[palette.VariantSpec]{Key: kind, Value: spec})
 	}
-	if served["yellow"] && served["green"] {
+	if served["yellow"] && served["green"] || opt.Engine.Rules == nil {
 		log.Debug("status hues given, no search", "palette", name)
 		return p, nil
 	}

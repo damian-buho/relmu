@@ -20,6 +20,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/konsole"
 	"kiota.ch/damian-buho/relmu/format/opencode"
 	"kiota.ch/damian-buho/relmu/format/preview"
+	"kiota.ch/damian-buho/relmu/format/swatch"
 	"kiota.ch/damian-buho/relmu/format/terminal"
 	"kiota.ch/damian-buho/relmu/format/termsvg"
 	"kiota.ch/damian-buho/relmu/format/vscode"
@@ -56,6 +57,9 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 	}
 	for _, e := range editor.Exporters() {
 		exporters = append(exporters, e)
+	}
+	for _, s := range swatch.Formats(log) {
+		exporters, importers = append(exporters, s), append(importers, s)
 	}
 	for _, t := range terminal.Formats(log) {
 		exporters, importers = append(exporters, t), append(importers, t)

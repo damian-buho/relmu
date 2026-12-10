@@ -1,0 +1,84 @@
+GIMP Palette
+Name: Deus Dark
+Columns: 0
+#
+ 26  22  15	bg-panel
+ 36  29  16	bg-element
+ 22  19  14	bg-line
+ 62  49  22	bg-selection
+217 204 164	fg-heading
+218 171  87	fg-muted
+178 146  88	fg-faint
+218 171  87	accent
+217 204 164	accent-strong
+ 64  48  20	border
+178 146  88	border-active
+217 204 164	cursor
+255 148 136	error
+234 179   8	warning
+ 44 203  99	success
+119 183 249	info
+119 183 249	link
+ 36  29  16	ansi-black
+178 146  88	ansi-bright-black
+228 205 162	ansi-white
+238 233 217	ansi-bright-white
+119 196 136	diff-added
+250 155 144	diff-removed
+ 22  29  24	diff-added-bg
+ 34  26  25	diff-removed-bg
+ 38  57  43	diff-added-gutter
+ 70  47  44	diff-removed-gutter
+ 74  60  35	search-bg
+228 205 162	fg
+248 153 142	red
+238 161 107	orange
+218 171  87	yellow
+118 195 135	green
+ 68 197 176	teal
+ 54 196 203	cyan
+119 183 249	blue
+159 174 254	indigo
+199 163 241	purple
+225 155 218	magenta
+242 152 187	pink
+234 187 181	bright-red
+230 192 167	bright-orange
+217 204 164	bright-yellow
+176 211 182	bright-green
+159 213 202	bright-teal
+156 212 215	bright-cyan
+174 204 236	bright-blue
+189 198 237	bright-indigo
+209 192 230	bright-purple
+222 188 218	bright-magenta
+231 186 202	bright-pink
+228 205 162	variable
+255 188 179	invalid
+217 204 164	heading
+227 180  96	keyword
+227 180  96	modifier
+227 180  96	operator
+ 66 205 212	type
+234 187 181	builtin
+ 66 205 212	namespace
+234 187 181	macro
+227 180  96	tag
+217 204 164	function
+217 204 164	method
+118 195 135	string
+225 155 218	number
+222 188 218	constant
+222 188 218	boolean
+217 204 164	escape
+217 204 164	regexp
+156 212 215	decorator
+227 180  96	label
+174 204 236	parameter
+119 183 249	field
+207 174 116	doc-comment
+207 174 116	comment
+218 171  87	punctuation
+178 146  88	line-number
+153 134 104	indent-guide
+ 13  13  13	bg

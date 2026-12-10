@@ -505,11 +505,13 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | Format | Reads | Suffix |
 |---|---|---|
 | `alacritty` | Alacritty TOML colours; `0x` hex read, `CellForeground`-style keywords left to fallback | `.toml` |
+| `aco` | Adobe Color Swatch, versions 1 and 2; RGB, HSB and Lab swatches (CMYK needs a profile, not read) | `.aco` |
 | `base16` | base16, base24 and Tinted8 schemes (YAML) | `.yaml`, `.yml` |
 | `css` | custom properties: `[data-theme]` blocks, else `:root` and its `prefers-color-scheme` twin; `var()` followed | `.css` |
 | `dtcg` | one Design Tokens (2025.10) file: every `color` token, aliases followed, named by its path less shared groups | `.tokens.json`, `.tokens` |
 | `foot` | foot `[colors-dark]`, `[colors-light]` and the older `[colors]` (dark) | `.ini` |
 | `ghostty` | Ghostty themes; they have no suffix, so name the format with `--from ghostty` | none |
+| `gpl` | GIMP and Inkscape palettes | `.gpl` |
 | `iterm2` | iTerm2 presets, one mode or a `(Dark)` and a `(Light)` one; sRGB only | `.itermcolors` |
 | `jetbrains` | editor schemes; what a scheme leaves out comes from the bundled Default or Darcula | `.icls` |
 | `kitty` | kitty themes, named by their `## name:` line | `.conf` |
@@ -525,6 +527,10 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 The formats sharing a suffix (`.json`, `.toml`, `.yaml`) are told apart by their keys. Each slot serves the tags its use implies (a background `bg`,
 ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds and exports without hand edits. A theme
 that names nothing is named after its file.
+
+A swatch file (`aco`, `gpl`) whose swatches are named `bg` and `fg` reads by tag name, as relmu writes it. Any other
+is a plain set of colours: it is tagged as `relmu generate --from-colors` tags one (lightness and hue, its swatch names
+dropped), so `relmu convert colours.gpl --to relmu` makes a palette of it.
 
 ### `relmu fix`
 
@@ -654,7 +660,7 @@ asks once, `yes` replaces them all; otherwise it exits 7 and `-f`/`--force` repl
 runs is never replaced. `convert --output` follows the same rule; `markers` targets only rewrite their own region. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), `term-svg` (a terminal window as SVG), `wallpaper` (an SVG wallpaper), `base16` and `base24` (Tinted Theming scheme YAML),
 `css`, `dtcg`, the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`,
-and the editors `neovim`, `vim`, `helix`, `zed`, `sublime` and `vscode`.
+and the editors `neovim`, `vim`, `helix`, `zed`, `sublime` and `vscode`, and the swatches `gpl` and `aco`.
 
 Terminals write the background, foreground, cursor, selection and the 16 ANSI colours; cursor text, selected text and
 the dim colours of Alacritty and foot only when the palette serves `cursor-text`, `selected-text` or `faint-<ANSI tag>`.
@@ -670,6 +676,10 @@ classic groups, every Tree-sitter capture and `@lsp.type.*` group of the vocabul
 writes `<slug>-<variant>.sublime-color-scheme`, and `vscode` writes `<slug>-<variant>-color-theme.json` with
 `tokenColors` and `semanticTokenColors` (Cursor, Windsurf and VSCodium read the same file). Keywords are bold,
 comments and constants italic.
+
+Swatches write `<slug>-<variant>.gpl` (GIMP and Inkscape) and `<slug>-<variant>.aco` (Adobe), one swatch per tag
+named after it, sRGB at 8 bits (ACO scales them to 16, ×257); `build` maps an out-of-gamut colour into sRGB first
+and reports it, `convert` clamps each channel.
 
 `term-svg` writes `<slug>-<variant>.svg`: a terminal window replaying recorded `ls`, `git status`, `git diff`,
 `git log --graph` and the 16-colour grid in the palette’s colours, with SGR dim from `faint-<ANSI tag>` when served.
