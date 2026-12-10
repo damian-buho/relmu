@@ -1,0 +1,11 @@
+SPDX-FileCopyrightText: 2009 Gustavo M. Machado, Manuel M. Oliveira, Leandro A. F. Fernandes
+
+SPDX-License-Identifier: LicenseRef-Facts
+
+Published model output, taken as uncopyrightable facts like Pointer’s table: the pre-computed simulation matrices for
+protanomaly, deuteranomaly and tritanomaly at severity 0.0–1.0 in 0.1 steps, linear RGB. Source: G. M. Machado,
+M. M. Oliveira, L. A. F. Fernandes, “A Physiologically-based Model for Simulation of Color Vision Deficiency”, IEEE
+TVCG 15(6), 1291–1298 (2009), doi:10.1109/TVCG.2009.113; matrices as listed on
+https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html, transcribed from colour-science
+0.4.6 colour/blindness/datasets/machado2010.py (CVD_MATRICES_MACHADO2010), numbers only; checked against the
+authors’ page 2026-12-10.
