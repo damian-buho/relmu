@@ -94,12 +94,12 @@ func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	t := table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
 		BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
 		Width(a.columns()).StyleFunc(func(row, col int) lipgloss.Style {
-			s := lipgloss.NewStyle().PaddingLeft(2)
-			if style != nil {
-				s = style(row, col).PaddingLeft(2)
-			}
-			return s
-		})
+		s := lipgloss.NewStyle().PaddingLeft(2)
+		if style != nil {
+			s = style(row, col).PaddingLeft(2)
+		}
+		return s
+	})
 	for line := range strings.Lines(t.Render()) {
 		fmt.Fprintln(a.stdout, strings.TrimRight(line, " \n"))
 	}
