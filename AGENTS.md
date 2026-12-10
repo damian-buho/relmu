@@ -19,8 +19,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   dominant wavelength to its whole nanometre)
 - Named sets (`names`) are TSV files `name<TAB>CSS colour` whose `#` header carries `title`, `source` and the SPDX
   tags REUSE reads, so the licence lives once; `names/sets/` is rewritten by `.scripts/build-named-sets.py` from the
-  pinned upstream packages its `source` lines name. ISCC–NBS is not bundled: its centroids reach sRGB only through
-  Munsell renotation data (RIT, research use only). A set id found twice (built in, user, pack) is an error
+  pinned upstream packages its `source` lines name. `iscc-nbs` is Kelly 1958’s centroid notations, hand-transcribed
+  in `.scripts/iscc-nbs-kelly-1958.tsv` (`LicenseRef-Facts`), converted by `.scripts/build-iscc-nbs.py` (run with `uv run
+  --isolated --with colour-science==0.4.6 --with scipy python -I`; below Munsell value 1 it keeps value 1’s
+  chromaticity) into `lab()` D50. A set id found twice (built in, user, pack) is an error
 - Colour-vision simulation is `contrast.Simulate` over Machado 2009’s published matrices (`machado-2009.csv`,
   `LicenseRef-Facts`) on linear sRGB, interpolated between tenths. colour-science 0.4.6 extrapolates from the next two
   tenths instead, so in-between goldens blend its table by hand. CEL `cvd(colour, type[, severity])`; the `vision`

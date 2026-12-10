@@ -17,6 +17,7 @@ import (
 	"unicode/utf8"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/names"
 	"kiota.ch/damian-buho/relmu/passport"
 )
 
@@ -78,7 +79,7 @@ func TestColor_TextAndJSON(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &got); code != exitOK || err != nil || got.Gamut.Spaces[0].Inside || got.Gamut.Spaces[0].Mapped == "" {
 		t.Fatalf("%d %v %q", code, err, out)
 	}
-	if got.Perception.Shown != got.Gamut.Spaces[0].Hex || len(got.Names.Nearest) != 8 {
+	if got.Perception.Shown != got.Gamut.Spaces[0].Hex || len(got.Names.Nearest) != len(names.Builtin()) {
 		t.Errorf("shown %s, sRGB mapping %s, %d sets", got.Perception.Shown, got.Gamut.Spaces[0].Hex, len(got.Names.Nearest))
 	}
 }

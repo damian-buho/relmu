@@ -271,7 +271,8 @@ Distances are CIEDE2000; about 1 is a just-noticeable difference. Without `--set
 `--palette`, each variant also gives the tag nearest the colour, tags sharing that colour joined.
 
 Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0), `meodai`
-([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color` and `material`.
+([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color`, `material` and
+`iscc-nbs` (the 267 ISCC–NBS centroids of Kelly 1958, as CIE Lab D50).
 Each set’s source and licence ride along in `--json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
 a pack’s `names/`: one `name<TAB>colour` per line, any CSS colour (`lab()` for a print set measured under D50), and
 optional `# title:` and `# source:` header lines plus an SPDX licence tag as the built-in sets carry. A set id found twice is an error.

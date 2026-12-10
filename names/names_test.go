@@ -15,7 +15,7 @@ import (
 
 func TestBuiltin_EverySetIsPermissiveAndSourced(t *testing.T) {
 	permissive := map[string]bool{"CC0-1.0": true, "MIT": true, "MIT-open-group": true, "ISC": true, "LicenseRef-Facts": true}
-	want := map[string]int{"css": 148, "material": 256, "meodai": 32004, "open-color": 132, "radix": 744, "tailwind": 288, "x11": 782, "xkcd": 949}
+	want := map[string]int{"css": 148, "iscc-nbs": 267, "material": 256, "meodai": 32004, "open-color": 132, "radix": 744, "tailwind": 288, "x11": 782, "xkcd": 949}
 	sets := Builtin()
 	if len(sets) != len(want) {
 		t.Fatalf("got %d sets, want %d", len(sets), len(want))
