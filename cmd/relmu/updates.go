@@ -70,7 +70,7 @@ func latestTag(ctx context.Context, url string, timeout time.Duration, a *app) (
 	if ctx == nil {
 		ctx = context.Background()
 	}
-	client := &http.Client{Timeout: timeout}
+	client := updateClient(timeout)
 	var lastErr error
 	for attempt := 1; attempt <= updateAttempts; attempt++ {
 		tag, err := fetchTag(ctx, client, url)
@@ -91,6 +91,9 @@ func latestTag(ctx context.Context, url string, timeout time.Duration, a *app) (
 	}
 	return "", updateAttempts, lastErr
 }
+
+// updateClient keeps the default transport, so HTTPS_PROXY, ALL_PROXY and NO_PROXY apply.
+func updateClient(timeout time.Duration) *http.Client { return &http.Client{Timeout: timeout} }
 
 // jitter is a random duration below limit; zero if the system source fails.
 func jitter(limit time.Duration) time.Duration {

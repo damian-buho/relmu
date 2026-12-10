@@ -9,9 +9,11 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 func env(kv ...string) func(string) string {
@@ -190,5 +192,16 @@ func TestSpanishMessages(t *testing.T) {
 	_, _, errb := runCLI(t, env("LANG", "es_ES.UTF-8"), "color", "#12g")
 	if strings.Contains(errb, "Can’t read") {
 		t.Fatalf("LANG=es printed English: %q", errb)
+	}
+}
+
+// check-updates keeps the default transport, whose proxy comes from HTTPS_PROXY, ALL_PROXY and NO_PROXY.
+func TestCheckUpdates_HonoursProxyVariables(t *testing.T) {
+	if c := updateClient(time.Second); c.Transport != nil {
+		t.Fatalf("custom transport %T drops the proxy variables", c.Transport)
+	}
+	proxy := http.DefaultTransport.(*http.Transport).Proxy
+	if reflect.ValueOf(proxy).Pointer() != reflect.ValueOf(http.ProxyFromEnvironment).Pointer() {
+		t.Fatal("http.DefaultTransport no longer reads the proxy from the environment")
 	}
 }
