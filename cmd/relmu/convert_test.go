@@ -220,7 +220,7 @@ func TestConvert_VocabularyReachesImporter(t *testing.T) {
 		args []string
 		want string
 	}{{nil, "  red-"}, {[]string{flagVocab, vocab}, "  vermilion-"}} {
-		code, out, errb := runCLI(t, env(), append([]string{"convert", gpl, flagTo, "relmu", flagRules, t.TempDir(), "--quiet"}, c.args...)...)
+		code, out, errb := runCLI(t, env(), append([]string{"convert", gpl, flagTo, relmuFormat, flagRules, t.TempDir(), "--quiet"}, c.args...)...)
 		if code != exitOK || !strings.Contains(out, c.want) {
 			t.Errorf("%v: %d, want %q in\n%s%s", c.args, code, c.want, out, errb)
 		}

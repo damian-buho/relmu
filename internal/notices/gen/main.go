@@ -22,22 +22,22 @@ import (
 // legal matches the top-level files a module ships its terms in.
 var legal = regexp.MustCompile(`(?i)^(licen[cs]e|copying|notice)([.-].*)?$`)
 
+// mainPkg is the binary whose linked modules the notices cover.
+const mainPkg = "kiota.ch/damian-buho/relmu/cmd/relmu"
+
 // attributions are embedded data files whose licence asks for attribution beside the binary.
 var attributions = []string{"spectral/cie-xyz-1931-2deg.csv.license"}
 
 func main() {
-	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: gen <main package> <output file>")
-		os.Exit(2)
-	}
-	if err := run(os.Args[1], os.Args[2]); err != nil {
+	if err := run(".", "../.."); err != nil {
 		fmt.Fprintln(os.Stderr, "gen:", err)
 		os.Exit(1)
 	}
 }
 
-func run(pkg, out string) error {
-	cmd := exec.Command("go", "list", "-deps", "-json=Module", pkg)
+// run writes third-party-notices.txt into outDir, reading attributions under the module root moduleDir.
+func run(outDir, moduleDir string) error {
+	cmd := exec.Command("go", "list", "-deps", "-json=Module", mainPkg)
 	cmd.Stderr = os.Stderr
 	data, err := cmd.Output()
 	if err != nil {
@@ -88,13 +88,22 @@ func run(pkg, out string) error {
 			return fmt.Errorf("%s %s ships no licence file", m.Path, m.Version)
 		}
 	}
-	root := filepath.Join(pkg, "..", "..")
+	src, err := os.OpenRoot(moduleDir)
+	if err != nil {
+		return err
+	}
+	defer src.Close()
 	for _, a := range attributions {
-		text, err := os.ReadFile(filepath.Join(root, a))
+		text, err := src.ReadFile(a)
 		if err != nil {
 			return err
 		}
 		fmt.Fprintf(&b, "\n== data %s ==\n\n%s\n", strings.TrimSuffix(a, ".license"), strings.TrimRight(string(text), "\n"))
 	}
-	return os.WriteFile(out, []byte(b.String()), 0o600)
+	dst, err := os.OpenRoot(outDir)
+	if err != nil {
+		return err
+	}
+	defer dst.Close()
+	return dst.WriteFile("third-party-notices.txt", []byte(b.String()), 0o600)
 }

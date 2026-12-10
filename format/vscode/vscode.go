@@ -189,10 +189,15 @@ func (im Importer) load(data []byte, dir string, depth int, log *slog.Logger) (t
 	if depth >= maxInclude {
 		return th, fmt.Errorf("include %q: chain deeper than %d", th.Include, maxInclude)
 	}
-	path := filepath.Join(dir, rel)
-	inc, err := os.ReadFile(path)
+	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return th, fmt.Errorf("include: %w", err)
+	}
+	defer root.Close()
+	path := filepath.Join(dir, rel)
+	inc, err := root.ReadFile(rel)
+	if err != nil {
+		return th, fmt.Errorf("include %s: %w", path, err)
 	}
 	base, err := im.load(inc, filepath.Dir(path), depth+1, log)
 	if err != nil {

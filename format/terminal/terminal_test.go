@@ -153,7 +153,7 @@ func TestImport_HandWritten(t *testing.T) {
 func TestImport_WindowsTerminalSameKind(t *testing.T) {
 	in := `{"schemes": [
   {"name": "Deus Dark", "background": "#101010", "foreground": "#d0d0d0", "brightPurple": "#ff00ff"},
-  {"name": "Deus Dark High Contrast", "background": "#000000", "foreground": "#ffffff", "brightPurple": "#ff00ff"},
+  {"name": "Deus Dark High Contrast", "background": "#000000", "foreground": "#fefefe", "brightPurple": "#ff00ff"},
   {"name": "Deus Light", "background": "#fafafa", "foreground": "#202020", "brightPurple": "#ff00ff"}
 ]}`
 	p, err := byName(t, wtF).Import([]byte(in))
@@ -167,7 +167,7 @@ func TestImport_WindowsTerminalSameKind(t *testing.T) {
 	if p.Name != "Deus" || strings.Join(got, " ") != "dark:dark dark-high-contrast:dark light:light" {
 		t.Errorf("%q %v", p.Name, got)
 	}
-	importtest.Expect(t, importtest.Resolve(t, p), "dark-high-contrast", map[string]string{"bg": "#000000", "fg": "#ffffff"})
+	importtest.Expect(t, importtest.Resolve(t, p), "dark-high-contrast", map[string]string{"bg": "#000000", "fg": "#fefefe"})
 }
 
 // A name ending in the variant kind names the palette without it.
