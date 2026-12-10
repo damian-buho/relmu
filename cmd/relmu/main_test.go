@@ -183,6 +183,27 @@ func TestCheckUpdates_RetriesThenReports(t *testing.T) {
 	}
 }
 
+// A pseudo-version above the latest tag is newer, not out of date; a build with no version reads as older.
+func TestCheckUpdates_ComparesSemver(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`{"tag_name":"v0.10.0"}`))
+	}))
+	defer srv.Close()
+	t.Cleanup(func() { version = "" })
+	for cur, want := range map[string]string{
+		"v0.10.0":                               "relmu v0.10.0 is the latest release.\n",
+		"v0.10.1-0.20261209120000-5d82a6a0b1c2": "relmu v0.10.1-0.20261209120000-5d82a6a0b1c2 is newer than the latest release, v0.10.0.\n",
+		"v0.9.0":                                "relmu v0.9.0 is installed; the latest release is v0.10.0.\n",
+		"v0.10.0-rc.1":                          "relmu v0.10.0-rc.1 is installed; the latest release is v0.10.0.\n",
+		"(devel)":                               "relmu (devel) is installed; the latest release is v0.10.0.\n",
+	} {
+		version = cur
+		if code, out, _ := runCLI(t, env(), "check-updates", "--url", srv.URL, "-q"); code != exitOK || out != want {
+			t.Errorf("%s: %d %q, want %q", cur, code, out, want)
+		}
+	}
+}
+
 func TestCheckUpdates_GivesUpWithExit5(t *testing.T) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

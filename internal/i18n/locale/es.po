@@ -498,6 +498,9 @@ msgstr "API de versiones a consultar"
 msgid "relmu %s is installed; the latest release is %s."
 msgstr "relmu %s está instalado; la última versión es %s."
 
+msgid "relmu %s is newer than the latest release, %s."
+msgstr "relmu %s es más reciente que la última versión, %s."
+
 msgid "relmu %s is the latest release."
 msgstr "relmu %s es la última versión."
 

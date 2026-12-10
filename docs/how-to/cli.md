@@ -100,6 +100,7 @@ Asks kiota.ch for the latest release, one HTTPS request, and compares it with th
 its own. `--timeout` bounds each attempt (default `10s`); a failed attempt is retried twice with backoff, then the
 command exits 5. The request honours `HTTPS_PROXY` and `NO_PROXY`. Progress and the request count go to stderr.
 
+Versions compare by semver, so a development build past the latest tag reads as newer, never as out of date.
 ```console
 $ relmu check-updates
 Asking https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest for the latest release…

@@ -498,6 +498,9 @@ msgstr "API випусків для запиту"
 msgid "relmu %s is installed; the latest release is %s."
 msgstr "relmu %s встановлено; останній випуск — %s."
 
+msgid "relmu %s is newer than the latest release, %s."
+msgstr "relmu %s новіший за останній випуск, %s."
+
 msgid "relmu %s is the latest release."
 msgstr "relmu %s — останній випуск."
 

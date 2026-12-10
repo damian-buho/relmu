@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
+	"golang.org/x/mod/semver"
 
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 )
@@ -48,14 +49,19 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 				return &exitError{code: exitNetworkErr, err: fmt.Errorf("%s", i18n.Tf("Can’t reach %s: %v. Check the network and run relmu check-updates again.", url, err))}
 			}
 			cur := buildVersion()
+			order := compareVersions(cur, tag)
+			a.log.Debug("version compared", "current", cur, "latest", tag, "order", order)
 			if a.json {
-				return a.printJSON(map[string]any{"current": cur, "latest": tag, "upToDate": cur == tag})
+				return a.printJSON(map[string]any{"current": cur, "latest": tag, "upToDate": order >= 0})
 			}
-			if cur == tag {
+			switch {
+			case order == 0:
 				fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is the latest release.", cur))
-				return nil
+			case order > 0:
+				fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is newer than the latest release, %s.", cur, tag))
+			default:
+				fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is installed; the latest release is %s.", cur, tag))
 			}
-			fmt.Fprintln(a.stdout, i18n.Tf("relmu %s is installed; the latest release is %s.", cur, tag))
 			return nil
 		},
 	}
@@ -63,6 +69,17 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 	cmd.Flags().StringVar(&url, "url", latestReleaseURL, i18n.T("release API to ask"))
 	_ = cmd.Flags().MarkHidden("url")
 	return common(cmd, "timeout")
+}
+
+// compareVersions orders cur against the latest tag by semver; a build with no valid version reads as older.
+func compareVersions(cur, latest string) int {
+	if cur == latest {
+		return 0
+	}
+	if !semver.IsValid(cur) || !semver.IsValid(latest) {
+		return -1
+	}
+	return semver.Compare(cur, latest)
 }
 
 // latestTag asks a Forgejo latest-release endpoint, retrying with exponential backoff and jitter.

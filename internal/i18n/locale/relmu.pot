@@ -497,6 +497,9 @@ msgstr ""
 msgid "relmu %s is installed; the latest release is %s."
 msgstr ""
 
+msgid "relmu %s is newer than the latest release, %s."
+msgstr ""
+
 msgid "relmu %s is the latest release."
 msgstr ""
 
