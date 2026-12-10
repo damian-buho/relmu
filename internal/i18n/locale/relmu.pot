@@ -290,10 +290,19 @@ msgstr ""
 msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr ""
 
+msgid "Make a dark and light palette from a seed colour or an image"
+msgstr ""
+
+msgid "Make a dark and light palette from a seed colour or an image."
+msgstr ""
+
 msgid "Make an app’s theme meet every contrast tier, in its own format"
 msgstr ""
 
 msgid "Make an app’s theme meet every contrast tier, in its own format."
+msgstr ""
+
+msgid "Material scheme `style`"
 msgstr ""
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
@@ -312,6 +321,9 @@ msgid "Name a colour: hue name, wheel step, nearest entry of each named set and 
 msgstr ""
 
 msgid "Name a file instead."
+msgstr ""
+
+msgid "Name exactly one of --from-color and --from-image."
 msgstr ""
 
 msgid "Name exactly one of --to and --templates."
@@ -398,6 +410,9 @@ msgstr ""
 msgid "Run relmu build %s --all for the full report."
 msgstr ""
 
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG or GIF; - reads stdin."
+msgstr ""
+
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
 msgstr ""
 
@@ -411,6 +426,9 @@ msgid "Stopped."
 msgstr ""
 
 msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
+msgstr ""
+
+msgid "Styles: %s."
 msgstr ""
 
 msgid "Subtractive"
@@ -551,6 +569,9 @@ msgstr ""
 msgid "gamut"
 msgstr ""
 
+msgid "generating from %s…"
+msgstr ""
+
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr ""
 
@@ -662,6 +683,9 @@ msgstr ""
 msgid "palette %s"
 msgstr ""
 
+msgid "palette `name` (default: the image file name, else Seed and the seed’s hex digits)"
+msgstr ""
+
 msgid "passes"
 msgstr ""
 
@@ -738,6 +762,15 @@ msgid "report which files would change, write nothing"
 msgstr ""
 
 msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
+msgstr ""
+
+msgid "seed %s from %s"
+msgstr ""
+
+msgid "seed `colour`, any CSS colour"
+msgstr ""
+
+msgid "seed `image` (PNG, JPEG or GIF); - reads stdin"
 msgstr ""
 
 msgid "show this help"

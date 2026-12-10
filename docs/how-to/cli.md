@@ -538,6 +538,37 @@ dark: red: L 32.8% → 78.0% for text
 Colours moved to meet their tier: 1.
 ```
 
+### `relmu generate`
+
+```text
+relmu generate (--from-color COLOUR | --from-image FILE|-) [--style STYLE] [--name NAME] [--output DIR] [-f|--force]
+```
+
+Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
+and a light variant whose surfaces, text, accent, border and error come from the scheme; its primary colours become
+the souls every missing hue is generated from. Warning and success are picked by relmu: the lightness nearest the soul
+and a hue from green to teal that meet their tier and keep every status pair apart under the `vision` gates, so error
+serves `diff-removed` and success `diff-added`. An image seeds from the colour Material’s scorer picks among its Wu
+clusters (PNG, JPEG or GIF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
+`vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. The palette goes
+to stdout, or into `--output` as `<name>.yaml`; nothing is written and the exit code is 4 if it fails a gate.
+
+```console
+$ relmu generate --from-color '#eab308' --style vibrant --name Amber
+seed #eab308 from #eab308
+version: 1
+name: Amber
+colors:
+  seed: '#eab308'
+  soul-bright-dark: '#ffe9bd'
+  soul-bright-light: '#7b5c00'
+  soul-dark: '#ebb300'
+  soul-light: '#785b00'
+variants:
+  dark:
+…
+```
+
 ### Host config
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means

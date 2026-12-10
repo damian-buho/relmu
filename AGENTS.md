@@ -53,6 +53,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   engine maps an out-of-gamut colour with `gamut.MapInto` before the gate and records it in `Variant.Mappings`; solver
   candidates keep palette-lab’s `ClipChroma` in sRGB (parity) and use `MapInto` in wider gamuts. `convert` is faithful
   and maps nothing
+- `generate` (`relmu generate`) runs `github.com/Nadim147c/material/v3` (Apache-2.0) dynamic schemes for dark and
+  light and maps scheme roles to tags; souls are their own palette colours. Its Celebi quantizer merges distant
+  clusters (black and white into grey), so `Seed` takes Wu clusters and counts each pixel towards its nearest in
+  OKLab before Material’s scorer. Warning and success are searched per variant against the `vision` status gates and
+  the tiers (`Variant.Meets`), never with a threshold in Go
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; new messages ship English only until one i18n
   pass at the end of the relmu epic, so `TestCatalog_EveryLanguageComplete` logs a missing `es.po`/`uk.po` entry

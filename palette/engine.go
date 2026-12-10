@@ -275,6 +275,9 @@ func (v *Variant) Serves(tag string) bool {
 	return ok
 }
 
+// Tier is the contrast tier the variant holds tag to, or "" when the tag is not checked on its own.
+func (v *Variant) Tier(tag string) string { return v.tiers[tag] }
+
 // Background is the colour serving `bg` after the load-time fix.
 func (v *Variant) Background() (color.Color, bool) {
 	c, ok := v.served["bg"]

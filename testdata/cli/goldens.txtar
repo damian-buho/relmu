@@ -24,12 +24,13 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
-  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
-  [34mconvert[m  Convert an app’s theme to another format, colour for colour
-  [34mfix[m      Make an app’s theme meet every contrast tier, in its own format
-  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34minspect[m  Describe every colour of a palette and sum up each variant
-  [34mpack[m     List and check the packs relmu finds
+  [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
+  [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
+  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34minspect[m   Describe every colour of a palette and sum up each variant
+  [34mpack[m      List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -152,12 +153,13 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
-  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
-  [34mconvert[m  Convert an app’s theme to another format, colour for colour
-  [34mfix[m      Make an app’s theme meet every contrast tier, in its own format
-  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34minspect[m  Describe every colour of a palette and sum up each variant
-  [34mpack[m     List and check the packs relmu finds
+  [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
+  [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
+  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34minspect[m   Describe every colour of a palette and sum up each variant
+  [34mpack[m      List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -280,12 +282,13 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
-  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
-  [34mconvert[m  Convert an app’s theme to another format, colour for colour
-  [34mfix[m      Make an app’s theme meet every contrast tier, in its own format
-  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
-  [34minspect[m  Describe every colour of a palette and sum up each variant
-  [34mpack[m     List and check the packs relmu finds
+  [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
+  [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
+  [34mgenerate[m  Make a dark and light palette from a seed colour or an image
+  [34minspect[m   Describe every colour of a palette and sum up each variant
+  [34mpack[m      List and check the packs relmu finds
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -408,12 +411,13 @@ Colour commands:
   spectrum  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 Palette commands:
-  build    Resolve every tag of a palette, hold each to its contrast tier and report
-  convert  Convert an app’s theme to another format, colour for colour
-  fix      Make an app’s theme meet every contrast tier, in its own format
-  fmt      Rewrite every colour of a palette as canonical oklch()
-  inspect  Describe every colour of a palette and sum up each variant
-  pack     List and check the packs relmu finds
+  build     Resolve every tag of a palette, hold each to its contrast tier and report
+  convert   Convert an app’s theme to another format, colour for colour
+  fix       Make an app’s theme meet every contrast tier, in its own format
+  fmt       Rewrite every colour of a palette as canonical oklch()
+  generate  Make a dark and light palette from a seed colour or an image
+  inspect   Describe every colour of a palette and sum up each variant
+  pack      List and check the packs relmu finds
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
