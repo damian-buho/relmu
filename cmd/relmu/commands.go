@@ -98,36 +98,19 @@ func (a *app) colorCmd() *cobra.Command {
 				_, err := fmt.Fprintln(a.stdout, model.String(c))
 				return err
 			}
-			out := notate(c)
-			out["input"] = args[0]
-			shown, inside := c, out["inSRGB"].(bool)
-			var mapped map[string]any
-			var deltaE float64
-			if !inside {
-				m := gamut.MapCSS(c)
-				mapped, deltaE, shown = notate(m), round(gamut.DeltaEOK(c, m), 4), m
-				out["mapped"], out["mappedDeltaE"] = mapped, deltaE
-				a.log.Debug("mapped into sRGB", "from", c.String(), "to", m.String(), "deltaE", deltaE)
+			pp, err := a.passport(c)
+			if err != nil {
+				return err
 			}
-			black, white := color.OKLCH(0, 0, 0), color.OKLCH(1, 0, 0)
-			onBlack, onWhite := measured(shown, black), measured(shown, white)
-			out["onBlack"], out["onWhite"] = onBlack, onWhite
 			if a.json {
-				return a.printJSON(out)
+				return a.printJSON(pp)
 			}
 			if a.quiet {
 				_, err := fmt.Fprintln(a.stdout, c.String())
 				return err
 			}
-			gamutText := i18n.T("inside sRGB")
-			if !inside {
-				gamutText = i18n.Tf("outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", mapped["oklch"], mapped["hex"], deltaE)
-			}
-			facts := [][]string{
-				{i18n.T("gamut"), gamutText},
-				{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", onBlack.WCAG, onBlack.APCA)},
-				{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", onWhite.WCAG, onWhite.APCA)},
-			}
+			shown := color.MustParse(pp.Perception.Shown)
+			facts := a.passportFacts(pp)
 			if a.plain {
 				for _, m := range color.Models {
 					fmt.Fprintln(a.stdout, m.Name+"\t"+m.String(c))
@@ -144,7 +127,7 @@ func (a *app) colorCmd() *cobra.Command {
 				}
 				rows[i] = []string{family, m.Name, m.String(c)}
 			}
-			a.log.Debug("colour models", "count", len(rows), "inSRGB", inside)
+			a.log.Debug("colour models", "count", len(rows), "smallest", pp.Gamut.Smallest)
 			a.table(rows, func(row, col int) lipgloss.Style {
 				switch {
 				case col == 0 && rows[row][0] != "":

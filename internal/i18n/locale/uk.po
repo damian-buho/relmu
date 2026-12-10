@@ -9,8 +9,14 @@ msgstr ""
 msgid "%d below tier"
 msgstr "%d нижче рівня"
 
+msgid "%d of %d status pairs collapse under colour-vision simulation"
+msgstr "%d з %d пар статусів зливаються під час симуляції колірного зору"
+
 msgid "%d request(s) in %s."
 msgstr "%d запит(ів) за %s."
+
+msgid "%d status pairs apart for every colour-vision type"
+msgstr "%d пар статусів розрізняються для кожного типу колірного зору"
 
 msgid "%d tags, %d pairs, %d nudges"
 msgstr "тегів: %d, пар: %d, корекцій: %d"
@@ -24,6 +30,9 @@ msgstr "%q не є числом"
 msgid "%q takes no percentage"
 msgstr "%q не приймає відсотків"
 
+msgid "%s (%s), ΔE00 %.2f"
+msgstr "%s (%s), ΔE00 %.2f"
+
 msgid "%s (needs WCAG %v and Lc %v)"
 msgstr "%s (потрібно WCAG %v і Lc %v)"
 
@@ -32,6 +41,9 @@ msgstr "%s і всі мʼякші рівні"
 
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s змінився, поки працював relmu; запустіть команду ще раз."
+
+msgid "%s colours"
+msgstr "кольори %s"
 
 msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
 msgstr "%s не має команди %q. Можливо, ви мали на увазі %s?\nЗапустіть %s --help, щоб побачити всі команди."
@@ -219,6 +231,12 @@ msgstr "Перетворює, змішує, масштабує та переві
 msgid "Cylindrical"
 msgstr "Циліндричні"
 
+msgid "Describe every colour of a palette and sum up each variant"
+msgstr "Описує кожен колір палітри та підсумовує кожен варіант"
+
+msgid "Describe every colour of a palette and sum up each variant."
+msgstr "Описує кожен колір палітри та підсумовує кожен варіант."
+
 msgid "Details: %s"
 msgstr "Подробиці: %s"
 
@@ -227,6 +245,9 @@ msgstr "Відстані обчислюються за CIEDE2000; приблиз
 
 msgid "Documentation:"
 msgstr "Документація:"
+
+msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
+msgstr "Кожен оголошений колір отримує свій паспорт, як його виводить relmu color (повністю з --json). Далі кожен варіант показує найширший гамут, потрібний його тегам, дві найближчі назви відтінків і чи залишаються його теги статусу розрізнюваними під час симуляції колірного зору."
 
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr "Кожен виведений запис можна прочитати назад як вхідні дані. Моделі: %s."
@@ -402,6 +423,9 @@ msgstr "Команди інструментів:"
 msgid "Usage:"
 msgstr "Використання:"
 
+msgid "Variants"
+msgstr "Варіанти"
+
 msgid "Video"
 msgstr "Відео"
 
@@ -453,11 +477,20 @@ msgstr "як це бачить %s: ΔE %.3f, ΔE00 %.1f"
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: додайте рядок нижче до ~/.bashrc (потрібен пакет bash-completion)."
 
+msgid "brighter or purer than any real surface (Pointer)"
+msgstr "яскравіший або чистіший за будь-яку реальну поверхню (Pointer)"
+
 msgid "building %s…"
 msgstr "збираю %s…"
 
 msgid "can’t read %q as a flag"
 msgstr "не вдалося прочитати %q як прапорець"
+
+msgid "closest hues %s / %s, ΔE %.4f"
+msgstr "найближчі відтінки %s / %s, ΔE %.4f"
+
+msgid "colour vision"
+msgstr "колірний зір"
 
 msgid "command"
 msgstr "команда"
@@ -470,6 +503,9 @@ msgstr "`каталог` оголошених цілей (типово $XDG_CONF
 
 msgid "distance between wavelengths in `nm`"
 msgstr "відстань між довжинами хвиль у `nm`"
+
+msgid "dominant %.1f nm (%.2f THz, %.3f eV), purity %.2f"
+msgstr "домінантна %.1f nm (%.2f THz, %.3f eV), чистота %.2f"
 
 msgid "empty input, expected a colour"
 msgstr "порожній ввід, очікувався колір"
@@ -516,11 +552,23 @@ msgstr "це каталог"
 msgid "last wavelength in `nm`"
 msgstr "остання довжина хвилі в `nm`"
 
+msgid "leaves"
+msgstr "виходить за межі"
+
+msgid "light"
+msgstr "світло"
+
 msgid "log each decision and every file read to stderr"
 msgstr "записувати в stderr кожне рішення і кожен прочитаний файл"
 
 msgid "missing “)”"
 msgstr "бракує “)”"
+
+msgid "more than any checked gamut"
+msgstr "більше за будь-який перевірений гамут"
+
+msgid "nearest name"
+msgstr "найближча назва"
 
 msgid "needs %s"
 msgstr "потребує %s"
@@ -537,6 +585,15 @@ msgstr "немає прапорця -%s"
 msgid "no flag --%s"
 msgstr "немає прапорця --%s"
 
+msgid "no generated hues"
+msgstr "немає згенерованих відтінків"
+
+msgid "no single wavelength (achromatic)"
+msgstr "немає єдиної довжини хвилі (ахроматичний)"
+
+msgid "no single wavelength; complementary %.1f nm, purity %.2f"
+msgstr "немає єдиної довжини хвилі; комплементарна %.1f nm, чистота %.2f"
+
 msgid "no such file"
 msgstr "такого файлу немає"
 
@@ -545,6 +602,9 @@ msgstr "жодного рівня"
 
 msgid "none (achromatic)"
 msgstr "немає (ахроматичний)"
+
+msgid "none of the checked gamuts"
+msgstr "жоден із перевірених гамутів"
 
 msgid "number of stops, 2 or more"
 msgstr "кількість точок, 2 або більше"
@@ -572,6 +632,9 @@ msgstr "`формат` виводу або relmu для палітри"
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
 msgstr "поза sRGB; відображення гамута CSS дає %s (%s), ΔE %.4f"
+
+msgid "outside the spectral locus, no real light"
+msgstr "поза спектральним локусом, не реальне світло"
 
 msgid "palette %s"
 msgstr "палітра %s"
@@ -653,6 +716,12 @@ msgstr "`каталог` пакетів правил (типово $XDG_CONFIG_H
 
 msgid "show this help"
 msgstr "показати цю довідку"
+
+msgid "smallest gamut"
+msgstr "найменший гамут"
+
+msgid "temperature"
+msgstr "температура"
 
 msgid "the output is %d files; name a directory with --output"
 msgstr "вивід складається з %d файлів; укажіть каталог через --output"

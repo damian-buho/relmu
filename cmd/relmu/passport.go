@@ -1,0 +1,255 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/contrast"
+	"kiota.ch/damian-buho/relmu/gamut"
+	"kiota.ch/damian-buho/relmu/internal/i18n"
+	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/passport"
+)
+
+// passport describes c against every named set and the embedded vocabulary.
+func (a *app) passport(c color.Color) (passport.Passport, error) {
+	sets, err := a.namedSets()
+	if err != nil {
+		return passport.Passport{}, err
+	}
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		return passport.Passport{}, err
+	}
+	p := passport.For(c, passport.Options{Sets: sets, Vocabulary: vocab})
+	a.log.Debug("passport", "colour", p.Color, "smallest", p.Gamut.Smallest, "sets", len(sets))
+	return p, nil
+}
+
+// passportFacts are the labelled rows `relmu color` prints under the models.
+func (a *app) passportFacts(p passport.Passport) [][]string {
+	var leaves []string
+	srgb := i18n.T("inside sRGB")
+	for _, f := range p.Gamut.Spaces {
+		if f.Inside {
+			continue
+		}
+		leaves = append(leaves, fmt.Sprintf("%s ΔE %.4f", f.Space, f.DeltaE))
+		if f.Space == color.SRGBSpace.Name {
+			srgb = i18n.Tf("outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", f.Mapped, f.Hex, f.DeltaE)
+		}
+	}
+	smallest := p.Gamut.Smallest
+	if smallest == "" {
+		smallest = i18n.T("none of the checked gamuts")
+	}
+	rows := [][]string{{i18n.T("gamut"), srgb}, {i18n.T("smallest gamut"), smallest}}
+	if len(leaves) > 0 {
+		rows = append(rows, []string{i18n.T("leaves"), strings.Join(leaves, ", ")})
+	}
+	rows = append(rows, []string{i18n.T("light"), lightText(p.Physical)})
+	if t := p.Physical.CCT; t != nil {
+		rows = append(rows, []string{i18n.T("temperature"), fmt.Sprintf("%.0f K, Duv %.4f", t.Kelvin, t.Duv)})
+	}
+	rows = append(rows,
+		[]string{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", p.Perception.OnBlack.WCAG, p.Perception.OnBlack.APCA)},
+		[]string{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", p.Perception.OnWhite.WCAG, p.Perception.OnWhite.APCA)})
+	seen := make([]string, 0, len(contrast.Deficiencies))
+	for _, d := range contrast.Deficiencies {
+		seen = append(seen, d+" "+a.hexSwatch(p.Perception.Vision[d])+p.Perception.Vision[d])
+	}
+	rows = append(rows, []string{i18n.T("colour vision"), strings.Join(seen, ", ")})
+	if p.Names.Hue != "" {
+		rows = append(rows, []string{i18n.T("hue name"), p.Names.Hue + ", " + p.Names.Wheel})
+	}
+	if len(p.Names.Nearest) > 0 {
+		best := p.Names.Nearest[0]
+		for _, m := range p.Names.Nearest[1:] {
+			if m.DeltaE00 < best.DeltaE00 {
+				best = m
+			}
+		}
+		rows = append(rows, []string{i18n.T("nearest name"), i18n.Tf("%s (%s), ΔE00 %.2f", best.Name, best.Set, best.DeltaE00)})
+	}
+	return rows
+}
+
+// lightText says where the colour sits as light: real or not, its wavelength, and Pointer’s surface gamut.
+func lightText(ph passport.Physical) string {
+	var parts []string
+	switch w := ph.Wavelength; {
+	case w == nil:
+		parts = append(parts, i18n.T("no single wavelength (achromatic)"))
+	case w.Complementary:
+		parts = append(parts, i18n.Tf("no single wavelength; complementary %.1f nm, purity %.2f", w.NM, w.Purity))
+	default:
+		parts = append(parts, i18n.Tf("dominant %.1f nm (%.2f THz, %.3f eV), purity %.2f", w.NM, w.THz, w.EV, w.Purity))
+	}
+	switch {
+	case !ph.Real:
+		parts = append(parts, i18n.T("outside the spectral locus, no real light"))
+	case !ph.Pointer:
+		parts = append(parts, i18n.T("brighter or purer than any real surface (Pointer)"))
+	}
+	return strings.Join(parts, "; ")
+}
+
+func (a *app) inspectCmd() *cobra.Command {
+	var vocabPath, rulesDir string
+	cmd := &cobra.Command{
+		Use:   "inspect <palette.yaml>",
+		Short: i18n.T("Describe every colour of a palette and sum up each variant"),
+		Long: i18n.T("Describe every colour of a palette and sum up each variant.") + "\n\n" +
+			i18n.T("Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."),
+		Example: "  relmu inspect ember.yaml\n  relmu inspect ember.yaml --json",
+		Args:    cobra.ExactArgs(1),
+		RunE: func(_ *cobra.Command, args []string) error {
+			file, err := a.palettePath(args[0])
+			if err != nil {
+				return err
+			}
+			data, origin, err := a.readInput(file)
+			if err != nil {
+				return err
+			}
+			p, err := palette.Parse(data, origin)
+			if err != nil {
+				return badInput(err)
+			}
+			opt, err := a.engine(vocabPath, rulesDir)
+			if err != nil {
+				return err
+			}
+			theme, err := palette.Resolve(p, opt)
+			if err != nil {
+				return badInput(err)
+			}
+			for _, v := range theme.Variants {
+				if err := v.PickAll(theme.Tags()); err != nil {
+					return badInput(err)
+				}
+			}
+			report, err := theme.Report()
+			if err != nil {
+				return err
+			}
+			type named struct {
+				Name string `json:"name"`
+				passport.Passport
+			}
+			type closest struct {
+				A      string  `json:"a"`
+				B      string  `json:"b"`
+				DeltaE float64 `json:"deltaE"`
+			}
+			type summary struct {
+				Name          string   `json:"name"`
+				WidestGamut   string   `json:"widestGamut"`
+				ClosestHues   *closest `json:"closestHues,omitempty"`
+				VisionPairs   int      `json:"visionPairs"`
+				VisionFailing int      `json:"visionFailing"`
+			}
+			out := struct {
+				Colors   []named   `json:"colors"`
+				Variants []summary `json:"variants"`
+			}{}
+			for _, e := range p.Colors {
+				c, err := a.parse(e.Value)
+				if err != nil {
+					return err
+				}
+				pp, err := a.passport(c)
+				if err != nil {
+					return err
+				}
+				out.Colors = append(out.Colors, named{e.Key, pp})
+			}
+			for i, v := range theme.Variants {
+				vr := report.Variants[i]
+				s := summary{Name: v.Name, WidestGamut: widestGamut(v)}
+				if len(vr.Closest) > 0 {
+					s.ClosestHues = &closest{vr.Closest[0].A, vr.Closest[0].B, round(vr.Closest[0].DeltaE, 4)}
+				}
+				for _, vp := range vr.Vision {
+					s.VisionPairs++
+					if !vp.Pass {
+						s.VisionFailing++
+					}
+				}
+				a.log.Debug("variant inspected", "variant", v.Name, "widest", s.WidestGamut, "visionFailing", s.VisionFailing)
+				out.Variants = append(out.Variants, s)
+			}
+			if a.json {
+				return a.printJSON(out)
+			}
+			var rows [][]string
+			for _, c := range out.Colors {
+				best := ""
+				if len(c.Names.Nearest) > 0 {
+					m := c.Names.Nearest[0]
+					for _, n := range c.Names.Nearest[1:] {
+						if n.DeltaE00 < m.DeltaE00 {
+							m = n
+						}
+					}
+					best = i18n.Tf("%s (%s), ΔE00 %.2f", m.Name, m.Set, m.DeltaE00)
+				}
+				smallest := c.Gamut.Smallest
+				if smallest == "" {
+					smallest = i18n.T("none of the checked gamuts")
+				}
+				rows = append(rows, []string{c.Name, a.hexSwatch(c.Perception.Shown) + c.Hex, smallest, best})
+			}
+			if !a.quiet {
+				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.Tf("%s colours", theme.Name)))
+			}
+			a.table(rows, labelled)
+			rows = nil
+			for _, s := range out.Variants {
+				hues := i18n.T("no generated hues")
+				if s.ClosestHues != nil {
+					hues = i18n.Tf("closest hues %s / %s, ΔE %.4f", s.ClosestHues.A, s.ClosestHues.B, s.ClosestHues.DeltaE)
+				}
+				vision := i18n.Tf("%d status pairs apart for every colour-vision type", s.VisionPairs)
+				if s.VisionFailing > 0 {
+					vision = i18n.Tf("%d of %d status pairs collapse under colour-vision simulation", s.VisionFailing, s.VisionPairs)
+				}
+				rows = append(rows, []string{s.Name, i18n.Tf("needs %s", s.WidestGamut), hues, vision})
+			}
+			if !a.quiet {
+				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.T("Variants")))
+			}
+			a.table(rows, labelled)
+			return nil
+		},
+	}
+	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
+	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
+	return cmd
+}
+
+// widestGamut is the widest of the checked gamuts any picked tag of v needs, by xy area.
+func widestGamut(v *palette.Variant) string {
+	widest := -1
+	for _, tag := range v.Picked() {
+		got, _ := v.Get(tag)
+		s := gamut.Smallest(got.Color)
+		if s == nil {
+			return i18n.T("more than any checked gamut")
+		}
+		widest = max(widest, slices.Index(gamut.Spaces, s))
+	}
+	if widest < 0 {
+		return color.SRGBSpace.Name
+	}
+	return gamut.Spaces[widest].Name
+}

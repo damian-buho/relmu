@@ -17,6 +17,7 @@ import (
 	"unicode/utf8"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/passport"
 )
 
 func env(kv ...string) func(string) string {
@@ -66,21 +67,19 @@ func TestNoArgsShowsHelp(t *testing.T) {
 
 func TestColor_TextAndJSON(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "color", "#eab308")
-	if code != exitOK || !strings.HasPrefix(out, "#eab308\n  RGB          hex           #eab308\n") || !strings.Contains(out, "\n               oklch         oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "  gamut     inside sRGB\n") {
+	if code != exitOK || !strings.HasPrefix(out, "#eab308\n  RGB          hex           #eab308\n") || !strings.Contains(out, "\n               oklch         oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "  gamut           inside sRGB\n") || !strings.Contains(out, "  nearest name    Trumpet Gold (meodai), ΔE00 0.51\n") {
 		t.Fatalf("%d %q", code, out)
 	}
 	if strings.Contains(out, "\x1b[") {
 		t.Error("swatch printed to a non-terminal")
 	}
 	code, out, _ = runCLI(t, env(), "color", "oklch(70% 0.3 150)", "--json")
-	var got struct {
-		InSRGB bool `json:"inSRGB"`
-		Mapped *struct {
-			Hex string `json:"hex"`
-		} `json:"mapped"`
-	}
-	if err := json.Unmarshal([]byte(out), &got); code != exitOK || err != nil || got.InSRGB || got.Mapped == nil {
+	var got passport.Passport
+	if err := json.Unmarshal([]byte(out), &got); code != exitOK || err != nil || got.Gamut.Spaces[0].Inside || got.Gamut.Spaces[0].Mapped == "" {
 		t.Fatalf("%d %v %q", code, err, out)
+	}
+	if got.Perception.Shown != got.Gamut.Spaces[0].Hex || len(got.Names.Nearest) != 8 {
+		t.Errorf("shown %s, sRGB mapping %s, %d sets", got.Perception.Shown, got.Gamut.Spaces[0].Hex, len(got.Names.Nearest))
 	}
 }
 

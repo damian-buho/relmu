@@ -9,8 +9,14 @@ msgstr ""
 msgid "%d below tier"
 msgstr "%d por debajo del nivel"
 
+msgid "%d of %d status pairs collapse under colour-vision simulation"
+msgstr "%d de %d pares de estado colapsan en la simulación de visión del color"
+
 msgid "%d request(s) in %s."
 msgstr "%d solicitud(es) en %s."
+
+msgid "%d status pairs apart for every colour-vision type"
+msgstr "%d pares de estado se distinguen en todos los tipos de visión del color"
 
 msgid "%d tags, %d pairs, %d nudges"
 msgstr "%d etiquetas, %d pares, %d ajustes"
@@ -24,6 +30,9 @@ msgstr "%q no es un número"
 msgid "%q takes no percentage"
 msgstr "%q no admite porcentaje"
 
+msgid "%s (%s), ΔE00 %.2f"
+msgstr "%s (%s), ΔE00 %.2f"
+
 msgid "%s (needs WCAG %v and Lc %v)"
 msgstr "%s (requiere WCAG %v y Lc %v)"
 
@@ -32,6 +41,9 @@ msgstr "%s y todos los niveles menos exigentes"
 
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
+
+msgid "%s colours"
+msgstr "colores de %s"
 
 msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
 msgstr "%s no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta %s --help para ver todos los comandos."
@@ -219,6 +231,12 @@ msgstr "Convierte, mezcla, escala y comprueba el contraste de colores."
 msgid "Cylindrical"
 msgstr "Cilíndricos"
 
+msgid "Describe every colour of a palette and sum up each variant"
+msgstr "Describe cada color de una paleta y resume cada variante"
+
+msgid "Describe every colour of a palette and sum up each variant."
+msgstr "Describe cada color de una paleta y resume cada variante."
+
 msgid "Details: %s"
 msgstr "Detalles: %s"
 
@@ -227,6 +245,9 @@ msgstr "Las distancias son CIEDE2000; alrededor de 1 apenas se nota. Los conjunt
 
 msgid "Documentation:"
 msgstr "Documentación:"
+
+msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
+msgstr "Cada color declarado recibe su pasaporte, tal como lo imprime relmu color (completo con --json). Después, cada variante muestra el gamut más amplio que necesitan sus etiquetas, sus dos nombres de tono más cercanos y si sus etiquetas de estado siguen distinguiéndose en la simulación de visión del color."
 
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr "Toda notación impresa se puede leer de nuevo como entrada. Modelos: %s."
@@ -402,6 +423,9 @@ msgstr "Comandos de la herramienta:"
 msgid "Usage:"
 msgstr "Uso:"
 
+msgid "Variants"
+msgstr "Variantes"
+
 msgid "Video"
 msgstr "Vídeo"
 
@@ -453,11 +477,20 @@ msgstr "como lo ve %s: ΔE %.3f, ΔE00 %.1f"
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: añade la línea de abajo a ~/.bashrc (requiere el paquete bash-completion)."
 
+msgid "brighter or purer than any real surface (Pointer)"
+msgstr "más brillante o más puro que cualquier superficie real (Pointer)"
+
 msgid "building %s…"
 msgstr "construyendo %s…"
 
 msgid "can’t read %q as a flag"
 msgstr "no se puede leer %q como opción"
+
+msgid "closest hues %s / %s, ΔE %.4f"
+msgstr "tonos más cercanos %s / %s, ΔE %.4f"
+
+msgid "colour vision"
+msgstr "visión del color"
 
 msgid "command"
 msgstr "comando"
@@ -470,6 +503,9 @@ msgstr "`directorio` de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/
 
 msgid "distance between wavelengths in `nm`"
 msgstr "distancia entre longitudes de onda en `nm`"
+
+msgid "dominant %.1f nm (%.2f THz, %.3f eV), purity %.2f"
+msgstr "dominante %.1f nm (%.2f THz, %.3f eV), pureza %.2f"
 
 msgid "empty input, expected a colour"
 msgstr "entrada vacía, se esperaba un color"
@@ -516,11 +552,23 @@ msgstr "es un directorio"
 msgid "last wavelength in `nm`"
 msgstr "última longitud de onda en `nm`"
 
+msgid "leaves"
+msgstr "sale de"
+
+msgid "light"
+msgstr "luz"
+
 msgid "log each decision and every file read to stderr"
 msgstr "registra cada decisión y cada archivo leído en stderr"
 
 msgid "missing “)”"
 msgstr "falta “)”"
+
+msgid "more than any checked gamut"
+msgstr "más que cualquier gamut comprobado"
+
+msgid "nearest name"
+msgstr "nombre más cercano"
 
 msgid "needs %s"
 msgstr "requiere %s"
@@ -537,6 +585,15 @@ msgstr "no existe la opción -%s"
 msgid "no flag --%s"
 msgstr "no existe la opción --%s"
 
+msgid "no generated hues"
+msgstr "sin tonos generados"
+
+msgid "no single wavelength (achromatic)"
+msgstr "sin longitud de onda única (acromático)"
+
+msgid "no single wavelength; complementary %.1f nm, purity %.2f"
+msgstr "sin longitud de onda única; complementaria %.1f nm, pureza %.2f"
+
 msgid "no such file"
 msgstr "no existe el archivo"
 
@@ -545,6 +602,9 @@ msgstr "ningún nivel"
 
 msgid "none (achromatic)"
 msgstr "ninguno (acromático)"
+
+msgid "none of the checked gamuts"
+msgstr "ninguno de los gamuts comprobados"
 
 msgid "number of stops, 2 or more"
 msgstr "número de puntos, 2 o más"
@@ -572,6 +632,9 @@ msgstr "`formato` de salida, o relmu para una paleta"
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
 msgstr "fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
+
+msgid "outside the spectral locus, no real light"
+msgstr "fuera del locus espectral, no es luz real"
 
 msgid "palette %s"
 msgstr "paleta %s"
@@ -653,6 +716,12 @@ msgstr "`directorio` de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/r
 
 msgid "show this help"
 msgstr "muestra esta ayuda"
+
+msgid "smallest gamut"
+msgstr "gamut más pequeño"
+
+msgid "temperature"
+msgstr "temperatura"
 
 msgid "the output is %d files; name a directory with --output"
 msgstr "la salida son %d archivos; indica un directorio con --output"

@@ -27,6 +27,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34minspect[m  Describe every colour of a palette and sum up each variant
   [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
@@ -105,9 +106,14 @@ exit 0
   [1mTerminal[m     [34mansi256[m       196
                [34mansi16[m        9
 
-  [34mgamut[m     inside sRGB
-  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
-  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+  [34mgamut[m           inside sRGB
+  [34msmallest gamut[m  srgb
+  [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
+  [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
+  [34mcolour vision[m   protan [48;2;109;95;0m    [m #6d5f00, deutan [48;2;163;144;0m    [m #a39000, tritan [48;2;255;0;15m    [m #ff000f
+  [34mhue name[m        red, h030
+  [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
 -- truecolor build ../../testdata/ember.yaml --
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
@@ -148,6 +154,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34minspect[m  Describe every colour of a palette and sum up each variant
   [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
@@ -226,9 +233,14 @@ exit 0
   [1mTerminal[m     [34mansi256[m       196
                [34mansi16[m        9
 
-  [34mgamut[m     inside sRGB
-  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
-  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+  [34mgamut[m           inside sRGB
+  [34msmallest gamut[m  srgb
+  [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
+  [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
+  [34mcolour vision[m   protan [48;5;58m    [m #6d5f00, deutan [48;5;136m    [m #a39000, tritan [48;5;196m    [m #ff000f
+  [34mhue name[m        red, h030
+  [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
 -- 256 build ../../testdata/ember.yaml --
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
@@ -269,6 +281,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m  Convert an app’s theme to another format, colour for colour
   [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34minspect[m  Describe every colour of a palette and sum up each variant
   [34mpack[m     List and check the packs relmu finds
 
 [1mTool commands:[m
@@ -347,9 +360,14 @@ exit 0
   [1mTerminal[m     [34mansi256[m       196
                [34mansi16[m        9
 
-  [34mgamut[m     inside sRGB
-  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
-  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+  [34mgamut[m           inside sRGB
+  [34msmallest gamut[m  srgb
+  [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
+  [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
+  [34mcolour vision[m   protan [43m    [m #6d5f00, deutan [41m    [m #a39000, tritan [101m    [m #ff000f
+  [34mhue name[m        red, h030
+  [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
 -- 16 build ../../testdata/ember.yaml --
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
@@ -390,6 +408,7 @@ Palette commands:
   build    Resolve every tag of a palette, hold each to its contrast tier and report
   convert  Convert an app’s theme to another format, colour for colour
   fmt      Rewrite every colour of a palette as canonical oklch()
+  inspect  Describe every colour of a palette and sum up each variant
   pack     List and check the packs relmu finds
 
 Tool commands:
@@ -468,9 +487,14 @@ red
   Terminal     ansi256       196
                ansi16        9
 
-  gamut     inside sRGB
-  on black  WCAG 5.25:1, APCA Lc -37.5
-  on white  WCAG 4.00:1, APCA Lc 64.1
+  gamut           inside sRGB
+  smallest gamut  srgb
+  light           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
+  on black        WCAG 5.25:1, APCA Lc -37.5
+  on white        WCAG 4.00:1, APCA Lc 64.1
+  colour vision   protan #6d5f00, deutan #a39000, tritan #ff000f
+  hue name        red, h030
+  nearest name    red (css), ΔE00 0.00
 --- stderr
 -- nocolor build ../../testdata/ember.yaml --
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color auto

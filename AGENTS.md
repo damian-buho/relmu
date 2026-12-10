@@ -43,6 +43,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - `gamut.Spaces` are the checked gamuts sorted by xy triangle area (`Smallest` returns the first holding a colour);
   the spaces do not nest (Display P3 red lies outside Rec.2020, A98 is smaller than P3 yet holds greens P3 lacks), so
   membership is always tested per space, never inferred from order. CEL `inGamut` takes any of their names
+- `gamut.MapInto(c, space)` is CSS Color 4 gamut mapping into any space (goldens colorjs.io 0.6.1 `toGamut`);
+  `MapCSS` is its sRGB case. `passport.For` describes one colour (`schema/passport-v1.json`, test keeps it equal to the
+  Go structs); `relmu color --json` prints it and `relmu inspect` gives one per declared palette colour. Perception
+  is measured on the sRGB-mapped colour; photon units derive from the printed wavelength. Press-profile fit waits for
+  M8’s ICC engine
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)

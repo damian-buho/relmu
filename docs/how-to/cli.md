@@ -32,6 +32,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu spectrum` | prints the visible spectrum: each wavelength’s colour, frequency and photon energy |
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
+| `relmu inspect` | describes every colour of a palette and sums up each variant: gamut, closest hues, colour vision |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
 | `relmu pack list` | lists the packs relmu finds and where each comes from |
 | `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
@@ -170,9 +171,15 @@ oklch(70% 0.3 150)
   Terminal     ansi256       40
                ansi16        2
 
-  gamut     outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
-  on black  WCAG 8.81:1, APCA Lc -55.9
-  on white  WCAG 2.38:1, APCA Lc 46.2
+  gamut           outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
+  smallest gamut  a98-rgb
+  leaves          srgb ΔE 0.0910, display-p3 ΔE 0.0184, dci-p3 ΔE 0.0411
+  light           dominant 537.9 nm (557.34 THz, 2.305 eV), purity 0.76; brighter or purer than any real surface (Pointer)
+  on black        WCAG 8.81:1, APCA Lc -55.9
+  on white        WCAG 2.38:1, APCA Lc 46.2
+  colour vision   protan #c4af39, deutan #b3a352, tritan #00bda8
+  hue name        green, h150
+  nearest name    Vivid Malachite (meodai), ΔE00 6.56
 ```
 
 On a terminal a swatch of the colour heads the output. Models grouped by family: RGB spaces (CSS `color()` spaces plus
@@ -186,6 +193,15 @@ Models defined on sRGB (hex, `rgb`, the cylindrical, subtractive and video ones,
 outside sRGB per channel; the wide-gamut and CIE models keep it. The mapped colour on the `gamut` line is the CSS
 Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour. Munsell and
 Pantone are left out: relmu bundles no proprietary colour system.
+
+Below the models comes the colour’s passport. `smallest gamut` is the narrowest of sRGB, Display P3, DCI-P3, A98,
+Rec.2020, ProPhoto and ACEScg holding it, and `leaves` lists every one it does not fit with the distance CSS gamut
+mapping moves it there. The spaces do not nest, so a colour can fit A98 and leave Display P3. `light` gives the
+dominant wavelength with its frequency and photon energy. A purple, which no single wavelength makes, gets its
+complementary wavelength instead. The line also says when the colour lies outside the spectral locus (no real light
+makes it) or beyond Pointer’s gamut of real surface colours. Near-white colours add their correlated colour temperature
+and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
+`--json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
 
 ### `relmu contrast`
 
@@ -403,6 +419,28 @@ the second is the stricter. A pair below fails the build like a tag below its ti
 best effort. The report lists every status pair with its distance under each simulation, and the `preview` target
 shows every variant once more as each type sees it. In your own rule packs, `cvd(colour, 'deutan')` (or `'protan'`,
 `'tritan'`, with an optional severity 0…1) gives the simulated colour.
+
+### `relmu inspect`
+
+```text
+relmu inspect <palette.yaml> [--json]
+```
+
+```console
+$ relmu inspect ember.yaml
+Ember colours
+  ink    #1b1b1f  srgb  zinc-900 (tailwind), ΔE00 1.15
+  paper  #f7f3ea  srgb  Cheviot (meodai), ΔE00 0.49
+  ember  #e67339  srgb  Camel Red (meodai), ΔE00 0.38
+  ash    #8a8178  srgb  Purri Sticks (meodai), ΔE00 0.61
+Variants
+  dark   needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0044  4 status pairs apart for every colour-vision type
+  light  needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0060  4 status pairs apart for every colour-vision type
+```
+
+Each declared colour gets its smallest gamut and nearest name; `--json` gives each its full passport, as `relmu color`
+prints it. Each variant then shows the widest gamut any of its resolved tags needs, its two closest generated hues
+(OKLab ΔE, 0.02 is just noticeable) and how many of its status pairs stay apart under colour-vision simulation.
 
 ### `relmu fmt`
 
@@ -679,10 +717,11 @@ func main() {
 | `gamut` | membership in sRGB, Display P3, A98, Rec.2020, ProPhoto and ACEScg, `Smallest`, `ClipChroma`, `MapCSS` (CSS Color 4), a report of the colours that moved |
 | `contrast` | WCAG 2 ratio, APCA Lc, OKLab ΔE, tiers |
 | `scale` | 100…900 ramps, contrast-targeted steps, gradients |
+| `passport` | everything about one colour: notations, gamut fit, wavelength, temperature, perception, names |
 | `names` | named colour sets (built-in and your own `*.tsv`), nearest name by CIEDE2000 |
 | `spectral` | CIE 1931 2° colour-matching functions, spectral locus, dominant wavelength and purity, CCT and Duv (Ohno 2013), Pointer’s gamut, photon units |
 
-All six import only the Go standard library. `spectral` embeds the CIE 1931 2° colour-matching functions, © CIE,
+All but `passport` (which reads the vocabulary, YAML) import only the Go standard library. `spectral` embeds the CIE 1931 2° colour-matching functions, © CIE,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([DOI 10.25039/CIE.DS.xvudnb9b](https://doi.org/10.25039/CIE.DS.xvudnb9b)),
 and Pointer’s 1980 gamut table ([doi:10.1002/col.5080050308](https://doi.org/10.1002/col.5080050308)).
 
