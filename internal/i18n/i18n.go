@@ -19,21 +19,31 @@ var catalogs embed.FS
 
 var active map[string]string
 
+var current = "en"
+
+// Lang is the language Init picked.
+func Lang() string { return current }
+
 // Init picks the catalog from the first of LANGUAGE, LC_ALL, LC_MESSAGES, LANG that names one; getenv is os.Getenv.
 func Init(getenv func(string) string) string {
 	active = nil
+	current = pick(getenv)
+	return current
+}
+
+func pick(getenv func(string) string) string {
 	for _, key := range []string{"LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"} {
 		for _, tag := range strings.Split(getenv(key), ":") {
-			lang := strings.ToLower(strings.SplitN(strings.SplitN(tag, ".", 2)[0], "_", 2)[0])
-			if lang == "" || lang == "c" || lang == "posix" {
+			code := strings.ToLower(strings.SplitN(strings.SplitN(tag, ".", 2)[0], "_", 2)[0])
+			if code == "" || code == "c" || code == "posix" {
 				continue
 			}
-			if lang == "en" {
+			if code == "en" {
 				return "en"
 			}
-			if m, err := Load(lang); err == nil {
+			if m, err := Load(code); err == nil {
 				active = m
-				return lang
+				return code
 			}
 		}
 	}

@@ -14,7 +14,7 @@ import (
 func env(kv map[string]string) func(string) string { return func(k string) string { return kv[k] } }
 
 const (
-	msg  = "Documentation: %s"
+	msg  = "Details: %s"
 	lang = "LANG"
 	esES = "es_ES.UTF-8"
 )
@@ -49,7 +49,7 @@ func TestT_TranslatesAndFallsBack(t *testing.T) {
 		t.Errorf("unknown msgid = %q", got)
 	}
 	Init(env(map[string]string{}))
-	if got := Tf(msg, "x"); got != "Documentation: x" {
+	if got := Tf(msg, "x"); got != "Details: x" {
 		t.Errorf("en Tf = %q", got)
 	}
 }
