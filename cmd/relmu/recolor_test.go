@@ -16,7 +16,7 @@ const ember = "../../testdata/ember.yaml"
 
 // An image comes back the same size as a PNG on stdout; --hald writes an n³×n³ CLUT named after palette and variant.
 func TestRecolor_ImageAndHald(t *testing.T) {
-	code, out, errb := runCLI(t, env(), "recolor", "--palette", ember, "--method", "nearest", wallpaperPNG, flagRules, t.TempDir())
+	code, out, errb := runCLI(t, env(), cmdRecolor, "--palette", ember, "--method", "nearest", wallpaperPNG, flagRules, t.TempDir())
 	if code != exitOK {
 		t.Fatalf("%d %q", code, errb)
 	}
@@ -25,7 +25,7 @@ func TestRecolor_ImageAndHald(t *testing.T) {
 		t.Fatalf("%v %v", img, err)
 	}
 	dir := t.TempDir()
-	if code, _, errb := runCLI(t, env(), "recolor", "-p", ember, flagVariant, "light", flagHald, "2", "--output", dir, flagRules, t.TempDir()); code != exitOK {
+	if code, _, errb := runCLI(t, env(), cmdRecolor, "-p", ember, flagVariant, "light", flagHald, "2", "--output", dir, flagRules, t.TempDir()); code != exitOK {
 		t.Fatalf("%d %q", code, errb)
 	}
 	data, err := os.ReadFile(filepath.Join(dir, "ember-light-hald2.png"))
@@ -42,15 +42,15 @@ func TestRecolor_Errors(t *testing.T) {
 		args []string
 		code int
 	}{
-		{[]string{"recolor", wallpaperPNG}, exitUsage},
-		{[]string{"recolor", "-p", ember}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "8", wallpaperPNG}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "1"}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "17"}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "2", "--method", "blur"}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "2", "--sigma", "-1"}, exitUsage},
-		{[]string{"recolor", "-p", ember, flagHald, "2", flagVariant, "dim"}, exitUsage},
-		{[]string{"recolor", "-p", ember, ember}, exitFile},
+		{[]string{cmdRecolor, wallpaperPNG}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "8", wallpaperPNG}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "1"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "17"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--method", "blur"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--sigma", "-1"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "2", flagVariant, "dim"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, ember}, exitFile},
 	} {
 		if code, _, errb := runCLI(t, env(), append(tc.args, flagRules, t.TempDir())...); code != tc.code {
 			t.Errorf("%v: %d, want %d (%q)", tc.args, code, tc.code, errb)

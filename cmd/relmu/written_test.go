@@ -118,6 +118,7 @@ const (
 	flagNoInput   = "--no-input"
 	labVocabulary = "../../testdata/palette-lab/vocabulary.yaml"
 	cmdGenerate   = "generate"
+	cmdRecolor    = "recolor"
 	flagFrom      = "--from"
 	flagFromColor = "--from-color"
 	flagHald      = "--hald"
