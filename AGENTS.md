@@ -103,3 +103,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   as one SVG window per variant; each space-free word is its own `<text>` at its column, since Chromium collapses
   spaces inside SVG text. Goldens `testdata/term-svg/` and the copies in `docs/images/` are Deus, rewritten together
   with `go test ./format/termsvg -update`
+- Editors (`helix`, `neovim`, `sublime`, `vim`, `zed`) share `format/editor`: `table.json` holds each editor’s UI and
+  classic groups, the ANSI order and the font style per tag (keyword bold; comment, doc-comment, constant italic);
+  Neovim Tree-sitter and `@lsp.type.*` groups and Sublime/VS Code TextMate scopes come from the theme’s vocabulary roles
+  (`Theme.Roles`), never from a copy. The `vscode` exporter sits beside its importer and round-trips byte for byte.
+  Goldens are Deus in `testdata/editor/<format>/` and `testdata/vscode/` (`-update`); Zed keys follow
+  `https://zed.dev/schema/themes/v0.2.0.json`, Helix keys `book/src/themes.md`

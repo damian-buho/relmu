@@ -14,6 +14,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/css"
 	"kiota.ch/damian-buho/relmu/format/dircolors"
 	"kiota.ch/damian-buho/relmu/format/dtcg"
+	"kiota.ch/damian-buho/relmu/format/editor"
 	"kiota.ch/damian-buho/relmu/format/iterm2"
 	"kiota.ch/damian-buho/relmu/format/jetbrains"
 	"kiota.ch/damian-buho/relmu/format/konsole"
@@ -37,6 +38,7 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		opencode.Exporter{},
 		preview.Exporter{},
 		termsvg.Exporter{},
+		vscode.Exporter{},
 	}
 	importers := []format.Importer{
 		base16.Importer{Log: log},
@@ -49,6 +51,9 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		ansi16.TerminalSexy{Log: log},
 		vscode.Importer{Log: log},
 		konsole.Importer{Log: log},
+	}
+	for _, e := range editor.Exporters() {
+		exporters = append(exporters, e)
 	}
 	for _, t := range terminal.Formats(log) {
 		exporters, importers = append(exporters, t), append(importers, t)

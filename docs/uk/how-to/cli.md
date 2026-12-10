@@ -313,7 +313,7 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (інверсія кольорів для кольорових тл,
 відхиляється нижче `text`), `preview` (HTML), `base16` і `base24`
 (YAML зі схемами Tinted Theming), а також `css`, `dtcg` і термінали `alacritty`, `foot`, `ghostty`, `kitty`, `warp`,
-`wezterm` та `windows-terminal`.
+`wezterm` та `windows-terminal`, а також редактори `neovim`, `vim`, `helix`, `zed`, `sublime` і `vscode`.
 
 Термінали записують тло, колір тексту, курсор, виділення та 16 кольорів ANSI; текст курсора, виділений текст і приглушені
 кольори Alacritty та foot — лише коли палітра обслуговує `cursor-text`, `selected-text` або `faint-<ANSI tag>`.
@@ -321,6 +321,14 @@ stdout, кілька потребують `--output DIR`. Звіт про кон
 варіант; `ghostty` так само, під назвою `<Name> <Variant>`, як її приймає `theme = light:…,dark:…`. `foot` записує
 `<slug>.ini` із `[colors-dark]` і `[colors-light]` для `include=`; `windows-terminal` записує `<slug>.json` —
 фрагмент з усіма варіантами під `schemes`.
+
+Редактори відображають кожну роль синтаксису на власні групи: `neovim` записує `<slug>-<variant>.lua` для `colors/`
+(класичні групи, кожне захоплення Tree-sitter і кожну групу `@lsp.type.*` словника та 16 кольорів терміналу), `vim`
+записує `<slug>-<variant>.vim` (hex для GUI плюс найближчий індекс xterm-256 для `cterm`), `helix` записує
+`<slug>-<variant>.toml` для `themes/`, `zed` записує `<slug>.json` — одну родину тем з усіма варіантами, `sublime`
+записує `<slug>-<variant>.sublime-color-scheme`, а `vscode` записує `<slug>-<variant>-color-theme.json` з `tokenColors`
+і `semanticTokenColors` (Cursor, Windsurf і VSCodium читають той самий файл). Ключові слова виділено жирним, коментарі
+та константи — курсивом.
 
 `css` записує `<slug>.css`, де кожен тег — це `--<prefix>-<tag>`: перший варіант у `:root`, перший варіант іншого виду в
 `@media (prefers-color-scheme: …)`, кожен варіант у `[data-theme="<variant>"]` (перемикач на сторінці переважає над ОС),

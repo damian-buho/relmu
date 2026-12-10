@@ -515,6 +515,9 @@ func (v *Variant) Get(tag string) (Picked, bool) {
 	return p, ok
 }
 
+// Roles are the syntax roles of the theme’s vocabulary, in vocabulary order.
+func (t *Theme) Roles() []vocabulary.Role { return t.vocab.Roles }
+
 // Tags lists every tag `build` resolves when no target asks: the vocabulary’s, the surfaces and every pair’s.
 func (t *Theme) Tags() []string {
 	seen := map[string]bool{}

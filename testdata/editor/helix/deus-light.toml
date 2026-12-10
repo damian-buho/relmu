@@ -1,0 +1,67 @@
+# Deus Light, written by relmu: `:theme deus-light`.
+"ui.background" = { bg = "#faf8f4" }
+"ui.text" = "#584624"
+"ui.text.focus" = "#231d11"
+"ui.text.inactive" = "#9b8558"
+"ui.cursor" = { fg = "#faf8f4", bg = "#231d11" }
+"ui.cursor.primary" = { fg = "#faf8f4", bg = "#231d11" }
+"ui.cursor.match" = { fg = "#231d11", bg = "#f0ecde" }
+"ui.cursorline.primary" = { bg = "#f7f5ee" }
+"ui.selection" = { bg = "#e7d2ac" }
+"ui.selection.primary" = { bg = "#e7d2ac" }
+"ui.gutter" = { bg = "#faf8f4" }
+"ui.linenr" = "#9b8558"
+"ui.linenr.selected" = "#7a5c21"
+"ui.statusline" = { fg = "#584624", bg = "#f6f3ea" }
+"ui.statusline.inactive" = { fg = "#7a5c21", bg = "#f6f3ea" }
+"ui.popup" = { fg = "#584624", bg = "#f0ecde" }
+"ui.help" = { fg = "#584624", bg = "#f0ecde" }
+"ui.menu" = { fg = "#584624", bg = "#f0ecde" }
+"ui.menu.selected" = { fg = "#231d11", bg = "#e7d2ac" }
+"ui.window" = "#e7d2ac"
+"ui.highlight" = { bg = "#f7f5ee" }
+"ui.virtual.ruler" = { bg = "#f7f5ee" }
+"ui.virtual.whitespace" = "#e7d2ac"
+"ui.virtual.indent-guide" = "#9f8c68"
+"ui.virtual.inlay-hint" = "#9b8558"
+"error" = "#da2424"
+"warning" = "#8e6b00"
+"info" = "#4874a0"
+"hint" = "#7a5c21"
+"diff.plus" = "#42764e"
+"diff.minus" = "#995a53"
+"diff.delta" = "#4874a0"
+"attribute" = "#007d82"
+"type" = "#006e73"
+"constructor" = "#006e73"
+"constant" = { fg = "#9a5a95", modifiers = ["italic"] }
+"constant.builtin.boolean" = "#9a5a95"
+"constant.character.escape" = "#946900"
+"constant.numeric" = "#90618b"
+"string" = "#487c53"
+"string.regexp" = "#946900"
+"comment" = { fg = "#836e42", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "#836e42", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "#836e42", modifiers = ["italic"] }
+"variable" = "#584624"
+"variable.builtin" = "#9e4941"
+"variable.parameter" = "#3474b1"
+"variable.other.member" = "#4874a0"
+"label" = "#7a5c21"
+"punctuation" = "#7a5c21"
+"keyword" = { fg = "#7a5c21", modifiers = ["bold"] }
+"keyword.storage.modifier" = "#7a5c21"
+"operator" = "#7a5c21"
+"function" = "#231d11"
+"function.builtin" = "#9e4941"
+"function.method" = "#231d11"
+"function.macro" = "#9e4941"
+"tag" = "#7a5c21"
+"namespace" = "#006e73"
+"special" = "#7a5c21"
+"markup.heading" = "#231d11"
+"markup.link.url" = "#4874a0"
+"diagnostic.error" = { underline = { color = "#da2424", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "#8e6b00", style = "curl" } }
+"diagnostic.info" = { underline = { color = "#4874a0", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "#7a5c21", style = "curl" } }

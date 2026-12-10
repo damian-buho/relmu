@@ -1,0 +1,67 @@
+# Deus Dark, written by relmu: `:theme deus-dark`.
+"ui.background" = { bg = "#0d0d0d" }
+"ui.text" = "#e4cda2"
+"ui.text.focus" = "#d9cca4"
+"ui.text.inactive" = "#b29258"
+"ui.cursor" = { fg = "#0d0d0d", bg = "#d9cca4" }
+"ui.cursor.primary" = { fg = "#0d0d0d", bg = "#d9cca4" }
+"ui.cursor.match" = { fg = "#d9cca4", bg = "#241d10" }
+"ui.cursorline.primary" = { bg = "#16130e" }
+"ui.selection" = { bg = "#3e3116" }
+"ui.selection.primary" = { bg = "#3e3116" }
+"ui.gutter" = { bg = "#0d0d0d" }
+"ui.linenr" = "#b29258"
+"ui.linenr.selected" = "#daab57"
+"ui.statusline" = { fg = "#e4cda2", bg = "#1a160f" }
+"ui.statusline.inactive" = { fg = "#daab57", bg = "#1a160f" }
+"ui.popup" = { fg = "#e4cda2", bg = "#241d10" }
+"ui.help" = { fg = "#e4cda2", bg = "#241d10" }
+"ui.menu" = { fg = "#e4cda2", bg = "#241d10" }
+"ui.menu.selected" = { fg = "#d9cca4", bg = "#3e3116" }
+"ui.window" = "#403014"
+"ui.highlight" = { bg = "#16130e" }
+"ui.virtual.ruler" = { bg = "#16130e" }
+"ui.virtual.whitespace" = "#403014"
+"ui.virtual.indent-guide" = "#998668"
+"ui.virtual.inlay-hint" = "#b29258"
+"error" = "#ff9488"
+"warning" = "#eab308"
+"info" = "#77b7f9"
+"hint" = "#daab57"
+"diff.plus" = "#77c488"
+"diff.minus" = "#fa9b90"
+"diff.delta" = "#77b7f9"
+"attribute" = "#9ed4d7"
+"type" = "#42cdd4"
+"constructor" = "#42cdd4"
+"constant" = { fg = "#debcda", modifiers = ["italic"] }
+"constant.builtin.boolean" = "#debcda"
+"constant.character.escape" = "#d9cca4"
+"constant.numeric" = "#e19bda"
+"string" = "#76c387"
+"string.regexp" = "#d9cca4"
+"comment" = { fg = "#cfae74", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "#cfae74", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "#cfae74", modifiers = ["italic"] }
+"variable" = "#e4cda2"
+"variable.builtin" = "#eabbb5"
+"variable.parameter" = "#aeccec"
+"variable.other.member" = "#77b7f9"
+"label" = "#e3b460"
+"punctuation" = "#daab57"
+"keyword" = { fg = "#e3b460", modifiers = ["bold"] }
+"keyword.storage.modifier" = "#e3b460"
+"operator" = "#e3b460"
+"function" = "#d9cca4"
+"function.builtin" = "#eabbb5"
+"function.method" = "#d9cca4"
+"function.macro" = "#eabbb5"
+"tag" = "#e3b460"
+"namespace" = "#42cdd4"
+"special" = "#daab57"
+"markup.heading" = "#d9cca4"
+"markup.link.url" = "#77b7f9"
+"diagnostic.error" = { underline = { color = "#ff9488", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "#eab308", style = "curl" } }
+"diagnostic.info" = { underline = { color = "#77b7f9", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "#daab57", style = "curl" } }

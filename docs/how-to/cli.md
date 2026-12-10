@@ -434,7 +434,8 @@ file, such as a theme you edited by hand or one another tool made, is left alone
 asks once, `yes` replaces them all; otherwise it exits 7 and `-f`/`--force` replaces them. A file edited while relmu
 runs is never replaced. `convert --output` follows the same rule; `markers` targets only rewrite their own region. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
 coloured backgrounds, refused below `text`), `preview` (HTML), `term-svg` (a terminal window as SVG), `base16` and `base24` (Tinted Theming scheme YAML),
-`css`, `dtcg` and the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`.
+`css`, `dtcg`, the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`,
+and the editors `neovim`, `vim`, `helix`, `zed`, `sublime` and `vscode`.
 
 Terminals write the background, foreground, cursor, selection and the 16 ANSI colours; cursor text, selected text and
 the dim colours of Alacritty and foot only when the palette serves `cursor-text`, `selected-text` or `faint-<ANSI tag>`.
@@ -442,6 +443,14 @@ the dim colours of Alacritty and foot only when the palette serves `cursor-text`
 `ghostty` too, named `<Name> <Variant>` as `theme = light:…,dark:…` takes it. `foot` writes `<slug>.ini` with
 `[colors-dark]` and `[colors-light]` for `include=`; `windows-terminal` writes `<slug>.json`, a fragment holding every
 variant under `schemes`.
+
+Editors map every syntax role onto their own groups: `neovim` writes `<slug>-<variant>.lua` for `colors/` (the
+classic groups, every Tree-sitter capture and `@lsp.type.*` group of the vocabulary, and the 16 terminal colours),
+`vim` writes `<slug>-<variant>.vim` (GUI hex plus the nearest xterm-256 index for `cterm`), `helix` writes
+`<slug>-<variant>.toml` for `themes/`, `zed` writes `<slug>.json`, one theme family holding every variant, `sublime`
+writes `<slug>-<variant>.sublime-color-scheme`, and `vscode` writes `<slug>-<variant>-color-theme.json` with
+`tokenColors` and `semanticTokenColors` (Cursor, Windsurf and VSCodium read the same file). Keywords are bold,
+comments and constants italic.
 
 `term-svg` writes `<slug>-<variant>.svg`: a terminal window replaying recorded `ls`, `git status`, `git diff`,
 `git log --graph` and the 16-colour grid in the palette’s colours, with SGR dim from `faint-<ANSI tag>` when served.

@@ -146,6 +146,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	if err != nil {
 		return nil, fmt.Errorf("vscode: %w", err)
 	}
+	p.Name = format.BaseName(th.Name, p.Variants[0].Key)
 	return p, nil
 }
 
