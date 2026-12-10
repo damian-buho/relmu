@@ -28,6 +28,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu gradient` | prints evenly spaced stops between two colours |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
+| `relmu spectrum` | prints the visible spectrum: each wavelength’s colour, frequency and photon energy |
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
@@ -264,6 +265,27 @@ $ relmu gradient black gold --steps 3
 ```
 
 `--steps` defaults to 5, `--space` to `oklch`.
+
+### `relmu spectrum`
+
+```text
+relmu spectrum [--from NM] [--to NM] [--step NM]
+```
+
+```console
+$ relmu spectrum --step 50
+  380 nm  oklch(54.5% 0.2939 298.17)   #8d00ff  788.93 THz  3.263 eV
+  430 nm  oklch(53% 0.2928 293.98)     #8000ff  697.19 THz  2.883 eV
+  480 nm  oklch(83.5% 0.145 211.12)    #00e1fe  624.57 THz  2.583 eV
+  530 nm  oklch(87.75% 0.2223 153.66)  #05ff8e  565.65 THz  2.339 eV
+  580 nm  oklch(84.25% 0.1723 84.56)   #ffc003  516.88 THz  2.138 eV
+  630 nm  oklch(63% 0.2549 24.19)      #ff0030  475.86 THz  1.968 eV
+  680 nm  oklch(63.25% 0.254 20.56)    #ff0141  440.87 THz  1.823 eV
+  730 nm  oklch(63.25% 0.2541 20.4)    #ff0042  410.67 THz  1.698 eV
+```
+
+Wavelengths run from 380 to 750 nm, every 10 nm by default. No screen shows pure spectral light, so each colour is
+the most saturated sRGB colour at the light’s OKLab hue. Frequency and photon energy use the exact SI constants.
 
 ## Palettes
 
@@ -618,11 +640,14 @@ func main() {
 | Package | Holds |
 |---|---|
 | `color` | `Color` (OKLCH), OKLab, sRGB, HSL/HSV, hex; CSS parse and format; `Mix` in srgb, oklab, oklch |
-| `gamut` | sRGB membership, `ClipChroma`, `MapCSS` (CSS Color 4), a report of the colours that moved |
+| `gamut` | membership in sRGB, Display P3, A98, Rec.2020, ProPhoto and ACEScg, `Smallest`, `ClipChroma`, `MapCSS` (CSS Color 4), a report of the colours that moved |
 | `contrast` | WCAG 2 ratio, APCA Lc, OKLab ΔE, tiers |
 | `scale` | 100…900 ramps, contrast-targeted steps, gradients |
+| `spectral` | CIE 1931 2° colour-matching functions, spectral locus, dominant wavelength and purity, CCT and Duv (Ohno 2013), Pointer’s gamut, photon units |
 
-All four import only the Go standard library.
+All five import only the Go standard library. `spectral` embeds the CIE 1931 2° colour-matching functions, © CIE,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([DOI 10.25039/CIE.DS.xvudnb9b](https://doi.org/10.25039/CIE.DS.xvudnb9b)),
+and Pointer’s 1980 gamut table ([doi:10.1002/col.5080050308](https://doi.org/10.1002/col.5080050308)).
 
 APCA is implemented from its published formula and constants (0.0.98G-4g), checked against the output of
 the `apca-w3` 0.1.9 reference; no `apca-w3` code is included.

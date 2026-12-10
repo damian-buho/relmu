@@ -104,6 +104,9 @@ msgstr ""
 msgid "--color takes auto, always or never, not %q."
 msgstr ""
 
+msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
+msgstr ""
+
 msgid "--option applies to --to, not --templates."
 msgstr ""
 
@@ -114,6 +117,9 @@ msgid "--ratio needs --on <background>."
 msgstr ""
 
 msgid "--space takes srgb, oklab or oklch, not %q."
+msgstr ""
+
+msgid "--step takes a positive number of nanometres, not %v."
 msgstr ""
 
 msgid "--steps takes 2 or more, not %d."
@@ -129,6 +135,9 @@ msgid "--to takes a colour model (%s), not %q."
 msgstr ""
 
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr ""
+
+msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr ""
 
 msgid "APCA Lc"
@@ -290,6 +299,12 @@ msgstr ""
 msgid "Print the tab-completion script for bash or zsh."
 msgstr ""
 
+msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy"
+msgstr ""
+
+msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
+msgstr ""
+
 msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
 msgstr ""
 
@@ -428,6 +443,9 @@ msgstr ""
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
 msgstr ""
 
+msgid "distance between wavelengths in `nm`"
+msgstr ""
+
 msgid "empty input, expected a colour"
 msgstr ""
 
@@ -435,6 +453,9 @@ msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
 msgstr ""
 
 msgid "expected %d values, got %d"
+msgstr ""
+
+msgid "first wavelength in `nm`"
 msgstr ""
 
 msgid "flags"
@@ -462,6 +483,9 @@ msgid "interpolation `space`: srgb, oklab or oklch"
 msgstr ""
 
 msgid "it is a directory"
+msgstr ""
+
+msgid "last wavelength in `nm`"
 msgstr ""
 
 msgid "log each decision and every file read to stderr"

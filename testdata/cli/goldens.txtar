@@ -20,6 +20,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgradient[m  Print evenly spaced stops between two colours
   [34mmix[m       Mix two colours like CSS color-mix()
   [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+  [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
@@ -139,6 +140,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgradient[m  Print evenly spaced stops between two colours
   [34mmix[m       Mix two colours like CSS color-mix()
   [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+  [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
@@ -258,6 +260,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mgradient[m  Print evenly spaced stops between two colours
   [34mmix[m       Mix two colours like CSS color-mix()
   [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+  [34mspectrum[m  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 [1mPalette commands:[m
   [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
@@ -377,6 +380,7 @@ Colour commands:
   gradient  Print evenly spaced stops between two colours
   mix       Mix two colours like CSS color-mix()
   scale     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+  spectrum  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 Palette commands:
   build    Resolve every tag of a palette, hold each to its contrast tier and report

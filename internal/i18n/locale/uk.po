@@ -105,6 +105,9 @@ msgstr "--amount приймає від 0 до 100, а не %v."
 msgid "--color takes auto, always or never, not %q."
 msgstr "--color приймає auto, always або never, а не %q."
 
+msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
+msgstr "--from і --to приймають довжини хвиль від %v до %v nm, причому --from не більше за --to."
+
 msgid "--option applies to --to, not --templates."
 msgstr "--option застосовується до --to, а не до --templates."
 
@@ -116,6 +119,9 @@ msgstr "--ratio потребує --on <тло>."
 
 msgid "--space takes srgb, oklab or oklch, not %q."
 msgstr "--space приймає srgb, oklab або oklch, а не %q."
+
+msgid "--step takes a positive number of nanometres, not %v."
+msgstr "--step приймає додатне число нанометрів, а не %v."
 
 msgid "--steps takes 2 or more, not %d."
 msgstr "--steps приймає 2 або більше, а не %d."
@@ -131,6 +137,9 @@ msgstr "--to приймає модель кольору (%s), а не %q."
 
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
+
+msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
+msgstr "Екран не може показати чисте спектральне світло; кожен колір — це найнасиченіший колір sRGB відтінку цього світла."
 
 msgid "APCA Lc"
 msgstr "APCA Lc"
@@ -291,6 +300,12 @@ msgstr "Виводить скрипт автодоповнення для bash �
 msgid "Print the tab-completion script for bash or zsh."
 msgstr "Виводить скрипт автодоповнення для bash або zsh."
 
+msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy"
+msgstr "Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі"
+
+msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
+msgstr "Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі."
+
 msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
 msgstr "Виводить підсумок з кожним тегом і парою нижче їхнього рівня, повний звіт у форматі Markdown із --all або JSON із --json. Завершується з кодом 4, коли тег із рівнем або пара палітри залишається нижче свого рівня. Пакети правил у каталозі правил замінюють убудовані з тією самою назвою. Використайте -, щоб читати палітру зі stdin."
 
@@ -429,6 +444,9 @@ msgstr "перетворюю %s…"
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
 msgstr "`каталог` оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)"
 
+msgid "distance between wavelengths in `nm`"
+msgstr "відстань між довжинами хвиль у `nm`"
+
 msgid "empty input, expected a colour"
 msgstr "порожній ввід, очікувався колір"
 
@@ -437,6 +455,9 @@ msgstr "завершити з кодом 4, якщо пара не досяга�
 
 msgid "expected %d values, got %d"
 msgstr "очікувалося значень: %d, отримано: %d"
+
+msgid "first wavelength in `nm`"
+msgstr "перша довжина хвилі в `nm`"
 
 msgid "flags"
 msgstr "прапорці"
@@ -464,6 +485,9 @@ msgstr "`простір` інтерполяції: srgb, oklab або oklch"
 
 msgid "it is a directory"
 msgstr "це каталог"
+
+msgid "last wavelength in `nm`"
+msgstr "остання довжина хвилі в `nm`"
 
 msgid "log each decision and every file read to stderr"
 msgstr "записувати в stderr кожне рішення і кожен прочитаний файл"
