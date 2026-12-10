@@ -111,6 +111,10 @@ func (a *app) importFile(reg *format.Registry, input, from, vocabPath string) (f
 		im = v.WithVocabulary(vocab)
 		a.log.Debug("importer vocabulary", "format", im.Name(), "vocabulary", vocabPath)
 	}
+	if l, ok := im.(format.Located); ok && input != "-" {
+		im = l.WithDir(filepath.Dir(input))
+		a.log.Debug("importer directory", "format", im.Name(), "dir", filepath.Dir(input))
+	}
 	p, err := im.Import(data)
 	if err != nil {
 		return nil, nil, "", badInput(fmt.Errorf("%s: %w", origin, err))

@@ -5,6 +5,8 @@
 package vscode
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -61,5 +63,42 @@ func TestImport_Errors(t *testing.T) {
 	}
 	if (Importer{}).Sniff([]byte(`{"theme": {}}`)) {
 		t.Error("Sniff claims an OpenCode theme")
+	}
+}
+
+// include is followed from the theme’s directory: own colours and token rules win, the included file fills the rest.
+func TestImport_Include(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(dir, name)), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("themes/base.json", `{"type": "dark", "colors": {"editor.background": "#101010", "editor.foreground": "#aaaaaa"},
+		"tokenColors": [{"scope": "keyword", "settings": {"foreground": "#ff0000"}}, {"scope": "string", "settings": {"foreground": "#00ff00"}}]}`)
+	write("themes/mid.json", `{"include": "./base.json", "colors": {"editor.foreground": "#bbbbbb"}}`)
+	own := `{"name": "Own", "include": "./themes/mid.json", "colors": {"editor.foreground": "#cccccc"},
+		"tokenColors": [{"scope": "keyword", "settings": {"foreground": "#0000ff"}}]}`
+	p, err := Importer{Dir: dir}.Import([]byte(own))
+	if err != nil {
+		t.Fatal(err)
+	}
+	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{"bg": "#101010", "fg": "#cccccc", "keyword": "#0000ff", "string": "#00ff00"})
+	if p, err := (Importer{}).Import([]byte(own)); err == nil {
+		t.Errorf("without Dir the include is followed: %+v", p)
+	}
+	write("loop-a.json", `{"include": "loop-b.json"}`)
+	write("loop-b.json", `{"include": "loop-a.json"}`)
+	for in, want := range map[string]string{
+		`{"include": "../outside.json"}`: "leaves the theme’s directory",
+		`{"include": "missing.json"}`:    "missing.json",
+		`{"include": "loop-a.json"}`:     "chain deeper than 8",
+	} {
+		if _, err := (Importer{Dir: dir}).Import([]byte(in)); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v, want %q", in, err, want)
+		}
 	}
 }

@@ -98,6 +98,11 @@ type Vocabularied interface {
 	WithVocabulary(v *vocabulary.Vocabulary) Importer
 }
 
+// Located is an importer reading files a theme names (VS Code `include`), relative to the theme file’s directory.
+type Located interface {
+	WithDir(dir string) Importer
+}
+
 // Roles maps every TextMate scope and LSP semantic token type v’s syntax roles list (nil: the embedded vocabulary) to its role; the first wins.
 func Roles(v *vocabulary.Vocabulary) (textmate, lsp map[string]string, err error) {
 	if v == nil {

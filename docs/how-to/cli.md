@@ -540,7 +540,7 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 | `opencode` | OpenCode themes, V1 (`defs`/`theme`) and V2 (`base` with hue ramps) | `.json` |
 | `pywal` | pywal’s `colors.json` | `.json` |
 | `terminal-sexy` | terminal.sexy JSON exports | `.json` |
-| `vscode` | VS Code colour themes: workbench colours, `tokenColors`, `semanticTokenColors` | `-color-theme.json`, `.json` |
+| `vscode` | VS Code colour themes: workbench colours, `tokenColors`, `semanticTokenColors`; `include` followed inside the theme’s directory | `-color-theme.json`, `.json` |
 | `warp` | Warp themes; `details` gives the kind | `.yaml`, `.yml` |
 | `wezterm` | WezTerm colour scheme files, named by `[metadata]` | `.toml` |
 | `windows-terminal` | every scheme of a JSON fragment or `settings.json` (comments allowed), or one scheme object; schemes of one kind are variants named by their title | `.json` |

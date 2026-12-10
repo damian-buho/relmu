@@ -6,6 +6,7 @@
 package vscode
 
 import (
+	"cmp"
 	_ "embed"
 	"encoding/json"
 	"errors"
@@ -13,6 +14,8 @@ import (
 	"io"
 	"log/slog"
 	"maps"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -51,6 +54,17 @@ type rule struct {
 type Importer struct {
 	Log   *slog.Logger
 	Vocab *vocabulary.Vocabulary
+	// Dir is the theme file’s directory, where `include` is followed; empty means include is not followed.
+	Dir string
+}
+
+// maxInclude bounds an include chain, so a cycle stops.
+const maxInclude = 8
+
+// WithDir follows `include` from dir, the theme file’s directory.
+func (im Importer) WithDir(dir string) format.Importer {
+	im.Dir = dir
+	return im
 }
 
 // WithVocabulary maps roles through v.
@@ -71,18 +85,15 @@ func (Importer) Sniff(data []byte) bool {
 	return json.Unmarshal(format.StripJSONC(data), &th) == nil && (th.TokenColors != nil || th.Colors != nil)
 }
 
-// Import reads workbench colours, the legacy global token colours, then token scopes and semantic token types onto syntax roles; `include` is not followed.
+// Import reads workbench colours, the legacy global token colours, then token scopes and semantic token types onto syntax roles; `include` is followed from Dir.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
 	if log == nil {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
-	var th theme
-	if err := json.Unmarshal(format.StripJSONC(data), &th); err != nil {
+	th, err := im.load(data, im.Dir, 0, log)
+	if err != nil {
 		return nil, fmt.Errorf("vscode: %w", err)
-	}
-	if th.Include != "" {
-		log.Info("theme includes another file, not followed", "include", th.Include)
 	}
 	textmate, lsp, err := format.Roles(im.Vocab)
 	if err != nil {
@@ -156,6 +167,53 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	}
 	p.Name = format.BaseName(th.Name, p.Variants[0].Key)
 	return p, nil
+}
+
+// load parses a theme and merges its include chain under it: own colours and semantic types win, own token rules claim first.
+func (im Importer) load(data []byte, dir string, depth int, log *slog.Logger) (theme, error) {
+	var th theme
+	if err := json.Unmarshal(format.StripJSONC(data), &th); err != nil {
+		return th, err
+	}
+	if th.Include == "" {
+		return th, nil
+	}
+	if dir == "" {
+		log.Info("theme includes another file, not followed without its directory", "include", th.Include)
+		return th, nil
+	}
+	rel := filepath.FromSlash(th.Include)
+	if !filepath.IsLocal(rel) {
+		return th, fmt.Errorf("include %q leaves the theme’s directory", th.Include)
+	}
+	if depth >= maxInclude {
+		return th, fmt.Errorf("include %q: chain deeper than %d", th.Include, maxInclude)
+	}
+	path := filepath.Join(dir, rel)
+	inc, err := os.ReadFile(path)
+	if err != nil {
+		return th, fmt.Errorf("include: %w", err)
+	}
+	base, err := im.load(inc, filepath.Dir(path), depth+1, log)
+	if err != nil {
+		return th, fmt.Errorf("%s: %w", th.Include, err)
+	}
+	log.Debug("include followed", "include", path, "depth", depth+1, "colors", len(base.Colors), "tokenColors", len(base.TokenColors))
+	th.Name, th.Type = cmp.Or(th.Name, base.Name), cmp.Or(th.Type, base.Type)
+	th.Colors = merged(base.Colors, th.Colors)
+	th.SemanticTokens = merged(base.SemanticTokens, th.SemanticTokens)
+	th.TokenColors = append(th.TokenColors, base.TokenColors...)
+	return th, nil
+}
+
+// merged is base with over’s keys on top.
+func merged[V any](base, over map[string]V) map[string]V {
+	out := maps.Clone(base)
+	if out == nil {
+		out = map[string]V{}
+	}
+	maps.Copy(out, over)
+	return out
 }
 
 // scopes splits a rule’s scope selector list; a descendant selector (`a b`) is skipped, only plain scopes map.
