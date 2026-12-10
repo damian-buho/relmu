@@ -120,6 +120,7 @@ func (a *app) buildCmd() *cobra.Command {
 						fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier in %s.", origin, r.Failures, s.Name))
 					}
 					report.Failures += r.Failures
+					report.Wider = append(report.Wider, r)
 				}
 				return nil
 			})

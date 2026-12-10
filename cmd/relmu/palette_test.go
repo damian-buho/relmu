@@ -391,6 +391,9 @@ func TestBuild_TargetGamut(t *testing.T) {
 	if !strings.Contains(out, "Mapped into srgb before the contrast gate") || !strings.Contains(out, "- accent: oklch(71% 0.2411 42.31) → ") {
 		t.Errorf("report lacks the sRGB mapping:\n%s", out)
 	}
+	if !strings.Contains(out, "\n# Ember palette report in display-p3\n") {
+		t.Errorf("report lacks the Display P3 theme css shows:\n%s", out)
+	}
 	wide := color.MustParse("color(display-p3 1 0.4 0)")
 	beyond := false
 	for _, line := range strings.Split(readFile(t, filepath.Join(dir, "wide.css")), "\n") {
@@ -405,10 +408,13 @@ func TestBuild_TargetGamut(t *testing.T) {
 	if !beyond {
 		t.Error("css accent never leaves sRGB, so the P3 theme was not used")
 	}
-	_, js, _ := runCLI(t, env("XDG_CONFIG_HOME", t.TempDir()), "build", pal, "--json", flagRules, t.TempDir())
+	_, js, _ := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", pal, "--json", "--dry-run", flagRules, t.TempDir())
 	var r palette.Report
 	if err := json.Unmarshal([]byte(js), &r); err != nil {
 		t.Fatal(err)
+	}
+	if len(r.Wider) != 1 || r.Wider[0].Gamut != color.DisplayP3.Name || len(r.Wider[0].Variants[0].Mapped) != 0 {
+		t.Errorf("wider reports %+v, want one display-p3 report mapping nothing", r.Wider)
 	}
 	if m := r.Variants[0].Mapped; len(m) != 1 || m[0].ToHex != gamut.MapCSS(wide).Hex() {
 		t.Errorf("sRGB mapping %+v, want %s", m, gamut.MapCSS(wide).Hex())

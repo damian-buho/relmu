@@ -31,6 +31,7 @@ type Report struct {
 	Gamut    string          `json:"gamut"`
 	Variants []VariantReport `json:"variants"`
 	Failures int             `json:"failures"`
+	Wider    []*Report       `json:"wider,omitempty"`
 }
 
 // VariantReport is one variant of a Report.
@@ -281,7 +282,11 @@ func cmpFloat(a, b float64) int {
 
 // Markdown renders the report as palette-lab does.
 func (r *Report) Markdown() string {
-	lines := []string{fmt.Sprintf("# %s palette report", r.Name), ""}
+	title := fmt.Sprintf("# %s palette report", r.Name)
+	if r.Gamut != color.SRGBSpace.Name {
+		title += " in " + r.Gamut
+	}
+	lines := []string{title, ""}
 	for _, v := range r.Variants {
 		lines = append(lines, "## "+v.Name, "", "| tag | colour | source | WCAG | APCA Lc | tier | ok |", "|---|---|---|---|---|---|---|")
 		for _, tr := range v.Tags {
@@ -335,6 +340,9 @@ func (r *Report) Markdown() string {
 			}
 		}
 		lines = append(lines, "")
+	}
+	for _, w := range r.Wider {
+		lines = append(lines, w.Markdown())
 	}
 	return strings.Join(lines, "\n")
 }

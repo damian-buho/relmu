@@ -719,7 +719,8 @@ variants, `<slug>.resolver.json` whose `theme` modifier switches them.
 Every target shows a gamut: `css` and `dtcg` Display P3, every other format sRGB. `build` resolves the palette once per
 gamut its targets show, and maps a colour outside it into it (CSS Color 4 gamut mapping) before the contrast gate, so
 the gate judges the colour the app shows; the report lists each move with its OKLab ΔE under “Mapped into”. The
-printed report is the sRGB one; a tag below its tier in a wider gamut fails the build too.
+report starts with the sRGB theme; each wider gamut a target shows follows as its own report (`wider` in `--json`), and
+a tag below its tier there fails the build too.
 
 ```yaml
 version: 1
