@@ -20,6 +20,7 @@ import (
 	"kiota.ch/damian-buho/relmu/format/opencode"
 	"kiota.ch/damian-buho/relmu/format/preview"
 	"kiota.ch/damian-buho/relmu/format/terminal"
+	"kiota.ch/damian-buho/relmu/format/termsvg"
 	"kiota.ch/damian-buho/relmu/format/vscode"
 )
 
@@ -35,6 +36,7 @@ func Registry(log *slog.Logger, extra ...format.Exporter) (*format.Registry, err
 		konsole.Exporter{},
 		opencode.Exporter{},
 		preview.Exporter{},
+		termsvg.Exporter{},
 	}
 	importers := []format.Importer{
 		base16.Importer{Log: log},

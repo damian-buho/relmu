@@ -1,0 +1,6 @@
+[1;32mada@relmu[0m:[1;34m~/demo[0m [33m(main)[0m$ colors
+[40m 0       [0m[41m 1       [0m[42m 2       [0m[43m 3       [0m[44m 4       [0m[45m 5       [0m[46m 6       [0m[47m 7       [0m
+[100m 8       [0m[101m 9       [0m[102m 10      [0m[103m 11      [0m[104m 12      [0m[105m 13      [0m[106m 14      [0m[107m 15      [0m
+[30mnormal0  [0m[31mnormal1  [0m[32mnormal2  [0m[33mnormal3  [0m[34mnormal4  [0m[35mnormal5  [0m[36mnormal6  [0m[37mnormal7  [0m
+[90mbright8  [0m[91mbright9  [0m[92mbright10 [0m[93mbright11 [0m[94mbright12 [0m[95mbright13 [0m[96mbright14 [0m[97mbright15 [0m
+[1mbold[0m [2mdim[0m [3mitalic[0m [4munderline[0m [7mreverse[0m

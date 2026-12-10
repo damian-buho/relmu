@@ -1,0 +1,14 @@
+[1;32mada@relmu[0m:[1;34m~/demo[0m [33m(main)[0m$ git diff
+[1mdiff --git a/src/main.go b/src/main.go[m
+[1mindex 4a73987..2cc7b4f 100644[m
+[1m--- a/src/main.go[m
+[1m+++ b/src/main.go[m
+[36m@@ -1,5 +1,7 @@[m
+ package main[m
+ [m
+[32m+[m[32mimport "fmt"[m
+[32m+[m
+ func main() {[m
+[31m-	println("hello")[m
+[32m+[m	[32mfmt.Println("hello, colour")[m
+ }[m

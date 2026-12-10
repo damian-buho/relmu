@@ -98,3 +98,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   read with `github.com/pelletier/go-toml/v2` and written by hand. Goldens are Deus under the embedded vocabulary in
   `testdata/terminal/<format>/` (`go test ./format/terminal -update`); every format round-trips byte for byte.
   `base16` sniffs, so `.yaml` reaches `warp`; the declared-target example is `fuzzel`, as `kitty` is built in
+- `term-svg` (`format/termsvg`) replays the committed ANSI sessions in `format/termsvg/scenes/*.ansi` (recorded by
+  `.scripts/capture-term-scenes.sh` from real uutils `ls` and git runs in a pinned throwaway repo, byte-reproducible)
+  as one SVG window per variant; each space-free word is its own `<text>` at its column, since Chromium collapses
+  spaces inside SVG text. Goldens `testdata/term-svg/` and the copies in `docs/images/` are Deus, rewritten together
+  with `go test ./format/termsvg -update`

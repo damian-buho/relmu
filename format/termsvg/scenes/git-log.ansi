@@ -1,0 +1,7 @@
+[1;32mada@relmu[0m:[1;34m~/demo[0m [33m(main)[0m$ git log --oneline --graph --decorate
+*   [33mcfcb01d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv0.1.0[m[33m)[m Merge branch 'theme'
+[31m|[m[32m\[m  
+[31m|[m * [33m94b90a5[m[33m ([m[1;32mtheme[m[33m)[m docs: pick a theme
+* [32m|[m [33me9c742c[m docs: describe the demo
+[32m|[m[32m/[m  
+* [33m372971d[m feat: say hello

@@ -433,7 +433,7 @@ content: it records a SHA-256 of every file it writes in `$XDG_STATE_HOME/relmu/
 file, such as a theme you edited by hand or one another tool made, is left alone: on a terminal relmu lists them and
 asks once, `yes` replaces them all; otherwise it exits 7 and `-f`/`--force` replaces them. A file edited while relmu
 runs is never replaced. `convert --output` follows the same rule; `markers` targets only rewrite their own region. Formats: `konsole`, `jetbrains` (`.icls`), `opencode`, `dircolors` (reverse video for
-coloured backgrounds, refused below `text`), `preview` (HTML), `base16` and `base24` (Tinted Theming scheme YAML),
+coloured backgrounds, refused below `text`), `preview` (HTML), `term-svg` (a terminal window as SVG), `base16` and `base24` (Tinted Theming scheme YAML),
 `css`, `dtcg` and the terminals `alacritty`, `foot`, `ghostty`, `kitty`, `warp`, `wezterm` and `windows-terminal`.
 
 Terminals write the background, foreground, cursor, selection and the 16 ANSI colours; cursor text, selected text and
@@ -442,6 +442,11 @@ the dim colours of Alacritty and foot only when the palette serves `cursor-text`
 `ghostty` too, named `<Name> <Variant>` as `theme = light:…,dark:…` takes it. `foot` writes `<slug>.ini` with
 `[colors-dark]` and `[colors-light]` for `include=`; `windows-terminal` writes `<slug>.json`, a fragment holding every
 variant under `schemes`.
+
+`term-svg` writes `<slug>-<variant>.svg`: a terminal window replaying recorded `ls`, `git status`, `git diff`,
+`git log --graph` and the 16-colour grid in the palette’s colours, with SGR dim from `faint-<ANSI tag>` when served.
+The option `scenes` picks some of `ls`, `git-status`, `git-diff`, `git-log` and `colors`
+(`--option scenes=git-diff,git-log`). [docs/images/deus-dark.svg](../images/deus-dark.svg) is one.
 
 `css` writes `<slug>.css` with every tag as `--<prefix>-<tag>`: the first variant on `:root`, the first of the other
 kind under `@media (prefers-color-scheme: …)`, every variant under `[data-theme="<variant>"]` (a page toggle beats the

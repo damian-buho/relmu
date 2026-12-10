@@ -1,0 +1,8 @@
+[1;32mada@relmu[0m:[1;34m~/demo[0m [33m(main)[0m$ git status --short --branch
+## [32mmain[m
+[32mA[m  notes.txt
+ [31mM[m src/main.go
+[31m??[m logo.png
+[31m??[m readme
+[31m??[m release.tar.gz
+[31m??[m stale

@@ -1,0 +1,3 @@
+[1;32mada@relmu[0m:[1;34m~/demo[0m [33m(main)[0m$ ls
+README.md  [01;35mlogo.png[0m   [01;36mreadme[0m          [01;32mrun.sh[0m  [40;31;01mstale[0m
+[0m[01;34mdocs[0m       notes.txt  [01;31mrelease.tar.gz[0m  [01;34msrc[0m
