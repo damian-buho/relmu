@@ -650,6 +650,13 @@ exit 3
 --- stderr
 Can’t read "nope" as a colour at position 1: unknown colour name "nope".
 Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again.
+-- en pack lst --
+$ relmu pack lst
+exit 2
+--- stdout
+--- stderr
+relmu pack has no command "lst". Did you mean list?
+Run relmu pack --help to see every command.
 -- es color 0 args --
 $ relmu color
 exit 2
@@ -1001,6 +1008,13 @@ exit 3
 --- stderr
 No se puede leer "nope" como color en la posición 1: nombre de color desconocido "nope".
 Escríbelo como hex (#eab308), un nombre CSS (gold) o una función CSS (oklch(79.5% 0.16 86)) y vuelve a ejecutar el comando.
+-- es pack lst --
+$ relmu pack lst
+exit 2
+--- stdout
+--- stderr
+relmu pack has no command "lst". Did you mean list?
+Run relmu pack --help to see every command.
 -- uk color 0 args --
 $ relmu color
 exit 2
@@ -1352,3 +1366,10 @@ exit 3
 --- stderr
 Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
 Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз.
+-- uk pack lst --
+$ relmu pack lst
+exit 2
+--- stdout
+--- stderr
+relmu pack has no command "lst". Did you mean list?
+Run relmu pack --help to see every command.
