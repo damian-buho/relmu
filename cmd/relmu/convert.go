@@ -20,6 +20,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/format/base16"
+	"kiota.ch/damian-buho/relmu/format/builtin"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
 )
@@ -36,7 +37,7 @@ func (a *app) convertCmd() *cobra.Command {
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
 			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
-		Example: "  relmu convert 'Deus Dark.colorscheme' --to opencode\n  relmu convert 'Deus Dark.colorscheme' --to relmu > deus.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < 'Deus Dark.colorscheme'\n  relmu convert 'Deus Dark.colorscheme' --templates ~/src/tinted-terminal --output out/",
+		Example: "  relmu convert ember-dark.colorscheme --to opencode\n  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme\n  relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			reg, err := a.registry(targetsDir)
@@ -44,10 +45,10 @@ func (a *app) convertCmd() *cobra.Command {
 				return err
 			}
 			if (to == "") == (templates == "") {
-				return badInput(errors.New(i18n.T("name exactly one of --to and --templates")))
+				return usageErr("Name exactly one of --to and --templates.")
 			}
 			if args[0] == "-" && from == "" {
-				return badInput(errors.New(i18n.T("reading stdin needs --from")))
+				return usageErr("Reading stdin needs --from <format>.")
 			}
 			data, origin, err := a.readInput(args[0])
 			if err != nil {
@@ -85,15 +86,16 @@ func (a *app) convertCmd() *cobra.Command {
 			return a.writeConverted(files, outDir)
 		},
 	}
-	cmd.Flags().StringVar(&from, "from", "", i18n.T("input format (default: the one claiming the file suffix)"))
-	cmd.Flags().StringVar(&to, "to", "", i18n.T("output format, or relmu for a palette"))
-	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as key=value, such as prefix=deus for css (repeatable)"))
-	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template repository to render instead of --to (base16 and base24 templates)"))
-	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("directory to write the output files into instead of stdout"))
-	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
-	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
-	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return cmd
+	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
+	cmd.Flags().StringVar(&to, "to", "", i18n.T("output `format`, or relmu for a palette"))
+	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as `key=value`, such as prefix=ember for css (repeatable)"))
+	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"))
+	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))
+	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
+	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
+	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
+	cmd.Long += "\n\n" + formatList(a)
+	return common(cmd, "from", "to", "output")
 }
 
 // importer picks the --from format, else the one claiming the input’s suffix and content.
@@ -106,7 +108,11 @@ func (a *app) importer(reg *format.Registry, input, from string, data []byte) (f
 		im, err = reg.ImporterFor(input, data)
 	}
 	if err != nil {
-		return nil, badInput(err)
+		a.log.Debug("no importer", "input", input, "from", from, "error", err)
+		if from != "" {
+			return nil, usageErr("relmu reads no format %q.\nRun relmu convert --help for every format.", from)
+		}
+		return nil, usageErr("No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format.", input)
 	}
 	a.log.Debug("importer", "input", input, "from", from, "format", im.Name())
 	return im, nil
@@ -116,7 +122,7 @@ func (a *app) importer(reg *format.Registry, input, from string, data []byte) (f
 func (a *app) convertTo(reg *format.Registry, to, templates string, options map[string]string, p *palette.Palette, theme *palette.Theme) (map[string][]byte, error) {
 	if templates != "" {
 		if len(options) > 0 {
-			return nil, badInput(errors.New(i18n.T("--option applies to --to, not --templates")))
+			return nil, usageErr("--option applies to --to, not --templates.")
 		}
 		a.log.Debug("rendering template repository", "templates", templates)
 		files, err := base16.Templates{Repo: os.DirFS(templates), Log: a.log}.Export(theme)
@@ -133,11 +139,11 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 		return map[string][]byte{p.Name + ".yaml": out.Bytes()}, err
 	}
 	e, err := reg.Exporter(to)
-	if err == nil {
-		e, err = format.Configure(e, options)
-	}
 	if err != nil {
-		return nil, badInput(err)
+		return nil, usageErr("relmu writes no format %q.\nRun relmu convert --help for every format.", to)
+	}
+	if e, err = format.Configure(e, options); err != nil {
+		return nil, &exitError{code: exitUsage, err: err}
 	}
 	files, err := e.Export(theme)
 	if errors.Is(err, format.ErrBelowTier) {
@@ -172,16 +178,19 @@ func (a *app) convertReport(theme *palette.Theme) error {
 
 // writeConverted prints a single file to stdout, or writes every file into dir at its relative path.
 func (a *app) writeConverted(files map[string][]byte, dir string) error {
-	if dir == "" {
+	if dir == "" || dir == "-" || dir == "none" {
 		if len(files) != 1 {
 			return badInput(fmt.Errorf("%s", i18n.Tf("the output is %d files; name a directory with --output", len(files))))
 		}
 		for _, data := range files {
-			_, err := a.stdout.Write(data)
+			_, err := a.rawOut.Write(data)
 			return err
 		}
 	}
 	for _, name := range slices.Sorted(maps.Keys(files)) {
+		if a.ctx.Err() != nil {
+			return interrupted()
+		}
 		if !filepath.IsLocal(filepath.FromSlash(name)) {
 			return fmt.Errorf("output %q leaves %s", name, dir)
 		}
@@ -196,4 +205,26 @@ func (a *app) writeConverted(files map[string][]byte, dir string) error {
 		}
 	}
 	return nil
+}
+
+// formatList names every built-in format, one per line, marking those relmu also reads.
+func formatList(a *app) string {
+	reg, err := builtin.Registry(a.log)
+	if err != nil {
+		return ""
+	}
+	lines := []string{i18n.T("Formats (← also read by --from):")}
+	for _, name := range reg.ExporterNames() {
+		mark := ""
+		if _, err := reg.Importer(name); err == nil {
+			mark = " ←"
+		}
+		lines = append(lines, "  "+name+mark)
+	}
+	for _, name := range reg.ImporterNames() {
+		if _, err := reg.Exporter(name); err != nil {
+			lines = append(lines, "  "+name+" ← "+i18n.T("(read only)"))
+		}
+	}
+	return strings.Join(lines, "\n")
 }

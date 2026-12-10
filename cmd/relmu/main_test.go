@@ -30,7 +30,7 @@ func runCLI(t *testing.T, getenv func(string) string, args ...string) (int, stri
 func runStdin(t *testing.T, getenv func(string) string, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
-	code := run(args, strings.NewReader(stdin), &out, &errb, getenv)
+	code := run(t.Context(), args, strings.NewReader(stdin), &out, &errb, getenv)
 	return code, out.String(), errb.String()
 }
 
@@ -47,14 +47,14 @@ func TestVersion(t *testing.T) {
 
 func TestNoArgsShowsHelp(t *testing.T) {
 	code, out, _ := runCLI(t, env())
-	if code != exitOK || !strings.Contains(out, "relmu contrast") || !strings.Contains(out, issuesURL) {
+	if code != exitOK || !strings.Contains(out, "relmu contrast") || !strings.Contains(out, "Run relmu --help for every flag.") || strings.Contains(out, "Palette commands:") {
 		t.Fatalf("%d %q", code, out)
 	}
 }
 
 func TestColor_TextAndJSON(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "color", "#eab308")
-	if code != exitOK || !strings.HasPrefix(out, "oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "inside sRGB") {
+	if code != exitOK || !strings.HasPrefix(out, "#eab308\n  oklch     oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "  gamut     inside sRGB\n") {
 		t.Fatalf("%d %q", code, out)
 	}
 	if strings.Contains(out, "\x1b[") {
@@ -73,7 +73,7 @@ func TestColor_TextAndJSON(t *testing.T) {
 }
 
 func TestColor_SwatchSwitches(t *testing.T) {
-	_, out, _ := runCLI(t, env(), "color", "gold", "--color", "always")
+	_, out, _ := runCLI(t, env(strings.Fields("COLORTERM truecolor TERM xterm")...), "color", "gold", "--color", "always")
 	if !strings.Contains(out, "\x1b[48;2;255;215;0m") {
 		t.Errorf("--color always printed no swatch: %q", out)
 	}
@@ -143,7 +143,7 @@ func TestMixScaleGradient(t *testing.T) {
 		t.Errorf("scale: %d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "scale", "#3b82f6", "--on", "white", "--ratio", "3", "--ratio", "4.5")
-	if code != exitOK || !strings.HasPrefix(out, "3:1") || !strings.Contains(out, "4.5:1") {
+	if code != exitOK || !strings.HasPrefix(out, "  3:1    oklch(") || !strings.Contains(out, "4.5:1") {
 		t.Errorf("contrast scale: %d %q", code, out)
 	}
 	if code, _, _ := runCLI(t, env(), "scale", "#777", "--on", "#888", "--ratio", "22"); code != exitBelowTier {

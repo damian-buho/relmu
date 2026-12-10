@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"charm.land/lipgloss/v2"
 	"github.com/spf13/cobra"
 
 	"kiota.ch/damian-buho/relmu/color"
@@ -81,17 +82,23 @@ func (a *app) colorCmd() *cobra.Command {
 				_, err := fmt.Fprintln(a.stdout, out.OKLCH)
 				return err
 			}
-			fmt.Fprintf(a.stdout, "%s%s\n", a.swatch(shown), out.OKLCH)
-			for _, row := range [][2]string{{"oklab", out.OKLab}, {"hex", out.Hex}, {"rgb", out.RGB}, {"hsl", out.HSL}} {
-				fmt.Fprintf(a.stdout, "  %-6s %s\n", row[0], row[1])
-			}
+			gamutText := i18n.T("inside sRGB")
 			if out.Mapped != nil {
-				fmt.Fprintln(a.stdout, i18n.Tf("  outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", out.Mapped.OKLCH, out.Mapped.Hex, out.DeltaE))
-			} else {
-				fmt.Fprintln(a.stdout, i18n.T("  inside sRGB"))
+				gamutText = i18n.Tf("outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f", out.Mapped.OKLCH, out.Mapped.Hex, out.DeltaE)
 			}
-			fmt.Fprintln(a.stdout, i18n.Tf("  on black: WCAG %.2f:1, APCA Lc %.1f", out.OnBlack.WCAG, out.OnBlack.APCA))
-			fmt.Fprintln(a.stdout, i18n.Tf("  on white: WCAG %.2f:1, APCA Lc %.1f", out.OnWhite.WCAG, out.OnWhite.APCA))
+			if !a.plain {
+				fmt.Fprintln(a.stdout, a.swatch(shown)+styleHeading.Render(args[0]))
+			}
+			a.table([][]string{
+				{"oklch", out.OKLCH},
+				{"oklab", out.OKLab},
+				{"hex", out.Hex},
+				{"rgb", out.RGB},
+				{"hsl", out.HSL},
+				{i18n.T("gamut"), gamutText},
+				{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", out.OnBlack.WCAG, out.OnBlack.APCA)},
+				{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", out.OnWhite.WCAG, out.OnWhite.APCA)},
+			}, labelled)
 			return nil
 		},
 	}
@@ -150,17 +157,27 @@ func (a *app) contrastCmd() *cobra.Command {
 			case a.quiet:
 				fmt.Fprintf(a.stdout, "%.2f %.1f\n", out.WCAG, out.APCA)
 			default:
-				fmt.Fprintf(a.stdout, "%s%s  %s%s\n", a.swatch(fg), out.Foreground, a.swatch(bg), out.Background)
-				fmt.Fprintln(a.stdout, i18n.Tf("  WCAG 2 ratio  %.2f:1", out.WCAG))
-				fmt.Fprintln(a.stdout, i18n.Tf("  APCA Lc       %.1f", out.APCA))
+				if !a.plain {
+					fmt.Fprintln(a.stdout, a.swatch(fg)+styleHeading.Render(out.Foreground)+" "+i18n.T("on")+" "+a.swatch(bg)+styleHeading.Render(out.Background))
+				}
+				verdict := i18n.T("no tier")
 				if ok {
-					fmt.Fprintln(a.stdout, i18n.Tf("  passes        %s and every looser tier", out.Strictest))
-				} else {
-					fmt.Fprintln(a.stdout, i18n.T("  passes        no tier"))
+					verdict = i18n.Tf("%s and every looser tier", out.Strictest)
+				}
+				rows := [][]string{
+					{i18n.T("WCAG 2 ratio"), fmt.Sprintf("%.2f:1", out.WCAG)},
+					{i18n.T("APCA Lc"), fmt.Sprintf("%.1f", out.APCA)},
+					{i18n.T("passes"), verdict},
 				}
 				if want != nil && !pass {
-					fmt.Fprintln(a.stdout, i18n.Tf("  FAILS         %s (needs WCAG %v and Lc %v)", want.Name, want.WCAG, want.APCA))
+					rows = append(rows, []string{i18n.T("FAILS"), i18n.Tf("%s (needs WCAG %v and Lc %v)", want.Name, want.WCAG, want.APCA)})
 				}
+				a.table(rows, func(row, col int) lipgloss.Style {
+					if row == 3 && col == 0 {
+						return styleFail
+					}
+					return labelled(row, col)
+				})
 			}
 			if !pass {
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("below tier %s", want.Name)}
@@ -168,8 +185,8 @@ func (a *app) contrastCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this tier"))
-	return cmd
+	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim or legible"))
+	return common(cmd, "tier")
 }
 
 func (a *app) mixCmd() *cobra.Command {
@@ -204,9 +221,9 @@ func (a *app) mixCmd() *cobra.Command {
 			return a.printColors([]string{"mix"}, []color.Color{m})
 		},
 	}
-	cmd.Flags().Float64Var(&amount, "amount", 50, i18n.T("share of the second colour, 0 to 100"))
-	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLab), i18n.T("interpolation space: srgb, oklab or oklch"))
-	return cmd
+	cmd.Flags().Float64Var(&amount, "amount", 50, i18n.T("`percent` of the second colour, 0 to 100"))
+	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLab), i18n.T("interpolation `space`: srgb, oklab or oklch"))
+	return common(cmd, "amount", "space")
 }
 
 func (a *app) scaleCmd() *cobra.Command {
@@ -215,7 +232,7 @@ func (a *app) scaleCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "scale <colour>",
 		Short:   i18n.T("Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"),
-		Example: "  relmu scale amber\n  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7",
+		Example: "  relmu scale orange\n  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			c, err := a.parse(args[0])
@@ -251,9 +268,9 @@ func (a *app) scaleCmd() *cobra.Command {
 			return a.printColors(names, cols)
 		},
 	}
-	cmd.Flags().StringVar(&on, "on", "", i18n.T("background the steps must contrast with"))
-	cmd.Flags().Float64SliceVar(&ratios, "ratio", nil, i18n.T("WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"))
-	return cmd
+	cmd.Flags().StringVar(&on, "on", "", i18n.T("`background` colour the steps must contrast with"))
+	cmd.Flags().Float64SliceVar(&ratios, "ratio", nil, i18n.T("WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"))
+	return common(cmd, "on", "ratio")
 }
 
 func (a *app) gradientCmd() *cobra.Command {
@@ -289,8 +306,8 @@ func (a *app) gradientCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().IntVar(&steps, "steps", 5, i18n.T("number of stops, 2 or more"))
-	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLCH), i18n.T("interpolation space: srgb, oklab or oklch"))
-	return cmd
+	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLCH), i18n.T("interpolation `space`: srgb, oklab or oklch"))
+	return common(cmd, "steps")
 }
 
 func (a *app) printColors(names []string, cols []color.Color) error {
@@ -305,12 +322,19 @@ func (a *app) printColors(names []string, cols []color.Color) error {
 		}
 		return a.printJSON(out)
 	}
+	rows := make([][]string, len(cols))
 	for i, c := range cols {
 		if a.quiet {
 			fmt.Fprintln(a.stdout, c.String())
 			continue
 		}
-		fmt.Fprintf(a.stdout, "%-6s %s%-28s %s\n", names[i], a.swatch(c), c.String(), c.Hex())
+		rows[i] = []string{names[i], a.swatch(c) + c.String(), c.Hex()}
+		if a.plain {
+			rows[i][1] = c.String()
+		}
+	}
+	if !a.quiet {
+		a.table(rows, labelled)
 	}
 	return nil
 }

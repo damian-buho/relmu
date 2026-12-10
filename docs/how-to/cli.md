@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 # Use relmu
 
 relmu converts, mixes, scales and checks the contrast of colours, on the command line and as Go packages. This page
-matches relmu 0.1.0 on Linux (amd64, arm64, riscv64).
+matches relmu 0.3.0 on Linux (amd64, arm64, riscv64).
 
 ## Colours relmu reads
 
@@ -31,38 +31,78 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
 | `relmu packs` | lists the packs relmu finds and where each comes from |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
-| `relmu completion` | prints a bash, zsh, fish or PowerShell completion script |
+| `relmu completion` | prints the bash or zsh completion script |
+| `relmu help` | shows the help of relmu or of one command, like `--help` |
 
 Flags every command takes:
 
-- `--json`: indented JSON instead of text, for scripts. Default: text.
-- `--color auto|always|never`: truecolour swatches beside colours. `auto` (the default) prints them only on a terminal,
-  and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR` turns them on.
-- `-q`, `--quiet`: only the essential result, one value per line.
-- `-v`, `--verbose`: log each decision to stderr. Cannot be combined with `--quiet`.
+- `--json`: indented JSON instead of text, for scripts; with `--verbose` the log lines are JSON too. Default: text.
+- `--plain`: one record per line, fields separated by a tab, no colour, swatch or alignment: for `grep`, `cut` and
+  screen readers. Default: aligned columns.
+- `--color auto|always|never`: colour on stdout and stderr, each checked on its own. `auto` (the default) colours a
+  stream only when it is a terminal, and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR`
+  turns it on (`FORCE_COLOR=2` for 256 colours, `3` for truecolour). Labels use the terminal’s own 16 colours; swatches
+  are truecolour and fall back to the nearest of 256 or 16 colours on a terminal that shows no more.
+- `-q`, `--quiet`: only the essential result, one value per line, or nothing when the exit code says it all.
+- `-v`, `--verbose`: log each decision and every file read to stderr. Cannot be combined with `--quiet`.
+- `--no-input`: never prompt. Without it, a command run on a terminal with an argument missing asks for it.
 - `-h`, `--help`; `-V`, `--version`.
 
+A command run with no arguments prints its short help and exits 2; `relmu` alone prints its own and exits 0. Every help
+screen links its section of this page.
+
 Messages follow `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`: English, Spanish and Ukrainian ship in the binary.
+
+### Defaults
+
+Any flag left off the command line takes its value, in this order, from:
+
+1. the variable `RELMU_<FLAG>`, upper case with `-` as `_`: `RELMU_COLOR=never`, `RELMU_TIER=text`, `RELMU_NO_INPUT=1`;
+2. `defaults:` in `.relmu/config.yaml` of the project (the nearest directory up holding `.relmu/`);
+3. `defaults:` in `$XDG_CONFIG_HOME/relmu/config.yaml`;
+4. `defaults:` in `relmu/config.yaml` under each of `$XDG_CONFIG_DIRS` (default `/etc/xdg`).
+
+```yaml
+# ~/.config/relmu/config.yaml
+version: 1
+defaults:
+  color: never
+  tier: text
+  rules: ~/src/my-rules
+```
+
+A key that names no flag of any command is an error naming the file (exit 6), so a typo never passes silently.
+
+### Shell completion
+
+```console
+$ relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+$ relmu completion zsh > "${fpath[1]}/_relmu"
+```
+
+bash needs the `bash-completion` package; zsh needs `compinit` in `~/.zshrc`. Open a new shell afterwards.
 
 ### `relmu color`
 
 ```text
-relmu color <colour> [--json]
+relmu color <colour> [--json|--plain]
 ```
 
 ```console
 $ relmu color 'oklch(70% 0.3 150)'
 oklch(70% 0.3 150)
-  oklab  oklab(70% -0.2598 0.15)
-  hex    #00cb00
-  rgb    rgb(0 203 0)
-  hsl    hsl(120 100% 39.84%)
-  outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
-  on black: WCAG 8.81:1, APCA Lc -55.9
-  on white: WCAG 2.38:1, APCA Lc 46.2
+  oklch     oklch(70% 0.3 150)
+  oklab     oklab(70% -0.2598 0.15)
+  hex       #00cb00
+  rgb       rgb(0 203 0)
+  hsl       hsl(120 100% 39.84%)
+  gamut     outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
+  on black  WCAG 8.81:1, APCA Lc -55.9
+  on white  WCAG 2.38:1, APCA Lc 46.2
 ```
 
-`hex`, `rgb` and `hsl` of a colour outside sRGB are clamped per channel; the mapped colour on the next line is the
+On a terminal a swatch of the colour heads the output. `hex`, `rgb` and `hsl` of a colour outside sRGB are clamped per
+channel; the mapped colour on the `gamut` line is the
 CSS Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour.
 
 ### `relmu contrast`
@@ -73,7 +113,7 @@ relmu contrast <foreground> <background> [--tier body|text|dim|legible] [--json]
 
 ```console
 $ relmu contrast '#777' '#888' --tier legible
-oklch(56.93% 0 0)  oklch(62.68% 0 0)
+oklch(56.93% 0 0) on oklch(62.68% 0 0)
   WCAG 2 ratio  1.26:1
   APCA Lc       0.0
   passes        no tier
@@ -100,7 +140,7 @@ relmu mix <colour> <colour> [--amount 0…100] [--space srgb|oklab|oklch]
 
 ```console
 $ relmu mix gold white --amount 60
-mix    oklch(95.47% 0.0729 95.33)   #fff0b9
+  mix  oklch(95.47% 0.0729 95.33)  #fff0b9
 ```
 
 `--amount` is the second colour’s share (default 50). `--space` defaults to `oklab`; `oklch` takes the shorter way
@@ -114,9 +154,9 @@ relmu scale <colour> [--on <background> [--ratio R]…]
 
 ```console
 $ relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
-3:1    oklch(62.31% 0.188 259.81)   #3b82f6
-4.5:1  oklch(57.4% 0.188 259.81)    #2b72e5
-7:1    oklch(47.2% 0.188 259.81)    #0352c2
+  3:1    oklch(62.31% 0.188 259.81)  #3b82f6
+  4.5:1  oklch(57.4% 0.188 259.81)   #2b72e5
+  7:1    oklch(47.2% 0.188 259.81)   #0352c2
 ```
 
 Without `--on`, it prints steps 100…900: hue and chroma kept, OKLCH lightness from 95% down to 25% in even steps,
@@ -131,9 +171,9 @@ relmu gradient <from> <to> [--steps N] [--space srgb|oklab|oklch]
 
 ```console
 $ relmu gradient black gold --steps 3
-1      oklch(0% 0 95.33)            #000000
-2      oklch(44.34% 0.0911 95.33)   #635200
-3      oklch(88.68% 0.1822 95.33)   #ffd700
+  1  oklch(0% 0 95.33)           #000000
+  2  oklch(44.34% 0.0911 95.33)  #635200
+  3  oklch(88.68% 0.1822 95.33)  #ffd700
 ```
 
 `--steps` defaults to 5, `--space` to `oklch`.
@@ -182,11 +222,16 @@ Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [--dry-run] [--vocabulary FILE] [--rules DIR] [--json] [--quiet]
+relmu build <palette.yaml|-> [-n|--dry-run] [-a|--all] [--vocabulary FILE] [--rules DIR] [--json|--plain] [--quiet]
 ```
 
 ```console
 $ relmu build ember.yaml
+Ember palette
+  dark   80 tags, 13 pairs, 17 nudges  all pass
+  light  80 tags, 13 pairs, 27 nudges  all pass
+Run relmu build ember.yaml --all for the full report.
+$ relmu build ember.yaml --all
 # Ember palette report
 
 ## dark
@@ -202,13 +247,12 @@ Lightness nudges:
 - accent: L 68.0% → 78.5% for text
 - comment: L 60.9% → 64.2% for ambient
 …
-$ relmu build ember.yaml --quiet
-0
 ```
 
-The report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
+By default `build` prints one line per variant and, under `Below tier:`, only the tags and hard pairs that miss their
+tier. `--all` (or `--verbose`) prints the full report, through `$PAGER` (default `less -FIRX`) when stdin and stdout
+are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
 lightness nudge. `--json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
-`--quiet` prints the number of failures.
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
@@ -243,7 +287,7 @@ relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FOR
 ```
 
 ```console
-$ relmu convert 'Ember Dark.colorscheme' --to relmu --quiet
+$ relmu convert ember-dark.colorscheme --to relmu --quiet
 version: 1
 name: Ember
 colors:
@@ -252,14 +296,14 @@ colors:
   bg-faint: '#1b1b1f'
   fg: '#f7f3ea'
 …
-$ relmu convert 'Ember Dark.colorscheme' --to opencode > ember.json
+$ relmu convert ember-dark.colorscheme --to opencode > ember.json
 # Ember palette report
 …
 ```
 
 `convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
-(`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout, several need
-`--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
+(`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
+`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
 configures the `--to` format, as `options` does a host-config target; a format taking none refuses any.
 
@@ -387,7 +431,7 @@ holding `.relmu/`; a pack name found in two places is an error naming both. Cont
   palette `path`.
 - `names/` is counted only, until relmu reads named sets.
 
-`relmu packs --check` loads every target, rule pack and palette and exits 2 on the first broken one.
+`relmu packs --check` loads every target, rule pack and palette and exits 6 on the first broken one.
 `RELMU_NO_PACKS=1` turns packs off. The schema is `schema/pack-v1.json`.
 
 ```yaml
@@ -410,11 +454,18 @@ kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
 | Code | Meaning | Fix |
 |---|---|---|
 | 0 | success | — |
-| 1 | unexpected error | report it with the command you ran |
-| 2 | wrong usage | run the command with `--help` |
+| 1 | unexpected error, a bug in relmu | open the pre-filled issue link it prints; after a crash, attach the file it names under `$XDG_STATE_HOME/relmu/` |
+| 2 | wrong usage: an argument or flag missing, unknown or out of range | run the command with `--help` |
 | 3 | a colour could not be read | the message names the position; write the colour as hex, a CSS name or a CSS function |
 | 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, `build` left a tag or pair below its tier, or a `convert` exporter refused a colour | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
 | 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
+| 6 | a file is missing, unreadable or broken: palette, vocabulary, rule pack, pack, declared target or config | the message names the file and the fix |
+| 130 | stopped by Ctrl-C | run the command again; a second Ctrl-C quits at once and may leave a `.<name>.*` temporary file beside a target |
+
+From 0.3.0, a missing or broken file exits 6 instead of 2, `build` prints a summary instead of the full report and
+nothing with `--quiet`, and `completion` offers bash and zsh only.
+
+relmu collects no telemetry: it sends nothing anywhere except the one request `check-updates` makes when you run it.
 
 ## Go packages
 

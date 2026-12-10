@@ -5,12 +5,14 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log/slog"
 	"os"
 
+	"github.com/charmbracelet/colorprofile"
 	"github.com/spf13/cobra"
 
 	"kiota.ch/damian-buho/relmu/color"
@@ -21,17 +23,28 @@ import (
 const colourGroup = "colour"
 
 type app struct {
+	ctx            context.Context
 	stdin          io.Reader
-	stdout, stderr io.Writer
+	rawOut         io.Writer
+	stdout, stderr *colorprofile.Writer
+	outWhy, errWhy string
 	getenv         func(string) string
 	log            *slog.Logger
-	json           bool
+	json, plain    bool
+	noInput        bool
 	colorMode      string
 	quiet, verbose bool
 }
 
 func newApp(stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) *app {
-	return &app{stdin: stdin, stdout: stdout, stderr: stderr, getenv: getenv, log: newLogger(stderr, false)}
+	a := &app{
+		ctx: context.Background(), stdin: stdin, rawOut: stdout, getenv: getenv, colorMode: "auto",
+		stdout: &colorprofile.Writer{Forward: stdout, Profile: colorprofile.NoTTY},
+		stderr: &colorprofile.Writer{Forward: stderr, Profile: colorprofile.NoTTY},
+	}
+	a.log = newLogger(a.stderr, false, false)
+	a.applyColor()
+	return a
 }
 
 func (a *app) root() *cobra.Command {
@@ -39,34 +52,43 @@ func (a *app) root() *cobra.Command {
 		Use:   "relmu",
 		Short: i18n.T("Convert, mix, scale and check the contrast of colours"),
 		Long: i18n.T("Convert, mix, scale and check the contrast of colours.") + "\n\n" +
-			i18n.T("Examples:") + "\n" +
-			"  relmu color '#eab308'\n" +
-			"  relmu contrast '#7a5c21' '#fcf9f0' --tier text\n\n" +
-			i18n.Tf("Documentation: %s", docsURL) + "\n" +
-			i18n.Tf("Bug reports: %s", issuesURL),
+			i18n.T("Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."),
+		Example:       "  relmu color '#eab308'\n  relmu contrast '#7a5c21' '#fcf9f0' --tier text",
 		Version:       buildVersion(),
+		Args:          cobra.ArbitraryArgs,
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		RunE:          a.rootRun,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
-			a.log = newLogger(a.stderr, a.verbose)
-			a.log.Debug("flags", "command", cmd.Name(), "json", a.json, "color", a.colorMode, "quiet", a.quiet)
+			if a.quiet && a.verbose {
+				return usageErr("--quiet and --verbose cancel each other; pass one.")
+			}
+			a.log = newLogger(a.stderr, a.verbose, a.json)
+			if err := a.applyDefaults(cmd); err != nil {
+				return err
+			}
+			a.log.Debug("flags", "command", cmd.Name(), "json", a.json, "plain", a.plain, "color", a.colorMode, "quiet", a.quiet, "noInput", a.noInput)
 			switch a.colorMode {
 			case "auto", "always", "never":
+				a.applyColor()
 				return nil
 			}
-			return fmt.Errorf("%s", i18n.Tf("--color takes auto, always or never, not %q.", a.colorMode))
+			return usageErr("--color takes auto, always or never, not %q.", a.colorMode)
 		},
 	}
+	root.SuggestionsMinimumDistance = 2
 	root.SetOut(a.stdout)
 	root.SetErr(a.stderr)
 	root.SetVersionTemplate("relmu {{.Version}}\n")
 	root.Flags().BoolP("version", "V", false, i18n.T("print the version and exit"))
 	pf := root.PersistentFlags()
+	pf.StringVar(&a.colorMode, "color", "auto", i18n.T("when to colour the output"))
+	argName(pf, "color", "auto|always|never")
 	pf.BoolVar(&a.json, "json", false, i18n.T("print indented JSON instead of text"))
-	pf.StringVar(&a.colorMode, "color", "auto", i18n.T("colour swatches: auto, always or never"))
+	pf.BoolVar(&a.noInput, "no-input", false, i18n.T("never prompt; fail instead when an argument is missing"))
+	pf.BoolVar(&a.plain, "plain", false, i18n.T("one record per line, tab-separated, no colour or alignment"))
 	pf.BoolVarP(&a.quiet, "quiet", "q", false, i18n.T("print only the essential result"))
-	pf.BoolVarP(&a.verbose, "verbose", "v", false, i18n.T("log each decision to stderr"))
-	root.MarkFlagsMutuallyExclusive("quiet", "verbose")
+	pf.BoolVarP(&a.verbose, "verbose", "v", false, i18n.T("log each decision and every file read to stderr"))
 	root.AddGroup(&cobra.Group{ID: colourGroup, Title: i18n.T("Colour commands:")})
 	for _, c := range []*cobra.Command{a.colorCmd(), a.contrastCmd(), a.gradientCmd(), a.mixCmd(), a.scaleCmd()} {
 		c.GroupID = colourGroup
@@ -77,40 +99,19 @@ func (a *app) root() *cobra.Command {
 		c.GroupID = paletteGroup
 		root.AddCommand(c)
 	}
-	root.AddCommand(a.checkUpdatesCmd())
+	root.AddGroup(&cobra.Group{ID: toolGroup, Title: i18n.T("Tool commands:")})
+	help := a.helpCmd(root)
+	for _, c := range []*cobra.Command{a.checkUpdatesCmd(), a.completionCmd(root), help} {
+		c.GroupID = toolGroup
+		root.AddCommand(c)
+	}
+	root.SetHelpCommand(help)
+	a.ownHelp(root)
 	return root
 }
 
-// swatches reports whether to print truecolour swatches on stdout.
-func (a *app) swatches() bool {
-	switch {
-	case a.colorMode == "never" || a.json:
-		return false
-	case a.colorMode == "always":
-		return true
-	case a.getenv("NO_COLOR") != "" || a.getenv("RELMU_NO_COLOR") != "" || a.getenv("TERM") == "dumb":
-		return false
-	case a.getenv("FORCE_COLOR") != "":
-		return true
-	}
-	f, ok := a.stdout.(*os.File)
-	if !ok {
-		return false
-	}
-	st, err := f.Stat()
-	return err == nil && st.Mode()&os.ModeCharDevice != 0
-}
-
-func (a *app) swatch(c color.Color) string {
-	if !a.swatches() {
-		return ""
-	}
-	r, g, b := c.RGB255()
-	return fmt.Sprintf("\x1b[48;2;%d;%d;%dm    \x1b[0m ", r, g, b)
-}
-
 func (a *app) printJSON(v any) error {
-	enc := json.NewEncoder(a.stdout)
+	enc := json.NewEncoder(a.rawOut)
 	enc.SetIndent("", "  ")
 	return enc.Encode(v)
 }
@@ -119,6 +120,16 @@ func (a *app) parse(s string) (color.Color, error) {
 	c, err := color.Parse(s)
 	a.log.Debug("parsed", "input", s, "oklch", c.String(), "error", err)
 	return c, err
+}
+
+// isTTY reports whether r or w is a terminal.
+func isTTY(f any) bool {
+	file, ok := f.(*os.File)
+	if !ok {
+		return false
+	}
+	st, err := file.Stat()
+	return err == nil && st.Mode()&os.ModeCharDevice != 0
 }
 
 func usageErr(format string, args ...any) error {

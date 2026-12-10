@@ -34,7 +34,13 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 				fmt.Fprintln(a.stderr, i18n.Tf("Asking %s for the latest release…", url))
 			}
 			start := time.Now()
-			tag, requests, err := latestTag(cmd.Context(), url, timeout, a)
+			var tag string
+			var requests int
+			err := a.spin(cmd.Context(), i18n.T("waiting for the answer…"), func() error {
+				var err error
+				tag, requests, err = latestTag(cmd.Context(), url, timeout, a)
+				return err
+			})
 			if !a.quiet {
 				fmt.Fprintln(a.stderr, i18n.Tf("%d request(s) in %s.", requests, time.Since(start).Round(time.Millisecond)))
 			}
@@ -53,10 +59,10 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().DurationVar(&timeout, "timeout", 10*time.Second, i18n.T("timeout per request"))
+	cmd.Flags().DurationVar(&timeout, "timeout", 10*time.Second, i18n.T("`duration` each request may take, such as 10s"))
 	cmd.Flags().StringVar(&url, "url", latestReleaseURL, i18n.T("release API to ask"))
 	_ = cmd.Flags().MarkHidden("url")
-	return cmd
+	return common(cmd, "timeout")
 }
 
 // latestTag asks a Forgejo latest-release endpoint, retrying with exponential backoff and jitter.

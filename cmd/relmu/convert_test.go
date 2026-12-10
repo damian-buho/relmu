@@ -73,9 +73,9 @@ func TestConvert_BadInput(t *testing.T) {
 		want string
 	}{
 		{[]string{"-", konsoleFormat}, "needs --from"},
-		{[]string{unknown, konsoleFormat}, `no importer claims "` + unknown},
-		{[]string{deusDark, konsoleFormat, "--from", "nope"}, `no importer for format "nope"`},
-		{[]string{deusDark, "nope"}, `no exporter for format "nope"`},
+		{[]string{unknown, konsoleFormat}, "No format claims " + unknown},
+		{[]string{deusDark, konsoleFormat, "--from", "nope"}, `relmu reads no format "nope"`},
+		{[]string{deusDark, "nope"}, `relmu writes no format "nope"`},
 		{[]string{deusDark, konsoleFormat, "--option", "prefix=x"}, "format konsole takes no options, got prefix"},
 	} {
 		code, _, errb := runStdin(t, env(), "", append([]string{"convert", tc.args[0], "--to"}, append(tc.args[1:], "--rules", t.TempDir())...)...)
@@ -142,12 +142,12 @@ func TestConvert_Templates(t *testing.T) {
 		}
 	}
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--output", dir, "--rules", t.TempDir())
-	if code != exitUsage || !strings.Contains(errb, "templates/config.yaml") {
+	if code != exitFile || !strings.Contains(errb, "templates/config.yaml") {
 		t.Errorf("empty repository: %d %q", code, errb)
 	}
 }
 
-// --to names a declared target from --targets; one clashing with a built-in format is a usage error.
+// --to names a declared target from --targets; one clashing with a built-in format is a broken file (exit 6).
 func TestConvert_DeclaredTarget(t *testing.T) {
 	dir := t.TempDir()
 	write := func(name, body string) {
@@ -163,7 +163,7 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	}
 	write("reserved.yaml", "version: 1\nname: relmu\nartifacts:\n  - {file: r, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
-	if code != exitUsage || !strings.Contains(errb, "target name relmu is reserved") {
+	if code != exitFile || !strings.Contains(errb, "target name relmu is reserved") {
 		t.Errorf("reserved: %d %q", code, errb)
 	}
 	if err := os.Remove(filepath.Join(dir, "reserved.yaml")); err != nil {
@@ -171,7 +171,7 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, "--to", "bg", "--targets", dir, "--rules", t.TempDir())
-	if code != exitUsage || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
+	if code != exitFile || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
 		t.Errorf("clash: %d %q", code, errb)
 	}
 }

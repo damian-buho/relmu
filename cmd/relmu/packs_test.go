@@ -69,7 +69,7 @@ func TestPacks_List(t *testing.T) {
 		t.Errorf("json: %d %v %q", code, err, out)
 	}
 	code, out, errb = runCLI(t, env("XDG_CONFIG_HOME", t.TempDir(), "XDG_DATA_HOME", t.TempDir()), "packs")
-	if code != exitOK || out != "" || errb != "No packs found.\n" {
+	if code != exitOK || !strings.HasPrefix(out, "No packs found. relmu searches:\n") || !strings.Contains(out, "pack.yaml") || errb != "" {
 		t.Errorf("none: %d %q %q", code, out, errb)
 	}
 }
@@ -104,13 +104,13 @@ func TestPacks_ClashWithUserDirs(t *testing.T) {
 	putFile(t, user, "bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: x, template: x.mustache}\n")
 	putFile(t, user, "x.mustache", "x\n")
 	code, _, errb := runCLI(t, getenv, "convert", deus, "--to", "bg", "--targets", user)
-	if code != exitUsage || !strings.Contains(errb, "target bg is declared in both "+user) || !strings.Contains(errb, filepath.Join(dir, "targets")) {
+	if code != exitFile || !strings.Contains(errb, "target bg is declared in both "+user) || !strings.Contains(errb, filepath.Join(dir, "targets")) {
 		t.Errorf("targets: %d %q", code, errb)
 	}
 	user = t.TempDir()
 	putFile(t, user, "mine.yaml", "version: 1\nname: mine\nsource: {citation: y}\nmetrics: {wcag: 'wcag(fg, bg)'}\n")
 	code, _, errb = runCLI(t, getenv, "convert", deus, "--to", "konsole", "--rules", user)
-	if code != exitUsage || !strings.Contains(errb, "rule pack mine is declared in both") || !strings.Contains(errb, filepath.Join(dir, "rules")) {
+	if code != exitFile || !strings.Contains(errb, "rule pack mine is declared in both") || !strings.Contains(errb, filepath.Join(dir, "rules")) {
 		t.Errorf("rules: %d %q", code, errb)
 	}
 }
@@ -122,7 +122,7 @@ func TestPacks_ProjectRoot(t *testing.T) {
 	getenv, dir := packEnv(t)
 	putFile(t, project, ".relmu/packs/local/pack.yaml", "schema: 1\nname: extras\nversion: 0.2.0\nlicence: MIT\n")
 	code, _, errb := runCLI(t, getenv, "packs")
-	if code != exitUsage || !strings.Contains(errb, dir) || !strings.Contains(errb, filepath.Join(project, ".relmu", "packs", "local")) {
+	if code != exitFile || !strings.Contains(errb, dir) || !strings.Contains(errb, filepath.Join(project, ".relmu", "packs", "local")) {
 		t.Errorf("clash: %d %q", code, errb)
 	}
 }
@@ -152,7 +152,7 @@ func TestPacks_PaletteAndCrossExtends(t *testing.T) {
 		"pack:extras/":      "is not pack:<pack>/<palette>",
 		"pack:extras/ghost": "ghost.yaml",
 	} {
-		if code, _, errb = runCLI(t, getenv, "build", ref); code != exitUsage || !strings.Contains(errb, want) {
+		if code, _, errb = runCLI(t, getenv, "build", ref); code != exitFile || !strings.Contains(errb, want) {
 			t.Errorf("%s: %d %q", ref, code, errb)
 		}
 	}
@@ -166,7 +166,7 @@ func TestPacks_Check(t *testing.T) {
 		t.Errorf("clean: %d %q %q", code, out, errb)
 	}
 	putFile(t, dir, "palettes/broken.yaml", "version: 1\nname: broken\nnope: 1\n")
-	if code, _, errb := runCLI(t, getenv, "packs", "--check"); code != exitUsage || !strings.Contains(errb, "broken.yaml") {
+	if code, _, errb := runCLI(t, getenv, "packs", "--check"); code != exitFile || !strings.Contains(errb, "broken.yaml") {
 		t.Errorf("broken palette: %d %q", code, errb)
 	}
 	if code, _, _ := runCLI(t, getenv, "packs"); code != exitOK {

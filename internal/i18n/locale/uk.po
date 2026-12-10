@@ -6,35 +6,44 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uk\n"
 
-msgid "  APCA Lc       %.1f"
-msgstr "  APCA Lc       %.1f"
-
-msgid "  FAILS         %s (needs WCAG %v and Lc %v)"
-msgstr "  НЕ ПРОХОДИТЬ  %s (потрібно WCAG %v і Lc %v)"
-
-msgid "  WCAG 2 ratio  %.2f:1"
-msgstr "  Коеф. WCAG 2  %.2f:1"
-
-msgid "  inside sRGB"
-msgstr "  всередині sRGB"
-
-msgid "  on black: WCAG %.2f:1, APCA Lc %.1f"
-msgstr "  на чорному: WCAG %.2f:1, APCA Lc %.1f"
-
-msgid "  on white: WCAG %.2f:1, APCA Lc %.1f"
-msgstr "  на білому: WCAG %.2f:1, APCA Lc %.1f"
-
-msgid "  outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
-msgstr "  поза sRGB; відображення гамута CSS дає %s (%s), ΔE %.4f"
-
-msgid "  passes        %s and every looser tier"
-msgstr "  проходить     %s і всі мʼякші рівні"
-
-msgid "  passes        no tier"
-msgstr "  проходить     жодного рівня"
+msgid "%d below tier"
+msgstr "%d нижче рівня"
 
 msgid "%d request(s) in %s."
 msgstr "%d запит(ів) за %s."
+
+msgid "%d tags, %d pairs, %d nudges"
+msgstr "тегів: %d, пар: %d, корекцій: %d"
+
+msgid "%q is not a hex digit"
+msgstr "%q не є шістнадцятковою цифрою"
+
+msgid "%q is not a number"
+msgstr "%q не є числом"
+
+msgid "%s (needs WCAG %v and Lc %v)"
+msgstr "%s (потрібно WCAG %v і Lc %v)"
+
+msgid "%s and every looser tier"
+msgstr "%s і всі мʼякші рівні"
+
+msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
+msgstr "%s потребує %s (отримано %d).\nВикористання: %s\nЗапустіть %s --help, щоб побачити всі прапорці."
+
+msgid "%s needs %s."
+msgstr "%s потребує %s."
+
+msgid "%s on %s"
+msgstr "%s на %s"
+
+msgid "%s palette"
+msgstr "палітра %s"
+
+msgid "%s sets --%s to %q, which it can’t take."
+msgstr "%s задає --%s як %q, а це неприпустиме значення."
+
+msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
+msgstr "%s не приймає аргументів (отримано %d).\nЗапустіть %s --help, щоб побачити всі прапорці."
 
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d тегів або пар залишаються нижче свого рівня."
@@ -42,8 +51,14 @@ msgstr "%s: %d тегів або пар залишаються нижче сво
 msgid "%s: %s unchanged"
 msgstr "%s: %s без змін"
 
+msgid "%s: %s.\nRun %s --help for every flag."
+msgstr "%s: %s.\nЗапустіть %s --help, щоб побачити всі прапорці."
+
 msgid "%s: already canonical"
 msgstr "%s: уже канонічний"
+
+msgid "%s: defaults names --%s, which no relmu command has."
+msgstr "%s: defaults називає --%s, якого немає в жодній команді relmu."
 
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: переписано (кольорів: %d)"
@@ -57,14 +72,29 @@ msgstr "%s: буде записано %s"
 msgid "%s: wrote %s"
 msgstr "%s: записано %s"
 
+msgid "(default %s)"
+msgstr "(типово %s)"
+
+msgid "(read only)"
+msgstr "(лише читання)"
+
+msgid "--%s can’t take %q"
+msgstr "--%s не може приймати %q"
+
+msgid "--%s needs a value"
+msgstr "--%s потребує значення"
+
 msgid "--amount takes 0 to 100, not %v."
 msgstr "--amount приймає від 0 до 100, а не %v."
 
 msgid "--color takes auto, always or never, not %q."
 msgstr "--color приймає auto, always або never, а не %q."
 
-msgid "--option applies to --to, not --templates"
-msgstr "--option застосовується до --to, а не до --templates"
+msgid "--option applies to --to, not --templates."
+msgstr "--option застосовується до --to, а не до --templates."
+
+msgid "--quiet and --verbose cancel each other; pass one."
+msgstr "--quiet і --verbose виключають одне одного; вкажіть одне."
 
 msgid "--ratio needs --on <background>."
 msgstr "--ratio потребує --on <тло>."
@@ -84,14 +114,23 @@ msgstr "--tier приймає body, text, dim або legible, а не %q."
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
 
+msgid "APCA Lc"
+msgstr "APCA Lc"
+
+msgid "Aliases:"
+msgstr "Псевдоніми:"
+
 msgid "Asking %s for the latest release…"
 msgstr "Запитую в %s останній випуск…"
 
-msgid "Bug reports: %s"
-msgstr "Повідомлення про помилки: %s"
+msgid "Below tier:"
+msgstr "Нижче рівня:"
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
 msgstr "Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі"
+
+msgid "Can’t open %s: %s."
+msgstr "Не вдалося відкрити %s: %s."
 
 msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
 msgstr "Не вдалося зʼєднатися з %s: %v. Перевірте мережу й запустіть relmu check-updates ще раз."
@@ -99,8 +138,26 @@ msgstr "Не вдалося зʼєднатися з %s: %v. Перевірте �
 msgid "Can’t read %q as a colour at position %d: %s."
 msgstr "Не вдалося прочитати %q як колір у позиції %d: %s."
 
+msgid "Can’t read %s: %s."
+msgstr "Не вдалося прочитати %s: %s."
+
+msgid "Can’t replace %s: %v."
+msgstr "Не вдалося замінити %s: %v."
+
+msgid "Can’t write %s: %s."
+msgstr "Не вдалося записати %s: %s."
+
+msgid "Check its permissions with ls -l %s."
+msgstr "Перевірте його права командою ls -l %s."
+
+msgid "Check the path, then run the command again."
+msgstr "Перевірте шлях і запустіть команду ще раз."
+
 msgid "Colour commands:"
 msgstr "Команди для кольорів:"
+
+msgid "Common flags:"
+msgstr "Спільні прапорці:"
 
 msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
 msgstr "Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)"
@@ -117,11 +174,26 @@ msgstr "Перетворює, змішує, масштабує та переві
 msgid "Convert, mix, scale and check the contrast of colours."
 msgstr "Перетворює, змішує, масштабує та перевіряє контраст кольорів."
 
-msgid "Documentation: %s"
-msgstr "Документація: %s"
+msgid "Details: %s"
+msgstr "Подробиці: %s"
+
+msgid "Documentation:"
+msgstr "Документація:"
 
 msgid "Examples:"
 msgstr "Приклади:"
+
+msgid "FAILS"
+msgstr "НЕ ПРОХОДИТЬ"
+
+msgid "Flags:"
+msgstr "Прапорці:"
+
+msgid "Formats (← also read by --from):"
+msgstr "Формати (← також читає --from):"
+
+msgid "Global flags:"
+msgstr "Глобальні прапорці:"
 
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr "Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin."
@@ -141,17 +213,50 @@ msgstr "Вимірює контраст WCAG 2 і APCA кольору на тл�
 msgid "Mix two colours like CSS color-mix()"
 msgstr "Змішує два кольори, як color-mix() у CSS"
 
-msgid "No packs found."
-msgstr "Пакетів не знайдено."
+msgid "Name a file instead."
+msgstr "Вкажіть натомість файл."
+
+msgid "Name exactly one of --to and --templates."
+msgstr "Вкажіть рівно одну з --to і --templates."
+
+msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
+msgstr "Далі: додайте %s у palettes у %s разом із цілями, і build запише тему кожного застосунку."
+
+msgid "No %s given; nothing to do."
+msgstr "%s не вказано; робити нічого."
+
+msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format."
+msgstr "Жоден формат не претендує на %s; назвіть його через --from <формат>.\nЗапустіть relmu convert --help, щоб побачити всі формати."
+
+msgid "No packs found. relmu searches:"
+msgstr "Пакетів не знайдено. relmu шукає в:"
 
 msgid "Palette commands:"
 msgstr "Команди палітри:"
 
+msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
+msgstr "Палітри — це семантичний YAML: build вимагає від кожного тега його рівня контрасту й записує з нього тему кожного застосунку."
+
+msgid "Please report it and attach that file: %s"
+msgstr "Повідомте про це й додайте цей файл: %s"
+
 msgid "Print evenly spaced stops between two colours"
 msgstr "Виводить рівномірно розташовані точки між двома кольорами"
 
-msgid "Prints the report as Markdown, or as JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
-msgstr "Виводить звіт у форматі Markdown або JSON із --json. Завершується з кодом 4, коли тег із рівнем або пара палітри залишається нижче свого рівня. Пакети правил у каталозі правил замінюють убудовані з тією самою назвою. Використайте -, щоб читати палітру зі stdin."
+msgid "Print the tab-completion script for bash or zsh"
+msgstr "Виводить скрипт автодоповнення для bash або zsh"
+
+msgid "Print the tab-completion script for bash or zsh."
+msgstr "Виводить скрипт автодоповнення для bash або zsh."
+
+msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
+msgstr "Виводить підсумок з кожним тегом і парою нижче їхнього рівня, повний звіт у форматі Markdown із --all або JSON із --json. Завершується з кодом 4, коли тег із рівнем або пара палітри залишається нижче свого рівня. Пакети правил у каталозі правил замінюють убудовані з тією самою назвою. Використайте -, щоб читати палітру зі stdin."
+
+msgid "Reading stdin needs --from <format>."
+msgstr "Читання stdin потребує --from <формат>."
+
+msgid "Report a bug:"
+msgstr "Повідомити про помилку:"
 
 msgid "Resolve every tag of a palette, hold each to its contrast tier and report"
 msgstr "Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує"
@@ -168,20 +273,56 @@ msgstr "Переписує кожен колір палітри як канон�
 msgid "Rewrites each file in place and keeps comments. Palette colours are sorted by name; variant colours keep their order, because the first colour to claim a tag owns it. Use - to read stdin and write stdout."
 msgstr "Переписує кожен файл на місці й зберігає коментарі. Кольори палітри сортуються за назвою; кольори варіантів зберігають свій порядок, бо перший колір, що претендує на тег, володіє ним. Використайте -, щоб читати stdin і писати в stdout."
 
-msgid "Run “relmu --help” for usage. Report bugs at %s"
-msgstr "Запустіть “relmu --help”, щоб побачити використання. Повідомляйте про помилки: %s"
+msgid "Run %s --help for every flag."
+msgstr "Запустіть %s --help, щоб побачити всі прапорці."
+
+msgid "Run relmu <command> --help for a command’s flags."
+msgstr "Запустіть relmu <команда> --help, щоб побачити прапорці команди."
+
+msgid "Run relmu build %s --all for the full report."
+msgstr "Запустіть relmu build %s --all, щоб побачити повний звіт."
 
 msgid "Show a colour in every notation, its gamut and its contrast on black and white"
 msgstr "Показує колір в усіх нотаціях, його гамут і контраст на чорному та білому"
 
+msgid "Show the help of relmu or of one command"
+msgstr "Показує довідку relmu або однієї команди"
+
+msgid "Stopped."
+msgstr "Зупинено."
+
+msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
+msgstr "Зупиняюся після поточного файлу. Натисніть Ctrl-C ще раз, щоб вийти негайно; тимчасовий файл може залишитися."
+
+msgid "This is a bug. Please report it: %s"
+msgstr "Це помилка. Повідомте про неї: %s"
+
 msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
 msgstr "Рівні (співвідношення WCAG / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. З --tier пара нижче за рівень завершується з кодом 4."
 
-msgid "Tinted Theming template repository to render instead of --to (base16 and base24 templates)"
-msgstr "репозиторій шаблонів Tinted Theming, який рендериться замість --to (шаблони base16 і base24)"
+msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
+msgstr "`каталог` шаблонів Tinted Theming для рендерингу замість --to (шаблони base16 і base24)"
 
-msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
-msgstr "співвідношення WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
+msgid "To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."
+msgstr "Щоб додати пакет, створіть у будь-якому з них каталог із pack.yaml; див. relmu packs --help."
+
+msgid "Tool commands:"
+msgstr "Команди інструментів:"
+
+msgid "Usage:"
+msgstr "Використання:"
+
+msgid "WCAG %.2f, APCA Lc %.0f"
+msgstr "WCAG %.2f, APCA Lc %.0f"
+
+msgid "WCAG %.2f:1, APCA Lc %.1f"
+msgstr "WCAG %.2f:1, APCA Lc %.1f"
+
+msgid "WCAG 2 ratio"
+msgstr "Коеф. WCAG 2"
+
+msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
+msgstr "`співвідношення` WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
 
 msgid "When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."
 msgstr "Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) містить файл палітри, build записує кожну його ціль: цілий файл або ділянку між його маркерами; нічого не записується, доки щось залишається нижче свого рівня."
@@ -189,41 +330,128 @@ msgstr "Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/con
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr "Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз."
 
-msgid "background the steps must contrast with"
-msgstr "тло, з яким мають контрастувати кроки"
+msgid "`background` colour the steps must contrast with"
+msgstr "колір `тла`, з яким мають контрастувати кроки"
 
-msgid "colour swatches: auto, always or never"
-msgstr "зразки кольору: auto, always або never"
+msgid "`directory` to write the output files into; - or none is stdout"
+msgstr "`каталог`, до якого записати вихідні файли; - або none — stdout"
 
-msgid "directory to write the output files into instead of stdout"
-msgstr "каталог, до якого записати вихідні файли замість stdout"
+msgid "`duration` each request may take, such as 10s"
+msgstr "`тривалість`, яку може тривати кожен запит, наприклад 10s"
 
-msgid "exit 4 unless the pair reaches this tier"
-msgstr "завершити з кодом 4, якщо пара не досягає цього рівня"
+msgid "`percent` of the second colour, 0 to 100"
+msgstr "`відсоток` другого кольору, від 0 до 100"
 
-msgid "format option as key=value, such as prefix=deus for css (repeatable)"
-msgstr "параметр формату виводу як key=value, наприклад prefix=deus для css (можна повторювати)"
+msgid "a hue takes degrees or an angle, not %q"
+msgstr "відтінок приймає градуси або кут, а не %q"
 
-msgid "input format (default: the one claiming the file suffix)"
-msgstr "формат вхідних даних (за замовчуванням: той, що претендує на суфікс файлу)"
+msgid "a second “/”"
+msgstr "другий “/”"
 
-msgid "interpolation space: srgb, oklab or oklch"
-msgstr "простір інтерполяції: srgb, oklab або oklch"
+msgid "all pass"
+msgstr "усі проходять"
+
+msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
+msgstr "bash: додайте рядок нижче до ~/.bashrc (потрібен пакет bash-completion)."
+
+msgid "building %s…"
+msgstr "збираю %s…"
+
+msgid "can’t read %q as a flag"
+msgstr "не вдалося прочитати %q як прапорець"
+
+msgid "command"
+msgstr "команда"
+
+msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
+msgstr "`каталог` оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)"
+
+msgid "empty input, expected a colour"
+msgstr "порожній ввід, очікувався колір"
+
+msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
+msgstr "завершити з кодом 4, якщо пара не досягає цього `рівня`: body, text, dim або legible"
+
+msgid "expected 3 values, got %d"
+msgstr "очікувалося 3 значення, отримано %d"
+
+msgid "flags"
+msgstr "прапорці"
+
+msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
+msgstr "параметр формату як `ключ=значення`, наприклад prefix=ember для css (можна повторювати)"
+
+msgid "gamut"
+msgstr "гамут"
+
+msgid "hex needs 3, 4, 6 or 8 digits, got %d"
+msgstr "hex потребує 3, 4, 6 або 8 цифр, отримано %d"
+
+msgid "input `format` (default: the one claiming the file suffix)"
+msgstr "`формат` вхідних даних (типово: той, що претендує на суфікс файлу)"
+
+msgid "inside sRGB"
+msgstr "всередині sRGB"
+
+msgid "interpolation `space`: srgb, oklab or oklch"
+msgstr "`простір` інтерполяції: srgb, oklab або oklch"
+
+msgid "it is a directory"
+msgstr "це каталог"
 
 msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr "завантажувати кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному"
 
-msgid "log each decision to stderr"
-msgstr "записувати кожне рішення в stderr"
+msgid "log each decision and every file read to stderr"
+msgstr "записувати в stderr кожне рішення і кожен прочитаний файл"
 
-msgid "name exactly one of --to and --templates"
-msgstr "вкажіть рівно одну з --to і --templates"
+msgid "missing “)”"
+msgstr "бракує “)”"
+
+msgid "needs %s"
+msgstr "потребує %s"
+
+msgid "never prompt; fail instead when an argument is missing"
+msgstr "ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу"
+
+msgid "no flag -%s"
+msgstr "немає прапорця -%s"
+
+msgid "no flag --%s"
+msgstr "немає прапорця --%s"
+
+msgid "no such file"
+msgstr "такого файлу немає"
+
+msgid "no tier"
+msgstr "жодного рівня"
 
 msgid "number of stops, 2 or more"
 msgstr "кількість точок, 2 або більше"
 
-msgid "output format, or relmu for a palette"
-msgstr "формат виводу або relmu для палітри"
+msgid "on"
+msgstr "на"
+
+msgid "on black"
+msgstr "на чорному"
+
+msgid "on white"
+msgstr "на білому"
+
+msgid "one record per line, tab-separated, no colour or alignment"
+msgstr "один запис на рядок, розділений табуляцією, без кольору й вирівнювання"
+
+msgid "output `format`, or relmu for a palette"
+msgstr "`формат` виводу або relmu для палітри"
+
+msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
+msgstr "поза sRGB; відображення гамута CSS дає %s (%s), ΔE %.4f"
+
+msgid "passes"
+msgstr "проходить"
+
+msgid "permission denied"
+msgstr "відмовлено в доступі"
 
 msgid "print indented JSON instead of text"
 msgstr "виводити JSON з відступами замість тексту"
@@ -231,11 +459,11 @@ msgstr "виводити JSON з відступами замість текст�
 msgid "print only the essential result"
 msgstr "виводити лише основний результат"
 
+msgid "print the full report: every tag, pair, close hue pair and nudge"
+msgstr "вивести повний звіт: кожен тег, пару, близьку пару відтінків і корекцію"
+
 msgid "print the version and exit"
 msgstr "вивести версію й вийти"
-
-msgid "reading stdin needs --from"
-msgstr "читання stdin потребує --from"
 
 msgid "release API to ask"
 msgstr "API випусків для запиту"
@@ -246,29 +474,62 @@ msgstr "relmu %s встановлено; останній випуск — %s."
 msgid "relmu %s is the latest release."
 msgstr "relmu %s — останній випуск."
 
+msgid "relmu completes bash and zsh, not %q."
+msgstr "relmu доповнює bash і zsh, а не %q."
+
+msgid "relmu failed unexpectedly: %v"
+msgstr "relmu неочікувано завершився помилкою: %v"
+
+msgid "relmu has no command %q.\nRun relmu --help to see every command."
+msgstr "relmu не має команди %q.\nЗапустіть relmu --help, щоб побачити всі команди."
+
+msgid "relmu has no command %q. Did you mean %s?\nRun relmu --help to see every command."
+msgstr "relmu не має команди %q. Можливо, ви мали на увазі %s?\nЗапустіть relmu --help, щоб побачити всі команди."
+
+msgid "relmu hit a bug and stopped."
+msgstr "relmu натрапив на помилку й зупинився."
+
+msgid "relmu reads no format %q.\nRun relmu convert --help for every format."
+msgstr "relmu не читає формат %q.\nЗапустіть relmu convert --help, щоб побачити всі формати."
+
+msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
+msgstr "relmu не записує формат %q.\nЗапустіть relmu convert --help, щоб побачити всі формати."
+
 msgid "render the targets and say which files would change, without writing"
 msgstr "сформувати цілі й повідомити, які файли змінилися б, без запису"
 
 msgid "report which files would change, write nothing"
 msgstr "повідомляє, які файли змінилися б, нічого не записує"
 
-msgid "rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"
-msgstr "каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)"
+msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
+msgstr "`каталог` пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)"
 
-msgid "share of the second colour, 0 to 100"
-msgstr "частка другого кольору, від 0 до 100"
+msgid "show this help"
+msgstr "показати цю довідку"
 
 msgid "the output is %d files; name a directory with --output"
 msgstr "вивід складається з %d файлів; укажіть каталог через --output"
 
-msgid "timeout per request"
-msgstr "тайм-аут на запит"
+msgid "unexpected %q after alpha"
+msgstr "неочікуване %q після альфа-каналу"
 
-msgid "vocabulary file instead of the embedded one"
-msgstr "файл словника замість убудованого"
+msgid "unknown colour name %q"
+msgstr "невідома назва кольору %q"
+
+msgid "unknown function %q, expected rgb, hsl, oklch or oklab"
+msgstr "невідома функція %q, очікувалася rgb, hsl, oklch або oklab"
+
+msgid "vocabulary `file` instead of the embedded one"
+msgstr "`файл` словника замість убудованого"
+
+msgid "waiting for the answer…"
+msgstr "чекаю на відповідь…"
+
+msgid "when to colour the output"
+msgstr "коли розфарбовувати вивід"
 
 msgid "wrote %s"
 msgstr "записано %s"
 
-msgid "declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"
-msgstr "каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)"
+msgid "zsh: add the line below to ~/.zshrc, after compinit."
+msgstr "zsh: додайте рядок нижче до ~/.zshrc після compinit."

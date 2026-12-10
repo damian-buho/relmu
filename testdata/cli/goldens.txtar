@@ -1,0 +1,1333 @@
+Rewrite with: go test ./cmd/relmu -run TestGoldens -update-golden
+-- truecolor --help --
+$ relmu --help --color always
+exit 0
+--- stdout
+Convert, mix, scale and check the contrast of colours.
+
+Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+
+[1mExamples:[m
+  relmu color '#eab308'
+  relmu contrast '#7a5c21' '#fcf9f0' --tier text
+
+[1mUsage:[m
+  relmu <command> [flags]
+
+[1mColour commands:[m
+  [34mcolor[m     Show a colour in every notation, its gamut and its contrast on black and white
+  [34mcontrast[m  Measure WCAG 2 and APCA contrast of a colour on a background
+  [34mgradient[m  Print evenly spaced stops between two colours
+  [34mmix[m       Mix two colours like CSS color-mix()
+  [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+
+[1mPalette commands:[m
+  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m  Convert an app’s theme to another format, colour for colour
+  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34mpacks[m    List the packs relmu finds and where each comes from
+
+[1mTool commands:[m
+  [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
+  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mhelp[m           Show the help of relmu or of one command
+
+[1mFlags:[m
+  [34m    --json[m                     print indented JSON instead of text
+  [34m    --plain[m                    one record per line, tab-separated, no colour or alignment
+  [34m-q, --quiet[m                    print only the essential result
+  [34m    --color auto|always|never[m  when to colour the output (default auto)
+  [34m-h, --help[m                     show this help
+  [34m    --no-input[m                 never prompt; fail instead when an argument is missing
+  [34m-v, --verbose[m                  log each decision and every file read to stderr
+  [34m-V, --version[m                  print the version and exit
+
+[1mDocumentation:[m
+  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+
+[1mReport a bug:[m
+  https://github.com/damian-buho/relmu/issues
+
+Run relmu <command> --help for a command’s flags.
+--- stderr
+-- truecolor color red --
+$ relmu color red --color always
+exit 0
+--- stdout
+[48;2;255;0;0m    [m [1mred[m
+  [34moklch[m     oklch(62.8% 0.2577 29.23)
+  [34moklab[m     oklab(62.8% 0.2249 0.1258)
+  [34mhex[m       #ff0000
+  [34mrgb[m       rgb(255 0 0)
+  [34mhsl[m       hsl(0 100% 50%)
+  [34mgamut[m     inside sRGB
+  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+--- stderr
+-- truecolor build ../../testdata/ember.yaml --
+$ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
+exit 0
+--- stdout
+[1mEmber palette[m
+  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+--- stderr
+[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
+Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+-- 256 --help --
+$ relmu --help --color always
+exit 0
+--- stdout
+Convert, mix, scale and check the contrast of colours.
+
+Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+
+[1mExamples:[m
+  relmu color '#eab308'
+  relmu contrast '#7a5c21' '#fcf9f0' --tier text
+
+[1mUsage:[m
+  relmu <command> [flags]
+
+[1mColour commands:[m
+  [34mcolor[m     Show a colour in every notation, its gamut and its contrast on black and white
+  [34mcontrast[m  Measure WCAG 2 and APCA contrast of a colour on a background
+  [34mgradient[m  Print evenly spaced stops between two colours
+  [34mmix[m       Mix two colours like CSS color-mix()
+  [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+
+[1mPalette commands:[m
+  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m  Convert an app’s theme to another format, colour for colour
+  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34mpacks[m    List the packs relmu finds and where each comes from
+
+[1mTool commands:[m
+  [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
+  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mhelp[m           Show the help of relmu or of one command
+
+[1mFlags:[m
+  [34m    --json[m                     print indented JSON instead of text
+  [34m    --plain[m                    one record per line, tab-separated, no colour or alignment
+  [34m-q, --quiet[m                    print only the essential result
+  [34m    --color auto|always|never[m  when to colour the output (default auto)
+  [34m-h, --help[m                     show this help
+  [34m    --no-input[m                 never prompt; fail instead when an argument is missing
+  [34m-v, --verbose[m                  log each decision and every file read to stderr
+  [34m-V, --version[m                  print the version and exit
+
+[1mDocumentation:[m
+  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+
+[1mReport a bug:[m
+  https://github.com/damian-buho/relmu/issues
+
+Run relmu <command> --help for a command’s flags.
+--- stderr
+-- 256 color red --
+$ relmu color red --color always
+exit 0
+--- stdout
+[48;5;196m    [m [1mred[m
+  [34moklch[m     oklch(62.8% 0.2577 29.23)
+  [34moklab[m     oklab(62.8% 0.2249 0.1258)
+  [34mhex[m       #ff0000
+  [34mrgb[m       rgb(255 0 0)
+  [34mhsl[m       hsl(0 100% 50%)
+  [34mgamut[m     inside sRGB
+  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+--- stderr
+-- 256 build ../../testdata/ember.yaml --
+$ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
+exit 0
+--- stdout
+[1mEmber palette[m
+  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+--- stderr
+[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
+Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+-- 16 --help --
+$ relmu --help --color always
+exit 0
+--- stdout
+Convert, mix, scale and check the contrast of colours.
+
+Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+
+[1mExamples:[m
+  relmu color '#eab308'
+  relmu contrast '#7a5c21' '#fcf9f0' --tier text
+
+[1mUsage:[m
+  relmu <command> [flags]
+
+[1mColour commands:[m
+  [34mcolor[m     Show a colour in every notation, its gamut and its contrast on black and white
+  [34mcontrast[m  Measure WCAG 2 and APCA contrast of a colour on a background
+  [34mgradient[m  Print evenly spaced stops between two colours
+  [34mmix[m       Mix two colours like CSS color-mix()
+  [34mscale[m     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+
+[1mPalette commands:[m
+  [34mbuild[m    Resolve every tag of a palette, hold each to its contrast tier and report
+  [34mconvert[m  Convert an app’s theme to another format, colour for colour
+  [34mfmt[m      Rewrite every colour of a palette as canonical oklch()
+  [34mpacks[m    List the packs relmu finds and where each comes from
+
+[1mTool commands:[m
+  [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
+  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mhelp[m           Show the help of relmu or of one command
+
+[1mFlags:[m
+  [34m    --json[m                     print indented JSON instead of text
+  [34m    --plain[m                    one record per line, tab-separated, no colour or alignment
+  [34m-q, --quiet[m                    print only the essential result
+  [34m    --color auto|always|never[m  when to colour the output (default auto)
+  [34m-h, --help[m                     show this help
+  [34m    --no-input[m                 never prompt; fail instead when an argument is missing
+  [34m-v, --verbose[m                  log each decision and every file read to stderr
+  [34m-V, --version[m                  print the version and exit
+
+[1mDocumentation:[m
+  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+
+[1mReport a bug:[m
+  https://github.com/damian-buho/relmu/issues
+
+Run relmu <command> --help for a command’s flags.
+--- stderr
+-- 16 color red --
+$ relmu color red --color always
+exit 0
+--- stdout
+[101m    [m [1mred[m
+  [34moklch[m     oklch(62.8% 0.2577 29.23)
+  [34moklab[m     oklab(62.8% 0.2249 0.1258)
+  [34mhex[m       #ff0000
+  [34mrgb[m       rgb(255 0 0)
+  [34mhsl[m       hsl(0 100% 50%)
+  [34mgamut[m     inside sRGB
+  [34mon black[m  WCAG 5.25:1, APCA Lc -37.5
+  [34mon white[m  WCAG 4.00:1, APCA Lc 64.1
+--- stderr
+-- 16 build ../../testdata/ember.yaml --
+$ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
+exit 0
+--- stdout
+[1mEmber palette[m
+  [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
+  [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
+--- stderr
+[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
+Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+-- nocolor --help --
+$ relmu --help --color auto
+exit 0
+--- stdout
+Convert, mix, scale and check the contrast of colours.
+
+Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+
+Examples:
+  relmu color '#eab308'
+  relmu contrast '#7a5c21' '#fcf9f0' --tier text
+
+Usage:
+  relmu <command> [flags]
+
+Colour commands:
+  color     Show a colour in every notation, its gamut and its contrast on black and white
+  contrast  Measure WCAG 2 and APCA contrast of a colour on a background
+  gradient  Print evenly spaced stops between two colours
+  mix       Mix two colours like CSS color-mix()
+  scale     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
+
+Palette commands:
+  build    Resolve every tag of a palette, hold each to its contrast tier and report
+  convert  Convert an app’s theme to another format, colour for colour
+  fmt      Rewrite every colour of a palette as canonical oklch()
+  packs    List the packs relmu finds and where each comes from
+
+Tool commands:
+  check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
+  completion     Print the tab-completion script for bash or zsh
+  help           Show the help of relmu or of one command
+
+Flags:
+      --json                     print indented JSON instead of text
+      --plain                    one record per line, tab-separated, no colour or alignment
+  -q, --quiet                    print only the essential result
+      --color auto|always|never  when to colour the output (default auto)
+  -h, --help                     show this help
+      --no-input                 never prompt; fail instead when an argument is missing
+  -v, --verbose                  log each decision and every file read to stderr
+  -V, --version                  print the version and exit
+
+Documentation:
+  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+
+Report a bug:
+  https://github.com/damian-buho/relmu/issues
+
+Run relmu <command> --help for a command’s flags.
+--- stderr
+-- nocolor color red --
+$ relmu color red --color auto
+exit 0
+--- stdout
+red
+  oklch     oklch(62.8% 0.2577 29.23)
+  oklab     oklab(62.8% 0.2249 0.1258)
+  hex       #ff0000
+  rgb       rgb(255 0 0)
+  hsl       hsl(0 100% 50%)
+  gamut     inside sRGB
+  on black  WCAG 5.25:1, APCA Lc -37.5
+  on white  WCAG 4.00:1, APCA Lc 64.1
+--- stderr
+-- nocolor build ../../testdata/ember.yaml --
+$ relmu build ../../testdata/ember.yaml --rules /nonexistent --color auto
+exit 0
+--- stdout
+Ember palette
+  dark   80 tags, 13 pairs, 17 nudges  all pass
+  light  80 tags, 13 pairs, 27 nudges  all pass
+--- stderr
+Run relmu build ../../testdata/ember.yaml --all for the full report.
+Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+-- en color 0 args --
+$ relmu color
+exit 2
+--- stdout
+--- stderr
+Show a colour in every notation, its gamut and its contrast on black and white.
+
+Examples:
+  relmu color '#eab308'
+  relmu color 'oklch(70% 0.3 150)' --json
+
+Usage:
+  relmu color <colour> [flags]
+
+Aliases:
+  colour
+
+Common flags:
+      --json   print indented JSON instead of text
+      --plain  one record per line, tab-separated, no colour or alignment
+  -q, --quiet  print only the essential result
+
+Run relmu color --help for every flag.
+relmu color needs <colour>.
+-- en color 2 args --
+$ relmu color red blue
+exit 2
+--- stdout
+--- stderr
+relmu color needs <colour> (got 2).
+Usage: relmu color <colour> [flags]
+Run relmu color --help for every flag.
+-- en contrast 0 args --
+$ relmu contrast
+exit 2
+--- stdout
+--- stderr
+Measure WCAG 2 and APCA contrast of a colour on a background.
+
+Examples:
+  relmu contrast '#7a5c21' '#fcf9f0'
+  relmu contrast gold black --tier body
+
+Usage:
+  relmu contrast <foreground> <background> [flags]
+
+Common flags:
+      --tier tier  exit 4 unless the pair reaches this tier: body, text, dim or legible
+      --json       print indented JSON instead of text
+      --plain      one record per line, tab-separated, no colour or alignment
+  -q, --quiet      print only the essential result
+
+Run relmu contrast --help for every flag.
+relmu contrast needs <foreground> <background>.
+-- en contrast 1 args --
+$ relmu contrast red
+exit 2
+--- stdout
+--- stderr
+relmu contrast needs <foreground> <background> (got 1).
+Usage: relmu contrast <foreground> <background> [flags]
+Run relmu contrast --help for every flag.
+-- en contrast 3 args --
+$ relmu contrast red blue green
+exit 2
+--- stdout
+--- stderr
+relmu contrast needs <foreground> <background> (got 3).
+Usage: relmu contrast <foreground> <background> [flags]
+Run relmu contrast --help for every flag.
+-- en mix 0 args --
+$ relmu mix
+exit 2
+--- stdout
+--- stderr
+Mix two colours like CSS color-mix().
+
+Examples:
+  relmu mix gold white --amount 60
+  relmu mix red blue --space srgb
+
+Usage:
+  relmu mix <colour> <colour> [flags]
+
+Common flags:
+      --amount percent  percent of the second colour, 0 to 100 (default 50)
+      --space space     interpolation space: srgb, oklab or oklch (default oklab)
+      --json            print indented JSON instead of text
+      --plain           one record per line, tab-separated, no colour or alignment
+  -q, --quiet           print only the essential result
+
+Run relmu mix --help for every flag.
+relmu mix needs <colour> <colour>.
+-- en mix 1 args --
+$ relmu mix red
+exit 2
+--- stdout
+--- stderr
+relmu mix needs <colour> <colour> (got 1).
+Usage: relmu mix <colour> <colour> [flags]
+Run relmu mix --help for every flag.
+-- en mix 3 args --
+$ relmu mix red blue green
+exit 2
+--- stdout
+--- stderr
+relmu mix needs <colour> <colour> (got 3).
+Usage: relmu mix <colour> <colour> [flags]
+Run relmu mix --help for every flag.
+-- en gradient 0 args --
+$ relmu gradient
+exit 2
+--- stdout
+--- stderr
+Print evenly spaced stops between two colours.
+
+Examples:
+  relmu gradient black gold --steps 5
+
+Usage:
+  relmu gradient <from> <to> [flags]
+
+Common flags:
+      --steps int  number of stops, 2 or more (default 5)
+      --json       print indented JSON instead of text
+      --plain      one record per line, tab-separated, no colour or alignment
+  -q, --quiet      print only the essential result
+
+Run relmu gradient --help for every flag.
+relmu gradient needs <from> <to>.
+-- en gradient 1 args --
+$ relmu gradient red
+exit 2
+--- stdout
+--- stderr
+relmu gradient needs <from> <to> (got 1).
+Usage: relmu gradient <from> <to> [flags]
+Run relmu gradient --help for every flag.
+-- en gradient 3 args --
+$ relmu gradient red blue green
+exit 2
+--- stdout
+--- stderr
+relmu gradient needs <from> <to> (got 3).
+Usage: relmu gradient <from> <to> [flags]
+Run relmu gradient --help for every flag.
+-- en scale 0 args --
+$ relmu scale
+exit 2
+--- stdout
+--- stderr
+Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background.
+
+Examples:
+  relmu scale orange
+  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
+
+Usage:
+  relmu scale <colour> [flags]
+
+Common flags:
+      --on background  background colour the steps must contrast with
+      --ratio ratio    WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)
+      --json           print indented JSON instead of text
+      --plain          one record per line, tab-separated, no colour or alignment
+  -q, --quiet          print only the essential result
+
+Run relmu scale --help for every flag.
+relmu scale needs <colour>.
+-- en scale 2 args --
+$ relmu scale red blue
+exit 2
+--- stdout
+--- stderr
+relmu scale needs <colour> (got 2).
+Usage: relmu scale <colour> [flags]
+Run relmu scale --help for every flag.
+-- en build 0 args --
+$ relmu build
+exit 2
+--- stdout
+--- stderr
+Resolve every tag of a palette, hold each to its contrast tier and report.
+
+Examples:
+  relmu build ember.yaml
+  relmu build ember.yaml --dry-run
+
+Usage:
+  relmu build <palette.yaml> [flags]
+
+Common flags:
+  -a, --all      print the full report: every tag, pair, close hue pair and nudge
+  -n, --dry-run  render the targets and say which files would change, without writing
+      --json     print indented JSON instead of text
+      --plain    one record per line, tab-separated, no colour or alignment
+  -q, --quiet    print only the essential result
+
+Run relmu build --help for every flag.
+relmu build needs <palette.yaml>.
+-- en build 2 args --
+$ relmu build a.yaml b.yaml
+exit 2
+--- stdout
+--- stderr
+relmu build needs <palette.yaml> (got 2).
+Usage: relmu build <palette.yaml> [flags]
+Run relmu build --help for every flag.
+-- en convert 0 args --
+$ relmu convert
+exit 2
+--- stdout
+--- stderr
+Convert an app’s theme to another format, colour for colour.
+
+Examples:
+  relmu convert ember-dark.colorscheme --to opencode
+  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
+
+Usage:
+  relmu convert <theme-file> [flags]
+
+Common flags:
+      --from format       input format (default: the one claiming the file suffix)
+  -o, --output directory  directory to write the output files into; - or none is stdout
+      --to format         output format, or relmu for a palette
+      --json              print indented JSON instead of text
+      --plain             one record per line, tab-separated, no colour or alignment
+  -q, --quiet             print only the essential result
+
+Run relmu convert --help for every flag.
+relmu convert needs <theme-file>.
+-- en convert 2 args --
+$ relmu convert a b
+exit 2
+--- stdout
+--- stderr
+relmu convert needs <theme-file> (got 2).
+Usage: relmu convert <theme-file> [flags]
+Run relmu convert --help for every flag.
+-- en fmt 0 args --
+$ relmu fmt
+exit 2
+--- stdout
+--- stderr
+Rewrite every colour of a palette as canonical oklch().
+
+Examples:
+  relmu fmt ember.yaml
+  relmu fmt --dry-run palettes/*.yaml
+
+Usage:
+  relmu fmt <palette.yaml>... [flags]
+
+Common flags:
+  -n, --dry-run  report which files would change, write nothing
+      --json     print indented JSON instead of text
+      --plain    one record per line, tab-separated, no colour or alignment
+  -q, --quiet    print only the essential result
+
+Run relmu fmt --help for every flag.
+relmu fmt needs <palette.yaml>....
+-- en packs 1 args --
+$ relmu packs extra
+exit 2
+--- stdout
+--- stderr
+relmu packs takes no arguments (got 1).
+Run relmu packs --help for every flag.
+-- en check-updates 1 args --
+$ relmu check-updates extra
+exit 2
+--- stdout
+--- stderr
+relmu check-updates takes no arguments (got 1).
+Run relmu check-updates --help for every flag.
+-- en completion 0 args --
+$ relmu completion
+exit 2
+--- stdout
+--- stderr
+Print the tab-completion script for bash or zsh.
+
+Examples:
+  relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  relmu completion zsh > "${fpath[1]}/_relmu"
+
+Usage:
+  relmu completion <shell> [flags]
+
+Common flags:
+      --json   print indented JSON instead of text
+      --plain  one record per line, tab-separated, no colour or alignment
+  -q, --quiet  print only the essential result
+
+Run relmu completion --help for every flag.
+relmu completion needs <shell>.
+-- en completion 1 args --
+$ relmu completion fish
+exit 2
+--- stdout
+--- stderr
+relmu completes bash and zsh, not "fish".
+-- en colr --
+$ relmu colr
+exit 2
+--- stdout
+--- stderr
+relmu has no command "colr". Did you mean color?
+Run relmu --help to see every command.
+-- en color red --plian --
+$ relmu color red --plian
+exit 2
+--- stdout
+--- stderr
+relmu color: no flag --plian.
+Run relmu color --help for every flag.
+-- en mix red blue --amount --
+$ relmu mix red blue --amount
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount needs a value.
+Run relmu mix --help for every flag.
+-- en mix red blue --amount lots --
+$ relmu mix red blue --amount lots
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount can’t take "lots".
+Run relmu mix --help for every flag.
+-- en color red -q -v --
+$ relmu color red -q -v
+exit 2
+--- stdout
+--- stderr
+--quiet and --verbose cancel each other; pass one.
+-- en color nope --
+$ relmu color nope
+exit 3
+--- stdout
+--- stderr
+Can’t read "nope" as a colour at position 1: unknown colour name "nope".
+Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again.
+-- es color 0 args --
+$ relmu color
+exit 2
+--- stdout
+--- stderr
+Muestra un color en todas las notaciones, su gamut y su contraste sobre negro y blanco.
+
+Ejemplos:
+  relmu color '#eab308'
+  relmu color 'oklch(70% 0.3 150)' --json
+
+Uso:
+  relmu color <colour> [flags]
+
+Alias:
+  colour
+
+Opciones comunes:
+      --json   imprime JSON con sangría en lugar de texto
+      --plain  un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet  imprime solo el resultado esencial
+
+Ejecuta relmu color --help para ver todas las opciones.
+relmu color requiere <colour>.
+-- es color 2 args --
+$ relmu color red blue
+exit 2
+--- stdout
+--- stderr
+relmu color requiere <colour> (recibidos: 2).
+Uso: relmu color <colour> [flags]
+Ejecuta relmu color --help para ver todas las opciones.
+-- es contrast 0 args --
+$ relmu contrast
+exit 2
+--- stdout
+--- stderr
+Mide el contraste WCAG 2 y APCA de un color sobre un fondo.
+
+Ejemplos:
+  relmu contrast '#7a5c21' '#fcf9f0'
+  relmu contrast gold black --tier body
+
+Uso:
+  relmu contrast <foreground> <background> [flags]
+
+Opciones comunes:
+      --tier nivel  sale con 4 salvo que el par alcance este nivel: body, text, dim o legible
+      --json        imprime JSON con sangría en lugar de texto
+      --plain       un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet       imprime solo el resultado esencial
+
+Ejecuta relmu contrast --help para ver todas las opciones.
+relmu contrast requiere <foreground> <background>.
+-- es contrast 1 args --
+$ relmu contrast red
+exit 2
+--- stdout
+--- stderr
+relmu contrast requiere <foreground> <background> (recibidos: 1).
+Uso: relmu contrast <foreground> <background> [flags]
+Ejecuta relmu contrast --help para ver todas las opciones.
+-- es contrast 3 args --
+$ relmu contrast red blue green
+exit 2
+--- stdout
+--- stderr
+relmu contrast requiere <foreground> <background> (recibidos: 3).
+Uso: relmu contrast <foreground> <background> [flags]
+Ejecuta relmu contrast --help para ver todas las opciones.
+-- es mix 0 args --
+$ relmu mix
+exit 2
+--- stdout
+--- stderr
+Mezcla dos colores como color-mix() de CSS.
+
+Ejemplos:
+  relmu mix gold white --amount 60
+  relmu mix red blue --space srgb
+
+Uso:
+  relmu mix <colour> <colour> [flags]
+
+Opciones comunes:
+      --amount porcentaje  porcentaje del segundo color, de 0 a 100 (por defecto 50)
+      --space espacio      espacio de interpolación: srgb, oklab u oklch (por defecto oklab)
+      --json               imprime JSON con sangría en lugar de texto
+      --plain              un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet              imprime solo el resultado esencial
+
+Ejecuta relmu mix --help para ver todas las opciones.
+relmu mix requiere <colour> <colour>.
+-- es mix 1 args --
+$ relmu mix red
+exit 2
+--- stdout
+--- stderr
+relmu mix requiere <colour> <colour> (recibidos: 1).
+Uso: relmu mix <colour> <colour> [flags]
+Ejecuta relmu mix --help para ver todas las opciones.
+-- es mix 3 args --
+$ relmu mix red blue green
+exit 2
+--- stdout
+--- stderr
+relmu mix requiere <colour> <colour> (recibidos: 3).
+Uso: relmu mix <colour> <colour> [flags]
+Ejecuta relmu mix --help para ver todas las opciones.
+-- es gradient 0 args --
+$ relmu gradient
+exit 2
+--- stdout
+--- stderr
+Imprime puntos equidistantes entre dos colores.
+
+Ejemplos:
+  relmu gradient black gold --steps 5
+
+Uso:
+  relmu gradient <from> <to> [flags]
+
+Opciones comunes:
+      --steps int  número de puntos, 2 o más (por defecto 5)
+      --json       imprime JSON con sangría en lugar de texto
+      --plain      un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet      imprime solo el resultado esencial
+
+Ejecuta relmu gradient --help para ver todas las opciones.
+relmu gradient requiere <from> <to>.
+-- es gradient 1 args --
+$ relmu gradient red
+exit 2
+--- stdout
+--- stderr
+relmu gradient requiere <from> <to> (recibidos: 1).
+Uso: relmu gradient <from> <to> [flags]
+Ejecuta relmu gradient --help para ver todas las opciones.
+-- es gradient 3 args --
+$ relmu gradient red blue green
+exit 2
+--- stdout
+--- stderr
+relmu gradient requiere <from> <to> (recibidos: 3).
+Uso: relmu gradient <from> <to> [flags]
+Ejecuta relmu gradient --help para ver todas las opciones.
+-- es scale 0 args --
+$ relmu scale
+exit 2
+--- stdout
+--- stderr
+Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo.
+
+Ejemplos:
+  relmu scale orange
+  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
+
+Uso:
+  relmu scale <colour> [flags]
+
+Opciones comunes:
+      --on fondo     color de fondo con el que deben contrastar los pasos
+      --ratio ratio  ratio WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)
+      --json         imprime JSON con sangría en lugar de texto
+      --plain        un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet        imprime solo el resultado esencial
+
+Ejecuta relmu scale --help para ver todas las opciones.
+relmu scale requiere <colour>.
+-- es scale 2 args --
+$ relmu scale red blue
+exit 2
+--- stdout
+--- stderr
+relmu scale requiere <colour> (recibidos: 2).
+Uso: relmu scale <colour> [flags]
+Ejecuta relmu scale --help para ver todas las opciones.
+-- es build 0 args --
+$ relmu build
+exit 2
+--- stdout
+--- stderr
+Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa.
+
+Ejemplos:
+  relmu build ember.yaml
+  relmu build ember.yaml --dry-run
+
+Uso:
+  relmu build <palette.yaml> [flags]
+
+Opciones comunes:
+  -a, --all      imprime el informe completo: cada etiqueta, par, par de tonos cercanos y ajuste
+  -n, --dry-run  renderiza los destinos e indica qué archivos cambiarían, sin escribir
+      --json     imprime JSON con sangría en lugar de texto
+      --plain    un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet    imprime solo el resultado esencial
+
+Ejecuta relmu build --help para ver todas las opciones.
+relmu build requiere <palette.yaml>.
+-- es build 2 args --
+$ relmu build a.yaml b.yaml
+exit 2
+--- stdout
+--- stderr
+relmu build requiere <palette.yaml> (recibidos: 2).
+Uso: relmu build <palette.yaml> [flags]
+Ejecuta relmu build --help para ver todas las opciones.
+-- es convert 0 args --
+$ relmu convert
+exit 2
+--- stdout
+--- stderr
+Convierte el tema de una aplicación a otro formato, color por color.
+
+Ejemplos:
+  relmu convert ember-dark.colorscheme --to opencode
+  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
+
+Uso:
+  relmu convert <theme-file> [flags]
+
+Opciones comunes:
+      --from formato       formato de entrada (por defecto: el que reclama el sufijo del archivo)
+  -o, --output directorio  directorio donde escribir los archivos de salida; - o none es stdout
+      --to formato         formato de salida, o relmu para una paleta
+      --json               imprime JSON con sangría en lugar de texto
+      --plain              un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet              imprime solo el resultado esencial
+
+Ejecuta relmu convert --help para ver todas las opciones.
+relmu convert requiere <theme-file>.
+-- es convert 2 args --
+$ relmu convert a b
+exit 2
+--- stdout
+--- stderr
+relmu convert requiere <theme-file> (recibidos: 2).
+Uso: relmu convert <theme-file> [flags]
+Ejecuta relmu convert --help para ver todas las opciones.
+-- es fmt 0 args --
+$ relmu fmt
+exit 2
+--- stdout
+--- stderr
+Reescribe cada color de una paleta como oklch() canónico.
+
+Ejemplos:
+  relmu fmt ember.yaml
+  relmu fmt --dry-run palettes/*.yaml
+
+Uso:
+  relmu fmt <palette.yaml>... [flags]
+
+Opciones comunes:
+  -n, --dry-run  informa de qué archivos cambiarían, sin escribir nada
+      --json     imprime JSON con sangría en lugar de texto
+      --plain    un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet    imprime solo el resultado esencial
+
+Ejecuta relmu fmt --help para ver todas las opciones.
+relmu fmt requiere <palette.yaml>....
+-- es packs 1 args --
+$ relmu packs extra
+exit 2
+--- stdout
+--- stderr
+relmu packs no admite argumentos (recibidos: 1).
+Ejecuta relmu packs --help para ver todas las opciones.
+-- es check-updates 1 args --
+$ relmu check-updates extra
+exit 2
+--- stdout
+--- stderr
+relmu check-updates no admite argumentos (recibidos: 1).
+Ejecuta relmu check-updates --help para ver todas las opciones.
+-- es completion 0 args --
+$ relmu completion
+exit 2
+--- stdout
+--- stderr
+Imprime el script de autocompletado para bash o zsh.
+
+Ejemplos:
+  relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  relmu completion zsh > "${fpath[1]}/_relmu"
+
+Uso:
+  relmu completion <shell> [flags]
+
+Opciones comunes:
+      --json   imprime JSON con sangría en lugar de texto
+      --plain  un registro por línea, separado por tabuladores, sin color ni alineación
+  -q, --quiet  imprime solo el resultado esencial
+
+Ejecuta relmu completion --help para ver todas las opciones.
+relmu completion requiere <shell>.
+-- es completion 1 args --
+$ relmu completion fish
+exit 2
+--- stdout
+--- stderr
+relmu completa bash y zsh, no "fish".
+-- es colr --
+$ relmu colr
+exit 2
+--- stdout
+--- stderr
+relmu no tiene el comando "colr". ¿Quisiste decir color?
+Ejecuta relmu --help para ver todos los comandos.
+-- es color red --plian --
+$ relmu color red --plian
+exit 2
+--- stdout
+--- stderr
+relmu color: no existe la opción --plian.
+Ejecuta relmu color --help para ver todas las opciones.
+-- es mix red blue --amount --
+$ relmu mix red blue --amount
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount requiere un valor.
+Ejecuta relmu mix --help para ver todas las opciones.
+-- es mix red blue --amount lots --
+$ relmu mix red blue --amount lots
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount no admite "lots".
+Ejecuta relmu mix --help para ver todas las opciones.
+-- es color red -q -v --
+$ relmu color red -q -v
+exit 2
+--- stdout
+--- stderr
+--quiet y --verbose se anulan entre sí; indica solo una.
+-- es color nope --
+$ relmu color nope
+exit 3
+--- stdout
+--- stderr
+No se puede leer "nope" como color en la posición 1: nombre de color desconocido "nope".
+Escríbelo como hex (#eab308), un nombre CSS (gold) o una función CSS (oklch(79.5% 0.16 86)) y vuelve a ejecutar el comando.
+-- uk color 0 args --
+$ relmu color
+exit 2
+--- stdout
+--- stderr
+Показує колір в усіх нотаціях, його гамут і контраст на чорному та білому.
+
+Приклади:
+  relmu color '#eab308'
+  relmu color 'oklch(70% 0.3 150)' --json
+
+Використання:
+  relmu color <colour> [flags]
+
+Псевдоніми:
+  colour
+
+Спільні прапорці:
+      --json   виводити JSON з відступами замість тексту
+      --plain  один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet  виводити лише основний результат
+
+Запустіть relmu color --help, щоб побачити всі прапорці.
+relmu color потребує <colour>.
+-- uk color 2 args --
+$ relmu color red blue
+exit 2
+--- stdout
+--- stderr
+relmu color потребує <colour> (отримано 2).
+Використання: relmu color <colour> [flags]
+Запустіть relmu color --help, щоб побачити всі прапорці.
+-- uk contrast 0 args --
+$ relmu contrast
+exit 2
+--- stdout
+--- stderr
+Вимірює контраст WCAG 2 і APCA кольору на тлі.
+
+Приклади:
+  relmu contrast '#7a5c21' '#fcf9f0'
+  relmu contrast gold black --tier body
+
+Використання:
+  relmu contrast <foreground> <background> [flags]
+
+Спільні прапорці:
+      --tier рівня  завершити з кодом 4, якщо пара не досягає цього рівня: body, text, dim або legible
+      --json        виводити JSON з відступами замість тексту
+      --plain       один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet       виводити лише основний результат
+
+Запустіть relmu contrast --help, щоб побачити всі прапорці.
+relmu contrast потребує <foreground> <background>.
+-- uk contrast 1 args --
+$ relmu contrast red
+exit 2
+--- stdout
+--- stderr
+relmu contrast потребує <foreground> <background> (отримано 1).
+Використання: relmu contrast <foreground> <background> [flags]
+Запустіть relmu contrast --help, щоб побачити всі прапорці.
+-- uk contrast 3 args --
+$ relmu contrast red blue green
+exit 2
+--- stdout
+--- stderr
+relmu contrast потребує <foreground> <background> (отримано 3).
+Використання: relmu contrast <foreground> <background> [flags]
+Запустіть relmu contrast --help, щоб побачити всі прапорці.
+-- uk mix 0 args --
+$ relmu mix
+exit 2
+--- stdout
+--- stderr
+Змішує два кольори, як color-mix() у CSS.
+
+Приклади:
+  relmu mix gold white --amount 60
+  relmu mix red blue --space srgb
+
+Використання:
+  relmu mix <colour> <colour> [flags]
+
+Спільні прапорці:
+      --amount відсоток  відсоток другого кольору, від 0 до 100 (типово 50)
+      --space простір    простір інтерполяції: srgb, oklab або oklch (типово oklab)
+      --json             виводити JSON з відступами замість тексту
+      --plain            один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet            виводити лише основний результат
+
+Запустіть relmu mix --help, щоб побачити всі прапорці.
+relmu mix потребує <colour> <colour>.
+-- uk mix 1 args --
+$ relmu mix red
+exit 2
+--- stdout
+--- stderr
+relmu mix потребує <colour> <colour> (отримано 1).
+Використання: relmu mix <colour> <colour> [flags]
+Запустіть relmu mix --help, щоб побачити всі прапорці.
+-- uk mix 3 args --
+$ relmu mix red blue green
+exit 2
+--- stdout
+--- stderr
+relmu mix потребує <colour> <colour> (отримано 3).
+Використання: relmu mix <colour> <colour> [flags]
+Запустіть relmu mix --help, щоб побачити всі прапорці.
+-- uk gradient 0 args --
+$ relmu gradient
+exit 2
+--- stdout
+--- stderr
+Виводить рівномірно розташовані точки між двома кольорами.
+
+Приклади:
+  relmu gradient black gold --steps 5
+
+Використання:
+  relmu gradient <from> <to> [flags]
+
+Спільні прапорці:
+      --steps int  кількість точок, 2 або більше (типово 5)
+      --json       виводити JSON з відступами замість тексту
+      --plain      один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet      виводити лише основний результат
+
+Запустіть relmu gradient --help, щоб побачити всі прапорці.
+relmu gradient потребує <from> <to>.
+-- uk gradient 1 args --
+$ relmu gradient red
+exit 2
+--- stdout
+--- stderr
+relmu gradient потребує <from> <to> (отримано 1).
+Використання: relmu gradient <from> <to> [flags]
+Запустіть relmu gradient --help, щоб побачити всі прапорці.
+-- uk gradient 3 args --
+$ relmu gradient red blue green
+exit 2
+--- stdout
+--- stderr
+relmu gradient потребує <from> <to> (отримано 3).
+Використання: relmu gradient <from> <to> [flags]
+Запустіть relmu gradient --help, щоб побачити всі прапорці.
+-- uk scale 0 args --
+$ relmu scale
+exit 2
+--- stdout
+--- stderr
+Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі.
+
+Приклади:
+  relmu scale orange
+  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
+
+Використання:
+  relmu scale <colour> [flags]
+
+Спільні прапорці:
+      --on тла                колір тла, з яким мають контрастувати кроки
+      --ratio співвідношення  співвідношення WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)
+      --json                  виводити JSON з відступами замість тексту
+      --plain                 один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet                 виводити лише основний результат
+
+Запустіть relmu scale --help, щоб побачити всі прапорці.
+relmu scale потребує <colour>.
+-- uk scale 2 args --
+$ relmu scale red blue
+exit 2
+--- stdout
+--- stderr
+relmu scale потребує <colour> (отримано 2).
+Використання: relmu scale <colour> [flags]
+Запустіть relmu scale --help, щоб побачити всі прапорці.
+-- uk build 0 args --
+$ relmu build
+exit 2
+--- stdout
+--- stderr
+Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує.
+
+Приклади:
+  relmu build ember.yaml
+  relmu build ember.yaml --dry-run
+
+Використання:
+  relmu build <palette.yaml> [flags]
+
+Спільні прапорці:
+  -a, --all      вивести повний звіт: кожен тег, пару, близьку пару відтінків і корекцію
+  -n, --dry-run  сформувати цілі й повідомити, які файли змінилися б, без запису
+      --json     виводити JSON з відступами замість тексту
+      --plain    один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet    виводити лише основний результат
+
+Запустіть relmu build --help, щоб побачити всі прапорці.
+relmu build потребує <palette.yaml>.
+-- uk build 2 args --
+$ relmu build a.yaml b.yaml
+exit 2
+--- stdout
+--- stderr
+relmu build потребує <palette.yaml> (отримано 2).
+Використання: relmu build <palette.yaml> [flags]
+Запустіть relmu build --help, щоб побачити всі прапорці.
+-- uk convert 0 args --
+$ relmu convert
+exit 2
+--- stdout
+--- stderr
+Перетворює тему застосунку в інший формат, колір за кольором.
+
+Приклади:
+  relmu convert ember-dark.colorscheme --to opencode
+  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
+
+Використання:
+  relmu convert <theme-file> [flags]
+
+Спільні прапорці:
+      --from формат     формат вхідних даних (типово: той, що претендує на суфікс файлу)
+  -o, --output каталог  каталог, до якого записати вихідні файли; - або none — stdout
+      --to формат       формат виводу або relmu для палітри
+      --json            виводити JSON з відступами замість тексту
+      --plain           один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet           виводити лише основний результат
+
+Запустіть relmu convert --help, щоб побачити всі прапорці.
+relmu convert потребує <theme-file>.
+-- uk convert 2 args --
+$ relmu convert a b
+exit 2
+--- stdout
+--- stderr
+relmu convert потребує <theme-file> (отримано 2).
+Використання: relmu convert <theme-file> [flags]
+Запустіть relmu convert --help, щоб побачити всі прапорці.
+-- uk fmt 0 args --
+$ relmu fmt
+exit 2
+--- stdout
+--- stderr
+Переписує кожен колір палітри як канонічний oklch().
+
+Приклади:
+  relmu fmt ember.yaml
+  relmu fmt --dry-run palettes/*.yaml
+
+Використання:
+  relmu fmt <palette.yaml>... [flags]
+
+Спільні прапорці:
+  -n, --dry-run  повідомляє, які файли змінилися б, нічого не записує
+      --json     виводити JSON з відступами замість тексту
+      --plain    один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet    виводити лише основний результат
+
+Запустіть relmu fmt --help, щоб побачити всі прапорці.
+relmu fmt потребує <palette.yaml>....
+-- uk packs 1 args --
+$ relmu packs extra
+exit 2
+--- stdout
+--- stderr
+relmu packs не приймає аргументів (отримано 1).
+Запустіть relmu packs --help, щоб побачити всі прапорці.
+-- uk check-updates 1 args --
+$ relmu check-updates extra
+exit 2
+--- stdout
+--- stderr
+relmu check-updates не приймає аргументів (отримано 1).
+Запустіть relmu check-updates --help, щоб побачити всі прапорці.
+-- uk completion 0 args --
+$ relmu completion
+exit 2
+--- stdout
+--- stderr
+Виводить скрипт автодоповнення для bash або zsh.
+
+Приклади:
+  relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  relmu completion zsh > "${fpath[1]}/_relmu"
+
+Використання:
+  relmu completion <shell> [flags]
+
+Спільні прапорці:
+      --json   виводити JSON з відступами замість тексту
+      --plain  один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet  виводити лише основний результат
+
+Запустіть relmu completion --help, щоб побачити всі прапорці.
+relmu completion потребує <shell>.
+-- uk completion 1 args --
+$ relmu completion fish
+exit 2
+--- stdout
+--- stderr
+relmu доповнює bash і zsh, а не "fish".
+-- uk colr --
+$ relmu colr
+exit 2
+--- stdout
+--- stderr
+relmu не має команди "colr". Можливо, ви мали на увазі color?
+Запустіть relmu --help, щоб побачити всі команди.
+-- uk color red --plian --
+$ relmu color red --plian
+exit 2
+--- stdout
+--- stderr
+relmu color: немає прапорця --plian.
+Запустіть relmu color --help, щоб побачити всі прапорці.
+-- uk mix red blue --amount --
+$ relmu mix red blue --amount
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount потребує значення.
+Запустіть relmu mix --help, щоб побачити всі прапорці.
+-- uk mix red blue --amount lots --
+$ relmu mix red blue --amount lots
+exit 2
+--- stdout
+--- stderr
+relmu mix: --amount не може приймати "lots".
+Запустіть relmu mix --help, щоб побачити всі прапорці.
+-- uk color red -q -v --
+$ relmu color red -q -v
+exit 2
+--- stdout
+--- stderr
+--quiet і --verbose виключають одне одного; вкажіть одне.
+-- uk color nope --
+$ relmu color nope
+exit 3
+--- stdout
+--- stderr
+Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
+Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз.

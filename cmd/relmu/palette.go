@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -37,16 +38,16 @@ const lockTries = 5
 
 func (a *app) buildCmd() *cobra.Command {
 	var vocabPath, rulesDir, targetsDir string
-	var dryRun bool
+	var dryRun, all bool
 	cmd := &cobra.Command{
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
-			i18n.T("Prints the report as Markdown, or as JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin.") + "\n\n" +
+			i18n.T("Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
-		Example: "  relmu build deus.yaml\n  relmu build deus.yaml --dry-run\n  relmu build deus.yaml --json\n  relmu build - < deus.yaml",
+		Example: "  relmu build ember.yaml\n  relmu build ember.yaml --dry-run\n  relmu build ember.yaml --all\n  relmu build ember.yaml --json\n  relmu build - < ember.yaml",
 		Args:    cobra.ExactArgs(1),
-		RunE: func(_ *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, args []string) error {
 			file, err := a.palettePath(args[0])
 			if err != nil {
 				return err
@@ -59,28 +60,32 @@ func (a *app) buildCmd() *cobra.Command {
 			if err != nil {
 				return badInput(err)
 			}
-			opt, err := a.engine(vocabPath, rulesDir)
-			if err != nil {
-				return err
-			}
-			a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "packs", opt.Rules.Names())
-			theme, err := palette.Resolve(p, opt)
-			if err != nil {
-				return err
-			}
 			var outs []rendered
-			if args[0] != "-" {
-				if outs, err = a.renderTargets(origin, targetsDir, p, theme); err != nil {
+			var report *palette.Report
+			err = a.spin(cmd.Context(), i18n.Tf("building %s…", origin), func() error {
+				opt, err := a.engine(vocabPath, rulesDir)
+				if err != nil {
 					return err
 				}
-			}
-			for _, v := range theme.Variants {
-				if err := v.PickAll(theme.Tags()); err != nil {
-					return err
+				a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "packs", opt.Rules.Names())
+				theme, err := palette.Resolve(p, opt)
+				if err != nil {
+					return badInput(err)
 				}
-				a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "nudges", len(v.Nudges))
-			}
-			report, err := theme.Report()
+				if args[0] != "-" {
+					if outs, err = a.renderTargets(origin, targetsDir, p, theme); err != nil {
+						return err
+					}
+				}
+				for _, v := range theme.Variants {
+					if err := v.PickAll(theme.Tags()); err != nil {
+						return badInput(err)
+					}
+					a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "nudges", len(v.Nudges))
+				}
+				report, err = theme.Report()
+				return err
+			})
 			if err != nil {
 				return err
 			}
@@ -90,23 +95,33 @@ func (a *app) buildCmd() *cobra.Command {
 					return err
 				}
 			case a.quiet:
-				fmt.Fprintln(a.stdout, report.Failures)
+			case all || a.verbose:
+				if err := a.page(report.Markdown()); err != nil {
+					return err
+				}
 			default:
-				fmt.Fprint(a.stdout, report.Markdown())
+				a.buildSummary(report, args[0])
 			}
 			if report.Failures > 0 {
 				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", origin, report.Failures))
 				a.log.Info("targets not written", "palette", origin, "targets", len(outs), "failures", report.Failures)
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
-			return a.writeTargets(outs, dryRun)
+			if err := a.writeTargets(cmd.Context(), outs, dryRun); err != nil {
+				return err
+			}
+			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.json {
+				fmt.Fprintln(a.stderr, i18n.Tf("Next: list %s under palettes in %s, with targets, and build writes each app’s theme.", args[0], hostconfig.DefaultPath(a.getenv)))
+			}
+			return nil
 		},
 	}
-	cmd.Flags().BoolVar(&dryRun, "dry-run", false, i18n.T("render the targets and say which files would change, without writing"))
-	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary file instead of the embedded one"))
-	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"))
-	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return cmd
+	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("render the targets and say which files would change, without writing"))
+	cmd.Flags().BoolVarP(&all, "all", "a", false, i18n.T("print the full report: every tag, pair, close hue pair and nudge"))
+	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
+	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
+	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
+	return common(cmd, "all", "dry-run")
 }
 
 // engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.
@@ -184,6 +199,7 @@ type rendered struct {
 func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme *palette.Theme) ([]rendered, error) {
 	cfgPath := hostconfig.DefaultPath(a.getenv)
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
+	a.log.Debug("host config read", "file", cfgPath, "error", err)
 	if err != nil {
 		return nil, badInput(err)
 	}
@@ -253,8 +269,11 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 }
 
 // writeTargets writes each rendered target, whole or into its marker region.
-func (a *app) writeTargets(outs []rendered, dryRun bool) error {
+func (a *app) writeTargets(ctx context.Context, outs []rendered, dryRun bool) error {
 	for _, r := range outs {
+		if ctx.Err() != nil {
+			return interrupted()
+		}
 		changed, err := updateFile(r.path, true, dryRun, func(old []byte) ([]byte, error) {
 			if m := r.target.Markers; m != nil {
 				return format.WriteRegion(old, m.Start, m.End, r.data)
@@ -285,10 +304,13 @@ func (a *app) fmtCmd() *cobra.Command {
 		Short: i18n.T("Rewrite every colour of a palette as canonical oklch()"),
 		Long: i18n.T("Rewrite every colour of a palette as canonical oklch().") + "\n\n" +
 			i18n.T("Rewrites each file in place and keeps comments. Palette colours are sorted by name; variant colours keep their order, because the first colour to claim a tag owns it. Use - to read stdin and write stdout."),
-		Example: "  relmu fmt deus.yaml\n  relmu fmt --dry-run palettes/*.yaml\n  relmu fmt - < deus.yaml",
+		Example: "  relmu fmt ember.yaml\n  relmu fmt --dry-run palettes/*.yaml\n  relmu fmt - < ember.yaml",
 		Args:    cobra.MinimumNArgs(1),
-		RunE: func(_ *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, args []string) error {
 			for _, path := range args {
+				if cmd.Context().Err() != nil {
+					return interrupted()
+				}
 				if path == "-" {
 					data, err := io.ReadAll(a.stdin)
 					if err != nil {
@@ -298,7 +320,7 @@ func (a *app) fmtCmd() *cobra.Command {
 					if err != nil {
 						return badInput(err)
 					}
-					if _, err := a.stdout.Write(out); err != nil {
+					if _, err := a.rawOut.Write(out); err != nil {
 						return err
 					}
 					continue
@@ -322,7 +344,7 @@ func (a *app) fmtCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("report which files would change, write nothing"))
-	return cmd
+	return common(cmd, "dry-run")
 }
 
 // palettePath is the file a `pack:<pack>/<palette>` reference names, or ref itself.
@@ -349,6 +371,7 @@ func (a *app) readInput(path string) ([]byte, string, error) {
 		return data, "stdin", err
 	}
 	data, err := os.ReadFile(filepath.Clean(path))
+	a.log.Debug("read", "file", path, "bytes", len(data), "error", err)
 	return data, path, err
 }
 
@@ -442,5 +465,5 @@ func updateLocked(f *os.File, path string, dryRun bool, transform func([]byte) (
 	return true, true, os.Rename(tmp.Name(), path)
 }
 
-// badInput maps an unreadable palette, vocabulary or rule pack to the usage exit code.
-func badInput(err error) error { return &exitError{code: exitUsage, err: err} }
+// badInput maps a broken palette, vocabulary, rule pack, pack or config to the file exit code.
+func badInput(err error) error { return &exitError{code: exitFile, err: err} }

@@ -5,34 +5,43 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "  APCA Lc       %.1f"
-msgstr ""
-
-msgid "  FAILS         %s (needs WCAG %v and Lc %v)"
-msgstr ""
-
-msgid "  WCAG 2 ratio  %.2f:1"
-msgstr ""
-
-msgid "  inside sRGB"
-msgstr ""
-
-msgid "  on black: WCAG %.2f:1, APCA Lc %.1f"
-msgstr ""
-
-msgid "  on white: WCAG %.2f:1, APCA Lc %.1f"
-msgstr ""
-
-msgid "  outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
-msgstr ""
-
-msgid "  passes        %s and every looser tier"
-msgstr ""
-
-msgid "  passes        no tier"
+msgid "%d below tier"
 msgstr ""
 
 msgid "%d request(s) in %s."
+msgstr ""
+
+msgid "%d tags, %d pairs, %d nudges"
+msgstr ""
+
+msgid "%q is not a hex digit"
+msgstr ""
+
+msgid "%q is not a number"
+msgstr ""
+
+msgid "%s (needs WCAG %v and Lc %v)"
+msgstr ""
+
+msgid "%s and every looser tier"
+msgstr ""
+
+msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
+msgstr ""
+
+msgid "%s needs %s."
+msgstr ""
+
+msgid "%s on %s"
+msgstr ""
+
+msgid "%s palette"
+msgstr ""
+
+msgid "%s sets --%s to %q, which it can’t take."
+msgstr ""
+
+msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr ""
 
 msgid "%s: %d tags or pairs stay below their tier."
@@ -41,7 +50,13 @@ msgstr ""
 msgid "%s: %s unchanged"
 msgstr ""
 
+msgid "%s: %s.\nRun %s --help for every flag."
+msgstr ""
+
 msgid "%s: already canonical"
+msgstr ""
+
+msgid "%s: defaults names --%s, which no relmu command has."
 msgstr ""
 
 msgid "%s: rewritten (%d colours)"
@@ -56,13 +71,28 @@ msgstr ""
 msgid "%s: wrote %s"
 msgstr ""
 
+msgid "(default %s)"
+msgstr ""
+
+msgid "(read only)"
+msgstr ""
+
+msgid "--%s can’t take %q"
+msgstr ""
+
+msgid "--%s needs a value"
+msgstr ""
+
 msgid "--amount takes 0 to 100, not %v."
 msgstr ""
 
 msgid "--color takes auto, always or never, not %q."
 msgstr ""
 
-msgid "--option applies to --to, not --templates"
+msgid "--option applies to --to, not --templates."
+msgstr ""
+
+msgid "--quiet and --verbose cancel each other; pass one."
 msgstr ""
 
 msgid "--ratio needs --on <background>."
@@ -83,13 +113,22 @@ msgstr ""
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr ""
 
+msgid "APCA Lc"
+msgstr ""
+
+msgid "Aliases:"
+msgstr ""
+
 msgid "Asking %s for the latest release…"
 msgstr ""
 
-msgid "Bug reports: %s"
+msgid "Below tier:"
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
+msgstr ""
+
+msgid "Can’t open %s: %s."
 msgstr ""
 
 msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
@@ -98,7 +137,25 @@ msgstr ""
 msgid "Can’t read %q as a colour at position %d: %s."
 msgstr ""
 
+msgid "Can’t read %s: %s."
+msgstr ""
+
+msgid "Can’t replace %s: %v."
+msgstr ""
+
+msgid "Can’t write %s: %s."
+msgstr ""
+
+msgid "Check its permissions with ls -l %s."
+msgstr ""
+
+msgid "Check the path, then run the command again."
+msgstr ""
+
 msgid "Colour commands:"
+msgstr ""
+
+msgid "Common flags:"
 msgstr ""
 
 msgid "Compare this version with the latest release (one HTTPS request to kiota.ch)"
@@ -116,10 +173,25 @@ msgstr ""
 msgid "Convert, mix, scale and check the contrast of colours."
 msgstr ""
 
-msgid "Documentation: %s"
+msgid "Details: %s"
+msgstr ""
+
+msgid "Documentation:"
 msgstr ""
 
 msgid "Examples:"
+msgstr ""
+
+msgid "FAILS"
+msgstr ""
+
+msgid "Flags:"
+msgstr ""
+
+msgid "Formats (← also read by --from):"
+msgstr ""
+
+msgid "Global flags:"
 msgstr ""
 
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
@@ -140,16 +212,49 @@ msgstr ""
 msgid "Mix two colours like CSS color-mix()"
 msgstr ""
 
-msgid "No packs found."
+msgid "Name a file instead."
+msgstr ""
+
+msgid "Name exactly one of --to and --templates."
+msgstr ""
+
+msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
+msgstr ""
+
+msgid "No %s given; nothing to do."
+msgstr ""
+
+msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format."
+msgstr ""
+
+msgid "No packs found. relmu searches:"
 msgstr ""
 
 msgid "Palette commands:"
 msgstr ""
 
+msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
+msgstr ""
+
+msgid "Please report it and attach that file: %s"
+msgstr ""
+
 msgid "Print evenly spaced stops between two colours"
 msgstr ""
 
-msgid "Prints the report as Markdown, or as JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
+msgid "Print the tab-completion script for bash or zsh"
+msgstr ""
+
+msgid "Print the tab-completion script for bash or zsh."
+msgstr ""
+
+msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
+msgstr ""
+
+msgid "Reading stdin needs --from <format>."
+msgstr ""
+
+msgid "Report a bug:"
 msgstr ""
 
 msgid "Resolve every tag of a palette, hold each to its contrast tier and report"
@@ -167,19 +272,55 @@ msgstr ""
 msgid "Rewrites each file in place and keeps comments. Palette colours are sorted by name; variant colours keep their order, because the first colour to claim a tag owns it. Use - to read stdin and write stdout."
 msgstr ""
 
-msgid "Run “relmu --help” for usage. Report bugs at %s"
+msgid "Run %s --help for every flag."
+msgstr ""
+
+msgid "Run relmu <command> --help for a command’s flags."
+msgstr ""
+
+msgid "Run relmu build %s --all for the full report."
 msgstr ""
 
 msgid "Show a colour in every notation, its gamut and its contrast on black and white"
 msgstr ""
 
+msgid "Show the help of relmu or of one command"
+msgstr ""
+
+msgid "Stopped."
+msgstr ""
+
+msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
+msgstr ""
+
+msgid "This is a bug. Please report it: %s"
+msgstr ""
+
 msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
 msgstr ""
 
-msgid "Tinted Theming template repository to render instead of --to (base16 and base24 templates)"
+msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr ""
 
-msgid "WCAG ratio a step must reach on --on (repeatable; default 3, 4.5, 7)"
+msgid "To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."
+msgstr ""
+
+msgid "Tool commands:"
+msgstr ""
+
+msgid "Usage:"
+msgstr ""
+
+msgid "WCAG %.2f, APCA Lc %.0f"
+msgstr ""
+
+msgid "WCAG %.2f:1, APCA Lc %.1f"
+msgstr ""
+
+msgid "WCAG 2 ratio"
+msgstr ""
+
+msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr ""
 
 msgid "When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."
@@ -188,43 +329,127 @@ msgstr ""
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr ""
 
-msgid "background the steps must contrast with"
+msgid "`background` colour the steps must contrast with"
 msgstr ""
 
-msgid "colour swatches: auto, always or never"
+msgid "`directory` to write the output files into; - or none is stdout"
 msgstr ""
 
-msgid "declared target directory (default $XDG_CONFIG_HOME/relmu/targets)"
+msgid "`duration` each request may take, such as 10s"
 msgstr ""
 
-msgid "directory to write the output files into instead of stdout"
+msgid "`percent` of the second colour, 0 to 100"
 msgstr ""
 
-msgid "exit 4 unless the pair reaches this tier"
+msgid "a hue takes degrees or an angle, not %q"
 msgstr ""
 
-msgid "format option as key=value, such as prefix=deus for css (repeatable)"
+msgid "a second “/”"
 msgstr ""
 
-msgid "input format (default: the one claiming the file suffix)"
+msgid "all pass"
 msgstr ""
 
-msgid "interpolation space: srgb, oklab or oklch"
+msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
+msgstr ""
+
+msgid "building %s…"
+msgstr ""
+
+msgid "can’t read %q as a flag"
+msgstr ""
+
+msgid "command"
+msgstr ""
+
+msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
+msgstr ""
+
+msgid "empty input, expected a colour"
+msgstr ""
+
+msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
+msgstr ""
+
+msgid "expected 3 values, got %d"
+msgstr ""
+
+msgid "flags"
+msgstr ""
+
+msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
+msgstr ""
+
+msgid "gamut"
+msgstr ""
+
+msgid "hex needs 3, 4, 6 or 8 digits, got %d"
+msgstr ""
+
+msgid "input `format` (default: the one claiming the file suffix)"
+msgstr ""
+
+msgid "inside sRGB"
+msgstr ""
+
+msgid "interpolation `space`: srgb, oklab or oklch"
+msgstr ""
+
+msgid "it is a directory"
 msgstr ""
 
 msgid "load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr ""
 
-msgid "log each decision to stderr"
+msgid "log each decision and every file read to stderr"
 msgstr ""
 
-msgid "name exactly one of --to and --templates"
+msgid "missing “)”"
+msgstr ""
+
+msgid "needs %s"
+msgstr ""
+
+msgid "never prompt; fail instead when an argument is missing"
+msgstr ""
+
+msgid "no flag -%s"
+msgstr ""
+
+msgid "no flag --%s"
+msgstr ""
+
+msgid "no such file"
+msgstr ""
+
+msgid "no tier"
 msgstr ""
 
 msgid "number of stops, 2 or more"
 msgstr ""
 
-msgid "output format, or relmu for a palette"
+msgid "on"
+msgstr ""
+
+msgid "on black"
+msgstr ""
+
+msgid "on white"
+msgstr ""
+
+msgid "one record per line, tab-separated, no colour or alignment"
+msgstr ""
+
+msgid "output `format`, or relmu for a palette"
+msgstr ""
+
+msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
+msgstr ""
+
+msgid "passes"
+msgstr ""
+
+msgid "permission denied"
 msgstr ""
 
 msgid "print indented JSON instead of text"
@@ -233,10 +458,10 @@ msgstr ""
 msgid "print only the essential result"
 msgstr ""
 
-msgid "print the version and exit"
+msgid "print the full report: every tag, pair, close hue pair and nudge"
 msgstr ""
 
-msgid "reading stdin needs --from"
+msgid "print the version and exit"
 msgstr ""
 
 msgid "release API to ask"
@@ -248,26 +473,62 @@ msgstr ""
 msgid "relmu %s is the latest release."
 msgstr ""
 
+msgid "relmu completes bash and zsh, not %q."
+msgstr ""
+
+msgid "relmu failed unexpectedly: %v"
+msgstr ""
+
+msgid "relmu has no command %q.\nRun relmu --help to see every command."
+msgstr ""
+
+msgid "relmu has no command %q. Did you mean %s?\nRun relmu --help to see every command."
+msgstr ""
+
+msgid "relmu hit a bug and stopped."
+msgstr ""
+
+msgid "relmu reads no format %q.\nRun relmu convert --help for every format."
+msgstr ""
+
+msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
+msgstr ""
+
 msgid "render the targets and say which files would change, without writing"
 msgstr ""
 
 msgid "report which files would change, write nothing"
 msgstr ""
 
-msgid "rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)"
+msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
 msgstr ""
 
-msgid "share of the second colour, 0 to 100"
+msgid "show this help"
 msgstr ""
 
 msgid "the output is %d files; name a directory with --output"
 msgstr ""
 
-msgid "timeout per request"
+msgid "unexpected %q after alpha"
 msgstr ""
 
-msgid "vocabulary file instead of the embedded one"
+msgid "unknown colour name %q"
+msgstr ""
+
+msgid "unknown function %q, expected rgb, hsl, oklch or oklab"
+msgstr ""
+
+msgid "vocabulary `file` instead of the embedded one"
+msgstr ""
+
+msgid "waiting for the answer…"
+msgstr ""
+
+msgid "when to colour the output"
 msgstr ""
 
 msgid "wrote %s"
+msgstr ""
+
+msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr ""

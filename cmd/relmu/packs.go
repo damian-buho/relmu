@@ -66,7 +66,13 @@ func (a *app) packsCmd() *cobra.Command {
 			case a.json:
 				return a.printJSON(out)
 			case len(out) == 0 && !a.quiet:
-				fmt.Fprintln(a.stderr, i18n.T("No packs found."))
+				wd, _ := os.Getwd()
+				fmt.Fprintln(a.stdout, i18n.T("No packs found. relmu searches:"))
+				for _, root := range pack.Roots(a.getenv, wd) {
+					fmt.Fprintln(a.stdout, "  "+root)
+				}
+				fmt.Fprintln(a.stdout, i18n.T("To add one, make a directory with a pack.yaml in any of them; see relmu packs --help."))
+				return nil
 			}
 			for _, p := range out {
 				if a.quiet {
@@ -83,7 +89,7 @@ func (a *app) packsCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVar(&check, "check", false, i18n.T("load every target, rule pack and palette of every pack, failing on the first broken one"))
-	return cmd
+	return common(cmd, "check")
 }
 
 // checkPacks loads every declared target and rule pack, then parses and resolves every pack palette.

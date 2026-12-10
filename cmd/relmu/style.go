@@ -1,0 +1,111 @@
+// SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+package main
+
+import (
+	"fmt"
+	"io"
+	"strings"
+
+	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/table"
+	"github.com/charmbracelet/colorprofile"
+
+	"kiota.ch/damian-buho/relmu/color"
+)
+
+// forceColor is the variable that turns colour on past the terminal check.
+const forceColor = "FORCE_COLOR"
+
+// colorEnv lists the variables colorprofile reads to detect a terminal’s colours.
+var colorEnv = []string{"TERM", "COLORTERM", "CLICOLOR", "CLICOLOR_FORCE", "TTY_FORCE", "TMUX", "WT_SESSION"}
+
+// Styles use the terminal’s own 16 colours, so the palette relmu sets is the one it prints in.
+var (
+	styleHeading = lipgloss.NewStyle().Bold(true)
+	styleLabel   = lipgloss.NewStyle().Foreground(lipgloss.Blue)
+	styleFail    = lipgloss.NewStyle().Foreground(lipgloss.Red).Bold(true)
+	stylePass    = lipgloss.NewStyle().Foreground(lipgloss.Green)
+	styleDim     = lipgloss.NewStyle().Faint(true)
+)
+
+// profile picks one stream’s colour profile: --color, then RELMU_NO_COLOR, NO_COLOR, FORCE_COLOR, then the terminal.
+func (a *app) profile(w io.Writer) (colorprofile.Profile, string) {
+	var environ []string
+	for _, k := range colorEnv {
+		if v := a.getenv(k); v != "" {
+			environ = append(environ, k+"="+v)
+		}
+	}
+	detected := colorprofile.Detect(w, environ)
+	switch {
+	case a.colorMode == "never":
+		return min(detected, colorprofile.ASCII), "--color never"
+	case a.colorMode == "always":
+		return max(colorprofile.Env(environ), colorprofile.ANSI), "--color always"
+	case a.getenv("RELMU_NO_COLOR") != "":
+		return min(detected, colorprofile.ASCII), "RELMU_NO_COLOR"
+	case a.getenv("NO_COLOR") != "":
+		return min(detected, colorprofile.ASCII), "NO_COLOR"
+	}
+	switch force := a.getenv(forceColor); force {
+	case "":
+		return detected, "terminal"
+	case "2":
+		return colorprofile.ANSI256, forceColor
+	case "3":
+		return colorprofile.TrueColor, forceColor
+	default:
+		return max(colorprofile.Env(environ), colorprofile.ANSI), forceColor
+	}
+}
+
+// applyColor sets the profile of stdout and stderr separately; --json and --plain strip stdout.
+func (a *app) applyColor() {
+	a.stdout.Profile, a.outWhy = a.profile(a.stdout.Forward)
+	a.stderr.Profile, a.errWhy = a.profile(a.stderr.Forward)
+	if a.json || a.plain {
+		a.stdout.Profile, a.outWhy = colorprofile.NoTTY, "--json or --plain"
+	}
+	a.log.Debug("colour profiles", "stdout", a.stdout.Profile, "stdoutReason", a.outWhy, "stderr", a.stderr.Profile, "stderrReason", a.errWhy)
+}
+
+// swatch is a block of c for stdout, downsampled by its profile; empty where stdout shows no colour.
+func (a *app) swatch(c color.Color) string {
+	if a.stdout.Profile <= colorprofile.ASCII {
+		return ""
+	}
+	return lipgloss.NewStyle().Background(lipgloss.Color(c.Hex())).Render("    ") + " "
+}
+
+// table prints rows aligned by display width, or one tab-separated record per row with --plain.
+func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
+	if a.plain {
+		for _, r := range rows {
+			fmt.Fprintln(a.stdout, strings.Join(r, "\t"))
+		}
+		return
+	}
+	t := table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
+		BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
+		StyleFunc(func(row, col int) lipgloss.Style {
+			s := lipgloss.NewStyle().PaddingLeft(2)
+			if style != nil {
+				s = style(row, col).PaddingLeft(2)
+			}
+			return s
+		})
+	for line := range strings.Lines(t.Render()) {
+		fmt.Fprintln(a.stdout, strings.TrimRight(line, " \n"))
+	}
+}
+
+// labelled styles the first column of a table as labels.
+func labelled(_, col int) lipgloss.Style {
+	if col == 0 {
+		return styleLabel
+	}
+	return lipgloss.NewStyle()
+}

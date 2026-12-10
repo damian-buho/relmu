@@ -22,7 +22,18 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; `es.po` and `uk.po` must stay complete
   (`TestCatalog_EveryLanguageComplete`)
-- Exit codes 0 ok, 1 internal, 2 usage, 3 unreadable colour, 4 below tier or unreachable ratio, 5 network
+- Exit codes 0 ok, 1 internal (bug URL; a panic writes `$XDG_STATE_HOME/relmu/crash-*.txt`), 2 usage, 3 unreadable
+  colour, 4 below tier or unreachable ratio, 5 network, 6 missing or broken file (`badInput`), 130 Ctrl-C
+- CLI output goes through `charm.land/lipgloss/v2` and one `colorprofile.Writer` per stream (`style.go`): labels use
+  only the 16 ANSI colours, swatches are the one literal colour; `rawOut` carries JSON and exported files untouched.
+  cobra prints nothing of its own: `help.go` owns help, flag, arity and unknown-command text, and `guard` wraps every
+  command’s `Args` so a missing argument prompts on a terminal (bubbletea) or prints the concise help
+- Help, colour and build output per colour profile and every usage error per language are goldens in
+  `testdata/cli/goldens.txtar` (`go test ./cmd/relmu -run TestGoldens -update-golden`); every help `Example` runs as
+  written (`TestHelpExamples_RunAsWritten`) on `testdata/ember.yaml` and `testdata/ember-dark.colorscheme`, never on the
+  owner’s Deus palette
+- Unset flags fill from `RELMU_<FLAG>`, then `defaults:` of the project, user and `$XDG_CONFIG_DIRS` configs
+  (`defaults.go`); a default naming no flag is an error
 - Docs examples in `docs/how-to/cli.md` are real output; rerun them when output changes (`TestDocs_EmberExamples` pins the
   palette ones on `testdata/ember.yaml`)
 - CEL is `cel.dev/cel-go` (the repo moved to `github.com/cel-expr/cel-go`; the old `github.com/google/cel-go` path is

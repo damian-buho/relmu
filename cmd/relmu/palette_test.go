@@ -19,6 +19,10 @@ const deus = "../../testdata/palette-lab/deus.yaml"
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
 	code, out, errb := runCLI(t, env(), "build", deus, "--rules", rules)
+	if code != exitOK || out != "Deus palette\n  dark   80 tags, 18 pairs, 23 nudges  all pass\n  light  80 tags, 18 pairs, 33 nudges  all pass\n" || !strings.Contains(errb, "--all for the full report") {
+		t.Fatalf("summary: %d %q %q", code, out, errb)
+	}
+	code, out, errb = runCLI(t, env(), "build", deus, "--rules", rules, "--all")
 	if code != exitOK || !strings.HasPrefix(out, "# Deus palette report\n\n## dark\n") || !strings.Contains(out, "\n## light\n") {
 		t.Fatalf("%d %q %s", code, out[:min(len(out), 200)], errb)
 	}
@@ -46,7 +50,7 @@ func TestBuild_Deus(t *testing.T) {
 
 // palette-lab’s vocabulary through the CLI reproduces its report, up to nudge order and the spelled-out mix space.
 func TestBuild_LabVocabulary(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir())
+	code, out, _ := runCLI(t, env(), "build", deus, "--vocabulary", "../../testdata/palette-lab/vocabulary.yaml", "--rules", t.TempDir(), "--all")
 	want, err := os.ReadFile("../../testdata/palette-lab/dist/report.md")
 	if err != nil {
 		t.Fatal(err)
@@ -78,8 +82,8 @@ func TestBuild_BadInput(t *testing.T) {
 		code  int
 		want  string
 	}{
-		{"version: 2\n", nil, exitUsage, "version 2"},
-		{"", []string{"--vocabulary", "/nonexistent/v.yaml"}, exitUsage, "no such file"},
+		{"version: 2\n", nil, exitFile, "version 2"},
+		{"", []string{"--vocabulary", "/nonexistent/v.yaml"}, exitFile, "Can’t open /nonexistent/v.yaml: no such file."},
 		{"version: 1\nname: x\ncolors: {s: 'oklch(1 2'}\nvariants: {d: {kind: dark, soul: {normal: s, bright: s}, colors: {}}}\n", nil, exitBadColour, "as a colour"},
 	}
 	for _, c := range cases {
@@ -150,7 +154,7 @@ func TestFmt_Concurrent(t *testing.T) {
 
 // The Ember examples in docs/how-to/cli.md are this output.
 func TestDocs_EmberExamples(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", "--rules", t.TempDir())
+	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", "--rules", t.TempDir(), "--all")
 	for _, want := range []string{
 		"| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |\n| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |\n| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |\n",
 		"Lightness nudges:\n\n- accent: L 68.0% → 78.5% for text\n- comment: L 60.9% → 64.2% for ambient\n",
@@ -269,7 +273,7 @@ func TestBuild_TargetErrors(t *testing.T) {
 		getenv, out := hostConfig(t, targets)
 		code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
 		entries, _ := os.ReadDir(out)
-		if code != exitUsage || !strings.Contains(errb, want) || len(entries) != 0 {
+		if code != exitFile || !strings.Contains(errb, want) || len(entries) != 0 {
 			t.Errorf("%s: %d %q, %d files left", want, code, errb, len(entries))
 		}
 	}
@@ -342,7 +346,7 @@ func TestBuild_TargetRendersNoFile(t *testing.T) {
 	}
 	code, _, errb := runCLI(t, getenv, "build", deus, "--rules", t.TempDir())
 	entries, _ := os.ReadDir(out)
-	if code != exitUsage || !strings.Contains(errb, "renders no file for variants") || len(entries) != 0 {
+	if code != exitFile || !strings.Contains(errb, "renders no file for variants") || len(entries) != 0 {
 		t.Errorf("%d %q, %d files", code, errb, len(entries))
 	}
 }
