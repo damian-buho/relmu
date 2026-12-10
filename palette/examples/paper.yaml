@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Paper
+description: Warm brown ink on cream paper with a rust accent, light first.
+author: relmu examples
+colors:
+  cream: '#fff8f6'
+  linen: '#ffe9e4'
+  sand: '#c4ada7'
+  umber: '#3e2f2b'
+  rust: '#8c4f3a'
+  clay: '#874b37'
+  char: '#130d0b'
+  ember: '#221714'
+  ash: '#b49e99'
+  shell: '#fff9f8'
+  peach: '#d19581'
+  blush: '#ffdbd0'
+variants:
+  light:
+    kind: light
+    soul: {normal: rust, bright: clay}
+    colors:
+      bg: {value: cream}
+      bg-panel: {value: '#fff1ed'}
+      bg-element: {value: linen}
+      bg-line: {value: '#fae3de'}
+      bg-selection: {value: '#f6ddd7'}
+      fg: {value: umber}
+      fg-muted: {value: '#6d5b56'}
+      fg-faint: {value: '#8a7671'}
+      border: {value: sand}
+      accent: {value: rust, serves: [orange]}
+      comment: {value: '#8a7671'}
+      error: {value: '#bb1b1b', serves: [diff-removed]}
+      warning: {value: 'oklch(50% 0.0885 85)'}
+      success: {value: 'oklch(50% 0.0885 145)', serves: [diff-added]}
+  dark:
+    kind: dark
+    soul: {normal: peach, bright: blush}
+    colors:
+      bg: {value: char}
+      bg-panel: {value: '#1a110f'}
+      bg-element: {value: ember}
+      bg-line: {value: '#291d1a'}
+      bg-selection: {value: '#30231f'}
+      fg: {value: shell}
+      fg-muted: {value: ash}
+      fg-faint: {value: '#937f7a'}
+      border: {value: '#62504c'}
+      accent: {value: peach, serves: [orange]}
+      error: {value: '#ff7b6e', serves: [diff-removed]}
+      warning: {value: 'oklch(82.5% 0.0784 85)'}
+      success: {value: 'oklch(77.5% 0.0784 145)', serves: [diff-added]}

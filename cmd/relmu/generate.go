@@ -32,13 +32,19 @@ func (a *app) generateCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "generate (--from-color <colour> | --from-colors <list> | --from-image <file>)",
 		Short: i18n.T("Make a dark and light palette from a seed colour, a set of colours or an image"),
-		Long: i18n.T("Make a dark and light palette from a seed colour or an image.") + "\n\n" +
+		Long: i18n.T("Make a dark and light palette from a seed colour, a set of colours or an image.") + "\n\n" +
 			i18n.T("Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.") + "\n\n" +
 			i18n.T("--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.") + "\n\n" +
 			i18n.Tf("Styles: %s.", strings.Join(generate.Styles(), ", ")) + "\n" +
 			i18n.Tf("Chroma presets, least chroma first: %s.", strings.Join(generate.ChromaPresets(), ", ")),
-		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --chroma muted --output palettes/\n  relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember",
-		Args:    cobra.NoArgs,
+		Example: exampleLines(
+			i18n.T("a whole palette from one colour, on stdout"), "relmu generate --from-color '#eab308'",
+			i18n.T("a livelier scheme with its own name"), "relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml",
+			i18n.T("from your wallpaper, toned down, into a directory"), "relmu generate --from-image wallpaper.png --chroma muted --output palettes/",
+			i18n.T("keep exactly the colours you already have"), "relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember",
+			i18n.T("the colour list from a pipe"), "printf '#1b1b1f\\n#f7f3ea\\n#e07a3f\\n' | relmu generate --from-colors - --name Ember",
+			i18n.T("replace an earlier palette, with your own rule packs and vocabulary"), "relmu generate --from-color teal --output palettes/ --force --rules rules/ --vocabulary vocabulary.yaml"),
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if n := countSet(fromColor, fromColors, fromImage); n != 1 {
 				return usageErr("Name exactly one of --from-color, --from-colors and --from-image.")
@@ -127,7 +133,7 @@ func (a *app) generateCmd() *cobra.Command {
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
-	return common(cmd, "from-color", "from-colors", "from-image", "output")
+	return explains(common(cmd, "from-color", "from-colors", "from-image", "output"), "seed colour", "Material", "soul", "chroma", "tag", "serves", "hue", "tier", "pair", "variant", "colour-vision deficiency", "rule pack", "vocabulary")
 }
 
 // seed parses the seed colour, or decodes the image and asks Material’s scorer for its seed and where it sits.

@@ -39,9 +39,12 @@ func (a *app) packCmd() *cobra.Command {
 		Use:   "pack",
 		Short: i18n.T("List and check the packs relmu finds"),
 		Long: i18n.T("List and check the packs relmu finds.") + "\n\n" +
+			i18n.T("A pack is a directory of add-ons that relmu finds by itself, like a plugin: app formats, rules, colour names and palettes someone shares.") + "\n\n" +
 			i18n.T("A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, its names subdirectory adds named sets (*.tsv) to relmu name, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."),
-		Example: "  relmu pack list\n  relmu pack check",
-		Args:    cobra.ArbitraryArgs,
+		Example: exampleLines(
+			i18n.T("which packs relmu finds, and where"), "relmu pack list",
+			i18n.T("load everything they hold, failing on the first broken file"), "relmu pack check"),
+		Args: cobra.ArbitraryArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {
 				_, err := fmt.Fprint(a.stdout, a.helpText(cmd, true))
@@ -56,15 +59,18 @@ func (a *app) packCmd() *cobra.Command {
 	}
 	cmd.SuggestionsMinimumDistance = 2
 	cmd.AddCommand(a.packListCmd(), a.packCheckCmd())
-	return cmd
+	return explains(cmd, "pack", "target", "rule pack", "named set", "palette")
 }
 
 func (a *app) packListCmd() *cobra.Command {
 	return &cobra.Command{
-		Use:     "list",
-		Short:   i18n.T("List the packs relmu finds and where each comes from"),
-		Example: "  relmu pack list\n  relmu pack list --json",
-		Args:    cobra.NoArgs,
+		Use:   "list",
+		Short: i18n.T("List the packs relmu finds and where each comes from"),
+		Example: exampleLines(
+			i18n.T("every pack with its version, licence and contents"), "relmu pack list",
+			i18n.T("the same as JSON, for scripts"), "relmu pack list --json",
+			i18n.T("pack names only"), "relmu pack list --quiet"),
+		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			found, err := a.packs()
 			if err != nil {
@@ -77,10 +83,12 @@ func (a *app) packListCmd() *cobra.Command {
 
 func (a *app) packCheckCmd() *cobra.Command {
 	return &cobra.Command{
-		Use:     "check",
-		Short:   i18n.T("Load every target, rule pack and palette of every pack, failing on the first broken one"),
-		Example: "  relmu pack check",
-		Args:    cobra.NoArgs,
+		Use:   "check",
+		Short: i18n.T("Load every target, rule pack and palette of every pack, failing on the first broken one"),
+		Example: exampleLines(
+			i18n.T("load every pack’s targets, rule packs, named sets and palettes"), "relmu pack check",
+			i18n.T("log each file as it is read"), "relmu pack check --verbose"),
+		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			found, err := a.packs()
 			if err != nil {

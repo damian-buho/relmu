@@ -240,14 +240,8 @@ msgstr "Описує кожен колір палітри та підсумов�
 msgid "Details: %s"
 msgstr "Подробиці: %s"
 
-msgid "Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."
-msgstr "Відстані обчислюються за CIEDE2000; приблизно 1 ледве помітна. Іменовані набори — це вбудовані, файли *.tsv у $XDG_DATA_HOME/relmu/names і каталог names кожного пакета. З --palette — найближчий тег кожного варіанта."
-
 msgid "Documentation:"
 msgstr "Документація:"
-
-msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
-msgstr "Кожен оголошений колір отримує свій паспорт, як його виводить relmu color (повністю з --json). Далі кожен варіант показує найширший гамут, потрібний його тегам, дві найближчі назви відтінків і чи залишаються його теги статусу розрізнюваними під час симуляції колірного зору."
 
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr "Кожен виведений запис можна прочитати назад як вхідні дані. Моделі: %s."
@@ -321,9 +315,6 @@ msgstr "Нічого не записано."
 msgid "Palette commands:"
 msgstr "Команди палітри:"
 
-msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
-msgstr "Палітри — це семантичний YAML: build вимагає від кожного тега його рівня контрасту й записує з нього тему кожного застосунку."
-
 msgid "Perceptual"
 msgstr "Перцептивні"
 
@@ -344,9 +335,6 @@ msgstr "Виводить видимий спектр: колір, частоту
 
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
 msgstr "Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі."
-
-msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
-msgstr "Виводить підсумок з кожним тегом і парою нижче їхнього рівня, повний звіт у форматі Markdown із --all або JSON із --json. Завершується з кодом 4, коли тег із рівнем або пара палітри залишається нижче свого рівня. Пакети правил у каталозі правил замінюють убудовані з тією самою назвою. Використайте -, щоб читати палітру зі stdin."
 
 msgid "RGB"
 msgstr "RGB"
@@ -389,9 +377,6 @@ msgstr "Показує колір у кожній колірній моделі,
 
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white."
 msgstr "Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому."
-
-msgid "Show the help of relmu or of one command"
-msgstr "Показує довідку relmu або однієї команди"
 
 msgid "Stopped."
 msgstr "Зупинено."

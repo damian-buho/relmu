@@ -53,8 +53,13 @@ func (a *app) root() *cobra.Command {
 		Use:   "relmu",
 		Short: i18n.T("Convert, mix, scale and check the contrast of colours"),
 		Long: i18n.T("Convert, mix, scale and check the contrast of colours.") + "\n\n" +
-			i18n.T("Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."),
-		Example:       "  relmu color '#eab308'\n  relmu contrast '#7a5c21' '#fcf9f0' --tier text",
+			i18n.T("Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.") + "\n\n" +
+			i18n.T("New here? relmu example lists palettes to try, relmu glossary explains every colour word."),
+		Example: exampleLines(
+			i18n.T("see one colour in every notation"), "relmu color '#eab308'",
+			i18n.T("is this text readable on this background?"), "relmu contrast '#7a5c21' '#fcf9f0' --tier text",
+			i18n.T("check an example palette"), "relmu build example:dusk",
+			i18n.T("turn a terminal scheme into an editor theme"), "relmu convert ember-dark.colorscheme --to vscode"),
 		Version:       buildVersion(),
 		Args:          cobra.ArbitraryArgs,
 		SilenceUsage:  true,
@@ -106,13 +111,13 @@ func (a *app) root() *cobra.Command {
 		root.AddCommand(c)
 	}
 	root.AddGroup(&cobra.Group{ID: paletteGroup, Title: i18n.T("Palette commands:")})
-	for _, c := range []*cobra.Command{a.buildCmd(), a.convertCmd(), a.fixCmd(), a.fmtCmd(), a.generateCmd(), a.recolorCmd(), a.inspectCmd(), a.packCmd()} {
+	for _, c := range []*cobra.Command{a.buildCmd(), a.convertCmd(), a.fixCmd(), a.fmtCmd(), a.generateCmd(), a.recolorCmd(), a.inspectCmd(), a.exampleCmd(), a.packCmd()} {
 		c.GroupID = paletteGroup
 		root.AddCommand(c)
 	}
 	root.AddGroup(&cobra.Group{ID: toolGroup, Title: i18n.T("Tool commands:")})
 	help := a.helpCmd(root)
-	for _, c := range []*cobra.Command{a.checkUpdatesCmd(), a.completionCmd(root), a.noticesCmd(), help} {
+	for _, c := range []*cobra.Command{a.checkUpdatesCmd(), a.completionCmd(root), a.noticesCmd(), a.glossaryCmd(), help} {
 		c.GroupID = toolGroup
 		root.AddCommand(c)
 	}

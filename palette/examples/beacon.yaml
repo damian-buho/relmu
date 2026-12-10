@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Beacon
+description: High contrast for low vision or bright rooms; every text tag held to WCAG AAA (7:1).
+author: relmu examples
+colors:
+  black: '#000000'
+  white: '#ffffff'
+  amber: '#ffc940'
+  sky: '#7cc4ff'
+  cobalt: '#0040a0'
+  gold: '#704a00'
+  butter: '#ffe08a'
+  midnight: '#002a70'
+variants:
+  dark:
+    kind: dark
+    soul: {normal: amber, bright: butter}
+    # Floors: this variant raises the text and dim tiers, so muted text must reach 7:1 too.
+    floors: {text: {wcag: 7, apca: 75}, dim: {wcag: 4.5, apca: 60}}
+    colors:
+      bg: {value: black}
+      bg-panel: {value: '#0a0a0a'}
+      bg-element: {value: '#141414'}
+      bg-line: {value: '#1a1a1a'}
+      bg-selection: {value: '#26324a'}
+      fg: {value: white}
+      fg-muted: {value: '#d0d0d0'}
+      fg-faint: {value: '#a8a8a8'}
+      border: {value: '#8a8a8a'}
+      accent: {value: amber, serves: [yellow]}
+      link: {value: sky}
+      error: {value: '#ff8a80', serves: [diff-removed]}
+      warning: {value: amber}
+      success: {value: '#7ee08a', serves: [diff-added]}
+  light:
+    kind: light
+    soul: {normal: cobalt, bright: midnight}
+    floors: {text: {wcag: 7, apca: 75}, dim: {wcag: 4.5, apca: 60}}
+    colors:
+      bg: {value: white}
+      bg-panel: {value: '#f6f6f6'}
+      bg-element: {value: '#eeeeee'}
+      bg-line: {value: '#e8e8e8'}
+      bg-selection: {value: '#d6e4ff'}
+      fg: {value: black}
+      fg-muted: {value: '#303030'}
+      fg-faint: {value: '#555555'}
+      border: {value: '#6a6a6a'}
+      accent: {value: cobalt, serves: [blue]}
+      link: {value: cobalt}
+      error: {value: '#7a0000', serves: [diff-removed]}
+      warning: {value: gold}
+      success: {value: '#005a1e', serves: [diff-added]}

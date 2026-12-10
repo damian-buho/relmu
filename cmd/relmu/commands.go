@@ -79,9 +79,15 @@ func (a *app) colorCmd() *cobra.Command {
 		Aliases: []string{colourGroup},
 		Short:   i18n.T("Show a colour in every colour model, its gamut and its contrast on black and white"),
 		Long: i18n.T("Show a colour in every colour model, its gamut and its contrast on black and white.") + "\n\n" +
+			i18n.T("A colour is any CSS colour: a hex code (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) or a name (gold). Below the notations come the gamuts that hold it, its nearest names, and how readable it is as text on black and on white.") + "\n\n" +
 			i18n.Tf("Every notation printed reads back as input. Models: %s.", modelNames()),
-		Example: "  relmu color '#eab308'\n  relmu color 'oklch(70% 0.3 150)' --json\n  relmu color 'color(display-p3 1 0 0)' --to hct",
-		Args:    cobra.ExactArgs(1),
+		Example: exampleLines(
+			i18n.T("a hex code in every notation"), "relmu color '#eab308'",
+			i18n.T("a CSS name, only its OKLCH notation"), "relmu color gold --to oklch",
+			i18n.T("a wide-gamut red in Material’s HCT"), "relmu color 'color(display-p3 1 0 0)' --to hct",
+			i18n.T("everything as JSON, for scripts"), "relmu color 'oklch(70% 0.3 150)' --json",
+			i18n.T("one notation per line, tab-separated"), "relmu color teal --plain"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			var model color.Model
 			if to != "" {
@@ -145,17 +151,22 @@ func (a *app) colorCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&to, "to", "", i18n.T("print only this colour `model`, e.g. hct or display-p3"))
-	return common(cmd, "to")
+	return explains(common(cmd, "to"), "colour model", "gamut", "OKLCH", "sRGB")
 }
 
 func (a *app) contrastCmd() *cobra.Command {
 	var tierName string
 	cmd := &cobra.Command{
-		Use:     "contrast <foreground> <background>",
-		Short:   i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background"),
-		Long:    i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" + i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4."),
-		Example: "  relmu contrast '#7a5c21' '#fcf9f0'\n  relmu contrast gold black --tier body",
-		Args:    cobra.ExactArgs(2),
+		Use:   "contrast <foreground> <background>",
+		Short: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background"),
+		Long: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" +
+			i18n.T("Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. The report also gives, per tier, the nearest colour that reaches it.") + "\n\n" +
+			i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4."),
+		Example: exampleLines(
+			i18n.T("how readable is brown text on cream?"), "relmu contrast '#7a5c21' '#fcf9f0'",
+			i18n.T("exit 4 unless gold on black suits body text"), "relmu contrast gold black --tier body",
+			i18n.T("the numbers alone, tab-separated, for scripts"), "relmu contrast white '#3b82f6' --plain"),
+		Args: cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
 			tiers, err := a.tiers()
 			if err != nil {
@@ -258,7 +269,7 @@ func (a *app) contrastCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim or legible"))
-	return common(cmd, "tier")
+	return explains(common(cmd, "tier"), "contrast ratio", "APCA", "tier", "floor", "rule pack")
 }
 
 // tiers are the floors of every loaded rule pack, strictest first: WCAG, then APCA, then name.
@@ -282,10 +293,15 @@ func (a *app) mixCmd() *cobra.Command {
 	var amount float64
 	var space string
 	cmd := &cobra.Command{
-		Use:     "mix <colour> <colour>",
-		Short:   i18n.T("Mix two colours like CSS color-mix()"),
-		Example: "  relmu mix gold white --amount 60\n  relmu mix red blue --space srgb",
-		Args:    cobra.ExactArgs(2),
+		Use:   "mix <colour> <colour>",
+		Short: i18n.T("Mix two colours like CSS color-mix()"),
+		Long: i18n.T("Mix two colours like CSS color-mix().") + "\n\n" +
+			i18n.T("--amount is the share of the second colour. --space picks the path between them: oklab (default) looks even to the eye, oklch keeps the colourfulness by turning round the hue circle, srgb mixes the raw red, green and blue numbers as old CSS did and dulls the middle."),
+		Example: exampleLines(
+			i18n.T("60 % white into gold: a pastel gold"), "relmu mix gold white --amount 60",
+			i18n.T("red and blue the way old CSS mixed them"), "relmu mix red blue --space srgb",
+			i18n.T("keep the colourfulness through the middle"), "relmu mix red blue --space oklch"),
+		Args: cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
 			sp, err := color.ParseSpace(space)
 			if err != nil {
@@ -312,17 +328,22 @@ func (a *app) mixCmd() *cobra.Command {
 	}
 	cmd.Flags().Float64Var(&amount, "amount", 50, i18n.T("`percent` of the second colour, 0 to 100"))
 	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLab), i18n.T("interpolation `space`: srgb, oklab or oklch"))
-	return common(cmd, "amount", "space")
+	return explains(common(cmd, "amount", "space"), "mix", "OKLCH", "sRGB")
 }
 
 func (a *app) scaleCmd() *cobra.Command {
 	var on string
 	var ratios []float64
 	cmd := &cobra.Command{
-		Use:     "scale <colour>",
-		Short:   i18n.T("Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"),
-		Example: "  relmu scale orange\n  relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7",
-		Args:    cobra.ExactArgs(1),
+		Use:   "scale <colour>",
+		Short: i18n.T("Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"),
+		Long: i18n.T("Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background.") + "\n\n" +
+			i18n.T("The ramp is nine shades of one colour, 100 the lightest and 900 the darkest, as design systems such as Tailwind name them; the hue stays, and chroma shrinks where a screen cannot show the shade. With --on, relmu finds instead the shade that reaches each contrast ratio on that background, for text that must stay readable."),
+		Example: exampleLines(
+			i18n.T("nine shades of orange"), "relmu scale orange",
+			i18n.T("the blues readable on white at 3, 4.5 and 7 to 1"), "relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7",
+			i18n.T("the default ratios on a dark background"), "relmu scale teal --on '#0c0e12'"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			c, err := a.parse(args[0])
 			if err != nil {
@@ -359,17 +380,22 @@ func (a *app) scaleCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&on, "on", "", i18n.T("`background` colour the steps must contrast with"))
 	cmd.Flags().Float64SliceVar(&ratios, "ratio", nil, i18n.T("WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"))
-	return common(cmd, "on", "ratio")
+	return explains(common(cmd, "on", "ratio"), "lightness", "hue", "chroma", "contrast ratio")
 }
 
 func (a *app) gradientCmd() *cobra.Command {
 	var steps int
 	var space string
 	cmd := &cobra.Command{
-		Use:     "gradient <from> <to>",
-		Short:   i18n.T("Print evenly spaced stops between two colours"),
-		Example: "  relmu gradient black gold --steps 5",
-		Args:    cobra.ExactArgs(2),
+		Use:   "gradient <from> <to>",
+		Short: i18n.T("Print evenly spaced stops between two colours"),
+		Long: i18n.T("Print evenly spaced stops between two colours.") + "\n\n" +
+			i18n.T("Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did."),
+		Example: exampleLines(
+			i18n.T("five stops from black to gold"), "relmu gradient black gold --steps 5",
+			i18n.T("a straight path, no turn round the hue circle"), "relmu gradient red cyan --space oklab",
+			i18n.T("only the colours, one per line"), "relmu gradient '#0c0e12' '#93a3c8' --steps 4 --quiet"),
+		Args: cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
 			sp, err := color.ParseSpace(space)
 			if err != nil {
@@ -396,7 +422,7 @@ func (a *app) gradientCmd() *cobra.Command {
 	}
 	cmd.Flags().IntVar(&steps, "steps", 5, i18n.T("number of stops, 2 or more"))
 	cmd.Flags().StringVar(&space, "space", string(color.SpaceOKLCH), i18n.T("interpolation `space`: srgb, oklab or oklch"))
-	return common(cmd, "steps")
+	return explains(common(cmd, "steps"), "OKLCH", "sRGB")
 }
 
 func (a *app) printColors(names []string, cols []color.Color) error {

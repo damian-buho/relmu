@@ -28,6 +28,7 @@ import (
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/pack"
 	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/examples"
 	"kiota.ch/damian-buho/relmu/palette/vocabulary"
 	"kiota.ch/damian-buho/relmu/rules"
 )
@@ -45,10 +46,19 @@ func (a *app) buildCmd() *cobra.Command {
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
-			i18n.T("Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin.") + "\n\n" +
+			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.") + "\n\n" +
+			i18n.T("Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
-		Example: "  relmu build ember.yaml\n  relmu build ember.yaml --dry-run\n  relmu build ember.yaml --all\n  relmu build ember.yaml --json\n  relmu build - < ember.yaml",
-		Args:    cobra.ExactArgs(1),
+		Example: exampleLines(
+			i18n.T("is every text of this palette readable?"), "relmu build ember.yaml",
+			i18n.T("try an example palette, no file needed"), "relmu build example:beacon",
+			i18n.T("the full report: every tag, pair and nudge"), "relmu build ember.yaml --all",
+			i18n.T("say which app files would change, write nothing"), "relmu build ember.yaml --dry-run",
+			i18n.T("replace app files relmu did not write, without asking"), "relmu build ember.yaml --force",
+			i18n.T("the report as JSON, for scripts"), "relmu build ember.yaml --json",
+			i18n.T("read the palette from a pipe"), "relmu build - < ember.yaml",
+			i18n.T("with your own rule packs, targets and vocabulary"), "relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			file, err := a.palettePath(args[0])
 			if err != nil {
@@ -160,7 +170,7 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return common(cmd, "all", "dry-run")
+	return explains(common(cmd, "all", "dry-run"), "tag", "variant", "serves", "fallback", "soul", "tier", "nudge", "pair", "rule pack", "host config", "target", "vocabulary")
 }
 
 // engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.
@@ -369,8 +379,12 @@ func (a *app) fmtCmd() *cobra.Command {
 		Short: i18n.T("Rewrite every colour of a palette as canonical oklch()"),
 		Long: i18n.T("Rewrite every colour of a palette as canonical oklch().") + "\n\n" +
 			i18n.T("Rewrites each file in place and keeps comments. Palette colours are sorted by name; variant colours keep their order, because the first colour to claim a tag owns it. Use - to read stdin and write stdout."),
-		Example: "  relmu fmt ember.yaml\n  relmu fmt --dry-run palettes/*.yaml\n  relmu fmt - < ember.yaml",
-		Args:    cobra.MinimumNArgs(1),
+		Example: exampleLines(
+			i18n.T("rewrite every colour as oklch(), in place"), "relmu fmt ember.yaml",
+			i18n.T("which files would change, writing nothing"), "relmu fmt --dry-run palettes/*.yaml",
+			i18n.T("from a pipe to stdout"), "relmu fmt - < ember.yaml",
+			i18n.T("start your own palette from an example, then tidy it"), "relmu example paper > paper.yaml && relmu fmt paper.yaml"),
+		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			for _, path := range args {
 				if cmd.Context().Err() != nil {
@@ -409,7 +423,7 @@ func (a *app) fmtCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("report which files would change, write nothing"))
-	return common(cmd, "dry-run")
+	return explains(common(cmd, "dry-run"), "OKLCH", "tag", "variant")
 }
 
 // palettePath is the file a `pack:<pack>/<palette>` reference names, or ref itself.
@@ -429,8 +443,15 @@ func (a *app) palettePath(ref string) (string, error) {
 	return file, nil
 }
 
-// readInput reads a file, or stdin for "-".
+// readInput reads a file, an `example:<name>` palette, or stdin for "-".
 func (a *app) readInput(path string) ([]byte, string, error) {
+	if data, ok, err := examples.Ref(path); ok {
+		a.log.Debug("example palette", "ref", path, "bytes", len(data), "error", err)
+		if err != nil {
+			err = badInput(err)
+		}
+		return data, path, err
+	}
 	if path == "-" {
 		data, err := io.ReadAll(a.stdin)
 		return data, "stdin", err

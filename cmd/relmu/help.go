@@ -32,6 +32,38 @@ const docsBase = "https://github.com/damian-buho/relmu/blob/main/docs/"
 // argAnnotation names the value a flag takes in help, where pflag’s backquote convention would repeat it.
 const argAnnotation = "relmu-arg"
 
+// wordsAnnotation lists the glossary terms a command’s full help defines.
+const wordsAnnotation = "relmu-words"
+
+// explains makes the full help of c define each named glossary term.
+func explains(c *cobra.Command, terms ...string) *cobra.Command {
+	if c.Annotations == nil {
+		c.Annotations = map[string]string{}
+	}
+	c.Annotations[wordsAnnotation] = strings.Join(terms, ",")
+	return c
+}
+
+// examples lays out help examples: a comment saying what each does, then the command.
+func exampleLines(pairs ...string) string {
+	var b strings.Builder
+	for i := 0; i+1 < len(pairs); i += 2 {
+		if i > 0 {
+			b.WriteString("\n")
+		}
+		b.WriteString("  # " + pairs[i] + "\n  " + pairs[i+1])
+	}
+	return b.String()
+}
+
+// firstSentence is a definition up to its first full stop.
+func firstSentence(s string) string {
+	if i := strings.Index(s, ". "); i >= 0 {
+		return s[:i+1]
+	}
+	return s
+}
+
 // argName sets the value name the help shows after a flag.
 func argName(fs *pflag.FlagSet, flag, name string) {
 	_ = fs.SetAnnotation(flag, argAnnotation, []string{name})
@@ -176,11 +208,21 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 		desc = c.Short + "."
 	}
 	b.WriteString(desc + "\n")
+	if words := c.Annotations[wordsAnnotation]; words != "" && !concise {
+		section(i18n.T("Words used here:"))
+		var rows [][2]string
+		for _, w := range strings.Split(words, ",") {
+			t, _ := lookup(w)
+			rows = append(rows, [2]string{styleLabel.Render(t.Name), firstSentence(t.Definition)})
+		}
+		b.WriteString(aligned(rows))
+		b.WriteString(i18n.T("relmu glossary <word> says more.") + "\n")
+	}
 	if c.Example != "" {
 		section(i18n.T("Examples:"))
 		lines := strings.Split(c.Example, "\n")
 		if concise {
-			lines = lines[:min(2, len(lines))]
+			lines = lines[:min(4, len(lines))]
 		}
 		b.WriteString(strings.Join(lines, "\n") + "\n")
 	}
@@ -308,13 +350,20 @@ func aligned(rows [][2]string) string {
 // helpCmd is `relmu help [command]`.
 func (a *app) helpCmd(root *cobra.Command) *cobra.Command {
 	return &cobra.Command{
-		Use:   "help [command]",
-		Short: i18n.T("Show the help of relmu or of one command"),
-		Args:  cobra.MaximumNArgs(1),
+		Use:   "help [command|term]",
+		Short: i18n.T("Show the help of relmu or of one command, or explain a word"),
+		Example: exampleLines(
+			i18n.T("every flag and example of build"), "relmu help build",
+			i18n.T("what a word means, as relmu glossary says"), "relmu help soul"),
+		Args: cobra.MaximumNArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			c, rest, err := root.Find(args)
 			if err != nil || len(rest) > 0 {
-				return usageErr("relmu has no command %q.\nRun relmu --help to see every command.", strings.Join(args, " "))
+				if t, ok := lookup(strings.Join(args, " ")); ok {
+					a.log.Debug("help on a term", "term", t.Name)
+					return a.printTerms([]entry{t})
+				}
+				return usageErr("relmu has no command or glossary entry %q.\nRun relmu --help to see every command, relmu glossary every word.", strings.Join(args, " "))
 			}
 			a.log.Debug("help", "command", c.CommandPath())
 			return c.Help()
@@ -332,7 +381,9 @@ func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
 			"  source <(relmu completion bash)\n\n" +
 			i18n.T("zsh: add the line below to ~/.zshrc, after compinit.") + "\n" +
 			"  source <(relmu completion zsh)",
-		Example:   "  relmu completion bash > ~/.local/share/bash-completion/completions/relmu\n  relmu completion zsh > \"${fpath[1]}/_relmu\"",
+		Example: exampleLines(
+			i18n.T("install for bash, loaded in every new shell"), "relmu completion bash > ~/.local/share/bash-completion/completions/relmu",
+			i18n.T("install for zsh, into the first directory of fpath"), "relmu completion zsh > \"${fpath[1]}/_relmu\""),
 		Args:      cobra.ExactArgs(1),
 		ValidArgs: []string{"bash", "zsh"},
 		RunE: func(_ *cobra.Command, args []string) error {

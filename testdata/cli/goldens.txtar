@@ -5,11 +5,19 @@ exit 0
 --- stdout
 Convert, mix, scale and check the contrast of colours.
 
-Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+
+New here? relmu example lists palettes to try, relmu glossary explains every colour word.
 
 [1mExamples:[m
+  # see one colour in every notation
   relmu color '#eab308'
+  # is this text readable on this background?
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
+  # check an example palette
+  relmu build example:dusk
+  # turn a terminal scheme into an editor theme
+  relmu convert ember-dark.colorscheme --to vscode
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -26,6 +34,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mPalette commands:[m
   [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mexample[m   List the example palettes relmu ships, or print one to start your own from
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
   [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
@@ -36,7 +45,8 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
-  [34mhelp[m           Show the help of relmu or of one command
+  [34mglossary[m       Explain the colour and relmu words the help and reports use
+  [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
@@ -136,11 +146,19 @@ exit 0
 --- stdout
 Convert, mix, scale and check the contrast of colours.
 
-Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+
+New here? relmu example lists palettes to try, relmu glossary explains every colour word.
 
 [1mExamples:[m
+  # see one colour in every notation
   relmu color '#eab308'
+  # is this text readable on this background?
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
+  # check an example palette
+  relmu build example:dusk
+  # turn a terminal scheme into an editor theme
+  relmu convert ember-dark.colorscheme --to vscode
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -157,6 +175,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mPalette commands:[m
   [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mexample[m   List the example palettes relmu ships, or print one to start your own from
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
   [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
@@ -167,7 +186,8 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
-  [34mhelp[m           Show the help of relmu or of one command
+  [34mglossary[m       Explain the colour and relmu words the help and reports use
+  [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
@@ -267,11 +287,19 @@ exit 0
 --- stdout
 Convert, mix, scale and check the contrast of colours.
 
-Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+
+New here? relmu example lists palettes to try, relmu glossary explains every colour word.
 
 [1mExamples:[m
+  # see one colour in every notation
   relmu color '#eab308'
+  # is this text readable on this background?
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
+  # check an example palette
+  relmu build example:dusk
+  # turn a terminal scheme into an editor theme
+  relmu convert ember-dark.colorscheme --to vscode
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -288,6 +316,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mPalette commands:[m
   [34mbuild[m     Resolve every tag of a palette, hold each to its contrast tier and report
   [34mconvert[m   Convert an app’s theme to another format, colour for colour
+  [34mexample[m   List the example palettes relmu ships, or print one to start your own from
   [34mfix[m       Make an app’s theme meet every contrast tier, in its own format
   [34mfmt[m       Rewrite every colour of a palette as canonical oklch()
   [34mgenerate[m  Make a dark and light palette from a seed colour, a set of colours or an image
@@ -298,7 +327,8 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
-  [34mhelp[m           Show the help of relmu or of one command
+  [34mglossary[m       Explain the colour and relmu words the help and reports use
+  [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
@@ -398,11 +428,19 @@ exit 0
 --- stdout
 Convert, mix, scale and check the contrast of colours.
 
-Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it.
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+
+New here? relmu example lists palettes to try, relmu glossary explains every colour word.
 
 Examples:
+  # see one colour in every notation
   relmu color '#eab308'
+  # is this text readable on this background?
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
+  # check an example palette
+  relmu build example:dusk
+  # turn a terminal scheme into an editor theme
+  relmu convert ember-dark.colorscheme --to vscode
 
 Usage:
   relmu <command> [flags]
@@ -419,6 +457,7 @@ Colour commands:
 Palette commands:
   build     Resolve every tag of a palette, hold each to its contrast tier and report
   convert   Convert an app’s theme to another format, colour for colour
+  example   List the example palettes relmu ships, or print one to start your own from
   fix       Make an app’s theme meet every contrast tier, in its own format
   fmt       Rewrite every colour of a palette as canonical oklch()
   generate  Make a dark and light palette from a seed colour, a set of colours or an image
@@ -429,7 +468,8 @@ Palette commands:
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
   completion     Print the tab-completion script for bash or zsh
-  help           Show the help of relmu or of one command
+  glossary       Explain the colour and relmu words the help and reports use
+  help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships
 
 Flags:
@@ -531,8 +571,10 @@ exit 2
 Show a colour in every colour model, its gamut and its contrast on black and white.
 
 Examples:
+  # a hex code in every notation
   relmu color '#eab308'
-  relmu color 'oklch(70% 0.3 150)' --json
+  # a CSS name, only its OKLCH notation
+  relmu color gold --to oklch
 
 Usage:
   relmu color <colour> [flags]
@@ -564,7 +606,9 @@ exit 2
 Measure WCAG 2 and APCA contrast of a colour on a background.
 
 Examples:
+  # how readable is brown text on cream?
   relmu contrast '#7a5c21' '#fcf9f0'
+  # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
 
 Usage:
@@ -602,7 +646,9 @@ exit 2
 Mix two colours like CSS color-mix().
 
 Examples:
+  # 60 % white into gold: a pastel gold
   relmu mix gold white --amount 60
+  # red and blue the way old CSS mixed them
   relmu mix red blue --space srgb
 
 Usage:
@@ -641,7 +687,10 @@ exit 2
 Print evenly spaced stops between two colours.
 
 Examples:
+  # five stops from black to gold
   relmu gradient black gold --steps 5
+  # a straight path, no turn round the hue circle
+  relmu gradient red cyan --space oklab
 
 Usage:
   relmu gradient <from> <to> [flags]
@@ -678,7 +727,9 @@ exit 2
 Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background.
 
 Examples:
+  # nine shades of orange
   relmu scale orange
+  # the blues readable on white at 3, 4.5 and 7 to 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Usage:
@@ -709,8 +760,10 @@ exit 2
 Resolve every tag of a palette, hold each to its contrast tier and report.
 
 Examples:
+  # is every text of this palette readable?
   relmu build ember.yaml
-  relmu build ember.yaml --dry-run
+  # try an example palette, no file needed
+  relmu build example:beacon
 
 Usage:
   relmu build <palette.yaml> [flags]
@@ -740,7 +793,9 @@ exit 2
 Convert an app’s theme to another format, colour for colour.
 
 Examples:
+  # a Konsole scheme as an OpenCode theme, on stdout
   relmu convert ember-dark.colorscheme --to opencode
+  # any theme as a relmu palette to edit and build
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
 
 Usage:
@@ -772,7 +827,9 @@ exit 2
 Rewrite every colour of a palette as canonical oklch().
 
 Examples:
+  # rewrite every colour as oklch(), in place
   relmu fmt ember.yaml
+  # which files would change, writing nothing
   relmu fmt --dry-run palettes/*.yaml
 
 Usage:
@@ -815,7 +872,9 @@ exit 2
 Print the tab-completion script for bash or zsh.
 
 Examples:
+  # install for bash, loaded in every new shell
   relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  # install for zsh, into the first directory of fpath
   relmu completion zsh > "${fpath[1]}/_relmu"
 
 Usage:
@@ -890,8 +949,10 @@ exit 2
 Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco.
 
 Ejemplos:
+  # a hex code in every notation
   relmu color '#eab308'
-  relmu color 'oklch(70% 0.3 150)' --json
+  # a CSS name, only its OKLCH notation
+  relmu color gold --to oklch
 
 Uso:
   relmu color <colour> [flags]
@@ -923,7 +984,9 @@ exit 2
 Mide el contraste WCAG 2 y APCA de un color sobre un fondo.
 
 Ejemplos:
+  # how readable is brown text on cream?
   relmu contrast '#7a5c21' '#fcf9f0'
+  # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
 
 Uso:
@@ -961,7 +1024,9 @@ exit 2
 Mezcla dos colores como color-mix() de CSS.
 
 Ejemplos:
+  # 60 % white into gold: a pastel gold
   relmu mix gold white --amount 60
+  # red and blue the way old CSS mixed them
   relmu mix red blue --space srgb
 
 Uso:
@@ -1000,7 +1065,10 @@ exit 2
 Imprime puntos equidistantes entre dos colores.
 
 Ejemplos:
+  # five stops from black to gold
   relmu gradient black gold --steps 5
+  # a straight path, no turn round the hue circle
+  relmu gradient red cyan --space oklab
 
 Uso:
   relmu gradient <from> <to> [flags]
@@ -1037,7 +1105,9 @@ exit 2
 Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo.
 
 Ejemplos:
+  # nine shades of orange
   relmu scale orange
+  # the blues readable on white at 3, 4.5 and 7 to 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Uso:
@@ -1068,8 +1138,10 @@ exit 2
 Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa.
 
 Ejemplos:
+  # is every text of this palette readable?
   relmu build ember.yaml
-  relmu build ember.yaml --dry-run
+  # try an example palette, no file needed
+  relmu build example:beacon
 
 Uso:
   relmu build <palette.yaml> [flags]
@@ -1099,7 +1171,9 @@ exit 2
 Convierte el tema de una aplicación a otro formato, color por color.
 
 Ejemplos:
+  # a Konsole scheme as an OpenCode theme, on stdout
   relmu convert ember-dark.colorscheme --to opencode
+  # any theme as a relmu palette to edit and build
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
 
 Uso:
@@ -1131,7 +1205,9 @@ exit 2
 Reescribe cada color de una paleta como oklch() canónico.
 
 Ejemplos:
+  # rewrite every colour as oklch(), in place
   relmu fmt ember.yaml
+  # which files would change, writing nothing
   relmu fmt --dry-run palettes/*.yaml
 
 Uso:
@@ -1174,7 +1250,9 @@ exit 2
 Imprime el script de autocompletado para bash o zsh.
 
 Ejemplos:
+  # install for bash, loaded in every new shell
   relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  # install for zsh, into the first directory of fpath
   relmu completion zsh > "${fpath[1]}/_relmu"
 
 Uso:
@@ -1249,8 +1327,10 @@ exit 2
 Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому.
 
 Приклади:
+  # a hex code in every notation
   relmu color '#eab308'
-  relmu color 'oklch(70% 0.3 150)' --json
+  # a CSS name, only its OKLCH notation
+  relmu color gold --to oklch
 
 Використання:
   relmu color <colour> [flags]
@@ -1282,7 +1362,9 @@ exit 2
 Вимірює контраст WCAG 2 і APCA кольору на тлі.
 
 Приклади:
+  # how readable is brown text on cream?
   relmu contrast '#7a5c21' '#fcf9f0'
+  # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
 
 Використання:
@@ -1320,7 +1402,9 @@ exit 2
 Змішує два кольори, як color-mix() у CSS.
 
 Приклади:
+  # 60 % white into gold: a pastel gold
   relmu mix gold white --amount 60
+  # red and blue the way old CSS mixed them
   relmu mix red blue --space srgb
 
 Використання:
@@ -1359,7 +1443,10 @@ exit 2
 Виводить рівномірно розташовані точки між двома кольорами.
 
 Приклади:
+  # five stops from black to gold
   relmu gradient black gold --steps 5
+  # a straight path, no turn round the hue circle
+  relmu gradient red cyan --space oklab
 
 Використання:
   relmu gradient <from> <to> [flags]
@@ -1396,7 +1483,9 @@ exit 2
 Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі.
 
 Приклади:
+  # nine shades of orange
   relmu scale orange
+  # the blues readable on white at 3, 4.5 and 7 to 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Використання:
@@ -1427,8 +1516,10 @@ exit 2
 Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує.
 
 Приклади:
+  # is every text of this palette readable?
   relmu build ember.yaml
-  relmu build ember.yaml --dry-run
+  # try an example palette, no file needed
+  relmu build example:beacon
 
 Використання:
   relmu build <palette.yaml> [flags]
@@ -1458,7 +1549,9 @@ exit 2
 Перетворює тему застосунку в інший формат, колір за кольором.
 
 Приклади:
+  # a Konsole scheme as an OpenCode theme, on stdout
   relmu convert ember-dark.colorscheme --to opencode
+  # any theme as a relmu palette to edit and build
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
 
 Використання:
@@ -1490,7 +1583,9 @@ exit 2
 Переписує кожен колір палітри як канонічний oklch().
 
 Приклади:
+  # rewrite every colour as oklch(), in place
   relmu fmt ember.yaml
+  # which files would change, writing nothing
   relmu fmt --dry-run palettes/*.yaml
 
 Використання:
@@ -1533,7 +1628,9 @@ exit 2
 Виводить скрипт автодоповнення для bash або zsh.
 
 Приклади:
+  # install for bash, loaded in every new shell
   relmu completion bash > ~/.local/share/bash-completion/completions/relmu
+  # install for zsh, into the first directory of fpath
   relmu completion zsh > "${fpath[1]}/_relmu"
 
 Використання:

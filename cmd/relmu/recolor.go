@@ -30,9 +30,15 @@ func (a *app) recolorCmd() *cobra.Command {
 		Use:   "recolor --palette <palette.yaml> (<image> | --hald <level>)",
 		Short: i18n.T("Recolour an image to a palette, or write the mapping as a Hald CLUT"),
 		Long: i18n.T("Recolour an image to a palette, or write the mapping as a Hald CLUT.") + "\n\n" +
-			i18n.T("Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."),
-		Example: "  relmu recolor --palette ember.yaml wallpaper.png > ember-wallpaper.png\n  relmu recolor --palette ember.yaml --variant light --method nearest wallpaper.png --output out/\n  relmu recolor --palette ember.yaml --hald 8 --output luts/",
-		Args:    cobra.MaximumNArgs(1),
+			i18n.T("Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."),
+		Example: exampleLines(
+			i18n.T("recolour a wallpaper to a palette"), "relmu recolor --palette ember.yaml wallpaper.png > ember-wallpaper.png",
+			i18n.T("flat colours: each pixel snaps to the nearest one of the light variant"), "relmu recolor --palette ember.yaml --variant light --method nearest wallpaper.png --output out/",
+			i18n.T("keep the shading, change only the colours"), "relmu recolor --palette example:dusk --keep-lightness wallpaper.png > dusk-wallpaper.png",
+			i18n.T("a softer blend, replacing an earlier result"), "relmu recolor -p ember.yaml --sigma 0.15 wallpaper.png --output out/ --force",
+			i18n.T("the same mapping as a Hald CLUT for GIMP, darktable or ffmpeg"), "relmu recolor --palette ember.yaml --hald 8 --output luts/",
+			i18n.T("with your own rule packs and vocabulary"), "relmu recolor -p ember.yaml --rules rules/ --vocabulary vocabulary.yaml --hald 4 > lut.png"),
+		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			switch {
 			case palettePath == "":
@@ -49,7 +55,11 @@ func (a *app) recolorCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			p, err := palette.Load(file)
+			data, _, err := a.readInput(file)
+			if err != nil {
+				return badInput(err)
+			}
+			p, err := palette.Parse(data, file)
 			if err != nil {
 				return badInput(err)
 			}
@@ -113,7 +123,7 @@ func (a *app) recolorCmd() *cobra.Command {
 			return a.writeConverted(map[string][]byte{name: buf.Bytes()}, outDir, force)
 		},
 	}
-	cmd.Flags().StringVarP(&palettePath, "palette", "p", "", i18n.T("palette `file` whose colours are the targets"))
+	cmd.Flags().StringVarP(&palettePath, "palette", "p", "", i18n.T("palette `file` whose colours the image takes"))
 	cmd.Flags().StringVar(&variant, "variant", "", i18n.T("palette `variant` (default: the first)"))
 	cmd.Flags().StringVar(&method, "method", recolor.Gaussian, i18n.T("`method`: gaussian or nearest"))
 	cmd.Flags().Float64Var(&sigma, "sigma", recolor.DefaultSigma, i18n.T("gaussian width as an OKLab `distance`"))
@@ -123,7 +133,7 @@ func (a *app) recolorCmd() *cobra.Command {
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
-	return common(cmd, "palette", "hald", "output")
+	return explains(common(cmd, "palette", "hald", "output"), "palette", "variant", "Hald CLUT", "OKLCH", "ΔE", "lightness", "hue", "chroma", "rule pack", "vocabulary")
 }
 
 // variantColours resolves every tag of the named variant (default: the first) and returns its distinct colours.

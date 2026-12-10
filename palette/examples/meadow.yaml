@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Meadow
+description: Vivid green on deep forest and on pale mint; surfaces mixed from two colours.
+author: relmu examples
+colors:
+  forest: '#001207'
+  moss: '#305d43'
+  sage: '#7ead8f'
+  dew: '#eefff1'
+  leaf: '#00bc53'
+  lime: '#60fd87'
+  mint: '#f0fff4'
+  fern: '#8dbd9e'
+  pine: '#093a23'
+  grass: '#006e2e'
+  clover: '#00682b'
+variants:
+  dark:
+    kind: dark
+    soul: {normal: leaf, bright: lime}
+    colors:
+      bg: {value: forest}
+      bg-panel: {value: 'mix(forest, moss, 6)'}
+      bg-element: {value: 'mix(forest, moss, 12)'}
+      bg-line: {value: 'mix(forest, moss, 18)'}
+      bg-selection: {value: 'mix(forest, moss, 30)'}
+      fg: {value: dew}
+      fg-muted: {value: sage}
+      fg-faint: {value: 'mix(sage, moss, 30)'}
+      border: {value: moss}
+      accent: {value: leaf, serves: [green]}
+      error: {value: '#ff7b6e', serves: [diff-removed]}
+      warning: {value: 'oklch(77.5% 0.1588 85)'}
+      success: {value: 'oklch(75% 0.1946 145)', serves: [diff-added]}
+  light:
+    kind: light
+    soul: {normal: grass, bright: clover}
+    colors:
+      bg: {value: mint}
+      bg-panel: {value: 'mix(mint, fern, 10)'}
+      bg-element: {value: 'mix(mint, fern, 16)'}
+      bg-line: {value: 'mix(mint, fern, 22)'}
+      bg-selection: {value: 'mix(mint, fern, 32)'}
+      fg: {value: pine}
+      fg-muted: {value: 'mix(pine, fern, 35)'}
+      fg-faint: {value: 'mix(pine, fern, 55)'}
+      border: {value: fern}
+      accent: {value: grass, serves: [green]}
+      error: {value: '#bb1b1b', serves: [diff-removed]}
+      warning: {value: 'oklch(47.5% 0.0974 85)'}
+      success: {value: 'oklch(47.5% 0.1313 145)', serves: [diff-added]}

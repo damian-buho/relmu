@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Dusk
+description: Cool night blue, dark first; the tutorial palette, every key explained.
+author: relmu examples
+# Named colours: any CSS colour; the variants below use them by name.
+colors:
+  night: '#0c0e12'
+  slate: '#171a20'
+  steel: '#50545d'
+  mist: '#9fa3ad'
+  snow: '#fbfaff'
+  haze: '#93a3c8'
+  frost: '#c7d7ff'
+  dawn: '#fdfbff'
+  cloud: '#ecedf6'
+  ink: '#2f323b'
+  denim: '#4a5f8b'
+  navy: '#374c78'
+# A variant is one complete theme; name it freely, kind says if it is dark or light.
+variants:
+  dark:
+    kind: dark
+    # The soul: colours every missing hue (red, cyan, …) copies its lightness and colourfulness from.
+    soul: {normal: haze, bright: frost}
+    # Tags are the roles apps ask for (bg = background, fg = text); the first colour claiming a tag owns it.
+    colors:
+      bg: {value: night}
+      bg-panel: {value: '#111318'}
+      bg-element: {value: slate}
+      bg-line: {value: 'mix(night, steel, 12)'}  # mix(a, b, p): p % of b blended into a
+      bg-selection: {value: '#22262e'}
+      fg: {value: snow}
+      fg-muted: {value: mist}
+      fg-faint: {value: '#7f838d'}
+      border: {value: steel}
+      accent: {value: haze, serves: [blue]}  # serves: further tags this colour also fills
+      error: {value: '#ff7b6e', serves: [diff-removed]}
+      warning: {value: 'oklch(82.5% 0.0571 85)'}
+      success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added]}
+  light:
+    kind: light
+    soul: {normal: denim, bright: navy}
+    colors:
+      bg: {value: dawn}
+      bg-panel: {value: '#f2f3fb'}
+      bg-element: {value: cloud}
+      bg-line: {value: '#e6e8f1'}
+      bg-selection: {value: '#dfe2ed'}
+      fg: {value: ink}
+      fg-muted: {value: '#5b5f68'}
+      fg-faint: {value: '#777b84'}
+      border: {value: '#aeb2bc'}
+      accent: {value: denim, serves: [blue]}
+      error: {value: '#bb1b1b', serves: [diff-removed]}
+      warning: {value: 'oklch(50% 0.0757 85)'}
+      success: {value: 'oklch(50% 0.0757 145)', serves: [diff-added]}
+# Pairs: your own contrast rules; here selected text must stay readable at the text tier.
+pairs:
+  - {fg: fg, bg: bg-selection, tier: text}

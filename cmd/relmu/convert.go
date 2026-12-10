@@ -37,10 +37,18 @@ func (a *app) convertCmd() *cobra.Command {
 		Use:   "convert <theme-file>",
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
+			i18n.T("A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.") + "\n\n" +
 			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
-		Example: "  relmu convert ember-dark.colorscheme --to opencode\n  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme\n  relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/",
-		Args:    cobra.ExactArgs(1),
+		Example: exampleLines(
+			i18n.T("a Konsole scheme as an OpenCode theme, on stdout"), "relmu convert ember-dark.colorscheme --to opencode",
+			i18n.T("any theme as a relmu palette to edit and build"), "relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml",
+			i18n.T("from a pipe, naming the input format"), "relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme",
+			i18n.T("CSS custom properties with your own prefix"), "relmu convert ember-dark.colorscheme --to css --option prefix=ember",
+			i18n.T("into a directory, replacing files from an earlier run"), "relmu convert ember-dark.colorscheme --to kitty --output out/ --force",
+			i18n.T("every base16 template of a Tinted Theming checkout"), "relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/",
+			i18n.T("with your own targets, rule packs and vocabulary"), "relmu convert ember-dark.colorscheme --to kitty --targets targets/ --rules rules/ --vocabulary vocabulary.yaml"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			reg, err := a.registry(targetsDir)
 			if err != nil {
@@ -87,7 +95,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	cmd.Long += "\n\n" + formatList(a)
-	return common(cmd, "from", "to", "output")
+	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary")
 }
 
 // importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.

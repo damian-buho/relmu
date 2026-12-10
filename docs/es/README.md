@@ -58,6 +58,7 @@ Clona el repositorio y ejecuta `make`: cada paso de compilación, destino y punt
 ## Documentación
 
 - [Use relmu](../how-to/cli.md)
+- [Glossary](../how-to/glossary.md)
 
 ## Políticas
 

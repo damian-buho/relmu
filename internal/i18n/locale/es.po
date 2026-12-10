@@ -240,14 +240,8 @@ msgstr "Describe cada color de una paleta y resume cada variante."
 msgid "Details: %s"
 msgstr "Detalles: %s"
 
-msgid "Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."
-msgstr "Las distancias son CIEDE2000; alrededor de 1 apenas se nota. Los conjuntos con nombre son los integrados, los archivos *.tsv de $XDG_DATA_HOME/relmu/names y el directorio names de cada paquete. Con --palette, la etiqueta más cercana de cada variante."
-
 msgid "Documentation:"
 msgstr "Documentación:"
-
-msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
-msgstr "Cada color declarado recibe su pasaporte, tal como lo imprime relmu color (completo con --json). Después, cada variante muestra el gamut más amplio que necesitan sus etiquetas, sus dos nombres de tono más cercanos y si sus etiquetas de estado siguen distinguiéndose en la simulación de visión del color."
 
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr "Toda notación impresa se puede leer de nuevo como entrada. Modelos: %s."
@@ -321,9 +315,6 @@ msgstr "No se escribió nada."
 msgid "Palette commands:"
 msgstr "Comandos de paleta:"
 
-msgid "Palettes are semantic YAML: build holds every tag to its contrast tier and writes each app’s theme from it."
-msgstr "Las paletas son YAML semántico: build exige a cada etiqueta su nivel de contraste y escribe a partir de ahí el tema de cada aplicación."
-
 msgid "Perceptual"
 msgstr "Perceptuales"
 
@@ -344,9 +335,6 @@ msgstr "Imprime el espectro visible: el color, la frecuencia y la energía del f
 
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
 msgstr "Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda."
-
-msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin."
-msgstr "Imprime un resumen con cada etiqueta y par por debajo de su nivel, el informe completo en Markdown con --all, o JSON con --json. Sale con 4 cuando una etiqueta con nivel o un par de la paleta queda por debajo de su nivel. Los paquetes de reglas del directorio de reglas sustituyen a los integrados del mismo nombre. Usa - para leer la paleta desde stdin."
 
 msgid "RGB"
 msgstr "RGB"
@@ -389,9 +377,6 @@ msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste 
 
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white."
 msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco."
-
-msgid "Show the help of relmu or of one command"
-msgstr "Muestra la ayuda de relmu o de un comando"
 
 msgid "Stopped."
 msgstr "Detenido."

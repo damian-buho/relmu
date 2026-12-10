@@ -31,7 +31,10 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "check-updates",
 		Short: i18n.T("Compare this version with the latest release (one HTTPS request to kiota.ch)"),
-		Args:  cobra.NoArgs,
+		Example: exampleLines(
+			i18n.T("is a newer relmu out?"), "relmu check-updates",
+			i18n.T("only the answer, waiting up to 30 seconds on a slow line"), "relmu check-updates --quiet --timeout 30s"),
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if !a.quiet {
 				fmt.Fprintln(a.stderr, i18n.Tf("Asking %s for the latest release…", url))
@@ -153,7 +156,9 @@ func (a *app) noticesCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "notices",
 		Short: i18n.T("Print the licences and notices of the code and data relmu ships"),
-		Args:  cobra.NoArgs,
+		Example: exampleLines(
+			i18n.T("save every licence and attribution to a file"), "relmu notices > notices.txt"),
+		Args: cobra.NoArgs,
 		RunE: func(*cobra.Command, []string) error {
 			a.log.Debug("notices", "modules", len(notices.Modules()), "bytes", len(notices.Text))
 			_, err := io.WriteString(a.rawOut, notices.Text)

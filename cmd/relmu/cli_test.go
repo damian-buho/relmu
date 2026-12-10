@@ -235,7 +235,7 @@ func TestHelpCommand(t *testing.T) {
 	if code, out, _ := runCLI(t, env("LANGUAGE", "es"), "help", "color"); code != exitOK || !strings.Contains(out, "docs/es/how-to/cli.md#relmu-color") {
 		t.Errorf("help color: %d %q", code, out)
 	}
-	if code, _, errb := runCLI(t, env(), "help", "nope"); code != exitUsage || !strings.Contains(errb, `no command "nope"`) {
+	if code, _, errb := runCLI(t, env(), "help", "nope"); code != exitUsage || !strings.Contains(errb, `no command or glossary entry "nope"`) {
 		t.Errorf("help nope: %d %q", code, errb)
 	}
 }

@@ -56,6 +56,7 @@ Clone the repository and run `make` — every build step, target and entry point
 ## Documentation
 
 - [Use relmu](docs/how-to/cli.md)
+- [Glossary](docs/how-to/glossary.md)
 
 ## Policies
 

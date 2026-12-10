@@ -37,9 +37,14 @@ func (a *app) nameCmd() *cobra.Command {
 		Use:   "name <colour>",
 		Short: i18n.T("Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"),
 		Long: i18n.T("Name a colour: hue name, wheel step, nearest entry of each named set and of a palette.") + "\n\n" +
-			i18n.T("Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."),
-		Example: "  relmu name '#eab308'\n  relmu name gold --set xkcd --set css\n  relmu name '#e0a030' --palette ember.yaml --variant dark",
-		Args:    cobra.ExactArgs(1),
+			i18n.T("Distances are ΔE00 (CIEDE2000); about 1 is just noticeable. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."),
+		Example: exampleLines(
+			i18n.T("hue name, wheel step and the nearest name of every set"), "relmu name '#eab308'",
+			i18n.T("only the xkcd and CSS names"), "relmu name gold --set xkcd --set css",
+			i18n.T("the nearest tag of a palette, dark variant only"), "relmu name '#e0a030' --palette ember.yaml --variant dark",
+			i18n.T("against an example palette"), "relmu name '#3b82f6' --palette example:dusk",
+			i18n.T("with your own vocabulary of tags"), "relmu name teal --palette ember.yaml --vocabulary vocabulary.yaml"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			if variantName != "" && palettePath == "" {
 				return usageErr("--variant needs --palette.")
@@ -124,7 +129,7 @@ func (a *app) nameCmd() *cobra.Command {
 	cmd.Flags().StringVar(&palettePath, "palette", "", i18n.T("also the nearest tag of this palette `file`"))
 	cmd.Flags().StringVar(&variantName, "variant", "", i18n.T("only this palette `variant`"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
-	return common(cmd, "set", "palette")
+	return explains(common(cmd, "set", "palette"), "hue", "hue wheel", "named set", "ΔE", "pack", "tag", "variant", "vocabulary")
 }
 
 // nearestTags resolves the palette and returns, per variant, the picked tag nearest c; tags sharing its colour join.

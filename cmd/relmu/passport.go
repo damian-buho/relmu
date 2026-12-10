@@ -109,9 +109,13 @@ func (a *app) inspectCmd() *cobra.Command {
 		Use:   "inspect <palette.yaml>",
 		Short: i18n.T("Describe every colour of a palette and sum up each variant"),
 		Long: i18n.T("Describe every colour of a palette and sum up each variant.") + "\n\n" +
-			i18n.T("Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."),
-		Example: "  relmu inspect ember.yaml\n  relmu inspect ember.yaml --json",
-		Args:    cobra.ExactArgs(1),
+			i18n.T("Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."),
+		Example: exampleLines(
+			i18n.T("every colour’s passport and a summary per variant"), "relmu inspect ember.yaml",
+			i18n.T("an example palette, no file needed"), "relmu inspect example:meadow",
+			i18n.T("the full passports as JSON"), "relmu inspect ember.yaml --json",
+			i18n.T("with your own rule packs and vocabulary"), "relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml"),
+		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			file, err := a.palettePath(args[0])
 			if err != nil {
@@ -234,7 +238,7 @@ func (a *app) inspectCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
-	return cmd
+	return explains(cmd, "gamut", "hue", "tag", "variant", "colour-vision deficiency", "rule pack", "vocabulary")
 }
 
 // widestGamut is the widest of the checked gamuts any picked tag of v needs, by xy area.

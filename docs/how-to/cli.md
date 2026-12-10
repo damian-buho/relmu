@@ -7,7 +7,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 # Use relmu
 
 relmu converts, mixes, scales and checks the contrast of colours, on the command line and as Go packages. This page
-matches relmu 0.3.0 on Linux (amd64, arm64, riscv64).
+matches relmu 0.3.0 on Linux (amd64, arm64, riscv64). A word you do not know is in the [glossary](glossary.md), and
+`relmu glossary <word>` prints the same entry.
 
 ## Colours relmu reads
 
@@ -34,12 +35,14 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
 | `relmu inspect` | describes every colour of a palette and sums up each variant: gamut, closest hues, colour vision |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
+| `relmu example` | lists the example palettes relmu ships, or prints one to start your own from |
 | `relmu pack list` | lists the packs relmu finds and where each comes from |
 | `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints the bash or zsh completion script |
 | `relmu notices` | prints the licences and notices of the modules and data relmu ships |
-| `relmu help` | shows the help of relmu or of one command, like `--help` |
+| `relmu glossary` | explains the colour and relmu words the help and reports use |
+| `relmu help` | shows the help of relmu or of one command, like `--help`, or a glossary entry |
 
 Flags every command takes:
 
@@ -124,6 +127,19 @@ relmu notices
 Prints the licence and NOTICE files of every Go module linked into the binary, then the attribution of embedded data
 (the CIE 1931 colour-matching functions, CC BY-SA 4.0). The text is generated at build time by `go generate
 ./internal/notices`; a test fails when the linked modules change and it was not rerun.
+
+### `relmu glossary`
+
+Prints every entry of the [glossary](glossary.md), or the ones named. A term is found by its name or another spelling,
+in any case: `relmu glossary lc` prints APCA, `relmu glossary cvd` colour-vision deficiency. `relmu help <term>` does
+the same when no command has that name. Each command’s `--help` lists the words it uses under “Words used here”,
+with the first sentence of each entry. An unknown term exits 2 and names the entries that mention it.
+
+```console
+$ relmu glossary soul
+soul
+  Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens.
+```
 
 ### `relmu color`
 
@@ -391,6 +407,21 @@ pairs:
   on (default `bg` and `bg-line`). A variant may override `tiers` and `floors` for itself alone.
 
 Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1.json`.
+
+### `relmu example`
+
+relmu ships four example palettes, each passing every gate in a dark and a light variant:
+
+| Example | Shows |
+|---|---|
+| `dusk` | the tutorial: cool blue, dark first, every key of the palette format explained in a comment |
+| `paper` | light first: brown ink on cream, a rust accent |
+| `meadow` | surfaces mixed from two colours with `mix()` |
+| `beacon` | high contrast: `floors` raised so every text tag reaches WCAG 7:1 |
+
+`relmu example` lists them, `relmu example <name>` prints one (`relmu example dusk > my-palette.yaml` to start your
+own), and every command that takes a palette file takes `example:<name>` too: `relmu build example:beacon`,
+`relmu inspect example:meadow`, `relmu recolor --palette example:dusk wallpaper.png`.
 
 ### `relmu build`
 

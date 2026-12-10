@@ -58,6 +58,7 @@ chmod +x ~/.local/bin/relmu
 ## Документація
 
 - [Use relmu](../how-to/cli.md)
+- [Glossary](../how-to/glossary.md)
 
 ## Політики
 

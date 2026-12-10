@@ -20,8 +20,11 @@ func (a *app) spectrumCmd() *cobra.Command {
 		Short: i18n.T("Print the visible spectrum: each wavelength’s colour, frequency and photon energy"),
 		Long: i18n.T("Print the visible spectrum: each wavelength’s colour, frequency and photon energy.") + "\n\n" +
 			i18n.T("A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."),
-		Example: "  relmu spectrum --step 50",
-		Args:    cobra.NoArgs,
+		Example: exampleLines(
+			i18n.T("every 50 nm across the visible range"), "relmu spectrum --step 50",
+			i18n.T("only the greens, every 5 nm"), "relmu spectrum --from 495 --to 570 --step 5",
+			i18n.T("every 10 nm as JSON"), "relmu spectrum --json"),
+		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			lo, hi := float64(spectral.VisibleMinNM), float64(spectral.VisibleMaxNM)
 			if !(from >= lo && to <= hi && from <= to) {
@@ -69,5 +72,5 @@ func (a *app) spectrumCmd() *cobra.Command {
 	cmd.Flags().Float64Var(&from, "from", spectral.VisibleMinNM, i18n.T("first wavelength in `nm`"))
 	cmd.Flags().Float64Var(&to, "to", spectral.VisibleMaxNM, i18n.T("last wavelength in `nm`"))
 	cmd.Flags().Float64Var(&step, "step", 10, i18n.T("distance between wavelengths in `nm`"))
-	return common(cmd, "step")
+	return explains(common(cmd, "step"), "sRGB")
 }
