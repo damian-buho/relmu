@@ -19,6 +19,12 @@ import (
 	"kiota.ch/damian-buho/relmu/internal/labtest"
 )
 
+const (
+	optHeight = "height"
+	optStyle  = "style"
+	optWidth  = "width"
+)
+
 var update = flag.Bool("update", false, "rewrite testdata/wallpaper from the exporter")
 
 func export(t *testing.T, options map[string]string) map[string][]byte {
@@ -37,7 +43,7 @@ func export(t *testing.T, options map[string]string) map[string][]byte {
 // Deus draws one wallpaper per variant and style, byte for byte as the goldens, as well-formed XML.
 func TestExport_DeusGoldens(t *testing.T) {
 	for _, style := range Styles {
-		files := export(t, map[string]string{"style": style, "width": "1920", "height": "1080"})
+		files := export(t, map[string]string{optStyle: style, optWidth: "1920", optHeight: "1080"})
 		if len(files) != 2 {
 			t.Fatalf("%s: %d files", style, len(files))
 		}
@@ -81,16 +87,16 @@ func TestExport_DeterministicDefault(t *testing.T) {
 
 // Sides take 1…16384; anything else, an unknown style or option is refused by name.
 func TestConfigure_Edges(t *testing.T) {
-	for _, ok := range []map[string]string{{"width": "1"}, {"height": "16384"}, {"style": "bands"}} {
+	for _, ok := range []map[string]string{{optWidth: "1"}, {optHeight: "16384"}, {optStyle: "bands"}} {
 		if _, err := format.Configure(Exporter{}, ok); err != nil {
 			t.Errorf("%v: %v", ok, err)
 		}
 	}
 	for opt, want := range map[string]map[string]string{
-		`width "0"`:          {"width": "0"},
-		`height "16385"`:     {"height": "16385"},
-		`width "wide"`:       {"width": "wide"},
-		`unknown style "x"`:  {"style": "x"},
+		`width "0"`:          {optWidth: "0"},
+		`height "16385"`:     {optHeight: "16385"},
+		`width "wide"`:       {optWidth: "wide"},
+		`unknown style "x"`:  {optStyle: "x"},
 		`unknown option "z"`: {"z": "1"},
 	} {
 		if _, err := format.Configure(Exporter{}, want); err == nil || !strings.Contains(err.Error(), opt) {

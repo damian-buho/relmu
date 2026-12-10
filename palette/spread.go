@@ -140,8 +140,9 @@ func (v *Variant) spreadPair(p [2]string) (bool, error) {
 		for _, g := range v.theme.spreading() {
 			gates = append(gates, g.String())
 		}
-		v.Nudges = append(v.Nudges, Nudge{Tag: name[i], From: cur[i], To: c, Tiers: []string{"distinct from " + p[1-i]}, Gates: gates,
-			Note: fmt.Sprintf(" (chroma %.3f → %.3f)", cur[i].C, c.C)})
+		n := Nudge{Tag: name[i], From: cur[i], To: c, Tiers: []string{"distinct from " + p[1-i]}, Gates: gates}
+		n.Note = fmt.Sprintf(" (chroma %.3f → %.3f)", cur[i].C, c.C)
+		v.Nudges = append(v.Nudges, n)
 		v.theme.log.Info("hue spread", "variant", v.Name, "tag", name[i], "from", cur[i].Hex(), "to", c.Hex(), "apart_from", p[1-i])
 		v.colors[name[i]] = c
 	}

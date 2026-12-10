@@ -83,7 +83,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	for _, v := range t.Variants {
 		p := &format.Picker{V: v}
 		seed := fnv.New64a()
-		seed.Write([]byte(t.Name + "\x00" + v.Name))
+		_, _ = seed.Write([]byte(t.Name + "\x00" + v.Name))
 		d := &drawing{w: float64(w), h: float64(h), p: p, seed: seed.Sum64()}
 		switch style {
 		case "bands":
