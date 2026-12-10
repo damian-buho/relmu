@@ -36,7 +36,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `testdata/cli/goldens.txtar` (`go test ./cmd/relmu -run TestGoldens -update-golden`); every help `Example` runs as
   written (`TestHelpExamples_RunAsWritten`) on `testdata/ember.yaml` and `testdata/ember-dark.colorscheme`, never on the
   owner’s Deus palette
-- Unset flags fill from `RELMU_<FLAG>`, then `defaults:` of the project, user and `$XDG_CONFIG_DIRS` configs
+- Unset flags fill from `RELMU_<FLAG>` (`--verbose` also from a `DEBUG` list holding the word `relmu`), then `defaults:` of the project, user and `$XDG_CONFIG_DIRS` configs
   (`defaults.go`); a default naming no flag is an error
 - Docs examples in `docs/how-to/cli.md` are real output; rerun them when output changes (`TestDocs_EmberExamples` pins the
   palette ones on `testdata/ember.yaml`)

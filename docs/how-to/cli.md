@@ -66,6 +66,7 @@ used, since a rename across file systems is not atomic.
 Any flag left off the command line takes its value, in this order, from:
 
 1. the variable `RELMU_<FLAG>`, upper case with `-` as `_`: `RELMU_COLOR=never`, `RELMU_TIER=text`, `RELMU_NO_INPUT=1`;
+   `--verbose` also turns on when `DEBUG` lists the word `relmu` (`DEBUG=relmu` or `DEBUG=express,relmu`);
 2. `defaults:` in `.relmu/config.yaml` of the project (the nearest directory up holding `.relmu/`);
 3. `defaults:` in `$XDG_CONFIG_HOME/relmu/config.yaml`;
 4. `defaults:` in `relmu/config.yaml` under each of `$XDG_CONFIG_DIRS` (default `/etc/xdg`).
@@ -99,8 +100,8 @@ relmu check-updates [--timeout <duration>]
 Asks kiota.ch for the latest release, one HTTPS request, and compares it with the installed version; it never runs on
 its own. `--timeout` bounds each attempt (default `10s`); a failed attempt is retried twice with backoff, then the
 command exits 5. The request honours `HTTPS_PROXY` and `NO_PROXY`. Progress and the request count go to stderr.
-
 Versions compare by semver, so a development build past the latest tag reads as newer, never as out of date.
+
 ```console
 $ relmu check-updates
 Asking https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest for the latest release…

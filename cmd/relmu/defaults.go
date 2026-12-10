@@ -8,7 +8,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
+	"unicode"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -53,11 +55,18 @@ func envName(flag string) string {
 	return "RELMU_" + strings.ToUpper(strings.ReplaceAll(flag, "-", "_"))
 }
 
+// debugNamesRelmu reports whether a comma- or space-separated DEBUG list holds the word relmu.
+func debugNamesRelmu(v string) bool {
+	return slices.Contains(strings.FieldsFunc(v, func(r rune) bool { return r == ',' || unicode.IsSpace(r) }), "relmu")
+}
+
 // applyDefaults fills every flag left unset on the command line from RELMU_<FLAG>, then the config files’ defaults.
 func (a *app) applyDefaults(cmd *cobra.Command) error {
 	sources := []defaultsSource{{"RELMU_<FLAG>", func(f string) (string, bool) {
 		v := a.getenv(envName(f))
 		return v, v != ""
+	}}, {"DEBUG", func(f string) (string, bool) {
+		return "true", f == "verbose" && debugNamesRelmu(a.getenv("DEBUG"))
 	}}}
 	for _, file := range a.configFiles() {
 		cfg, err := hostconfig.Load(file, a.getenv)

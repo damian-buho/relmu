@@ -267,3 +267,16 @@ func TestDefaults_QuietVerbose(t *testing.T) {
 		t.Errorf("both defaults: %d, want %d", code, exitUsage)
 	}
 }
+
+// DEBUG turns on the log only when its comma- or space-separated list holds the word relmu.
+func TestDefaults_DebugNamesRelmu(t *testing.T) {
+	for v, want := range map[string]bool{"relmu": true, "express,relmu": true, "vite relmu": true, "relmux": false, "*": false, "1": false, "": false} {
+		_, _, errb := runCLI(t, env("DEBUG", v), "color", "red")
+		if got := strings.Contains(errb, "msg=parsed"); got != want {
+			t.Errorf("DEBUG=%q: verbose %v, want %v: %q", v, got, want, errb)
+		}
+	}
+	if code, _, errb := runCLI(t, env("DEBUG", "relmu"), "color", "red", "-q"); code != exitOK || errb != "" {
+		t.Errorf("-q over DEBUG=relmu: %d %q", code, errb)
+	}
+}
