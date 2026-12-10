@@ -148,6 +148,9 @@ func (a *app) engine(vocabPath, rulesDir string) (palette.Options, error) {
 	if err != nil {
 		return palette.Options{}, badInput(err)
 	}
+	for _, name := range rs.Names() {
+		a.log.Debug("rule pack", "pack", name, "file", rs.From[name])
+	}
 	a.log.Debug("engine", "vocabulary", vocabPath, "rules", dirs)
 	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log}, nil
 }

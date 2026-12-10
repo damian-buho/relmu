@@ -79,6 +79,8 @@ type metric struct {
 // Set is every loaded pack, embedded ones overridden by name by user packs.
 type Set struct {
 	Packs map[string]*Pack
+	// From names the file each pack was read from, `embedded:` prefixed for built-in ones.
+	From  map[string]string
 	gates []*Gate
 }
 
@@ -139,7 +141,12 @@ func Load(dirs ...string) (*Set, error) {
 			return nil, err
 		}
 	}
-	return Compile(packs)
+	s, err := Compile(packs)
+	if err != nil {
+		return nil, err
+	}
+	s.From = from
+	return s, nil
 }
 
 // Compile type-checks every metric and gate; an error names the pack, the rule and the position.

@@ -213,6 +213,14 @@ func TestLoad_UserOverride(t *testing.T) {
 	if f := s.Floors(); len(f) != 1 || f["body"]["wcag"] != 8 {
 		t.Errorf("floors = %v", f)
 	}
+	if got, want := s.From["tiers"], filepath.Join(dir, "tiers.yaml"); got != want {
+		t.Errorf("From[tiers] = %q, want %q", got, want)
+	}
+	for name, file := range s.From {
+		if name != "tiers" && !strings.HasPrefix(file, "embedded:packs/") {
+			t.Errorf("From[%s] = %q, want an embedded file", name, file)
+		}
+	}
 }
 
 // One name in two user directories is an error naming both; an empty directory argument is skipped.
