@@ -594,15 +594,13 @@ variants:
   dark:
     kind: dark
     soul:
-      normal: orange
+      normal: orange-68
       bright: soul-bright-dark
     colors:
-      bg:
-        value: grey-22
-      fg:
-        value: grey-96
-      fg-muted:
-        value: grey-61
+      bg: {value: grey-22}
+      fg: {value: grey-96}
+      fg-muted: {value: grey-61}
+      orange: {value: orange-68, serves: [accent]}
 …
 ```
 

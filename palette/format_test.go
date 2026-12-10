@@ -107,3 +107,20 @@ func TestOrdered_MarshalRoundTrip(t *testing.T) {
 		t.Errorf("key order lost:\n%s", out)
 	}
 }
+
+// Variant colours encode in flow style, and a value holding flow indicators survives the round trip.
+func TestColorSpec_FlowStyle(t *testing.T) {
+	in := Ordered[ColorSpec]{{"bg", ColorSpec{Value: "mix(ink, ash, 8)"}}, {"accent", ColorSpec{Value: "ember", Serves: []string{"orange", "h045"}}}}
+	out, err := yaml.Marshal(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "bg: {value: 'mix(ink, ash, 8)'}\naccent: {value: ember, serves: [orange, h045]}\n"
+	if string(out) != want {
+		t.Errorf("got\n%s\nwant\n%s", out, want)
+	}
+	var back Ordered[ColorSpec]
+	if err := yaml.Unmarshal(out, &back); err != nil || !reflect.DeepEqual(back, in) {
+		t.Errorf("round trip %v, %v", back, err)
+	}
+}

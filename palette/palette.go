@@ -110,6 +110,17 @@ type ColorSpec struct {
 	Serves []string `yaml:"serves,omitempty" json:"serves,omitempty"`
 }
 
+// MarshalYAML writes a variant colour in flow style, `{value: ink, serves: [orange]}`, as palettes are hand-written.
+func (c ColorSpec) MarshalYAML() (any, error) {
+	type plain ColorSpec
+	var n yaml.Node
+	if err := n.Encode(plain(c)); err != nil {
+		return nil, err
+	}
+	n.Style = yaml.FlowStyle
+	return &n, nil
+}
+
 // Pair is a hard contrast pair: fg must reach tier on bg.
 type Pair struct {
 	FG   string `yaml:"fg" json:"fg"`
