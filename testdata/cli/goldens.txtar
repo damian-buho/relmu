@@ -37,6 +37,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
   [34mhelp[m           Show the help of relmu or of one command
+  [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
   [34m    --json[m                     print indented JSON instead of text
@@ -167,6 +168,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
   [34mhelp[m           Show the help of relmu or of one command
+  [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
   [34m    --json[m                     print indented JSON instead of text
@@ -297,6 +299,7 @@ Palettes are semantic YAML: build holds every tag to its contrast tier and write
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
   [34mcompletion[m     Print the tab-completion script for bash or zsh
   [34mhelp[m           Show the help of relmu or of one command
+  [34mnotices[m        Print the licences and notices of the code and data relmu ships
 
 [1mFlags:[m
   [34m    --json[m                     print indented JSON instead of text
@@ -427,6 +430,7 @@ Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
   completion     Print the tab-completion script for bash or zsh
   help           Show the help of relmu or of one command
+  notices        Print the licences and notices of the code and data relmu ships
 
 Flags:
       --json                     print indented JSON instead of text

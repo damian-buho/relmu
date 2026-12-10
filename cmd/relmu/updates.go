@@ -9,6 +9,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math/big"
 	"net/http"
 	"time"
@@ -17,6 +18,7 @@ import (
 	"golang.org/x/mod/semver"
 
 	"kiota.ch/damian-buho/relmu/internal/i18n"
+	"kiota.ch/damian-buho/relmu/internal/notices"
 )
 
 const latestReleaseURL = "https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest"
@@ -145,4 +147,17 @@ func fetchTag(ctx context.Context, client *http.Client, url string) (string, err
 		return "", fmt.Errorf("no tag_name in the answer")
 	}
 	return body.TagName, nil
+}
+
+func (a *app) noticesCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "notices",
+		Short: i18n.T("Print the licences and notices of the code and data relmu ships"),
+		Args:  cobra.NoArgs,
+		RunE: func(*cobra.Command, []string) error {
+			a.log.Debug("notices", "modules", len(notices.Modules()), "bytes", len(notices.Text))
+			_, err := io.WriteString(a.rawOut, notices.Text)
+			return err
+		},
+	}
 }

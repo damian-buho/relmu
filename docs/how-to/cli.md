@@ -38,6 +38,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
 | `relmu completion` | prints the bash or zsh completion script |
+| `relmu notices` | prints the licences and notices of the modules and data relmu ships |
 | `relmu help` | shows the help of relmu or of one command, like `--help` |
 
 Flags every command takes:
@@ -113,6 +114,16 @@ Asking https://kiota.ch/api/v1/repos/damian-buho/relmu/releases/latest for the l
 1 request(s) in 703ms.
 relmu v0.3.0 is the latest release.
 ```
+
+### `relmu notices`
+
+```text
+relmu notices
+```
+
+Prints the licence and NOTICE files of every Go module linked into the binary, then the attribution of embedded data
+(the CIE 1931 colour-matching functions, CC BY-SA 4.0). The text is generated at build time by `go generate
+./internal/notices`; a test fails when the linked modules change and it was not rerun.
 
 ### `relmu color`
 

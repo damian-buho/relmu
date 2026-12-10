@@ -112,7 +112,7 @@ func (a *app) root() *cobra.Command {
 	}
 	root.AddGroup(&cobra.Group{ID: toolGroup, Title: i18n.T("Tool commands:")})
 	help := a.helpCmd(root)
-	for _, c := range []*cobra.Command{a.checkUpdatesCmd(), a.completionCmd(root), help} {
+	for _, c := range []*cobra.Command{a.checkUpdatesCmd(), a.completionCmd(root), a.noticesCmd(), help} {
 		c.GroupID = toolGroup
 		root.AddCommand(c)
 	}

@@ -383,6 +383,9 @@ msgstr ""
 msgid "Print evenly spaced stops between two colours"
 msgstr ""
 
+msgid "Print the licences and notices of the code and data relmu ships"
+msgstr ""
+
 msgid "Print the tab-completion script for bash or zsh"
 msgstr ""
 
