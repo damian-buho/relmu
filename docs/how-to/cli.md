@@ -206,32 +206,41 @@ and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, a
 ### `relmu contrast`
 
 ```text
-relmu contrast <foreground> <background> [--tier body|text|dim|legible] [--json]
+relmu contrast <foreground> <background> [--tier TIER] [--json]
 ```
 
 ```console
 $ relmu contrast '#777' '#888' --tier legible
 oklch(56.93% 0 0) on oklch(62.68% 0 0)
-  WCAG 2 ratio  1.26:1
-  APCA Lc       0.0
-  passes        no tier
-  FAILS         legible (needs WCAG 3 and Lc 30)
-  for body      unreachable
-  for text      unreachable
-  for dim       oklch(94.5% 0 0) #ededed
-  for legible   oklch(36% 0 0) #3d3d3d
+  WCAG 2 ratio    1.26:1
+  APCA Lc         0.0
+  passes          no tier
+  FAILS           legible (needs WCAG 3 and Lc 30)
+  for body        unreachable
+  for critical    unreachable
+  for structural  unreachable
+  for semantic    unreachable
+  for text        unreachable
+  for contextual  oklch(99.75% 0 0) #fefefe
+  for dim         oklch(94.5% 0 0) #ededed
+  for ambient     oklch(24.75% 0 0) #212121
+  for legible     oklch(36% 0 0) #3d3d3d
 ```
 
 Each `for` row is the foreground at the nearest lightness reaching a tier the pair misses, hue and chroma kept
 (`nearest` in `--json`, `null` when no lightness reaches it).
 
-A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor:
+A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor. Tiers are the `floors` rows
+of the loaded rule packs (embedded `tiers`, then user and pack rules, which add or override rows), strictest first:
 
 | Tier | WCAG 2 | APCA Lc |
 |---|---|---|
-| `body` | 7 | 75 |
-| `text` | 4.5 | 60 |
+| `body`, `critical` | 7 | 75 |
+| `structural` | 5.5 | 65 |
+| `semantic`, `text` | 4.5 | 60 |
+| `contextual` | 3.5 | 50 |
 | `dim` | 3 | 45 |
+| `ambient` | 3 | 38 |
 | `legible` | 3 | 30 |
 
 APCA Lc is signed: positive for dark text on a light background, negative for light text on a dark one. Without

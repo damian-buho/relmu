@@ -94,7 +94,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   colours and `Faithful` never move. The `vision` hue gate stays report-only: chroma cannot part dichromat confusions
 - Contrast floors, surfaces and distinctness are CEL rule packs in `rules/packs/`, never thresholds in Go; the gate
   reads metrics as `m.<name>` and the floor row as `floor.<column>`, declared per pack so typos fail at load.
-  `contrast.Tiers` still serves `relmu contrast --tier`; `TestTiersPack_MatchesContrastTiers` keeps the two equal
+  `relmu contrast` reads its tiers from the packs’ `floors`; `TestTiersPack_MatchesContrastTiers` keeps library
+  `contrast.Tiers` equal to the pack
 - `palette` is the palette-lab engine: explicit server, then fallback chain, raw value cached before solving, solver
   scanning L in 1/400 steps. `TestBuild_LabParity` replays palette-lab’s target pick order
   (`testdata/palette-lab/pick-order.json`) and must match its `report.md` byte for byte, up to the `, srgb)` spelling;

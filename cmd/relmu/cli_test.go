@@ -293,3 +293,31 @@ func TestDocsLink_AnchorExists(t *testing.T) {
 	}
 	walk(newApp(nil, &bytes.Buffer{}, &bytes.Buffer{}, env()).root())
 }
+
+// --tier takes any floor of the loaded rule packs, user ones included, and gates at the floor’s edge (#767676 on white is 4.54:1).
+func TestContrast_TierFromRulePacks(t *testing.T) {
+	conf := t.TempDir()
+	rulesDir := filepath.Join(conf, "relmu", "rules")
+	if err := os.MkdirAll(rulesDir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		floor string
+		want  int
+	}{{"4.54", exitOK}, {"4.55", exitBelowTier}} {
+		pack := "version: 1\nname: house\nsource: {citation: test}\nlookups:\n  floors:\n    - {name: house, wcag: " + c.floor + ", apca: 0.0}\n"
+		if err := os.WriteFile(filepath.Join(rulesDir, "house.yaml"), []byte(pack), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		code, _, errb := runCLI(t, env("XDG_CONFIG_HOME", conf, "RELMU_NO_PACKS", "1"), "contrast", "#767676", "#ffffff", "--tier", "house", "-q")
+		if code != c.want {
+			t.Errorf("floor %s: exit %d, want %d (%q)", c.floor, code, c.want, errb)
+		}
+	}
+	if code, _, _ := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", "ambient", "-q"); code != exitOK {
+		t.Errorf("syntax-role tier ambient: exit %d", code)
+	}
+	if code, _, errb := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", "nope"); code != exitUsage || !strings.Contains(errb, "body, critical, structural") {
+		t.Errorf("unknown tier: %d %q", code, errb)
+	}
+}

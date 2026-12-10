@@ -5,7 +5,9 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -151,17 +153,25 @@ func (a *app) contrastCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "contrast <foreground> <background>",
 		Short:   i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background"),
-		Long:    i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" + i18n.T("Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."),
+		Long:    i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" + i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4."),
 		Example: "  relmu contrast '#7a5c21' '#fcf9f0'\n  relmu contrast gold black --tier body",
 		Args:    cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
+			tiers, err := a.tiers()
+			if err != nil {
+				return err
+			}
 			var want *contrast.Tier
 			if tierName != "" {
-				t, err := contrast.TierByName(tierName)
-				if err != nil {
-					return usageErr("--tier takes body, text, dim or legible, not %q.", tierName)
+				i := slices.IndexFunc(tiers, func(t contrast.Tier) bool { return t.Name == tierName })
+				if i < 0 {
+					names := make([]string, len(tiers))
+					for j, t := range tiers {
+						names[j] = t.Name
+					}
+					return usageErr("--tier takes one of %s, not %q.", strings.Join(names, ", "), tierName)
 				}
-				want = &t
+				want = &tiers[i]
 			}
 			fg, err := a.parse(args[0])
 			if err != nil {
@@ -172,7 +182,8 @@ func (a *app) contrastCmd() *cobra.Command {
 				return err
 			}
 			m := measured(fg, bg)
-			best, ok := contrast.Strictest(fg, bg)
+			i := slices.IndexFunc(tiers, func(t contrast.Tier) bool { return t.Passes(fg, bg) })
+			ok := i >= 0
 			out := struct {
 				Foreground string             `json:"foreground"`
 				Background string             `json:"background"`
@@ -184,7 +195,7 @@ func (a *app) contrastCmd() *cobra.Command {
 				Nearest    map[string]*string `json:"nearest"`
 			}{Foreground: fg.String(), Background: bg.String(), WCAG: m.WCAG, APCA: m.APCA, Nearest: map[string]*string{}}
 			var nearRows [][]string
-			for _, t := range contrast.Tiers {
+			for _, t := range tiers {
 				c, reached := contrast.Nearest(fg, bg, t)
 				a.log.Debug("nearest", "tier", t.Name, "reached", reached, "colour", c.String())
 				if !reached {
@@ -199,7 +210,7 @@ func (a *app) contrastCmd() *cobra.Command {
 				}
 			}
 			if ok {
-				out.Strictest = best.Name
+				out.Strictest = tiers[i].Name
 			}
 			pass := true
 			if want != nil {
@@ -248,6 +259,23 @@ func (a *app) contrastCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim or legible"))
 	return common(cmd, "tier")
+}
+
+// tiers are the floors of every loaded rule pack, strictest first: WCAG, then APCA, then name.
+func (a *app) tiers() ([]contrast.Tier, error) {
+	opt, err := a.engine("", "")
+	if err != nil {
+		return nil, err
+	}
+	var out []contrast.Tier
+	for name, f := range opt.Rules.Floors() {
+		out = append(out, contrast.Tier{Name: name, WCAG: f["wcag"], APCA: f["apca"]})
+	}
+	slices.SortFunc(out, func(x, y contrast.Tier) int {
+		return cmp.Or(cmp.Compare(y.WCAG, x.WCAG), cmp.Compare(y.APCA, x.APCA), strings.Compare(x.Name, y.Name))
+	})
+	a.log.Debug("tiers", "count", len(out))
+	return out, nil
 }
 
 func (a *app) mixCmd() *cobra.Command {

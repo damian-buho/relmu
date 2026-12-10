@@ -150,9 +150,6 @@ msgstr "--steps admite 2 o más, no %d."
 msgid "--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."
 msgstr "--templates renderiza un repositorio de plantillas de Tinted Theming en lugar de --to: cada plantilla base16 y base24, cada archivo en su propia ruta bajo --output."
 
-msgid "--tier takes body, text, dim or legible, not %q."
-msgstr "--tier admite body, text, dim o legible, no %q."
-
 msgid "--to takes a colour model (%s), not %q."
 msgstr "--to acepta un modelo de color (%s), no %q."
 
@@ -410,9 +407,6 @@ msgstr "Terminal"
 
 msgid "This is a bug. Please report it: %s"
 msgstr "Esto es un error. Infórmalo: %s"
-
-msgid "Tiers (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. With --tier, a pair below it exits 4."
-msgstr "Niveles (ratio WCAG / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30. Con --tier, un par por debajo sale con 4."
 
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr "`directorio` de plantillas de Tinted Theming que se renderiza en lugar de --to (plantillas base16 y base24)"
