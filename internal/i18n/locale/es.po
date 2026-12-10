@@ -764,3 +764,27 @@ msgstr "sí"
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: añade la línea de abajo a ~/.zshrc, después de compinit."
+
+msgid "Colours moved to meet their tier: %d."
+msgstr "Colores movidos para cumplir su nivel: %d."
+
+msgid "fixing %s…"
+msgstr "corrigiendo %s…"
+
+msgid "fix writes app formats; relmu build checks a relmu palette."
+msgstr "fix escribe formatos de aplicación; relmu build comprueba una paleta relmu."
+
+msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or pair cannot reach its tier. Use - with --from to read stdin."
+msgstr "Importa el archivo como lo hace convert, mueve cada color por debajo de su nivel a la luminosidad más cercana que lo cumple (la croma y el tono se mantienen), imprime cada cambio en stderr y escribe el tema de nuevo en su propio formato, o en --to. Un solo archivo de salida va a stdout; varios requieren --output. Termina con 4 y no escribe nada cuando una etiqueta o un par no puede alcanzar su nivel. Usa - con --from para leer stdin."
+
+msgid "Make an app’s theme meet every contrast tier, in its own format."
+msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato."
+
+msgid "Make an app’s theme meet every contrast tier, in its own format"
+msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato"
+
+msgid "output `format` (default: the input format)"
+msgstr "`formato` de salida (por defecto: el formato de entrada)"
+
+msgid "relmu reads %s but does not write it; name a format with --to."
+msgstr "relmu lee %s pero no lo escribe; indica un formato con --to."

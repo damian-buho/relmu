@@ -520,6 +520,24 @@ The formats sharing a suffix (`.json`, `.toml`, `.yaml`) are told apart by their
 ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds and exports without hand edits. A theme
 that names nothing is named after its file.
 
+### `relmu fix`
+
+```text
+relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
+```
+
+Makes a stock scheme accessible: imports it as `convert` does, moves every colour below its tier to the nearest
+lightness that passes (chroma and hue stay), lists each move the written file holds on stderr and writes the scheme
+back in its own format, or in `--to`. Nothing is written and the exit code is 4 when a tag or pair cannot reach its
+tier, such as text on a mid-grey background. A format relmu only reads (`iterm2`, `pywal`, `terminal-sexy`) needs
+`--to`.
+
+```console
+$ relmu fix ember-dark.colorscheme > ember-fixed.colorscheme
+dark: red: L 32.8% → 78.0% for text
+Colours moved to meet their tier: 1.
+```
+
 ### Host config
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means

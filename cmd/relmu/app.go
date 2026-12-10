@@ -106,7 +106,7 @@ func (a *app) root() *cobra.Command {
 		root.AddCommand(c)
 	}
 	root.AddGroup(&cobra.Group{ID: paletteGroup, Title: i18n.T("Palette commands:")})
-	for _, c := range []*cobra.Command{a.buildCmd(), a.convertCmd(), a.fmtCmd(), a.inspectCmd(), a.packCmd()} {
+	for _, c := range []*cobra.Command{a.buildCmd(), a.convertCmd(), a.fixCmd(), a.fmtCmd(), a.inspectCmd(), a.packCmd()} {
 		c.GroupID = paletteGroup
 		root.AddCommand(c)
 	}

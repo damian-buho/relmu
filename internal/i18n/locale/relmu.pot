@@ -209,6 +209,9 @@ msgstr ""
 msgid "Colour commands:"
 msgstr ""
 
+msgid "Colours moved to meet their tier: %d."
+msgstr ""
+
 msgid "Commands:"
 msgstr ""
 
@@ -269,6 +272,9 @@ msgstr ""
 msgid "Global flags:"
 msgstr ""
 
+msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or pair cannot reach its tier. Use - with --from to read stdin."
+msgstr ""
+
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr ""
 
@@ -282,6 +288,12 @@ msgid "List the packs relmu finds and where each comes from"
 msgstr ""
 
 msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
+msgstr ""
+
+msgid "Make an app’s theme meet every contrast tier, in its own format"
+msgstr ""
+
+msgid "Make an app’s theme meet every contrast tier, in its own format."
 msgstr ""
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
@@ -521,6 +533,12 @@ msgstr ""
 msgid "first wavelength in `nm`"
 msgstr ""
 
+msgid "fix writes app formats; relmu build checks a relmu palette."
+msgstr ""
+
+msgid "fixing %s…"
+msgstr ""
+
 msgid "flags"
 msgstr ""
 
@@ -629,6 +647,9 @@ msgstr ""
 msgid "only this palette `variant`"
 msgstr ""
 
+msgid "output `format` (default: the input format)"
+msgstr ""
+
 msgid "output `format`, or relmu for a palette"
 msgstr ""
 
@@ -693,6 +714,9 @@ msgid "relmu has no command %q. Did you mean %s?\nRun relmu --help to see every 
 msgstr ""
 
 msgid "relmu hit a bug and stopped."
+msgstr ""
+
+msgid "relmu reads %s but does not write it; name a format with --to."
 msgstr ""
 
 msgid "relmu reads no format %q.\nRun relmu convert --help for every format."

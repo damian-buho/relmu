@@ -48,24 +48,9 @@ func (a *app) convertCmd() *cobra.Command {
 			if (to == "") == (templates == "") {
 				return usageErr("Name exactly one of --to and --templates.")
 			}
-			if args[0] == "-" && from == "" {
-				return usageErr("Reading stdin needs --from <format>.")
-			}
-			data, origin, err := a.readInput(args[0])
+			im, p, origin, err := a.importFile(reg, args[0], from)
 			if err != nil {
 				return err
-			}
-			im, err := a.importer(reg, args[0], from, data)
-			if err != nil {
-				return err
-			}
-			p, err := im.Import(data)
-			if err != nil {
-				return badInput(fmt.Errorf("%s: %w", origin, err))
-			}
-			if p.Name == "" {
-				p.Name = strings.TrimSuffix(filepath.Base(origin), filepath.Ext(origin))
-				a.log.Debug("theme names nothing, named after its file", "input", origin, "name", p.Name)
 			}
 			var theme *palette.Theme
 			var files map[string][]byte
@@ -102,6 +87,30 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	cmd.Long += "\n\n" + formatList(a)
 	return common(cmd, "from", "to", "output")
+}
+
+// importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.
+func (a *app) importFile(reg *format.Registry, input, from string) (format.Importer, *palette.Palette, string, error) {
+	if input == "-" && from == "" {
+		return nil, nil, "", usageErr("Reading stdin needs --from <format>.")
+	}
+	data, origin, err := a.readInput(input)
+	if err != nil {
+		return nil, nil, "", err
+	}
+	im, err := a.importer(reg, input, from, data)
+	if err != nil {
+		return nil, nil, "", err
+	}
+	p, err := im.Import(data)
+	if err != nil {
+		return nil, nil, "", badInput(fmt.Errorf("%s: %w", origin, err))
+	}
+	if p.Name == "" {
+		p.Name = strings.TrimSuffix(filepath.Base(origin), filepath.Ext(origin))
+		a.log.Debug("theme names nothing, named after its file", "input", origin, "name", p.Name)
+	}
+	return im, p, origin, nil
 }
 
 // importer picks the --from format, else the one claiming the input’s suffix and content.
