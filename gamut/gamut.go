@@ -42,28 +42,31 @@ func ClipChroma(c color.Color) color.Color {
 }
 
 // MapCSS is the CSS Color 4 §13.2 gamut mapping into sRGB: chroma reduction with a JND-bounded clip.
-func MapCSS(c color.Color) color.Color {
+func MapCSS(c color.Color) color.Color { return MapInto(c, color.SRGBSpace) }
+
+// MapInto is the CSS Color 4 §13.2 gamut mapping into any RGB space.
+func MapInto(c color.Color, s *color.RGBSpace) color.Color {
 	if c.L >= 1 {
 		return color.OKLCH(1, 0, 0).WithAlpha(c.Alpha())
 	}
 	if c.L <= 0 {
 		return color.OKLCH(0, 0, 0).WithAlpha(c.Alpha())
 	}
-	if InSRGB(c, 0) {
+	if In(c, s, 0) {
 		return c
 	}
-	clipped := clip(c)
+	clipped := clipTo(c, s)
 	if DeltaEOK(clipped, c) < JND {
 		return clipped
 	}
 	lo, hi, loIn := 0.0, c.C, true
 	for hi-lo > mapEps {
 		cur := withC(c, (lo+hi)/2)
-		if loIn && InSRGB(cur, 0) {
+		if loIn && In(cur, s, 0) {
 			lo = cur.C
 			continue
 		}
-		clipped = clip(cur)
+		clipped = clipTo(cur, s)
 		e := DeltaEOK(clipped, cur)
 		if e >= JND {
 			hi = cur.C
@@ -109,8 +112,8 @@ func withC(c color.Color, ch float64) color.Color {
 	return color.OKLCH(c.L, ch, c.H).WithAlpha(c.Alpha())
 }
 
-func clip(c color.Color) color.Color {
-	r, g, b := c.SRGB()
+func clipTo(c color.Color, s *color.RGBSpace) color.Color {
+	r, g, b := c.In(s)
 	f := func(x float64) float64 { return math.Min(math.Max(x, 0), 1) }
-	return color.FromSRGB(f(r), f(g), f(b)).WithAlpha(c.Alpha())
+	return color.FromRGB(s, f(r), f(g), f(b)).WithAlpha(c.Alpha())
 }

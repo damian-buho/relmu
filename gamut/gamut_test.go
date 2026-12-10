@@ -103,3 +103,39 @@ func TestReport_ListsOnlyMovedSorted(t *testing.T) {
 		}
 	}
 }
+
+// Rows printed by colorjs.io 0.6.1 toGamut({space, method: "css"}): OKLCH, then the space’s encoded channels.
+func TestMapInto_ColorjsParity(t *testing.T) {
+	for _, row := range []struct {
+		space, in string
+		l, c, h   float64
+		r, g, b   float64
+	}{
+		{"display-p3", "oklch(70% 0.4 150)", 0.707735, 0.287756, 147.879629, -0.000000, 0.782484, 0.194446},
+		{"display-p3", "oklch(60% 0.35 30)", 0.612431, 0.282796, 28.958133, 0.927029, 0.000000, -0.000000},
+		{"display-p3", "oklch(90% 0.3 100)", 0.901675, 0.216176, 98.774361, 0.994295, 0.875058, 0.000000},
+		{"display-p3", "color(rec2020 0 1 0)", 0.837571, 0.315905, 150.739659, 0.000000, 0.974072, 0.374448},
+		{"display-p3", "oklch(40% 0.4 280)", 0.414658, 0.256687, 278.572178, 0.225763, 0.000000, 0.784772},
+		{"rec2020", "oklch(70% 0.4 150)", 0.701220, 0.383898, 151.743731, 0.172258, 0.804893, 0.000000},
+		{"rec2020", "oklch(60% 0.35 30)", 0.601307, 0.298901, 26.219050, 0.828321, 0.186102, -0.000000},
+		{"rec2020", "oklch(90% 0.3 100)", 0.901259, 0.221527, 98.867872, 0.954035, 0.881886, -0.000000},
+		{"rec2020", "color(rec2020 0 1 0)", 0.829777, 0.468333, 152.595055, 0.000000, 1.000000, 0.000000},
+		{"rec2020", "oklch(40% 0.4 280)", 0.412704, 0.275318, 277.899126, 0.305253, -0.000000, 0.822783},
+		{"a98-rgb", "oklch(70% 0.4 150)", 0.702687, 0.340389, 151.569047, -0.000000, 0.817052, -0.000000},
+		{"a98-rgb", "oklch(60% 0.35 30)", 0.612350, 0.251280, 29.233880, 0.829618, 0.000000, 0.000000},
+		{"a98-rgb", "oklch(90% 0.3 100)", 0.901821, 0.198278, 98.706891, 0.969846, 0.868418, 0.000000},
+		{"a98-rgb", "color(rec2020 0 1 0)", 0.815535, 0.389222, 152.165116, 0.000000, 1.000000, 0.144273},
+		{"a98-rgb", "oklch(40% 0.4 280)", 0.413545, 0.253940, 277.989545, 0.216438, 0.000000, 0.791675},
+	} {
+		s := Lookup(row.space)
+		got := MapInto(color.MustParse(row.in), s)
+		r, g, b := got.In(s)
+		if math.Abs(got.L-row.l) > 1e-4 || math.Abs(got.C-row.c) > 1e-4 || math.Abs(got.H-row.h) > 1e-2 ||
+			math.Abs(r-row.r) > 1e-4 || math.Abs(g-row.g) > 1e-4 || math.Abs(b-row.b) > 1e-4 {
+			t.Errorf("MapInto(%s, %s) = %v (%v %v %v), colorjs %v %v %v (%v %v %v)", row.in, row.space, got, r, g, b, row.l, row.c, row.h, row.r, row.g, row.b)
+		}
+		if !In(got, s, Eps) {
+			t.Errorf("MapInto(%s, %s) left the space", row.in, row.space)
+		}
+	}
+}
