@@ -46,7 +46,7 @@ func TestHelpExamples_RunAsWritten(t *testing.T) {
 			"../../testdata/ember.yaml":             "ember.yaml",
 			"../../testdata/ember.yaml#":            "palettes/ember.yaml",
 			"../../testdata/ember-dark.colorscheme": "ember-dark.colorscheme",
-			"../../testdata/wallpaper.png":          "wallpaper.png",
+			wallpaperPNG:                            "wallpaper.png",
 		} {
 			data, err := os.ReadFile(strings.TrimSuffix(src, "#"))
 			if err != nil {

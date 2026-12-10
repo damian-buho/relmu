@@ -35,7 +35,7 @@ func (a *app) generateCmd() *cobra.Command {
 			i18n.Tf("Chroma presets, least chroma first: %s.", strings.Join(generate.ChromaPresets(), ", ")),
 		Example: "  relmu generate --from-color '#eab308'\n  relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml\n  relmu generate --from-image wallpaper.png --chroma muted --output palettes/",
 		Args:    cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			if (fromColor == "") == (fromImage == "") {
 				return usageErr("Name exactly one of --from-color and --from-image.")
 			}

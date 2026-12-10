@@ -117,6 +117,12 @@ const (
 	flagVocab     = "--vocabulary"
 	flagNoInput   = "--no-input"
 	labVocabulary = "../../testdata/palette-lab/vocabulary.yaml"
+	cmdGenerate   = "generate"
+	flagFrom      = "--from"
+	flagFromColor = "--from-color"
+	flagHald      = "--hald"
+	flagVariant   = "--variant"
+	wallpaperPNG  = "../../testdata/wallpaper.png"
 )
 
 // confirm takes only y or yes, in any case; anything else, Esc or an empty line is a no.

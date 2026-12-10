@@ -15,7 +15,7 @@ import (
 
 // A seed colour prints a palette that parses back and builds.
 func TestGenerate_FromColor(t *testing.T) {
-	code, out, errb := runCLI(t, env(), "generate", "--from-color", "#eab308", flagRules, t.TempDir())
+	code, out, errb := runCLI(t, env(), cmdGenerate, flagFromColor, "#eab308", flagRules, t.TempDir())
 	p, err := palette.Parse([]byte(out), "stdout")
 	if code != exitOK || err != nil || p.Name != "Seed eab308" || !strings.HasSuffix(errb, "seed #eab308 from #eab308\n") {
 		t.Fatalf("%d %v %q", code, err, errb)
@@ -32,7 +32,7 @@ func TestGenerate_FromColor(t *testing.T) {
 // An image seeds from its scored colour, names the palette after the file and writes <name>.yaml under --output.
 func TestGenerate_FromImage(t *testing.T) {
 	dir := t.TempDir()
-	code, _, errb := runCLI(t, env(), "generate", "--from-image", "../../testdata/wallpaper.png", "--output", dir, flagRules, t.TempDir())
+	code, _, errb := runCLI(t, env(), cmdGenerate, "--from-image", wallpaperPNG, "--output", dir, flagRules, t.TempDir())
 	if code != exitOK || !strings.Contains(errb, "seed #d96a2b from ../../testdata/wallpaper.png, center") {
 		t.Fatalf("%d %q", code, errb)
 	}
@@ -50,12 +50,12 @@ func TestGenerate_Errors(t *testing.T) {
 		args []string
 		code int
 	}{
-		{[]string{"generate"}, exitUsage},
-		{[]string{"generate", "--from-color", "red", "--from-image", notImage}, exitUsage},
-		{[]string{"generate", "--from-color", "#eab308", "--style", "loud"}, exitUsage},
-		{[]string{"generate", "--from-color", "not-a-colour"}, exitBadColour},
-		{[]string{"generate", "--from-color", "#eab308", "--chroma", "loud"}, exitUsage},
-		{[]string{"generate", "--from-image", notImage}, exitFile},
+		{[]string{cmdGenerate}, exitUsage},
+		{[]string{cmdGenerate, flagFromColor, "#ff0000", "--from-image", notImage}, exitUsage},
+		{[]string{cmdGenerate, flagFromColor, "#eab308", "--style", "loud"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColor, "not-a-colour"}, exitBadColour},
+		{[]string{cmdGenerate, flagFromColor, "#eab308", "--chroma", "loud"}, exitUsage},
+		{[]string{cmdGenerate, "--from-image", notImage}, exitFile},
 	} {
 		if code, _, errb := runCLI(t, env(), append(tc.args, flagRules, t.TempDir())...); code != tc.code {
 			t.Errorf("%v: %d, want %d (%q)", tc.args, code, tc.code, errb)

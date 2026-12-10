@@ -22,7 +22,7 @@ func emberWith(t *testing.T, old, repl string) string {
 // fix moves a red too dark for its tier, lists only the colours the file holds and writes the same format back.
 func TestFix_MovesAndWritesSameFormat(t *testing.T) {
 	dim := emberWith(t, "[Color1]\nColor=255,154,143", "[Color1]\nColor=90,30,30")
-	code, out, errb := runStdin(t, env(), dim, "fix", "-", "--from", konsoleFormat, flagRules, t.TempDir())
+	code, out, errb := runStdin(t, env(), dim, "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir())
 	if code != exitOK || !strings.Contains(out, "[Color1]\nColor=235,161,156") || strings.Contains(out, "Color=90,30,30") {
 		t.Fatalf("%d %q", code, out)
 	}
@@ -34,7 +34,7 @@ func TestFix_MovesAndWritesSameFormat(t *testing.T) {
 // A scheme already passing comes back byte for byte, with no move.
 func TestFix_PassingSchemeUnchanged(t *testing.T) {
 	src := readFile(t, "../../testdata/ember-dark.colorscheme")
-	code, out, errb := runStdin(t, env(), src, "fix", "-", "--from", konsoleFormat, flagRules, t.TempDir())
+	code, out, errb := runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir())
 	if code != exitOK || out != src || !strings.HasSuffix(errb, "Colours moved to meet their tier: 0.\n") {
 		t.Errorf("%d %q", code, errb)
 	}
@@ -46,7 +46,7 @@ func TestFix_UnreachableTierWritesNothing(t *testing.T) {
 		bg   string
 		code int
 	}{{"Color=27,27,31", exitOK}, {"Color=100,100,100", exitBelowTier}} {
-		code, out, errb := runStdin(t, env(), emberWith(t, "Color=27,27,31", tc.bg), "fix", "-", "--from", konsoleFormat, flagRules, t.TempDir())
+		code, out, errb := runStdin(t, env(), emberWith(t, "Color=27,27,31", tc.bg), "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir())
 		if code != tc.code || (code != exitOK) != (out == "") {
 			t.Errorf("%s: %d %q %q", tc.bg, code, out, errb)
 		}
@@ -55,8 +55,8 @@ func TestFix_UnreachableTierWritesNothing(t *testing.T) {
 
 func TestFix_UsageErrors(t *testing.T) {
 	for _, args := range [][]string{
-		{"fix", "-", "--from", konsoleFormat, flagTo, "relmu"},
-		{"fix", "-", "--from", "iterm2"},
+		{"fix", "-", flagFrom, konsoleFormat, flagTo, "relmu"},
+		{"fix", "-", flagFrom, "iterm2"},
 	} {
 		if code, _, errb := runStdin(t, env(), "x", append(args, flagRules, t.TempDir())...); code != exitUsage {
 			t.Errorf("%v: %d %q", args, code, errb)
