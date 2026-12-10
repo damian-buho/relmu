@@ -30,7 +30,7 @@ func (a *app) recolorCmd() *cobra.Command {
 		Use:   "recolor --palette <palette.yaml> (<image> | --hald <level>)",
 		Short: i18n.T("Recolour an image to a palette, or write the mapping as a Hald CLUT"),
 		Long: i18n.T("Recolour an image to a palette, or write the mapping as a Hald CLUT.") + "\n\n" +
-			i18n.T("Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG or GIF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."),
+			i18n.T("Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."),
 		Example: "  relmu recolor --palette ember.yaml wallpaper.png > ember-wallpaper.png\n  relmu recolor --palette ember.yaml --variant light --method nearest wallpaper.png --output out/\n  relmu recolor --palette ember.yaml --hald 8 --output luts/",
 		Args:    cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

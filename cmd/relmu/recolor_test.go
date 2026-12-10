@@ -37,6 +37,20 @@ func TestRecolor_ImageAndHald(t *testing.T) {
 	}
 }
 
+// WebP (lossless) and TIFF copies of the PNG fixture recolour to the same PNG, byte for byte.
+func TestRecolor_WebPAndTIFF(t *testing.T) {
+	args := func(img string) []string {
+		return []string{cmdRecolor, "--palette", ember, "--method", "nearest", img, flagRules, t.TempDir()}
+	}
+	_, want, _ := runCLI(t, env(), args(wallpaperPNG)...)
+	for _, img := range []string{"../../testdata/wallpaper.webp", "../../testdata/wallpaper.tiff"} {
+		code, out, errb := runCLI(t, env(), args(img)...)
+		if code != exitOK || out != want {
+			t.Errorf("%s: exit %d, same PNG %v (%q)", img, code, out == want, errb)
+		}
+	}
+}
+
 func TestRecolor_Errors(t *testing.T) {
 	for _, tc := range []struct {
 		args []string

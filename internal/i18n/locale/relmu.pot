@@ -269,7 +269,7 @@ msgstr ""
 msgid "Each declared colour gets its passport, as relmu color prints it (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags stay apart under colour-vision simulation."
 msgstr ""
 
-msgid "Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG or GIF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
+msgid "Every colour the palette variant resolves becomes a target. The gaussian method gives each pixel the OKLab mean of the targets weighted by exp(−(ΔE/sigma)²); nearest snaps it to the closest target. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
 msgstr ""
 
 msgid "Every notation printed reads back as input. Models: %s."
@@ -443,7 +443,7 @@ msgstr ""
 msgid "Run relmu build %s --all for the full report."
 msgstr ""
 
-msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG or GIF; - reads stdin."
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
 msgstr ""
 
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
@@ -836,7 +836,7 @@ msgstr ""
 msgid "seed `colour`, any CSS colour"
 msgstr ""
 
-msgid "seed `image` (PNG, JPEG or GIF); - reads stdin"
+msgid "seed `image` (PNG, JPEG, GIF, WebP or TIFF); - reads stdin"
 msgstr ""
 
 msgid "show this help"

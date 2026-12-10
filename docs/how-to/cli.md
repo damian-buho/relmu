@@ -581,7 +581,7 @@ and a light variant whose surfaces, text, accent, border and error come from the
 the souls every missing hue is generated from. Warning and success are picked by relmu: the lightness nearest the soul
 and a hue from green to teal that meet their tier and keep every status pair apart under the `vision` gates, so error
 serves `diff-removed` and success `diff-added`. An image seeds from the colour Material’s scorer picks among its Wu
-clusters (PNG, JPEG or GIF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
+clusters (PNG, JPEG, GIF, WebP or TIFF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
 `vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. `--chroma`
 scales the souls’ chroma, so every generated hue’s, keeping the scheme’s surfaces and accent: `industrial` ×0.15,
 `subtle` ×0.4, `muted` ×0.7, `normal` ×1 (default), `vibrant` ×1.4; the solver moves only lightness, so every tier
@@ -652,7 +652,7 @@ default (smaller snaps harder); `nearest` takes the closest target. `--keep-ligh
 lightness, so a photo keeps its shading. `--hald LEVEL` (2…16) writes the same mapping as a Hald CLUT PNG of
 LEVEL³×LEVEL³ pixels (red fastest, then green, then blue), which GIMP, darktable, ImageMagick (`-hald-clut`) and
 ffmpeg (`haldclut`) apply; a level 8 CLUT applied by ImageMagick matches `recolor` within its interpolation. Images
-are PNG, JPEG or GIF; the PNG goes to stdout, or into `--output` as `<image>-<palette>-<variant>.png` or
+are PNG, JPEG, GIF, WebP or TIFF; the PNG goes to stdout, or into `--output` as `<image>-<palette>-<variant>.png` or
 `<palette>-<variant>-hald<LEVEL>.png`.
 
 ```console

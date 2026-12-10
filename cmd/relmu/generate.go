@@ -17,6 +17,8 @@ import (
 
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
+	_ "golang.org/x/image/tiff"
+	_ "golang.org/x/image/webp"
 
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/generate"
@@ -31,7 +33,7 @@ func (a *app) generateCmd() *cobra.Command {
 		Use:   "generate (--from-color <colour> | --from-colors <list> | --from-image <file>)",
 		Short: i18n.T("Make a dark and light palette from a seed colour, a set of colours or an image"),
 		Long: i18n.T("Make a dark and light palette from a seed colour or an image.") + "\n\n" +
-			i18n.T("Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG or GIF; - reads stdin.") + "\n\n" +
+			i18n.T("Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.") + "\n\n" +
 			i18n.T("--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.") + "\n\n" +
 			i18n.Tf("Styles: %s.", strings.Join(generate.Styles(), ", ")) + "\n" +
 			i18n.Tf("Chroma presets, least chroma first: %s.", strings.Join(generate.ChromaPresets(), ", ")),
@@ -117,7 +119,7 @@ func (a *app) generateCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&fromColor, "from-color", "", i18n.T("seed `colour`, any CSS colour"))
 	cmd.Flags().StringVar(&fromColors, "from-colors", "", i18n.T("`list` of CSS colours kept as given; - reads stdin"))
-	cmd.Flags().StringVar(&fromImage, "from-image", "", i18n.T("seed `image` (PNG, JPEG or GIF); - reads stdin"))
+	cmd.Flags().StringVar(&fromImage, "from-image", "", i18n.T("seed `image` (PNG, JPEG, GIF, WebP or TIFF); - reads stdin"))
 	cmd.Flags().StringVar(&style, "style", generate.DefaultStyle, i18n.T("Material scheme `style`"))
 	cmd.Flags().StringVar(&chroma, "chroma", generate.DefaultChroma, i18n.T("chroma `preset` every generated hue takes from the souls"))
 	cmd.Flags().StringVar(&name, "name", "", i18n.T("palette `name` (default: the image file name, else Seed and the seed’s hex digits)"))
