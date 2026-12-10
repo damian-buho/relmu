@@ -88,28 +88,8 @@ func Slug(name string) string {
 // Dec is an 8-bit channel as a 0…1 fraction with 8 decimals, the Tinted Theming `dec` form.
 func Dec(v uint8) string { return strconv.FormatFloat(float64(v)/255, 'f', 8, 64) }
 
-// cube holds the xterm 6×6×6 cube channel levels.
-var cube = [6]int{0, 95, 135, 175, 215, 255}
-
 // ANSI256 is the xterm colour 16…255 nearest to c in OKLab; 0…15 are left out, terminals theme them.
-func ANSI256(c color.Color) int {
-	l, a, b := c.OKLab()
-	best, bestD := 16, math.Inf(1)
-	for i := 16; i < 256; i++ {
-		var r, g, bl int
-		if i < 232 {
-			r, g, bl = cube[(i-16)/36], cube[(i-16)/6%6], cube[(i-16)%6]
-		} else {
-			r = 8 + 10*(i-232)
-			g, bl = r, r
-		}
-		l2, a2, b2 := color.FromSRGB(float64(r)/255, float64(g)/255, float64(bl)/255).OKLab()
-		if d := (l-l2)*(l-l2) + (a-a2)*(a-a2) + (b-b2)*(b-b2); d < bestD {
-			best, bestD = i, d
-		}
-	}
-	return best
-}
+func ANSI256(c color.Color) int { return color.ANSI256(c) }
 
 // Fields is every parameterless filter applied to c, keyed by filter name, for Mustache’s `{{tag.hex}}`.
 func Fields(c color.Color) map[string]any {

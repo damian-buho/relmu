@@ -30,15 +30,8 @@ const (
 
 // Lab returns CIELAB D50: L 0…100, a and b unbounded, from the unclamped linear sRGB.
 func (c Color) Lab() (l, a, b float64) {
-	x, y, z := bradfordD65toD50.apply(srgbToXYZ.apply(c.LinearSRGB()))
-	f := func(t float64) float64 {
-		if t > labEpsilon {
-			return math.Cbrt(t)
-		}
-		return (labKappa*t + 16) / 116
-	}
-	fx, fy, fz := f(x/whiteD50[0]), f(y/whiteD50[1]), f(z/whiteD50[2])
-	return 116*fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+	x, y, z := c.XYZD50()
+	return xyzToLab(x, y, z, whiteD50)
 }
 
 // LCh returns CIE LCh D50: L 0…100, chroma, hue in degrees (0 under Achromatic×100 chroma).

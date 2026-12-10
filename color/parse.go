@@ -71,22 +71,38 @@ func (p *parser) parse() (Color, error) {
 	if !strings.HasSuffix(body, ")") {
 		return Color{}, p.fail(start+len(body), "missing “)”")
 	}
-	args, alpha, err := p.args(body[open+1:len(body)-1], start+open+1)
+	inner, innerPos, prefix := body[open+1:len(body)-1], start+open+1, name+"("
+	if name == "color" {
+		space, _, _ := strings.Cut(strings.TrimLeft(inner, " \t\n"), " ")
+		skip := strings.Index(inner, space) + len(space)
+		inner, innerPos, prefix = inner[skip:], innerPos+skip, "color("+strings.ToLower(space)+" "
+	}
+	model, generic := readable(prefix)
+	if name == "color" && !generic {
+		return Color{}, p.fail(start+open+1+len(body[open+1:])-len(strings.TrimLeft(body[open+1:], " \t\n")), "unknown colour space %q in color()", strings.TrimSpace(prefix[len("color("):]))
+	}
+	want := 3
+	if generic {
+		want = len(model.Components)
+	}
+	args, alpha, err := p.args(inner, innerPos, want)
 	if err != nil {
 		return Color{}, err
 	}
 	var c Color
-	switch name {
-	case "rgb", "rgba":
+	switch {
+	case generic:
+		c, err = p.generic(model, args)
+	case name == "rgb" || name == "rgba":
 		c, err = p.rgb(args)
-	case "hsl", "hsla":
+	case name == "hsl" || name == "hsla":
 		c, err = p.hsl(args)
-	case "oklch":
+	case name == "oklch":
 		c, err = p.oklch(args)
-	case "oklab":
+	case name == "oklab":
 		c, err = p.oklab(args)
 	default:
-		return Color{}, p.fail(start, "unknown function %q, expected rgb, hsl, oklch or oklab", name)
+		return Color{}, p.fail(start, "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab", name)
 	}
 	if err != nil || alpha == nil {
 		return c, err
@@ -132,7 +148,7 @@ func (p *parser) named(n string, pos int) (Color, error) {
 }
 
 // args splits on commas or spaces and returns the alpha after `/` or a fourth comma value.
-func (p *parser) args(body string, pos int) ([]token, *token, error) {
+func (p *parser) args(body string, pos, want int) ([]token, *token, error) {
 	var toks []token
 	var alpha *token
 	slash, i := false, 0
@@ -163,11 +179,11 @@ func (p *parser) args(body string, pos int) ([]token, *token, error) {
 			i = j
 		}
 	}
-	if len(toks) == 4 && alpha == nil {
-		alpha, toks = &toks[3], toks[:3]
+	if len(toks) == want+1 && alpha == nil {
+		alpha, toks = &toks[want], toks[:want]
 	}
-	if len(toks) != 3 {
-		return nil, nil, p.fail(pos, "expected 3 values, got %d", len(toks))
+	if len(toks) != want {
+		return nil, nil, p.fail(pos, "expected %d values, got %d", want, len(toks))
 	}
 	return toks, alpha, nil
 }
@@ -255,4 +271,25 @@ func (p *parser) oklab(a []token) (Color, error) {
 		v[i] = n
 	}
 	return FromOKLab(v[0], v[1], v[2]), nil
+}
+
+// generic reads the components of a model from the registry.
+func (p *parser) generic(m Model, a []token) (Color, error) {
+	v := make([]float64, len(a))
+	for i, t := range a {
+		comp := m.Components[i]
+		var err error
+		switch {
+		case comp.Hue:
+			v[i], err = p.hue(t)
+		case comp.Percent == 0 && strings.HasSuffix(t.text, "%"):
+			err = p.fail(t.pos, "%q takes no percentage", t.text)
+		default:
+			v[i], err = p.number(t, comp.Percent)
+		}
+		if err != nil {
+			return Color{}, err
+		}
+	}
+	return m.From(v), nil
 }
