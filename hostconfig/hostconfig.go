@@ -52,6 +52,7 @@ type Config struct {
 	Palettes map[string]PaletteRef `yaml:"palettes,omitempty" json:"palettes,omitempty"`
 	Targets  []Target              `yaml:"targets,omitempty" json:"targets,omitempty"`
 	Rings    map[string][]string   `yaml:"rings,omitempty" json:"rings,omitempty"`
+	Defaults map[string]string     `yaml:"defaults,omitempty" json:"defaults,omitempty"`
 }
 
 // DefaultPath is `$XDG_CONFIG_HOME/relmu/config.yaml`, falling back to `$HOME/.config`.

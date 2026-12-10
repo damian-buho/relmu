@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kiota.ch/damian-buho/relmu/schema/config-v1.json",
   "title": "relmu host config v1",
-  "description": "Per-machine relmu config at $XDG_CONFIG_HOME/relmu/config.yaml: palettes by path, targets, hooks and rings. A missing file means no targets.",
+  "description": "Per-machine relmu config at $XDG_CONFIG_HOME/relmu/config.yaml: palettes by path, targets, hooks, rings and flag defaults. A missing file means no targets.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version"],
@@ -47,6 +47,11 @@
       "type": "object",
       "description": "Named cycles of <palette>/<variant> entries.",
       "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^[^/]+/.+$" } }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Flag values used when the command line and RELMU_<FLAG> leave them unset, keyed by long flag name (color: never, tier: text).",
+      "additionalProperties": { "type": "string" }
     }
   }
 }
