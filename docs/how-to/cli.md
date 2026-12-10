@@ -27,6 +27,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu contrast` | measures WCAG 2 and APCA contrast of a colour on a background |
 | `relmu gradient` | prints evenly spaced stops between two colours |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
+| `relmu name` | names a colour: hue name, wheel step, nearest entry of each named set and of a palette |
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
 | `relmu spectrum` | prints the visible spectrum: each wavelength’s colour, frequency and photon energy |
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
@@ -233,6 +234,32 @@ $ relmu mix gold white --amount 60
 
 `--amount` is the second colour’s share (default 50). `--space` defaults to `oklab`; `oklch` takes the shorter way
 round the hue circle, and a grey takes the other colour’s hue, as CSS does.
+
+### `relmu name`
+
+```text
+relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--json]
+```
+
+```console
+$ relmu name '#eab308' --set xkcd --set css --set meodai
+#eab308
+  hue name    yellow
+  wheel step  h090
+  xkcd        golden rod  #f9bc08  ΔE00 2.90
+  css         goldenrod  #daa520  ΔE00 4.42
+  meodai      Trumpet Gold  #e9b413  ΔE00 0.51
+```
+
+Distances are CIEDE2000; about 1 is a just-noticeable difference. Without `--set`, every named set answers. With
+`--palette`, each variant also gives the tag nearest the colour, tags sharing that colour joined.
+
+Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0), `meodai`
+([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color` and `material`.
+Each set’s source and licence ride along in `--json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
+a pack’s `names/`: one `name<TAB>colour` per line, any CSS colour (`lab()` for a print set measured under D50), and
+optional `# title:`, `# source:` and `# SPDX-License-Identifier:` header lines. A set id found twice is an error.
+Licensed libraries (Pantone, RAL, HKS, NCS) are never bundled; a set you own stays on your machine.
 
 ### `relmu scale`
 
@@ -563,7 +590,7 @@ holding `.relmu/`; a pack name found in two places is an error naming both. Cont
   another pack; a target or rule pack name declared twice is an error naming both files.
 - `palettes/<name>.yaml` builds as `relmu build pack:<pack>/<name>`, and `pack:<pack>/<name>` works as a host-config
   palette `path`.
-- `names/` is counted only, until relmu reads named sets.
+- `names/<id>.tsv` adds a named set to `relmu name` (format under `relmu name`).
 
 `RELMU_NO_PACKS=1` turns packs off. The schema is `schema/pack-v1.json`.
 
@@ -643,9 +670,10 @@ func main() {
 | `gamut` | membership in sRGB, Display P3, A98, Rec.2020, ProPhoto and ACEScg, `Smallest`, `ClipChroma`, `MapCSS` (CSS Color 4), a report of the colours that moved |
 | `contrast` | WCAG 2 ratio, APCA Lc, OKLab ΔE, tiers |
 | `scale` | 100…900 ramps, contrast-targeted steps, gradients |
+| `names` | named colour sets (built-in and your own `*.tsv`), nearest name by CIEDE2000 |
 | `spectral` | CIE 1931 2° colour-matching functions, spectral locus, dominant wavelength and purity, CCT and Duv (Ohno 2013), Pointer’s gamut, photon units |
 
-All five import only the Go standard library. `spectral` embeds the CIE 1931 2° colour-matching functions, © CIE,
+All six import only the Go standard library. `spectral` embeds the CIE 1931 2° colour-matching functions, © CIE,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([DOI 10.25039/CIE.DS.xvudnb9b](https://doi.org/10.25039/CIE.DS.xvudnb9b)),
 and Pointer’s 1980 gamut table ([doi:10.1002/col.5080050308](https://doi.org/10.1002/col.5080050308)).
 

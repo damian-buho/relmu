@@ -39,6 +39,9 @@ msgstr "%s не має команди %q. Можливо, ви мали на у�
 msgid "%s has no command %q.\nRun %s --help to see every command."
 msgstr "%s не має команди %q.\nЗапустіть %s --help, щоб побачити всі команди."
 
+msgid "%s has no variant %q."
+msgstr "%s не має варіанта %q."
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s потребує %s (отримано %d).\nВикористання: %s\nЗапустіть %s --help, щоб побачити всі прапорці."
 
@@ -117,6 +120,9 @@ msgstr "--quiet і --verbose виключають одне одного; вка�
 msgid "--ratio needs --on <background>."
 msgstr "--ratio потребує --on <тло>."
 
+msgid "--set takes a named set (%s), not %q."
+msgstr "--set приймає іменований набір (%s), а не %q."
+
 msgid "--space takes srgb, oklab or oklch, not %q."
 msgstr "--space приймає srgb, oklab або oklch, а не %q."
 
@@ -135,8 +141,11 @@ msgstr "--tier приймає body, text, dim або legible, а не %q."
 msgid "--to takes a colour model (%s), not %q."
 msgstr "--to приймає модель кольору (%s), а не %q."
 
-msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
-msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
+msgid "--variant needs --palette."
+msgstr "--variant потребує --palette."
+
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, its names subdirectory adds named sets (*.tsv) to relmu name, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr "Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, його підкаталог names додає іменовані набори (*.tsv) до relmu name, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети."
 
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr "Екран не може показати чисте спектральне світло; кожен колір — це найнасиченіший колір sRGB відтінку цього світла."
@@ -213,6 +222,9 @@ msgstr "Циліндричні"
 msgid "Details: %s"
 msgstr "Подробиці: %s"
 
+msgid "Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."
+msgstr "Відстані обчислюються за CIEDE2000; приблизно 1 ледве помітна. Іменовані набори — це вбудовані, файли *.tsv у $XDG_DATA_HOME/relmu/names і каталог names кожного пакета. З --palette — найближчий тег кожного варіанта."
+
 msgid "Documentation:"
 msgstr "Документація:"
 
@@ -257,6 +269,12 @@ msgstr "Вимірює контраст WCAG 2 і APCA кольору на тл�
 
 msgid "Mix two colours like CSS color-mix()"
 msgstr "Змішує два кольори, як color-mix() у CSS"
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"
+msgstr "Називає колір: назва відтінку, крок кола, найближчий запис кожного іменованого набору та палітри"
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette."
+msgstr "Називає колір: назва відтінку, крок кола, найближчий запис кожного іменованого набору та палітри."
 
 msgid "Name a file instead."
 msgstr "Вкажіть натомість файл."
@@ -426,6 +444,9 @@ msgstr "другий “/”"
 msgid "all pass"
 msgstr "усі проходять"
 
+msgid "also the nearest tag of this palette `file`"
+msgstr "також найближчий тег цієї палітри `file`"
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: додайте рядок нижче до ~/.bashrc (потрібен пакет bash-completion)."
 
@@ -474,6 +495,9 @@ msgstr "гамут"
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr "hex потребує 3, 4, 6 або 8 цифр, отримано %d"
 
+msgid "hue name"
+msgstr "назва відтінку"
+
 msgid "input `format` (default: the one claiming the file suffix)"
 msgstr "`формат` вхідних даних (типово: той, що претендує на суфікс файлу)"
 
@@ -513,6 +537,9 @@ msgstr "такого файлу немає"
 msgid "no tier"
 msgstr "жодного рівня"
 
+msgid "none (achromatic)"
+msgstr "немає (ахроматичний)"
+
 msgid "number of stops, 2 or more"
 msgstr "кількість точок, 2 або більше"
 
@@ -528,11 +555,20 @@ msgstr "на білому"
 msgid "one record per line, tab-separated, no colour or alignment"
 msgstr "один запис на рядок, розділений табуляцією, без кольору й вирівнювання"
 
+msgid "only this named `set`; repeat for more"
+msgstr "лише цей іменований набір `set`; повторіть для інших"
+
+msgid "only this palette `variant`"
+msgstr "лише цей варіант `variant` палітри"
+
 msgid "output `format`, or relmu for a palette"
 msgstr "`формат` виводу або relmu для палітри"
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
 msgstr "поза sRGB; відображення гамута CSS дає %s (%s), ΔE %.4f"
+
+msgid "palette %s"
+msgstr "палітра %s"
 
 msgid "passes"
 msgstr "проходить"
@@ -635,6 +671,9 @@ msgstr "`файл` словника замість убудованого"
 
 msgid "waiting for the answer…"
 msgstr "чекаю на відповідь…"
+
+msgid "wheel step"
+msgstr "крок кола"
 
 msgid "when to colour the output"
 msgstr "коли розфарбовувати вивід"

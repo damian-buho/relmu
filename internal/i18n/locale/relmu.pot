@@ -38,6 +38,9 @@ msgstr ""
 msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
 msgstr ""
 
+msgid "%s has no variant %q."
+msgstr ""
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr ""
 
@@ -116,6 +119,9 @@ msgstr ""
 msgid "--ratio needs --on <background>."
 msgstr ""
 
+msgid "--set takes a named set (%s), not %q."
+msgstr ""
+
 msgid "--space takes srgb, oklab or oklch, not %q."
 msgstr ""
 
@@ -134,7 +140,10 @@ msgstr ""
 msgid "--to takes a colour model (%s), not %q."
 msgstr ""
 
-msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgid "--variant needs --palette."
+msgstr ""
+
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, its names subdirectory adds named sets (*.tsv) to relmu name, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr ""
 
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
@@ -212,6 +221,9 @@ msgstr ""
 msgid "Details: %s"
 msgstr ""
 
+msgid "Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."
+msgstr ""
+
 msgid "Documentation:"
 msgstr ""
 
@@ -255,6 +267,12 @@ msgid "Measure WCAG 2 and APCA contrast of a colour on a background."
 msgstr ""
 
 msgid "Mix two colours like CSS color-mix()"
+msgstr ""
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"
+msgstr ""
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette."
 msgstr ""
 
 msgid "Name a file instead."
@@ -425,6 +443,9 @@ msgstr ""
 msgid "all pass"
 msgstr ""
 
+msgid "also the nearest tag of this palette `file`"
+msgstr ""
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr ""
 
@@ -473,6 +494,9 @@ msgstr ""
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr ""
 
+msgid "hue name"
+msgstr ""
+
 msgid "input `format` (default: the one claiming the file suffix)"
 msgstr ""
 
@@ -512,6 +536,9 @@ msgstr ""
 msgid "no tier"
 msgstr ""
 
+msgid "none (achromatic)"
+msgstr ""
+
 msgid "number of stops, 2 or more"
 msgstr ""
 
@@ -527,10 +554,19 @@ msgstr ""
 msgid "one record per line, tab-separated, no colour or alignment"
 msgstr ""
 
+msgid "only this named `set`; repeat for more"
+msgstr ""
+
+msgid "only this palette `variant`"
+msgstr ""
+
 msgid "output `format`, or relmu for a palette"
 msgstr ""
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
+msgstr ""
+
+msgid "palette %s"
 msgstr ""
 
 msgid "passes"
@@ -633,6 +669,9 @@ msgid "vocabulary `file` instead of the embedded one"
 msgstr ""
 
 msgid "waiting for the answer…"
+msgstr ""
+
+msgid "wheel step"
 msgstr ""
 
 msgid "when to colour the output"

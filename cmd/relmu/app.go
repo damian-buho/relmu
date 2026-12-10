@@ -101,7 +101,7 @@ func (a *app) root() *cobra.Command {
 	pf.BoolVarP(&a.quiet, "quiet", "q", false, i18n.T("print only the essential result"))
 	pf.BoolVarP(&a.verbose, "verbose", "v", false, i18n.T("log each decision and every file read to stderr"))
 	root.AddGroup(&cobra.Group{ID: colourGroup, Title: i18n.T("Colour commands:")})
-	for _, c := range []*cobra.Command{a.colorCmd(), a.contrastCmd(), a.gradientCmd(), a.mixCmd(), a.scaleCmd(), a.spectrumCmd()} {
+	for _, c := range []*cobra.Command{a.colorCmd(), a.contrastCmd(), a.gradientCmd(), a.mixCmd(), a.nameCmd(), a.scaleCmd(), a.spectrumCmd()} {
 		c.GroupID = colourGroup
 		root.AddCommand(c)
 	}

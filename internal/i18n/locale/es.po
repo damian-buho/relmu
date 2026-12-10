@@ -39,6 +39,9 @@ msgstr "%s no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta %s --help para 
 msgid "%s has no command %q.\nRun %s --help to see every command."
 msgstr "%s no tiene el comando %q.\nEjecuta %s --help para ver todos los comandos."
 
+msgid "%s has no variant %q."
+msgstr "%s no tiene la variante %q."
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s requiere %s (recibidos: %d).\nUso: %s\nEjecuta %s --help para ver todas las opciones."
 
@@ -117,6 +120,9 @@ msgstr "--quiet y --verbose se anulan entre sí; indica solo una."
 msgid "--ratio needs --on <background>."
 msgstr "--ratio necesita --on <fondo>."
 
+msgid "--set takes a named set (%s), not %q."
+msgstr "--set acepta un conjunto con nombre (%s), no %q."
+
 msgid "--space takes srgb, oklab or oklch, not %q."
 msgstr "--space admite srgb, oklab u oklch, no %q."
 
@@ -135,8 +141,11 @@ msgstr "--tier admite body, text, dim o legible, no %q."
 msgid "--to takes a colour model (%s), not %q."
 msgstr "--to acepta un modelo de color (%s), no %q."
 
-msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
-msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
+msgid "--variant needs --palette."
+msgstr "--variant necesita --palette."
+
+msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, its names subdirectory adds named sets (*.tsv) to relmu name, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
+msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, su subdirectorio names añade conjuntos con nombre (*.tsv) a relmu name, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
 
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr "Una pantalla no puede mostrar luz espectral pura; cada color es el color sRGB más saturado del tono de la luz."
@@ -213,6 +222,9 @@ msgstr "Cilíndricos"
 msgid "Details: %s"
 msgstr "Detalles: %s"
 
+msgid "Distances are CIEDE2000; about 1 is just noticeable. Named sets are the built-in ones, *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant."
+msgstr "Las distancias son CIEDE2000; alrededor de 1 apenas se nota. Los conjuntos con nombre son los integrados, los archivos *.tsv de $XDG_DATA_HOME/relmu/names y el directorio names de cada paquete. Con --palette, la etiqueta más cercana de cada variante."
+
 msgid "Documentation:"
 msgstr "Documentación:"
 
@@ -257,6 +269,12 @@ msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo."
 
 msgid "Mix two colours like CSS color-mix()"
 msgstr "Mezcla dos colores como color-mix() de CSS"
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"
+msgstr "Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta"
+
+msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette."
+msgstr "Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta."
 
 msgid "Name a file instead."
 msgstr "Indica un archivo en su lugar."
@@ -426,6 +444,9 @@ msgstr "una segunda “/”"
 msgid "all pass"
 msgstr "todos cumplen"
 
+msgid "also the nearest tag of this palette `file`"
+msgstr "también la etiqueta más cercana de esta paleta `file`"
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: añade la línea de abajo a ~/.bashrc (requiere el paquete bash-completion)."
 
@@ -474,6 +495,9 @@ msgstr "gamut"
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr "hex requiere 3, 4, 6 u 8 dígitos, hay %d"
 
+msgid "hue name"
+msgstr "nombre del tono"
+
 msgid "input `format` (default: the one claiming the file suffix)"
 msgstr "`formato` de entrada (por defecto: el que reclama el sufijo del archivo)"
 
@@ -513,6 +537,9 @@ msgstr "no existe el archivo"
 msgid "no tier"
 msgstr "ningún nivel"
 
+msgid "none (achromatic)"
+msgstr "ninguno (acromático)"
+
 msgid "number of stops, 2 or more"
 msgstr "número de puntos, 2 o más"
 
@@ -528,11 +555,20 @@ msgstr "sobre blanco"
 msgid "one record per line, tab-separated, no colour or alignment"
 msgstr "un registro por línea, separado por tabuladores, sin color ni alineación"
 
+msgid "only this named `set`; repeat for more"
+msgstr "solo este conjunto con nombre `set`; repítelo para más"
+
+msgid "only this palette `variant`"
+msgstr "solo esta variante `variant` de la paleta"
+
 msgid "output `format`, or relmu for a palette"
 msgstr "`formato` de salida, o relmu para una paleta"
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
 msgstr "fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
+
+msgid "palette %s"
+msgstr "paleta %s"
 
 msgid "passes"
 msgstr "cumple"
@@ -635,6 +671,9 @@ msgstr "`archivo` de vocabulario en lugar del integrado"
 
 msgid "waiting for the answer…"
 msgstr "esperando la respuesta…"
+
+msgid "wheel step"
+msgstr "paso de la rueda"
 
 msgid "when to colour the output"
 msgstr "cuándo colorear la salida"
