@@ -25,8 +25,6 @@ const formatName = "wallpaper"
 // Styles lists the pictures, the default first.
 var Styles = []string{"ridges", "bands"}
 
-// hues are the vocabulary hue names, in wheel order.
-var hues = []string{"red", "orange", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "magenta", "pink"}
 
 // maxSide bounds width and height, so an option typo cannot ask for a gigapixel file.
 const maxSide = 16384
@@ -79,12 +77,15 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	if style == "" {
 		style = Styles[0]
 	}
+	if len(t.HueNames()) == 0 {
+		return nil, fmt.Errorf("wallpaper: the vocabulary names no generated hue to draw")
+	}
 	out := map[string][]byte{}
 	for _, v := range t.Variants {
 		p := &format.Picker{V: v}
 		seed := fnv.New64a()
 		_, _ = seed.Write([]byte(t.Name + "\x00" + v.Name))
-		d := &drawing{w: float64(w), h: float64(h), p: p, seed: seed.Sum64()}
+		d := &drawing{w: float64(w), h: float64(h), p: p, hues: t.HueNames(), seed: seed.Sum64()}
 		switch style {
 		case "bands":
 			d.bands()
@@ -110,6 +111,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 type drawing struct {
 	w, h float64
 	p    *format.Picker
+	hues []string
 	seed uint64
 	body strings.Builder
 	err  error
@@ -143,10 +145,10 @@ func (d *drawing) ridges() {
 	accent := d.p.Pick("accent")
 	fmt.Fprintf(&d.body, "<circle cx=\"%s\" cy=\"%s\" r=\"%s\" fill=\"%s\" opacity=\"0.25\"/>\n", num(sx), num(sy), num(sr*1.6), accent.Hex())
 	fmt.Fprintf(&d.body, "<circle cx=\"%s\" cy=\"%s\" r=\"%s\" fill=\"%s\"/>\n", num(sx), num(sy), num(sr), accent.Hex())
-	start := int(d.rand() * float64(len(hues)))
+	start := int(d.rand() * float64(len(d.hues)))
 	const layers, steps = 6, 240
 	for i := range layers {
-		hue := d.p.Pick(hues[(start+i*2)%len(hues)])
+		hue := d.p.Pick(d.hues[(start+i*2)%len(d.hues)])
 		fill := d.mix(bg, hue, 0.2+0.6*float64(i)/(layers-1))
 		base := d.h * (0.5 + 0.08*float64(i))
 		amp := d.h * (0.07 - 0.008*float64(i))
@@ -169,9 +171,9 @@ func (d *drawing) bands() {
 	bg := d.p.Pick("bg")
 	fmt.Fprintf(&d.body, "<rect width=\"%s\" height=\"%s\" fill=\"%s\"/>\n", num(d.w), num(d.h), bg.Hex())
 	margin := d.h * 0.08
-	bw := (d.w - 2*margin) / float64(len(hues))
+	bw := (d.w - 2*margin) / float64(len(d.hues))
 	half := (d.h - 2*margin) / 2
-	for i, name := range hues {
+	for i, name := range d.hues {
 		x := margin + bw*float64(i)
 		for j, tag := range []string{name, "bright-" + name} {
 			fmt.Fprintf(&d.body, "<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\" fill=\"%s\" shape-rendering=\"crispEdges\"/>\n",

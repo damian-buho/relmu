@@ -575,6 +575,17 @@ func (t *Theme) PickAll() error {
 // Roles are the syntax roles of the theme’s vocabulary, in vocabulary order.
 func (t *Theme) Roles() []vocabulary.Role { return t.vocab.Roles }
 
+// HueNames lists the vocabulary’s generated hue names in declaration order, dark siblings (brown) left out.
+func (t *Theme) HueNames() []string {
+	var out []string
+	for _, h := range t.vocab.Hues {
+		if h.Generated() && h.Below == 0 {
+			out = append(out, h.Name)
+		}
+	}
+	return out
+}
+
 // Tags lists every tag `build` resolves when no target asks: the vocabulary’s, the surfaces and every pair’s.
 func (t *Theme) Tags() []string {
 	seen := map[string]bool{}

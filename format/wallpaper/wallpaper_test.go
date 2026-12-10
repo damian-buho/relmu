@@ -17,6 +17,9 @@ import (
 	"kiota.ch/damian-buho/relmu/format"
 	"kiota.ch/damian-buho/relmu/internal/importtest"
 	"kiota.ch/damian-buho/relmu/internal/labtest"
+	"kiota.ch/damian-buho/relmu/palette"
+	"kiota.ch/damian-buho/relmu/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/rules"
 )
 
 const (
@@ -101,6 +104,50 @@ func TestConfigure_Edges(t *testing.T) {
 	} {
 		if _, err := format.Configure(Exporter{}, want); err == nil || !strings.Contains(err.Error(), opt) {
 			t.Errorf("%v: %v, want %s", want, err, opt)
+		}
+	}
+}
+
+// bands draws one band pair per hue name of the theme’s own vocabulary, not a fixed list.
+func TestExport_HuesFromVocabulary(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "palette", "vocabulary", "default.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	src := string(data)
+	for _, name := range []string{"orange", "teal", "cyan", "indigo", "purple", "magenta", "pink"} {
+		src = strings.Replace(src, "  - {name: "+name+", ", "  - {generate: false, name: "+name+", ", 1)
+	}
+	vocab, err := vocabulary.Parse([]byte(src), "four-hues")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Load(filepath.Join(labtest.Dir(), "deus.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	theme, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := theme.HueNames(); strings.Join(got, " ") != "red yellow green blue" {
+		t.Fatalf("hue names %v", got)
+	}
+	e, err := format.Configure(Exporter{}, map[string]string{optStyle: "bands"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := e.Export(theme)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, svg := range files {
+		if n := strings.Count(string(svg), "shape-rendering=\"crispEdges\""); n != 8 {
+			t.Errorf("%s: %d bands, want 8 (4 hues, normal and bright)", name, n)
 		}
 	}
 }
