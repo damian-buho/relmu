@@ -62,7 +62,7 @@ func (a *app) buildCmd() *cobra.Command {
 			}
 			var outs []rendered
 			var report *palette.Report
-			err = a.spin(cmd.Context(), i18n.Tf("building %s…", origin), func() error {
+			err = a.work(cmd.Context(), i18n.Tf("building %s…", origin), func() error {
 				opt, err := a.engine(vocabPath, rulesDir)
 				if err != nil {
 					return err

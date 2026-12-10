@@ -25,7 +25,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, errb := runCLI(t, env(), "convert", deusDark, "--to", konsoleFormat, "--rules", t.TempDir())
-	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "# Deus palette report\n") {
+	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "converting "+deusDark+"…\n# Deus palette report\n") {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
 }

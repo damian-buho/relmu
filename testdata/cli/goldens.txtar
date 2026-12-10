@@ -72,6 +72,7 @@ exit 0
   [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
   [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
 --- stderr
+[2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
 Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
 -- 256 --help --
@@ -147,6 +148,7 @@ exit 0
   [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
   [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
 --- stderr
+[2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
 Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
 -- 16 --help --
@@ -222,6 +224,7 @@ exit 0
   [34mdark[m   80 tags, 13 pairs, 17 nudges  [32mall pass[m
   [34mlight[m  80 tags, 13 pairs, 27 nudges  [32mall pass[m
 --- stderr
+[2mbuilding ../../testdata/ember.yaml…[m
 [2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
 Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
 -- nocolor --help --
@@ -297,6 +300,7 @@ Ember palette
   dark   80 tags, 13 pairs, 17 nudges  all pass
   light  80 tags, 13 pairs, 27 nudges  all pass
 --- stderr
+building ../../testdata/ember.yaml…
 Run relmu build ../../testdata/ember.yaml --all for the full report.
 Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
 -- en color 0 args --

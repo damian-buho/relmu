@@ -39,7 +39,7 @@ func (a *app) convertCmd() *cobra.Command {
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
 		Example: "  relmu convert ember-dark.colorscheme --to opencode\n  relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml\n  relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme\n  relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/",
 		Args:    cobra.ExactArgs(1),
-		RunE: func(_ *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, args []string) error {
 			reg, err := a.registry(targetsDir)
 			if err != nil {
 				return err
@@ -66,16 +66,20 @@ func (a *app) convertCmd() *cobra.Command {
 				p.Name = strings.TrimSuffix(filepath.Base(origin), filepath.Ext(origin))
 				a.log.Debug("theme names nothing, named after its file", "input", origin, "name", p.Name)
 			}
-			opt, err := a.engine(vocabPath, rulesDir)
-			if err != nil {
+			var theme *palette.Theme
+			var files map[string][]byte
+			err = a.work(cmd.Context(), i18n.Tf("converting %s…", origin), func() error {
+				opt, err := a.engine(vocabPath, rulesDir)
+				if err != nil {
+					return err
+				}
+				opt.Faithful = true
+				if theme, err = palette.Resolve(p, opt); err != nil {
+					return badInput(fmt.Errorf("%s: %w", origin, err))
+				}
+				files, err = a.convertTo(reg, to, templates, options, p, theme)
 				return err
-			}
-			opt.Faithful = true
-			theme, err := palette.Resolve(p, opt)
-			if err != nil {
-				return badInput(fmt.Errorf("%s: %w", origin, err))
-			}
-			files, err := a.convertTo(reg, to, templates, options, p, theme)
+			})
 			if err != nil {
 				return err
 			}

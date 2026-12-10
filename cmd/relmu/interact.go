@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 
 	"charm.land/bubbles/v2/spinner"
@@ -103,6 +104,14 @@ func (a *app) spin(ctx context.Context, label string, job func() error) error {
 		err = nil
 	}
 	return errors.Join(<-done, err)
+}
+
+// work runs a long job under a spinner on a terminal, else after saying once on stderr what it does.
+func (a *app) work(ctx context.Context, label string, job func() error) error {
+	if !a.quiet && !a.verbose && !isTTY(a.stderr.Forward) {
+		fmt.Fprintln(a.stderr, styleDim.Render(label))
+	}
+	return a.spin(ctx, label, job)
 }
 
 // interrupted is the message of a run stopped by Ctrl-C.

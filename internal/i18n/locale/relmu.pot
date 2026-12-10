@@ -29,6 +29,9 @@ msgstr ""
 msgid "%s has no command %q.\nRun %s --help to see every command."
 msgstr ""
 
+msgid "%s has no command %q. Did you mean %s?\nRun %s --help to see every command."
+msgstr ""
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr ""
 
@@ -287,7 +290,7 @@ msgstr ""
 msgid "Run %s --help for every flag."
 msgstr ""
 
-msgid "Run relmu <command> --help for a command’s flags."
+msgid "Run %s <command> --help for a command’s flags."
 msgstr ""
 
 msgid "Run relmu build %s --all for the full report."
@@ -372,6 +375,9 @@ msgid "can’t read %q as a flag"
 msgstr ""
 
 msgid "command"
+msgstr ""
+
+msgid "converting %s…"
 msgstr ""
 
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"

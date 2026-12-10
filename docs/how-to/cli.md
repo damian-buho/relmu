@@ -54,6 +54,9 @@ screen links its section of this page.
 
 Messages follow `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`: English, Spanish and Ukrainian ship in the binary.
 
+`build`, `convert` and `check-updates` show a spinner on stderr while they work; with stderr not a terminal, `build`
+and `convert` print one line naming the file instead, and `--quiet` silences both.
+
 Tables wrap to `COLUMNS`, else to the terminal’s width; piped output never wraps. relmu writes every file through a
 temporary `.<name>.*` file beside it and renames it into place, so a reader never sees half a file; `TMPDIR` is not
 used, since a rename across file systems is not atomic.
