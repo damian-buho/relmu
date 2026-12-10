@@ -110,6 +110,11 @@ pairs:
   - {fg: bright-blue, bg: ansi-black, tier: legible}
   - {fg: bright-magenta, bg: ansi-black, tier: legible}
 
+# Status groups: every two tags of a group carry opposite meanings and must stay apart under colour-vision simulation.
+status:
+  - [error, warning, success]
+  - [diff-added, diff-removed]
+
 # Syntax roles: tier, fallback, and the TextMate scopes, Tree-sitter captures and LSP semantic token types they style.
 roles:
   - name: variable

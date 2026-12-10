@@ -12,6 +12,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/contrast"
 	"kiota.ch/damian-buho/relmu/internal/i18n"
 	"kiota.ch/damian-buho/relmu/palette"
 )
@@ -55,6 +56,18 @@ func (a *app) buildSummary(r *palette.Report, input string) {
 			if p.Hard && !p.Pass {
 				n++
 				below = append(below, []string{v.Name, i18n.Tf("%s on %s", p.FG, p.BG), "", i18n.Tf("WCAG %.2f, APCA Lc %.0f", p.WCAG, p.APCA), i18n.Tf("needs %s", p.Tier)})
+			}
+		}
+		for _, p := range v.Vision {
+			if p.Hard && !p.Pass {
+				n++
+				worst := contrast.Deficiencies[0]
+				for _, d := range contrast.Deficiencies {
+					if p.Seen[d].DeltaE < p.Seen[worst].DeltaE {
+						worst = d
+					}
+				}
+				below = append(below, []string{v.Name, p.A + " / " + p.B, "", i18n.Tf("as %s sees it: ΔE %.3f, ΔE00 %.1f", worst, p.Seen[worst].DeltaE, p.Seen[worst].DeltaE00), i18n.T("needs to stay apart")})
 			}
 		}
 		status := i18n.T("all pass")

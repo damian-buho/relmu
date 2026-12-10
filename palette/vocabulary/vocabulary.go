@@ -59,6 +59,7 @@ type Vocabulary struct {
 	Tiers      map[string]string   `yaml:"tiers" json:"tiers"`
 	Pairs      []Pair              `yaml:"pairs" json:"pairs"`
 	Roles      []Role              `yaml:"roles,omitempty" json:"roles,omitempty"`
+	Status     [][]string          `yaml:"status,omitempty" json:"status,omitempty"`
 	// Order is every tag in declaration order: fallback keys, tier keys, hue names and their bright twins, pair tags, roles.
 	Order []string `yaml:"-" json:"-"`
 }
@@ -105,6 +106,11 @@ func Parse(data []byte, origin string) (*Vocabulary, error) {
 		}
 		v.Fallback[r.Name] = r.Fallback
 		v.Tiers[r.Name] = r.Tier
+	}
+	for _, g := range v.Status {
+		if len(g) < 2 {
+			return nil, fmt.Errorf("vocabulary %s: status group %v needs at least two tags", origin, g)
+		}
 	}
 	v.Order = order(&node, &v)
 	return &v, nil

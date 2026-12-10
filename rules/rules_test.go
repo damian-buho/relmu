@@ -43,12 +43,15 @@ func tierGate(t *testing.T, s *Set) *Gate {
 
 func TestLoad_Builtin(t *testing.T) {
 	s := mustLoad(t, filepath.Join(t.TempDir(), "missing"))
-	if got := strings.Join(s.Names(), ","); got != "distinctness,surfaces,tiers" {
+	if got := strings.Join(s.Names(), ","); got != "distinctness,surfaces,tiers,vision" {
 		t.Errorf("packs = %s", got)
 	}
 	tierGate(t, s)
-	if h := s.Gates(AppliesHues); len(h) != 1 || h[0].Level != Soft {
-		t.Errorf("hue gates = %v, want one soft gate", h)
+	if h := s.Gates(AppliesHues); len(h) != 2 || h[0].Level != Soft || h[1].Level != Soft {
+		t.Errorf("hue gates = %v, want two soft gates", h)
+	}
+	if st := s.Gates(AppliesStatus); len(st) != 1 || st[0].String() != "vision/status-apart" || st[0].Level != Hard {
+		t.Errorf("status gates = %v, want [vision/status-apart] hard", st)
 	}
 	if got := strings.Join(s.Strings("surfaces", "tag"), ","); got != "bg,bg-line" {
 		t.Errorf("surfaces = %s", got)
@@ -314,5 +317,38 @@ func TestEnv_FunctionErrors(t *testing.T) {
 	}
 	if c := color.MustParse("gold"); NewColour(c).Color() != c {
 		t.Error("Colour.Color lost the colour")
+	}
+}
+
+// The vision gate holds both just-noticeable differences: OKLab 0.02 binds on mid greys, CIEDE2000 1 on dark ones.
+func TestVisionGate_Edges(t *testing.T) {
+	g := mustLoad(t, "").Gates(AppliesStatus)[0]
+	eval := func(a, b color.Color) bool {
+		t.Helper()
+		ok, _, err := g.Eval(a, b, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return ok
+	}
+	mid := color.OKLCH(0.5, 0, 0)
+	if eval(mid, color.OKLCH(0.5198, 0, 0)) || !eval(mid, color.OKLCH(0.5202, 0, 0)) {
+		t.Error("OKLab edge at 0.02")
+	}
+	dark := color.OKLCH(0.1, 0, 0)
+	lo, hi := 0.0, 0.2
+	for range 60 {
+		if step := (lo + hi) / 2; contrast.DeltaE00(dark, color.OKLCH(0.1+step, 0, 0)) < 1 {
+			lo = step
+		} else {
+			hi = step
+		}
+	}
+	under, over := color.OKLCH(0.1+lo*0.99, 0, 0), color.OKLCH(0.1+lo*1.01, 0, 0)
+	if contrast.DeltaEOK(dark, under) < 0.02 {
+		t.Fatalf("OKLab binds too at ΔE00 1: %g", contrast.DeltaEOK(dark, under))
+	}
+	if eval(dark, under) || !eval(dark, over) {
+		t.Errorf("CIEDE2000 edge at 1 (L step %g)", lo)
 	}
 }

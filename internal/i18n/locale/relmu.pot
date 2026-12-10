@@ -446,6 +446,9 @@ msgstr ""
 msgid "also the nearest tag of this palette `file`"
 msgstr ""
 
+msgid "as %s sees it: ΔE %.3f, ΔE00 %.1f"
+msgstr ""
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr ""
 
@@ -519,6 +522,9 @@ msgid "missing “)”"
 msgstr ""
 
 msgid "needs %s"
+msgstr ""
+
+msgid "needs to stay apart"
 msgstr ""
 
 msgid "never prompt; fail instead when an argument is missing"

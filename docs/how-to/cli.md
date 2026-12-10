@@ -392,8 +392,17 @@ lightness nudge. `--json` adds the hue name and wheel step of each colour and a 
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
-keywords. The tiers, the surfaces and the distinctness check are CEL rule packs: a pack of the same name in
-`$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
+keywords. The tiers, the surfaces, the distinctness check and the colour-vision check are CEL rule packs: a pack of
+the same name in `$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
+
+Colour vision: the status tags of each vocabulary `status` group (`error`, `warning`, `success`; `diff-added`,
+`diff-removed`) must stay apart as people with protanopia, deuteranopia and tritanopia see them, simulated after
+[Machado, Oliveira and Fernandes 2009](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html)
+at severity 1. Both distances must reach one just-noticeable difference: OKLab ΔE 0.02 and CIEDE2000 1. Near black
+the second is the stricter. A pair below fails the build like a tag below its tier; other hue pairs are checked
+best effort. The report lists every status pair with its distance under each simulation, and the `preview` target
+shows every variant once more as each type sees it. In your own rule packs, `cvd(colour, 'deutan')` (or `'protan'`,
+`'tritan'`, with an optional severity 0…1) gives the simulated colour.
 
 ### `relmu fmt`
 

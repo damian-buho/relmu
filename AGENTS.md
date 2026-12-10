@@ -21,6 +21,13 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   tags REUSE reads, so the licence lives once; `names/sets/` is rewritten by `.scripts/build-named-sets.py` from the
   pinned upstream packages its `source` lines name. ISCC–NBS is not bundled: its centroids reach sRGB only through
   Munsell renotation data (RIT, research use only). A set id found twice (built in, user, pack) is an error
+- Colour-vision simulation is `contrast.Simulate` over Machado 2009’s published matrices (`machado-2009.csv`,
+  `LicenseRef-Facts`) on linear sRGB, interpolated between tenths. colour-science 0.4.6 extrapolates from the next two
+  tenths instead, so in-between goldens blend its table by hand. CEL `cvd(colour, type[, severity])`; the `vision`
+  rule pack gates every two tags of each vocabulary `status` group (hard: OKLab 0.02 and ΔE00 1 for every type) and
+  hue pairs (soft). The report’s vision section and `preview`’s simulated sections (after `SimulatedMarker`) are not
+  in palette-lab’s output: parity tests run on palette-lab’s vocabulary (no `status`) and trim with
+  `preview.WithoutSimulations`
 - `color.Color` stores OKLCH; OKLab → sRGB uses Ottosson’s published matrices and sRGB → OKLab their exact float64
   inverse, so a round trip holds to 1e-12 and halves round up (`byte255`)
 - APCA is clean-room from the published formula; `apca-w3` (W3-only licence) is a black-box reference for

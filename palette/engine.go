@@ -44,6 +44,7 @@ type Theme struct {
 	tiers             map[string]string
 	surfaces          []string
 	tiered, hues      []*rules.Gate
+	status            []*rules.Gate
 	log               *slog.Logger
 	faithful          bool
 }
@@ -108,6 +109,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	t := &Theme{
 		Name: p.Name, Description: p.Description, Author: p.Author, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
 		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
+		status: opt.Rules.Gates(rules.AppliesStatus),
 	}
 	t.floors = opt.Rules.Floors()
 	for name, f := range p.Floors {

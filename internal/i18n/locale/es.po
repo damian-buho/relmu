@@ -447,6 +447,9 @@ msgstr "todos cumplen"
 msgid "also the nearest tag of this palette `file`"
 msgstr "también la etiqueta más cercana de esta paleta `file`"
 
+msgid "as %s sees it: ΔE %.3f, ΔE00 %.1f"
+msgstr "como lo ve %s: ΔE %.3f, ΔE00 %.1f"
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: añade la línea de abajo a ~/.bashrc (requiere el paquete bash-completion)."
 
@@ -521,6 +524,9 @@ msgstr "falta “)”"
 
 msgid "needs %s"
 msgstr "requiere %s"
+
+msgid "needs to stay apart"
+msgstr "tienen que seguir distinguiéndose"
 
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "nunca pregunta; falla cuando falta un argumento"

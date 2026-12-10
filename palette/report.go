@@ -16,6 +16,9 @@ import (
 	"kiota.ch/damian-buho/relmu/rules"
 )
 
+// VisionHeading opens the report’s colour-vision section, which palette-lab’s report never had.
+const VisionHeading = "Status pairs under colour-vision simulation (Machado 2009, severity 1; OKLab ΔE/ΔE00):"
+
 // closestShown is how many closest hue pairs the report lists.
 const closestShown = 4
 
@@ -33,6 +36,7 @@ type VariantReport struct {
 	Tags    []TagReport   `json:"tags"`
 	Pairs   []PairReport  `json:"pairs"`
 	Closest []HuePair     `json:"closest"`
+	Vision  []VisionPair  `json:"vision"`
 	Nudges  []NudgeReport `json:"nudges"`
 }
 
@@ -64,6 +68,22 @@ type HuePair struct {
 	B        string  `json:"b"`
 	DeltaE   float64 `json:"deltaE"`
 	Distinct bool    `json:"distinct"`
+}
+
+// VisionPair is two status tags measured under each simulated colour-vision deficiency, with the gate verdict.
+type VisionPair struct {
+	A      string                   `json:"a"`
+	B      string                   `json:"b"`
+	Seen   map[string]VisionMeasure `json:"seen"`
+	Pass   bool                     `json:"pass"`
+	Hard   bool                     `json:"hard"`
+	Margin float64                  `json:"margin"`
+}
+
+// VisionMeasure is the distance of a simulated pair in OKLab and CIEDE2000.
+type VisionMeasure struct {
+	DeltaE   float64 `json:"deltaE"`
+	DeltaE00 float64 `json:"deltaE00"`
 }
 
 // NudgeReport is a Nudge with its colours spelled out.
@@ -123,6 +143,14 @@ func (t *Theme) Report() (*Report, error) {
 			return nil, err
 		}
 		vr.Closest = closest
+		if vr.Vision, err = t.vision(v); err != nil {
+			return nil, err
+		}
+		for _, vp := range vr.Vision {
+			if vp.Hard && !vp.Pass {
+				r.Failures++
+			}
+		}
 		for _, n := range v.Nudges {
 			vr.Nudges = append(vr.Nudges, NudgeReport{n, n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
 		}
@@ -198,6 +226,45 @@ func (t *Theme) closest(v *Variant) ([]HuePair, error) {
 	return out, nil
 }
 
+// vision measures every two tags of each status group under each simulated deficiency and runs the status gates.
+func (t *Theme) vision(v *Variant) ([]VisionPair, error) {
+	var out []VisionPair
+	for _, g := range t.vocab.Status {
+		for i, a := range g {
+			for _, b := range g[i+1:] {
+				ca, err := v.Pick(a)
+				if err != nil {
+					return nil, err
+				}
+				cb, err := v.Pick(b)
+				if err != nil {
+					return nil, err
+				}
+				vp := VisionPair{A: a, B: b, Seen: map[string]VisionMeasure{}, Pass: true, Margin: math.Inf(1)}
+				for _, d := range contrast.Deficiencies {
+					sa, _ := contrast.Simulate(ca, d, 1)
+					sb, _ := contrast.Simulate(cb, d, 1)
+					vp.Seen[d] = VisionMeasure{DeltaE: gamut.DeltaEOK(sa, sb), DeltaE00: contrast.DeltaE00(sa, sb)}
+				}
+				for _, gate := range t.status {
+					ok, margin, err := gate.Eval(ca, cb, nil)
+					if err != nil {
+						return nil, err
+					}
+					hard := gate.Level != rules.Soft
+					vp.Pass, vp.Hard, vp.Margin = vp.Pass && ok, vp.Hard || hard, math.Min(vp.Margin, margin)
+				}
+				if math.IsInf(vp.Margin, 1) {
+					vp.Margin = 0
+				}
+				t.log.Debug("vision pair", "variant", v.Name, "a", a, "b", b, "pass", vp.Pass, "margin", vp.Margin)
+				out = append(out, vp)
+			}
+		}
+	}
+	return out, nil
+}
+
 // tieDeltaE is the distance under which two hue pairs count as equally close and keep wheel order.
 const tieDeltaE = 1e-12
 
@@ -234,6 +301,20 @@ func (r *Report) Markdown() string {
 		lines = append(lines, "", "Closest distinct hues (OKLab ΔE, 0.02 is barely visible):", "")
 		for _, h := range v.Closest[:min(closestShown, len(v.Closest))] {
 			lines = append(lines, fmt.Sprintf("- %s / %s: %.3f", h.A, h.B, h.DeltaE))
+		}
+		if len(v.Vision) > 0 {
+			lines = append(lines, "", VisionHeading, "")
+			for _, vp := range v.Vision {
+				seen := make([]string, 0, len(contrast.Deficiencies))
+				for _, d := range contrast.Deficiencies {
+					seen = append(seen, fmt.Sprintf("%s %.3f/%.1f", d, vp.Seen[d].DeltaE, vp.Seen[d].DeltaE00))
+				}
+				verdict := "yes"
+				if !vp.Pass {
+					verdict = map[bool]string{true: "NO", false: "short, best effort"}[vp.Hard]
+				}
+				lines = append(lines, fmt.Sprintf("- %s / %s: %s (%s)", vp.A, vp.B, strings.Join(seen, ", "), verdict))
+			}
 		}
 		lines = append(lines, "", "Lightness nudges:", "")
 		for _, n := range v.Nudges {

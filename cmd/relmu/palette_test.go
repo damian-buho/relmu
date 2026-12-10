@@ -350,3 +350,16 @@ func TestBuild_TargetRendersNoFile(t *testing.T) {
 		t.Errorf("%d %q, %d files", code, errb, len(entries))
 	}
 }
+
+// Two status tags one colour apart fail the colour-vision gate: build exits 4 and the summary names the pair.
+func TestBuild_VisionPairBelow(t *testing.T) {
+	ember := readFile(t, filepath.Join(repoRoot(t), "testdata", "ember.yaml"))
+	pal := strings.Replace(ember, "      comment: {value: ash}\n", "      comment: {value: ash}\n      error: {value: 'oklch(75% 0.15 30)'}\n      warning: {value: 'oklch(75% 0.15 30)'}\n", 1)
+	code, out, _ := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--plain")
+	if code != exitBelowTier || !strings.Contains(out, "below\tdark\terror / warning\t\tas ") || !strings.Contains(out, "needs to stay apart") {
+		t.Errorf("%d %q", code, out)
+	}
+	if code, _, errb := runStdin(t, env(), ember, "build", "-", flagRules, t.TempDir(), "--quiet"); code != exitOK {
+		t.Errorf("ember: %d %s", code, errb)
+	}
+}

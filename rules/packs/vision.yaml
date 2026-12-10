@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: vision
+source:
+  citation: >-
+    Machado, Oliveira and Fernandes (2009), A Physiologically-based Model for Simulation of Color Vision Deficiency,
+    IEEE TVCG 15(6), doi:10.1109/TVCG.2009.113 (severity 1); thresholds: CSS Color 4 §13.2 deltaEOK 0.02 and
+    Mokrzycki and Tatol (2011), Colour difference ΔE – a survey, Machine Graphics and Vision 20(4) (ΔE00 1)
+  url: https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+  year: 2009
+  population: dichromats (protanopia, deuteranopia, tritanopia); anomalous trichromats see less shift
+metrics:
+  ok: >-
+    math.least(deltaE(cvd(fg, 'protan'), cvd(bg, 'protan')), deltaE(cvd(fg, 'deutan'), cvd(bg, 'deutan')),
+    deltaE(cvd(fg, 'tritan'), cvd(bg, 'tritan')))
+  de00: >-
+    math.least(deltaE00(cvd(fg, 'protan'), cvd(bg, 'protan')), deltaE00(cvd(fg, 'deutan'), cvd(bg, 'deutan')),
+    deltaE00(cvd(fg, 'tritan'), cvd(bg, 'tritan')))
+gates:
+  status-apart:
+    level: hard
+    applies: status
+    doc: Two status tags stay at least one just-noticeable difference apart, by OKLab and by CIEDE2000, for every dichromat.
+    pass: m.ok >= 0.02 && m.de00 >= 1.0
+    margin: math.least(m.ok / 0.02, m.de00 / 1.0)
+  hues-apart:
+    level: soft
+    applies: hues
+    doc: Two different hue names stay one just-noticeable difference apart for every dichromat, best effort.
+    pass: m.ok >= 0.02 && m.de00 >= 1.0
+    margin: math.least(m.ok / 0.02, m.de00 / 1.0)

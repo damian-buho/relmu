@@ -55,6 +55,11 @@ func newEnv(doubles []string) (*cel.Env, error) {
 				cel.FunctionBinding(func(a ...ref.Val) ref.Val { return mixVal(adapter, a[0], a[1], a[2], string(color.SpaceOKLab)) })),
 			cel.Overload("mix_colour_colour_double_string", []*cel.Type{colourT, colourT, cel.DoubleType, cel.StringType}, colourT,
 				cel.FunctionBinding(func(a ...ref.Val) ref.Val { return mixVal(adapter, a[0], a[1], a[2], fmt.Sprint(a[3].Value())) }))),
+		cel.Function("cvd",
+			cel.Overload("cvd_colour_string", []*cel.Type{colourT, cel.StringType}, colourT,
+				cel.BinaryBinding(func(c, d ref.Val) ref.Val { return cvdVal(adapter, c, d, types.Double(1)) })),
+			cel.Overload("cvd_colour_string_double", []*cel.Type{colourT, cel.StringType, cel.DoubleType}, colourT,
+				cel.FunctionBinding(func(a ...ref.Val) ref.Val { return cvdVal(adapter, a[0], a[1], a[2]) }))),
 	}
 	for _, d := range doubles {
 		opts = append(opts, cel.Variable(d, cel.DoubleType))
@@ -82,6 +87,15 @@ func mixVal(adapter types.Adapter, a, b, p ref.Val, space string) ref.Val {
 	out, err := color.Mix(colourOf(a), colourOf(b), float64(p.(types.Double)), sp)
 	if err != nil {
 		return types.NewErr("mix: %v", err)
+	}
+	return adapter.NativeToValue(NewColour(out))
+}
+
+// cvdVal is CEL `cvd(c, type[, severity])`: c as seen with protan, deutan or tritan deficiency, severity 1 by default.
+func cvdVal(adapter types.Adapter, c, d, severity ref.Val) ref.Val {
+	out, err := contrast.Simulate(colourOf(c), fmt.Sprint(d.Value()), float64(severity.(types.Double)))
+	if err != nil {
+		return types.NewErr("cvd: %v", err)
 	}
 	return adapter.NativeToValue(NewColour(out))
 }

@@ -35,7 +35,7 @@
         "required": ["level", "applies", "pass"],
         "properties": {
           "level": { "enum": ["hard", "soft"] },
-          "applies": { "enum": ["tiered", "hues"] },
+          "applies": { "enum": ["tiered", "hues", "status"] },
           "pass": { "type": "string", "description": "CEL bool expression." },
           "margin": { "type": "string", "description": "CEL double expression, 1 or more passes; ranks best-effort candidates." },
           "doc": { "type": "string" }

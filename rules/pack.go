@@ -30,6 +30,8 @@ const (
 	AppliesTiered = "tiered"
 	// AppliesHues checks every pair of distinct generated hue names.
 	AppliesHues = "hues"
+	// AppliesStatus checks every two tags of each vocabulary status group.
+	AppliesStatus = "status"
 )
 
 //go:embed packs/*.yaml
@@ -176,8 +178,8 @@ func Compile(packs map[string]*Pack) (*Set, error) {
 			if g.Level != Hard && g.Level != Soft {
 				return nil, fmt.Errorf("rule pack %s, gate %s: level %q, expected hard or soft", pn, gn, g.Level)
 			}
-			if g.Applies != AppliesTiered && g.Applies != AppliesHues {
-				return nil, fmt.Errorf("rule pack %s, gate %s: applies %q, expected tiered or hues", pn, gn, g.Applies)
+			if g.Applies != AppliesTiered && g.Applies != AppliesHues && g.Applies != AppliesStatus {
+				return nil, fmt.Errorf("rule pack %s, gate %s: applies %q, expected tiered, hues or status", pn, gn, g.Applies)
 			}
 			pass, err := program(env, g.Pass, cel.BoolType)
 			if err != nil {
