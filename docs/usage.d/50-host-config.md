@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means
 none. A target asking for `dark` takes the variant the palette entry marks as `dark`, else the first dark variant; a
-target without `variant` renders the dark and the light variant into one file (OpenCode holds both).
+target without `variant` renders the dark and the light variant into one file (OpenCode holds both), and `variant: all` renders every variant.
 
 `relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
 the lines between `markers` inside it. A target rendering several files (JetBrains without `variant`, one `.icls` per

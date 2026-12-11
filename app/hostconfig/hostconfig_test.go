@@ -157,6 +157,8 @@ variants:
 		{&Config{Palettes: map[string]PaletteRef{deus: {Path: "x"}}}, darkOnly, "", "night", ""},
 		{wrong, p, "", "", "no dark variant of the palette"},
 		{marked, p, "dim", "", `no variant "dim"`},
+		{marked, p, AllVariants, "dark,light," + highContrast, ""},
+		{marked, darkOnly, AllVariants, "night", ""},
 	}
 	for _, c := range cases {
 		got, err := c.c.Variants(Target{Palette: deus, Variant: c.variant}, c.p)
@@ -229,5 +231,38 @@ func TestLoad_File(t *testing.T) {
 	}
 	if _, err := Load(dir, env(nil)); err == nil {
 		t.Error("a directory loaded as a config")
+	}
+}
+
+// Add keeps comments and other entries, replaces a same-named palette or target and parses back.
+func TestAdd(t *testing.T) {
+	old := "# mine\nversion: 1\npalettes:\n  a: {path: /a.yaml} # keep\ntargets:\n  - {name: x, palette: a, format: kitty, output: /x}\n  - {name: y, palette: a, format: kitty, output: /y}\n"
+	out, err := Add([]byte(old), "b", PaletteRef{Path: "/b.yaml"}, []Target{
+		{Name: "x", Palette: "b", Format: "zed", Output: "/z", Variant: AllVariants},
+		{Name: "w", Palette: "b", Format: "foot", Output: "/w"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"# mine", "# keep", "a: {path: /a.yaml}", "b: {path: /b.yaml}", "{name: x, palette: b, variant: all, format: zed, output: /z}", "{name: y,", "{name: w,"} {
+		if !strings.Contains(string(out), want) {
+			t.Errorf("no %q in\n%s", want, out)
+		}
+	}
+	c, err := Parse(out, "t", env(nil))
+	if err != nil || len(c.Targets) != 3 || c.Targets[0].Format != "zed" {
+		t.Errorf("parsed %+v, %v from\n%s", c, err, out)
+	}
+	for _, empty := range []string{"", "# only a comment\n"} {
+		out, err := Add([]byte(empty), "b", PaletteRef{Path: "/b.yaml"}, []Target{{Name: "w", Palette: "b", Format: "foot", Output: "/w"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c, err := Parse(out, "t", env(nil)); err != nil || len(c.Targets) != 1 {
+			t.Errorf("from %q: %+v, %v\n%s", empty, c, err, out)
+		}
+	}
+	if _, err := Add([]byte("- a\n"), "b", PaletteRef{}, nil); err == nil {
+		t.Error("Add took a list")
 	}
 }

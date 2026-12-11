@@ -6,6 +6,7 @@
 package examples
 
 import (
+	"bytes"
 	"embed"
 	"fmt"
 	"io/fs"
@@ -46,4 +47,17 @@ func Ref(ref string) (data []byte, ok bool, err error) {
 	}
 	data, err = Read(name)
 	return data, true, err
+}
+
+// Unlicensed is a palette’s YAML without its leading SPDX comment block, for a copy the user owns.
+func Unlicensed(data []byte) []byte {
+	rest := data
+	for {
+		line, after, _ := bytes.Cut(rest, []byte("\n"))
+		t := bytes.TrimSpace(line)
+		if len(rest) == 0 || !(bytes.Equal(t, []byte("#")) || bytes.HasPrefix(t, []byte("# SPDX-")) || len(t) == 0 && len(rest) < len(data)) {
+			return rest
+		}
+		rest = after
+	}
 }

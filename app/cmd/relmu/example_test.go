@@ -40,14 +40,14 @@ func TestExamples_PassEveryGate(t *testing.T) {
 	}
 }
 
-// relmu example prints the embedded file byte for byte and refuses an unknown name.
+// relmu example prints the embedded file without its SPDX header and refuses an unknown name.
 func TestExample_PrintsTheFile(t *testing.T) {
 	want, err := os.ReadFile(filepath.Join("..", "..", "palette", "examples", "dusk.yaml"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if code, out, _ := runCLI(t, env(), "example", "dusk"); code != exitOK || out != string(want) {
-		t.Errorf("example dusk: exit %d, output differs from dusk.yaml", code)
+	if code, out, _ := runCLI(t, env(), "example", "dusk"); code != exitOK || out != string(examples.Unlicensed(want)) || strings.Contains(out, "SPDX") {
+		t.Errorf("example dusk: exit %d, output differs from dusk.yaml without its header", code)
 	}
 	if code, _, errOut := runCLI(t, env(), "example", "dus"); code != exitUsage || !strings.Contains(errOut, "dusk") {
 		t.Errorf("example dus: exit %d %q, want usage error naming dusk", code, errOut)

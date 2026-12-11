@@ -55,6 +55,9 @@ type Config struct {
 	Defaults map[string]string     `yaml:"defaults,omitempty" json:"defaults,omitempty"`
 }
 
+// AllVariants is the target variant that renders every variant of the palette.
+const AllVariants = "all"
+
 // DefaultPath is `$XDG_CONFIG_HOME/relmu/config.yaml`, falling back to `$HOME/.config`.
 func DefaultPath(getenv func(string) string) string {
 	base := getenv("XDG_CONFIG_HOME")
@@ -155,8 +158,15 @@ func (c *Config) PaletteNamed(path string) (string, bool) {
 	return "", false
 }
 
-// Variants are what target t renders of p: its named variant, or without one the dark and the light variant the palette has.
+// Variants are what target t renders of p: its named variant, every variant for all, or without one the dark and the light variant the palette has.
 func (c *Config) Variants(t Target, p *palette.Palette) ([]string, error) {
+	if t.Variant == AllVariants {
+		out := make([]string, len(p.Variants))
+		for i, v := range p.Variants {
+			out[i] = v.Key
+		}
+		return out, nil
+	}
 	if t.Variant != "" {
 		v, err := c.VariantName(t.Palette, t.Variant, p)
 		return []string{v}, err
@@ -203,3 +213,87 @@ func (c *Config) VariantName(paletteName, want string, p *palette.Palette) (stri
 	}
 	return p.Variants[i].Key, nil
 }
+
+// Add puts palette name at ref and the targets into a host config file’s YAML, keeping its comments: a palette or target of the same name is replaced.
+func Add(data []byte, name string, ref PaletteRef, targets []Target) ([]byte, error) {
+	var doc yaml.Node
+	if err := yaml.Unmarshal(data, &doc); err != nil {
+		return nil, err
+	}
+	if doc.Kind == 0 {
+		doc = yaml.Node{Kind: yaml.DocumentNode, Content: []*yaml.Node{{Kind: yaml.MappingNode}}}
+	}
+	root := doc.Content[0]
+	if root.Kind != yaml.MappingNode {
+		return nil, fmt.Errorf("host config is not a mapping")
+	}
+	if child(root, "version") == nil {
+		root.Content = append([]*yaml.Node{scalar("version"), scalar("1")}, root.Content...)
+	}
+	pals := child(root, "palettes")
+	if pals == nil {
+		pals = &yaml.Node{Kind: yaml.MappingNode}
+		root.Content = append(root.Content, scalar("palettes"), pals)
+	}
+	var refNode yaml.Node
+	if err := refNode.Encode(ref); err != nil {
+		return nil, err
+	}
+	refNode.Style = yaml.FlowStyle
+	set(pals, name, &refNode)
+	list := child(root, "targets")
+	if list == nil {
+		list = &yaml.Node{Kind: yaml.SequenceNode}
+		root.Content = append(root.Content, scalar("targets"), list)
+	}
+	for _, t := range targets {
+		var n yaml.Node
+		if err := n.Encode(t); err != nil {
+			return nil, err
+		}
+		n.Style = yaml.FlowStyle
+		i := slices.IndexFunc(list.Content, func(e *yaml.Node) bool {
+			v := child(e, "name")
+			return v != nil && v.Value == t.Name
+		})
+		if i < 0 {
+			list.Content = append(list.Content, &n)
+		} else {
+			list.Content[i] = &n
+		}
+	}
+	var b bytes.Buffer
+	enc := yaml.NewEncoder(&b)
+	enc.SetIndent(2)
+	if err := enc.Encode(&doc); err != nil {
+		return nil, err
+	}
+	return b.Bytes(), enc.Close()
+}
+
+// child is the value of key in mapping m, or nil.
+func child(m *yaml.Node, key string) *yaml.Node {
+	if m.Kind != yaml.MappingNode {
+		return nil
+	}
+	for i := 0; i+1 < len(m.Content); i += 2 {
+		if m.Content[i].Value == key {
+			return m.Content[i+1]
+		}
+	}
+	return nil
+}
+
+// set puts value at key in mapping m, replacing an existing one.
+func set(m *yaml.Node, key string, value *yaml.Node) {
+	for i := 0; i+1 < len(m.Content); i += 2 {
+		if m.Content[i].Value == key {
+			m.Content[i+1] = value
+			return
+		}
+	}
+	m.Content = append(m.Content, scalar(key), value)
+}
+
+// scalar is a plain YAML string node.
+func scalar(v string) *yaml.Node { return &yaml.Node{Kind: yaml.ScalarNode, Value: v} }

@@ -38,7 +38,7 @@ func (a *app) exampleCmd() *cobra.Command {
 				if err != nil {
 					return err
 				}
-				_, err = a.rawOut.Write(data)
+				_, err = a.rawOut.Write(examples.Unlicensed(data))
 				return err
 			}
 			type listed struct {

@@ -24,7 +24,7 @@
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "palette": { "type": "string", "description": "A key of palettes." },
-        "variant": { "type": "string", "description": "A variant name, or dark or light; omitted, the target renders the palette’s dark and light variants together." },
+        "variant": { "type": "string", "description": "A variant name, dark or light, or all for every variant; omitted, the target renders the palette’s dark and light variants together." },
         "format": { "type": "string", "minLength": 1 },
         "output": { "type": "string", "description": "File written; a directory when the format renders several files, each at its own name inside. A leading ~/ is the home directory." },
         "markers": {
