@@ -52,15 +52,15 @@ func newApp(stdin io.Reader, stdout, stderr io.Writer, getenv func(string) strin
 func (a *app) root() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "relmu",
-		Short: i18n.T("Convert, mix, scale and check the contrast of colours"),
-		Long: i18n.T("Convert, mix, scale and check the contrast of colours.") + "\n\n" +
-			i18n.T("Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.") + "\n\n" +
+		Short: i18n.T("One palette for every app’s theme, every text readable"),
+		Long: i18n.T("One palette for every app’s theme, every text readable.") + "\n\n" +
+			i18n.T("Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more.") + "\n\n" +
 			i18n.T("New here? relmu example lists palettes to try, relmu glossary explains every colour word."),
 		Example: exampleLines(
-			i18n.T("see one colour in every notation"), "relmu color '#eab308'",
-			i18n.T("is this text readable on this background?"), "relmu contrast '#7a5c21' '#fcf9f0' --tier text",
-			i18n.T("check an example palette"), "relmu build example:dusk",
-			i18n.T("write an example palette as VS Code themes"), "relmu convert example:dusk --to vscode --output dusk/"),
+			i18n.T("is every text of an example palette readable?"), "relmu build example:dusk",
+			i18n.T("theme kitty with it and switch kitty to it"), "relmu use example:dusk --for kitty --yes",
+			i18n.T("make your own palette from one colour"), "relmu generate '#eab308' > mine.yaml",
+			i18n.T("is this text readable on this background, and if not, what is?"), "relmu contrast '#999' white"),
 		Version:       buildVersion(),
 		Args:          cobra.ArbitraryArgs,
 		SilenceUsage:  true,

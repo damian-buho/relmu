@@ -192,12 +192,6 @@ msgstr "Перетворює тему застосунку в інший фор�
 msgid "Convert an app’s theme to another format, colour for colour."
 msgstr "Перетворює тему застосунку в інший формат, колір за кольором."
 
-msgid "Convert, mix, scale and check the contrast of colours"
-msgstr "Перетворює, змішує, масштабує та перевіряє контраст кольорів"
-
-msgid "Convert, mix, scale and check the contrast of colours."
-msgstr "Перетворює, змішує, масштабує та перевіряє контраст кольорів."
-
 msgid "Cylindrical"
 msgstr "Циліндричні"
 

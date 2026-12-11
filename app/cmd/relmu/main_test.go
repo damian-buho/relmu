@@ -61,7 +61,7 @@ func TestVersion(t *testing.T) {
 
 func TestNoArgsShowsHelp(t *testing.T) {
 	code, out, _ := runCLI(t, env())
-	if code != exitOK || !strings.Contains(out, "relmu contrast") || !strings.Contains(out, "Run relmu --help for every flag.") || strings.Contains(out, "Palette commands:") {
+	if code != exitOK || !strings.Contains(out, "relmu use example:dusk --for kitty --yes") || !strings.Contains(out, "Run relmu --help for every flag.") || strings.Contains(out, "Palette commands:") {
 		t.Fatalf("%d %q", code, out)
 	}
 }

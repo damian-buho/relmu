@@ -395,12 +395,6 @@ msgstr ""
 msgid "Convert an app’s theme to another format, colour for colour."
 msgstr ""
 
-msgid "Convert, mix, scale and check the contrast of colours"
-msgstr ""
-
-msgid "Convert, mix, scale and check the contrast of colours."
-msgstr ""
-
 msgid "Cylindrical"
 msgstr ""
 
@@ -488,7 +482,7 @@ msgstr ""
 msgid "In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too."
 msgstr ""
 
-msgid "Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it."
+msgid "Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more."
 msgstr ""
 
 msgid "List and check the packs relmu finds"
@@ -603,6 +597,12 @@ msgid "Nothing written."
 msgstr ""
 
 msgid "One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light."
+msgstr ""
+
+msgid "One palette for every app’s theme, every text readable"
+msgstr ""
+
+msgid "One palette for every app’s theme, every text readable."
 msgstr ""
 
 msgid "Palette commands:"
@@ -968,9 +968,6 @@ msgstr ""
 msgid "can’t read %q as a flag"
 msgstr ""
 
-msgid "check an example palette"
-msgstr ""
-
 msgid "check an example without saving it"
 msgstr ""
 
@@ -1166,10 +1163,13 @@ msgstr ""
 msgid "is a newer relmu out?"
 msgstr ""
 
+msgid "is every text of an example palette readable?"
+msgstr ""
+
 msgid "is every text of this palette readable?"
 msgstr ""
 
-msgid "is this text readable on this background?"
+msgid "is this text readable on this background, and if not, what is?"
 msgstr ""
 
 msgid "it is a directory"
@@ -1242,6 +1242,9 @@ msgid "make it darker"
 msgstr ""
 
 msgid "make it lighter"
+msgstr ""
+
+msgid "make your own palette from one colour"
 msgstr ""
 
 msgid "missing “)”"
@@ -1538,9 +1541,6 @@ msgstr ""
 msgid "search matches"
 msgstr ""
 
-msgid "see one colour in every notation"
-msgstr ""
-
 msgid "seed `colour`, any CSS colour"
 msgstr ""
 
@@ -1646,6 +1646,9 @@ msgstr ""
 msgid "theme kitty and Zed with your palette"
 msgstr ""
 
+msgid "theme kitty with it and switch kitty to it"
+msgstr ""
+
 msgid "to switch %s: %s"
 msgstr ""
 
@@ -1722,9 +1725,6 @@ msgid "would copy the palette to %s"
 msgstr ""
 
 msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"
-msgstr ""
-
-msgid "write an example palette as VS Code themes"
 msgstr ""
 
 msgid "wrote %s"

@@ -192,12 +192,6 @@ msgstr "Convierte el tema de una aplicación a otro formato, color por color"
 msgid "Convert an app’s theme to another format, colour for colour."
 msgstr "Convierte el tema de una aplicación a otro formato, color por color."
 
-msgid "Convert, mix, scale and check the contrast of colours"
-msgstr "Convierte, mezcla, escala y comprueba el contraste de colores"
-
-msgid "Convert, mix, scale and check the contrast of colours."
-msgstr "Convierte, mezcla, escala y comprueba el contraste de colores."
-
 msgid "Cylindrical"
 msgstr "Cilíndricos"
 

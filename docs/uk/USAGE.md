@@ -13,21 +13,21 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu --help
-Перетворює, змішує, масштабує та перевіряє контраст кольорів.
+One palette for every app’s theme, every text readable.
 
-Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more.
 
 New here? relmu example lists palettes to try, relmu glossary explains every colour word.
 
 Приклади:
-  # see one colour in every notation
-  relmu color '#eab308'
-  # is this text readable on this background?
-  relmu contrast '#7a5c21' '#fcf9f0' --tier text
-  # check an example palette
+  # is every text of an example palette readable?
   relmu build example:dusk
-  # write an example palette as VS Code themes
-  relmu convert example:dusk --to vscode --output dusk/
+  # theme kitty with it and switch kitty to it
+  relmu use example:dusk --for kitty --yes
+  # make your own palette from one colour
+  relmu generate '#eab308' > mine.yaml
+  # is this text readable on this background, and if not, what is?
+  relmu contrast '#999' white
 
 Використання:
   relmu <команда> [прапорці]
