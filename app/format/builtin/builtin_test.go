@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 )
 
@@ -41,6 +42,32 @@ func TestImporterFor_SharedSuffixes(t *testing.T) {
 		im, err := r.ImporterFor(file, data)
 		if err != nil || im.Name() != want {
 			t.Errorf("%s: importer %v (%v), want %s", file, im, err, want)
+		}
+	}
+}
+
+// Every app has a unique name, a registered format, a themes directory and a switch step.
+func TestAppsOf_EveryAppComplete(t *testing.T) {
+	r, err := Registry(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for _, a := range format.AppsOf(r) {
+		if seen[a.Name] {
+			t.Errorf("app %s twice", a.Name)
+		}
+		seen[a.Name] = true
+		if _, err := r.Exporter(a.Format); err != nil {
+			t.Errorf("app %s: %v", a.Name, err)
+		}
+		if a.Title == "" || a.Themes == "" || a.Switch == "" || len(a.Binaries) == 0 {
+			t.Errorf("app %s incomplete: %+v", a.Name, a)
+		}
+	}
+	for _, want := range []string{"konsole", "kitty", "ghostty", "foot", "zed", "opencode", "dircolors", "gimp", "helix", "neovim"} {
+		if !seen[want] {
+			t.Errorf("no app %s", want)
 		}
 	}
 }
