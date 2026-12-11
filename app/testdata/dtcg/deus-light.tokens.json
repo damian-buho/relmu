@@ -384,11 +384,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.5475,
+        0.494,
         0.0848,
         81.17
       ],
-      "hex": "#8a6b32"
+      "hex": "#7a5c21"
     }
   },
   "green": {

@@ -22,7 +22,7 @@ const deus = "../../testdata/deus.yaml"
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
 	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules)
-	if code != exitOK || !strings.HasPrefix(out, "Deus\nChecked 80 colours in each of 2 themes (dark, light) for readability.\nAll readable. 1 note, listed below.\nAdjusted 52 colours so text stays readable.\n\nNotes\n  note  light  12 texts on ansi-black  a little hard to read: the faintest has 3.93:1 and Lc 27, aims for 3:1 and Lc 30, just legible\n") || !strings.Contains(errb, "relmu build "+deus+" --all") {
+	if code != exitOK || !strings.HasPrefix(out, "Deus\nChecked 80 colours in each of 2 themes (dark, light) for readability.\nAll readable. 1 note, listed below.\nAdjusted 51 colours so text stays readable.\n\nNotes\n  note  light  12 texts on ansi-black  a little hard to read: the faintest has 3.13:1 and Lc 21, aims for 3:1 and Lc 30, just legible\n") || !strings.Contains(errb, "relmu build "+deus+" --all") {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
 	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")
@@ -54,7 +54,7 @@ func TestBuild_Deus(t *testing.T) {
 func TestBuild_BelowTier(t *testing.T) {
 	pal := "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
 	code, out, errb := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--quiet")
-	if code != exitBelowTier || strings.TrimSpace(out) == "0" || !strings.Contains(errb, "stdin: ") || !strings.Contains(errb, "below their tier") {
+	if code != exitBelowTier || strings.TrimSpace(out) == "0" || !strings.Contains(errb, "stdin: 57 problems; run without --quiet to see them.") {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
 }

@@ -204,10 +204,10 @@ func TestResolve_Faithful(t *testing.T) {
 	}
 }
 
-// A soft pair out of reach keeps the hard tier and the closest soft margin.
+// A soft pair out of reach keeps the hard tier and the closest soft margin; the fallback side moves, not the declared one.
 func TestSolver_SoftShort(t *testing.T) {
-	v := one(t, bare+"tiers: {fg: legible}\npairs: [{fg: fg, bg: bg, tier: body}]\n", "      bg: {value: '#777777'}\n      fg: {value: '#999999'}\n")
-	c, err := v.Pick("fg")
+	v := one(t, bare+"fallback: {fg-muted: [fg]}\ntiers: {fg-muted: legible}\npairs: [{fg: fg-muted, bg: bg, tier: body}]\n", "      bg: {value: '#777777'}\n      fg: {value: '#999999'}\n")
+	c, err := v.Pick("fg-muted")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -443,6 +443,44 @@ func TestReport_AdjustmentsChangeSomething(t *testing.T) {
 			if n.FromHex == n.ToHex || n.Change == "" {
 				t.Errorf("%s %s: %s → %s (%q)", v.Name, n.Tag, n.FromHex, n.ToHex, n.Change)
 			}
+		}
+	}
+}
+
+// A declared text keeps its colour on a failing pair: a fallback background moves instead, and a declared one is reported with a fix.
+func TestPick_DeclaredTextNeverMovesForAPair(t *testing.T) {
+	const head = "version: 1\nname: t\ncolors: {s: '#808080'}\npairs: [{fg: fg, bg: bg-selection, tier: text}]\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#d0d0d0'}\n      fg: {value: '#fbfaff'}\n"
+	for _, c := range []struct {
+		name, vocab, colors string
+		moves               bool
+	}{
+		{"fallback background", bare + "fallback: {bg-selection: [bg]}\n", "", true},
+		{"declared background", bare, "      bg-selection: {value: '#d0d0d0'}\n", false},
+	} {
+		th, err := theme(t, c.vocab, head+c.colors)
+		if err != nil {
+			t.Fatal(err)
+		}
+		v := th.Variants[0]
+		if err := v.PickAll([]string{"bg", "fg", "bg-selection"}); err != nil {
+			t.Fatal(err)
+		}
+		r, err := th.Report()
+		if err != nil {
+			t.Fatal(err)
+		}
+		p := r.Variants[0].TextOnBackground[0]
+		if p.FGHex != "#fbfaff" || p.Pass != c.moves {
+			t.Errorf("%s: fg %s on %s, pass %v", c.name, p.FGHex, p.BGHex, p.Pass)
+		}
+		if c.moves {
+			continue
+		}
+		if p.Fix == nil || p.Fix.Tag != "bg-selection" || p.Fix.Change != ChangeDarker {
+			t.Fatalf("%s: fix %+v", c.name, p.Fix)
+		}
+		if ok, _ := v.Meets(color.MustParse("#fbfaff"), color.MustParse(p.Fix.Hex), "text"); !ok {
+			t.Errorf("%s: fix %s does not pass", c.name, p.Fix.Hex)
 		}
 	}
 }

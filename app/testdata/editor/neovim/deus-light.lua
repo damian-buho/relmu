@@ -142,7 +142,7 @@ hl(0, "@lsp.type.comment", { fg = "#836e42", italic = true })
 vim.g.terminal_color_0 = "#0d0d0d"
 vim.g.terminal_color_1 = "#9f5f58"
 vim.g.terminal_color_2 = "#487c53"
-vim.g.terminal_color_3 = "#8a6b32"
+vim.g.terminal_color_3 = "#7a5c21"
 vim.g.terminal_color_4 = "#4874a0"
 vim.g.terminal_color_5 = "#90618b"
 vim.g.terminal_color_6 = "#1c7c81"

@@ -68,6 +68,9 @@ msgstr ""
 msgid "%s in %s"
 msgstr ""
 
+msgid "%s is %s for %s; %s, for example %s."
+msgstr ""
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr ""
 
@@ -92,10 +95,10 @@ msgstr ""
 msgid "%s, to tell it from %s"
 msgstr ""
 
-msgid "%s: %d tags or pairs stay below their tier in %s."
+msgid "%s: %d problems in %s, listed below."
 msgstr ""
 
-msgid "%s: %d tags or pairs stay below their tier."
+msgid "%s: %d tags or texts on their background stay below their tier."
 msgstr ""
 
 msgid "%s: %s already up to date"
@@ -552,6 +555,12 @@ msgid "None: every colour was readable as you declared it."
 msgstr ""
 
 msgid "Notes"
+msgstr ""
+
+msgid "Nothing was written: fix the problems above in %s, then run relmu build %s again."
+msgstr ""
+
+msgid "Nothing was written: fix the problems above, then build again."
 msgstr ""
 
 msgid "Nothing written."
@@ -1136,6 +1145,12 @@ msgstr ""
 msgid "make a Konsole scheme readable, same format"
 msgstr ""
 
+msgid "make it darker"
+msgstr ""
+
+msgid "make it lighter"
+msgstr ""
+
 msgid "missing “)”"
 msgstr ""
 
@@ -1479,6 +1494,12 @@ msgid "the same mapping as a Hald CLUT for GIMP, darktable or ffmpeg"
 msgstr ""
 
 msgid "the same through help, by another spelling"
+msgstr ""
+
+msgid "too dark"
+msgstr ""
+
+msgid "too light"
 msgstr ""
 
 msgid "try an example palette, no file needed"

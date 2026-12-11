@@ -109,7 +109,7 @@ func (a *app) fixCmd() *cobra.Command {
 				fmt.Fprintln(a.stderr, i18n.Tf("Colours moved to meet their tier: %d.", len(moved)))
 			}
 			if report.Failures > 0 {
-				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", origin, report.Failures))
+				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or texts on their background stay below their tier.", origin, report.Failures))
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
 			return a.writeConverted(files, outDir, force)

@@ -127,7 +127,7 @@ func (a *app) buildCmd() *cobra.Command {
 					}
 					a.log.Debug("gamut report", "gamut", s.Name, "failures", r.Failures)
 					if r.Failures > 0 {
-						fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier in %s.", origin, r.Failures, s.Name))
+						fmt.Fprintln(a.stderr, i18n.Tf("%s: %d problems in %s, listed below.", origin, r.Failures, s.Name))
 					}
 					report.Failures += r.Failures
 					report.Wider = append(report.Wider, r)
@@ -155,7 +155,14 @@ func (a *app) buildCmd() *cobra.Command {
 				a.buildSummary(report, args[0])
 			}
 			if report.Failures > 0 {
-				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", origin, report.Failures))
+				switch {
+				case a.quiet:
+					fmt.Fprintln(a.stderr, origin+": "+count(report.Failures, "%d problem; run without --quiet to see it.", "%d problems; run without --quiet to see them."))
+				case args[0] == "-":
+					fmt.Fprintln(a.stderr, i18n.T("Nothing was written: fix the problems above, then build again."))
+				default:
+					fmt.Fprintln(a.stderr, i18n.Tf("Nothing was written: fix the problems above in %s, then run relmu build %s again.", origin, args[0]))
+				}
 				a.log.Info("targets not written", "palette", origin, "targets", len(outs), "failures", report.Failures)
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}

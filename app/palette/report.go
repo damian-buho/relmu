@@ -80,6 +80,15 @@ type PairReport struct {
 	WCAG  float64 `json:"wcag"`
 	APCA  float64 `json:"apca"`
 	Pass  bool    `json:"pass"`
+	// Fix is the smallest lightness change that makes a failing hard pair pass: which side, to what colour.
+	Fix *PairFix `json:"fix,omitempty"`
+}
+
+// PairFix names the side of a pair to change and a colour that works, lightness moved, hue and chroma kept.
+type PairFix struct {
+	Tag    string `json:"tag"`
+	Hex    string `json:"hex"`
+	Change string `json:"change"`
 }
 
 // HuePair is two different hue names and their OKLab distance, with the soft distinctness verdict.
@@ -183,13 +192,17 @@ func (t *Theme) Report() (*Report, error) {
 			if err != nil {
 				return nil, err
 			}
+			pr := PairReport{RulePair: rp, FGHex: a.Hex(), BGHex: b.Hex(), WCAG: contrast.WCAG(a, b), APCA: math.Abs(contrast.APCA(a, b)), Pass: pass}
 			switch {
 			case rp.Hard && !pass:
 				r.Failures++
+				if pr.Fix, err = v.pairFix(rp, a, b); err != nil {
+					return nil, err
+				}
 			case !pass:
 				r.Notes++
 			}
-			vr.TextOnBackground = append(vr.TextOnBackground, PairReport{rp, a.Hex(), b.Hex(), contrast.WCAG(a, b), math.Abs(contrast.APCA(a, b)), pass})
+			vr.TextOnBackground = append(vr.TextOnBackground, pr)
 		}
 		closest, err := t.closest(v)
 		if err != nil {
@@ -225,6 +238,26 @@ func (t *Theme) Report() (*Report, error) {
 		r.Variants = append(r.Variants, vr)
 	}
 	return r, nil
+}
+
+// pairFix finds the side of a failing pair whose lightness needs the smaller move, and the colour that passes.
+func (v *Variant) pairFix(p RulePair, fg, bg color.Color) (*PairFix, error) {
+	floor := v.floors[p.Tier]
+	f, okF, err := v.nearest(fg, func(c color.Color) (bool, error) { return v.theme.passes(c, bg, floor) })
+	if err != nil {
+		return nil, err
+	}
+	b, okB, err := v.nearest(bg, func(c color.Color) (bool, error) { return v.theme.passes(fg, c, floor) })
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case okB && (!okF || math.Abs(b.L-bg.L) <= math.Abs(f.L-fg.L)):
+		return &PairFix{Tag: p.BG, Hex: b.Hex(), Change: change(bg, b)}, nil
+	case okF:
+		return &PairFix{Tag: p.FG, Hex: f.Hex(), Change: change(fg, f)}, nil
+	}
+	return nil, nil
 }
 
 // change names how an adjustment moved a colour: lightness first, then chroma.

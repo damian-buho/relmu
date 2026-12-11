@@ -117,7 +117,7 @@ func (a *app) generateCmd() *cobra.Command {
 				fmt.Fprintln(a.stderr, i18n.Tf("seed %s from %s", seed.Color.Hex(), where))
 			}
 			if report.Failures > 0 {
-				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or pairs stay below their tier.", report.Name, report.Failures))
+				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or texts on their background stay below their tier.", report.Name, report.Failures))
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
 			return a.writeConverted(map[string][]byte{report.Name + ".yaml": out}, outDir, force)

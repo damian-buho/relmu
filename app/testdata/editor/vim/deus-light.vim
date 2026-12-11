@@ -88,4 +88,4 @@ hi Debug guifg=#8e6b00 ctermfg=94 gui=NONE cterm=NONE
 hi Underlined guifg=#4874a0 ctermfg=31 gui=NONE cterm=NONE
 hi Error guifg=#ac000e ctermfg=124 gui=NONE cterm=NONE
 hi Todo guifg=#8e6b00 ctermfg=94 gui=NONE cterm=NONE
-let g:terminal_ansi_colors = ['#0d0d0d', '#9f5f58', '#487c53', '#8a6b32', '#4874a0', '#90618b', '#1c7c81', '#f0ecde', '#9b8558', '#ae574e', '#317f47', '#946900', '#3474b1', '#9a5a95', '#007d82', '#faf8f4']
+let g:terminal_ansi_colors = ['#0d0d0d', '#9f5f58', '#487c53', '#7a5c21', '#4874a0', '#90618b', '#1c7c81', '#f0ecde', '#9b8558', '#ae574e', '#317f47', '#946900', '#3474b1', '#9a5a95', '#007d82', '#faf8f4']

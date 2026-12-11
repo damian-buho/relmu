@@ -11,7 +11,7 @@
 <text x="16" y="60.25" fill="#487c53" textLength="75.6" font-weight="bold">ada@relmu</text>
 <text x="91.6" y="60.25" fill="#584624" textLength="8.4">:</text>
 <text x="100" y="60.25" fill="#4874a0" textLength="50.4" font-weight="bold">~/demo</text>
-<text x="158.8" y="60.25" fill="#8a6b32" textLength="50.4">(main)</text>
+<text x="158.8" y="60.25" fill="#7a5c21" textLength="50.4">(main)</text>
 <text x="209.2" y="60.25" fill="#584624" textLength="8.4">$</text>
 <text x="226" y="60.25" fill="#584624" textLength="16.8">ls</text>
 <text x="16" y="79.25" fill="#584624" textLength="75.6">README.md</text>
@@ -27,7 +27,7 @@
 <text x="16" y="117.25" fill="#487c53" textLength="75.6" font-weight="bold">ada@relmu</text>
 <text x="91.6" y="117.25" fill="#584624" textLength="8.4">:</text>
 <text x="100" y="117.25" fill="#4874a0" textLength="50.4" font-weight="bold">~/demo</text>
-<text x="158.8" y="117.25" fill="#8a6b32" textLength="50.4">(main)</text>
+<text x="158.8" y="117.25" fill="#7a5c21" textLength="50.4">(main)</text>
 <text x="209.2" y="117.25" fill="#584624" textLength="8.4">$</text>
 <text x="226" y="117.25" fill="#584624" textLength="25.2">git</text>
 <text x="259.6" y="117.25" fill="#584624" textLength="50.4">status</text>
@@ -50,7 +50,7 @@
 <text x="16" y="269.25" fill="#487c53" textLength="75.6" font-weight="bold">ada@relmu</text>
 <text x="91.6" y="269.25" fill="#584624" textLength="8.4">:</text>
 <text x="100" y="269.25" fill="#4874a0" textLength="50.4" font-weight="bold">~/demo</text>
-<text x="158.8" y="269.25" fill="#8a6b32" textLength="50.4">(main)</text>
+<text x="158.8" y="269.25" fill="#7a5c21" textLength="50.4">(main)</text>
 <text x="209.2" y="269.25" fill="#584624" textLength="8.4">$</text>
 <text x="226" y="269.25" fill="#584624" textLength="25.2">git</text>
 <text x="259.6" y="269.25" fill="#584624" textLength="33.6">diff</text>
@@ -86,7 +86,7 @@
 <text x="16" y="535.25" fill="#487c53" textLength="75.6" font-weight="bold">ada@relmu</text>
 <text x="91.6" y="535.25" fill="#584624" textLength="8.4">:</text>
 <text x="100" y="535.25" fill="#4874a0" textLength="50.4" font-weight="bold">~/demo</text>
-<text x="158.8" y="535.25" fill="#8a6b32" textLength="50.4">(main)</text>
+<text x="158.8" y="535.25" fill="#7a5c21" textLength="50.4">(main)</text>
 <text x="209.2" y="535.25" fill="#584624" textLength="8.4">$</text>
 <text x="226" y="535.25" fill="#584624" textLength="25.2">git</text>
 <text x="259.6" y="535.25" fill="#584624" textLength="25.2">log</text>
@@ -94,15 +94,15 @@
 <text x="377.2" y="535.25" fill="#584624" textLength="58.8">--graph</text>
 <text x="444.4" y="535.25" fill="#584624" textLength="84">--decorate</text>
 <text x="16" y="554.25" fill="#584624" textLength="8.4">*</text>
-<text x="49.6" y="554.25" fill="#8a6b32" textLength="58.8">cfcb01d</text>
-<text x="116.8" y="554.25" fill="#8a6b32" textLength="8.4">(</text>
+<text x="49.6" y="554.25" fill="#7a5c21" textLength="58.8">cfcb01d</text>
+<text x="116.8" y="554.25" fill="#7a5c21" textLength="8.4">(</text>
 <text x="125.2" y="554.25" fill="#1c7c81" textLength="33.6" font-weight="bold">HEAD</text>
-<text x="167.2" y="554.25" fill="#8a6b32" textLength="16.8">-&gt;</text>
+<text x="167.2" y="554.25" fill="#7a5c21" textLength="16.8">-&gt;</text>
 <text x="192.4" y="554.25" fill="#487c53" textLength="33.6" font-weight="bold">main</text>
-<text x="226" y="554.25" fill="#8a6b32" textLength="8.4">,</text>
-<text x="242.8" y="554.25" fill="#8a6b32" textLength="33.6" font-weight="bold">tag:</text>
-<text x="284.8" y="554.25" fill="#8a6b32" textLength="50.4" font-weight="bold">v0.1.0</text>
-<text x="335.2" y="554.25" fill="#8a6b32" textLength="8.4">)</text>
+<text x="226" y="554.25" fill="#7a5c21" textLength="8.4">,</text>
+<text x="242.8" y="554.25" fill="#7a5c21" textLength="33.6" font-weight="bold">tag:</text>
+<text x="284.8" y="554.25" fill="#7a5c21" textLength="50.4" font-weight="bold">v0.1.0</text>
+<text x="335.2" y="554.25" fill="#7a5c21" textLength="8.4">)</text>
 <text x="352" y="554.25" fill="#584624" textLength="42">Merge</text>
 <text x="402.4" y="554.25" fill="#584624" textLength="50.4">branch</text>
 <text x="461.2" y="554.25" fill="#584624" textLength="58.8">'theme'</text>
@@ -110,31 +110,31 @@
 <text x="24.4" y="573.25" fill="#487c53" textLength="8.4">\</text>
 <text x="16" y="592.25" fill="#9f5f58" textLength="8.4">|</text>
 <text x="32.8" y="592.25" fill="#584624" textLength="8.4">*</text>
-<text x="49.6" y="592.25" fill="#8a6b32" textLength="58.8">94b90a5</text>
-<text x="116.8" y="592.25" fill="#8a6b32" textLength="8.4">(</text>
+<text x="49.6" y="592.25" fill="#7a5c21" textLength="58.8">94b90a5</text>
+<text x="116.8" y="592.25" fill="#7a5c21" textLength="8.4">(</text>
 <text x="125.2" y="592.25" fill="#487c53" textLength="42" font-weight="bold">theme</text>
-<text x="167.2" y="592.25" fill="#8a6b32" textLength="8.4">)</text>
+<text x="167.2" y="592.25" fill="#7a5c21" textLength="8.4">)</text>
 <text x="184" y="592.25" fill="#584624" textLength="42">docs:</text>
 <text x="234.4" y="592.25" fill="#584624" textLength="33.6">pick</text>
 <text x="276.4" y="592.25" fill="#584624" textLength="8.4">a</text>
 <text x="293.2" y="592.25" fill="#584624" textLength="42">theme</text>
 <text x="16" y="611.25" fill="#584624" textLength="8.4">*</text>
 <text x="32.8" y="611.25" fill="#487c53" textLength="8.4">|</text>
-<text x="49.6" y="611.25" fill="#8a6b32" textLength="58.8">e9c742c</text>
+<text x="49.6" y="611.25" fill="#7a5c21" textLength="58.8">e9c742c</text>
 <text x="116.8" y="611.25" fill="#584624" textLength="42">docs:</text>
 <text x="167.2" y="611.25" fill="#584624" textLength="67.2">describe</text>
 <text x="242.8" y="611.25" fill="#584624" textLength="25.2">the</text>
 <text x="276.4" y="611.25" fill="#584624" textLength="33.6">demo</text>
 <text x="16" y="630.25" fill="#487c53" textLength="16.8">|/</text>
 <text x="16" y="649.25" fill="#584624" textLength="8.4">*</text>
-<text x="32.8" y="649.25" fill="#8a6b32" textLength="58.8">372971d</text>
+<text x="32.8" y="649.25" fill="#7a5c21" textLength="58.8">372971d</text>
 <text x="100" y="649.25" fill="#584624" textLength="42">feat:</text>
 <text x="150.4" y="649.25" fill="#584624" textLength="25.2">say</text>
 <text x="184" y="649.25" fill="#584624" textLength="42">hello</text>
 <text x="16" y="668.25" fill="#487c53" textLength="75.6" font-weight="bold">ada@relmu</text>
 <text x="91.6" y="668.25" fill="#584624" textLength="8.4">:</text>
 <text x="100" y="668.25" fill="#4874a0" textLength="50.4" font-weight="bold">~/demo</text>
-<text x="158.8" y="668.25" fill="#8a6b32" textLength="50.4">(main)</text>
+<text x="158.8" y="668.25" fill="#7a5c21" textLength="50.4">(main)</text>
 <text x="209.2" y="668.25" fill="#584624" textLength="8.4">$</text>
 <text x="226" y="668.25" fill="#584624" textLength="50.4">colors</text>
 <rect x="16" y="673" width="75.6" height="19" fill="#0d0d0d"/>
@@ -143,7 +143,7 @@
 <text x="100" y="687.25" fill="#584624" textLength="8.4">1</text>
 <rect x="167.2" y="673" width="75.6" height="19" fill="#487c53"/>
 <text x="175.6" y="687.25" fill="#584624" textLength="8.4">2</text>
-<rect x="242.8" y="673" width="75.6" height="19" fill="#8a6b32"/>
+<rect x="242.8" y="673" width="75.6" height="19" fill="#7a5c21"/>
 <text x="251.2" y="687.25" fill="#584624" textLength="8.4">3</text>
 <rect x="318.4" y="673" width="75.6" height="19" fill="#4874a0"/>
 <text x="326.8" y="687.25" fill="#584624" textLength="8.4">4</text>
@@ -172,7 +172,7 @@
 <text x="16" y="725.25" fill="#0d0d0d" textLength="58.8">normal0</text>
 <text x="91.6" y="725.25" fill="#9f5f58" textLength="58.8">normal1</text>
 <text x="167.2" y="725.25" fill="#487c53" textLength="58.8">normal2</text>
-<text x="242.8" y="725.25" fill="#8a6b32" textLength="58.8">normal3</text>
+<text x="242.8" y="725.25" fill="#7a5c21" textLength="58.8">normal3</text>
 <text x="318.4" y="725.25" fill="#4874a0" textLength="58.8">normal4</text>
 <text x="394" y="725.25" fill="#90618b" textLength="58.8">normal5</text>
 <text x="469.6" y="725.25" fill="#1c7c81" textLength="58.8">normal6</text>

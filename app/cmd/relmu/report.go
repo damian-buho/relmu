@@ -246,7 +246,11 @@ func (a *app) findings(r *palette.Report) (fails, notes []finding) {
 			switch {
 			case p.Pass:
 			case p.Hard:
-				fails = append(fails, finding{label, a.sample(p.FGHex, p.BGHex) + i18n.Tf("%s on %s", p.FG, p.BG), i18n.Tf("hard to read: %s, %s", has(p.WCAG, p.APCA), need(v.Floors, p.Tier))})
+				verdict := i18n.Tf("hard to read: %s, %s", has(p.WCAG, p.APCA), need(v.Floors, p.Tier))
+				if p.Fix != nil {
+					verdict += "\n" + a.fixWords(p)
+				}
+				fails = append(fails, finding{label, a.sample(p.FGHex, p.BGHex) + i18n.Tf("%s on %s", p.FG, p.BG), verdict})
 			default:
 				if _, ok := soft[p.BG]; !ok {
 					softOrder = append(softOrder, p.BG)
@@ -302,6 +306,22 @@ func (a *app) findings(r *palette.Report) (fails, notes []finding) {
 		fails, notes = append(fails, f...), append(notes, n...)
 	}
 	return fails, notes
+}
+
+// fixWords names the cause of a failing pair and a colour that works: bg-selection is too light for fg; make it darker, for example #747474.
+func (a *app) fixWords(p palette.PairReport) string {
+	other, dir := p.FG, i18n.T("too light")
+	if p.Fix.Tag == p.FG {
+		other = p.BG
+	}
+	if p.Fix.Change == palette.ChangeLighter {
+		dir = i18n.T("too dark")
+	}
+	verb := i18n.T("make it darker")
+	if p.Fix.Change == palette.ChangeLighter {
+		verb = i18n.T("make it lighter")
+	}
+	return i18n.Tf("%s is %s for %s; %s, for example %s.", p.Fix.Tag, dir, other, verb, a.hexSwatch(p.Fix.Hex)+p.Fix.Hex)
 }
 
 // buildSummary says in sentences what build checked and adjusted, then lists failures and notes.

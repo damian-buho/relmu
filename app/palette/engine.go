@@ -462,6 +462,7 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 	next := append(slices.Clone(chain), tag)
 	hard := v.onSurfaces(v.tiers[tag])
 	var soft []rule
+	var behind []RulePair
 	for _, p := range v.theme.Pairs {
 		if p.FG != tag {
 			continue
@@ -475,9 +476,15 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 		if err != nil {
 			return color.Color{}, err
 		}
-		if p.Hard {
+		switch {
+		case v.declared(tag):
+			v.theme.log.Debug("declared text kept, background may move", "variant", v.Name, "tag", tag, "bg", p.BG, "hard", p.Hard)
+			if p.Hard {
+				behind = append(behind, p)
+			}
+		case p.Hard:
 			hard = append(hard, rule{bg, p.Tier})
-		} else {
+		default:
 			soft = append(soft, rule{bg, p.Tier})
 		}
 	}
@@ -486,7 +493,58 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 		return color.Color{}, err
 	}
 	v.picked[tag] = Picked{col, src, before}
+	for _, p := range behind {
+		if err := v.fixBehind(p, col); err != nil {
+			return color.Color{}, err
+		}
+	}
 	return col, nil
+}
+
+// declared says whether a colour the palette declares serves tag; no text-on-background pair moves such a colour.
+func (v *Variant) declared(tag string) bool {
+	c, ok := v.served[tag]
+	return ok && v.origin[c].Kind == SourceDeclared
+}
+
+// fixBehind moves the background of a failing pair to the nearest lightness that holds fg, unless the palette declares it.
+func (v *Variant) fixBehind(p RulePair, fg color.Color) error {
+	held := v.picked[p.BG]
+	ok, err := v.theme.passes(fg, held.Color, v.floors[p.Tier])
+	if err != nil || ok {
+		return err
+	}
+	if v.declared(p.BG) || v.theme.faithful {
+		v.theme.log.Info("pair fails, both sides declared", "variant", v.Name, "fg", p.FG, "bg", p.BG, "tier", p.Tier)
+		return nil
+	}
+	c, found, err := v.nearest(held.Color, func(c color.Color) (bool, error) { return v.theme.passes(fg, c, v.floors[p.Tier]) })
+	if err != nil || !found {
+		v.theme.log.Info("pair background has no lightness that passes", "variant", v.Name, "fg", p.FG, "bg", p.BG, "error", err)
+		return err
+	}
+	v.Adjustments = append(v.Adjustments, Adjustment{Tag: p.BG, From: held.Color, To: c, Tiers: []string{p.Tier}})
+	v.theme.log.Info("pair background moved", "variant", v.Name, "bg", p.BG, "behind", p.FG, "from", held.Color.Hex(), "to", c.Hex())
+	held.Color = c
+	v.picked[p.BG] = held
+	return nil
+}
+
+// nearest is the colour of col’s hue and chroma at the lightness closest to col’s that passes, scanning 1/400 steps.
+func (v *Variant) nearest(col color.Color, pass func(color.Color) (bool, error)) (color.Color, bool, error) {
+	var best color.Color
+	found := false
+	for i := 1; i < lightnessSteps; i++ {
+		c := v.theme.clip(color.OKLCH(float64(i)/lightnessSteps, col.C, col.H))
+		ok, err := pass(c)
+		if err != nil {
+			return col, false, err
+		}
+		if ok && (!found || math.Abs(c.L-col.L) < math.Abs(best.L-col.L)) {
+			best, found = c, true
+		}
+	}
+	return best, found, nil
 }
 
 func (v *Variant) resolve(tag string, chain []string) (color.Color, Source, error) {

@@ -120,6 +120,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - `palette` is the engine palette-lab proved: explicit server, then fallback chain, raw value cached before solving,
   solver scanning L in 1/400 steps; pick order changes only the adjustment order, never a colour
   (`TestPick_PairOrderNeverChangesAColour`). Parity with palette-lab no longer matters: relmu’s own goldens pin output
+- A text-on-background pair never moves a colour the palette declares (`Variant.declared`): a fallback or generated
+  text moves; a declared text keeps its colour and a hard pair moves its background instead when that is a fallback
+  (`fixBehind`); soft pairs never move a background. A pair still failing gets `fix` in the report: the side needing
+  the smaller lightness move and a colour that passes (`TestPick_DeclaredTextNeverMovesForAPair`)
 - Exporters live in `format/<name>`, registered in `format/builtin`; each pins Deus (`testdata/deus.yaml`, embedded
   vocabulary, `deustest.Theme`) in `testdata/<name>/` (`go test ./format/<name> -update`). dircolors reads its
   database through `Exporter.Database`; tests pin uutils 0.10.0’s (`testdata/dircolors/`)

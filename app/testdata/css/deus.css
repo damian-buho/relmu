@@ -122,7 +122,7 @@
     --deus-fg: oklch(40.46% 0.0557 81.46);
     --deus-red: oklch(55.5% 0.0848 27);
     --deus-orange: oklch(49.4% 0.0848 55);
-    --deus-yellow: oklch(54.75% 0.0848 81.17);
+    --deus-yellow: oklch(49.4% 0.0848 81.17);
     --deus-green: oklch(53.75% 0.0848 150);
     --deus-teal: oklch(49.4% 0.0848 180);
     --deus-cyan: oklch(53.75% 0.084 200);
@@ -291,7 +291,7 @@
   --deus-fg: oklch(40.46% 0.0557 81.46);
   --deus-red: oklch(55.5% 0.0848 27);
   --deus-orange: oklch(49.4% 0.0848 55);
-  --deus-yellow: oklch(54.75% 0.0848 81.17);
+  --deus-yellow: oklch(49.4% 0.0848 81.17);
   --deus-green: oklch(53.75% 0.0848 150);
   --deus-teal: oklch(49.4% 0.0848 180);
   --deus-cyan: oklch(53.75% 0.084 200);
@@ -461,7 +461,7 @@
       --deus-fg: #584624;
       --deus-red: #9f5f58;
       --deus-orange: #86542f;
-      --deus-yellow: #8a6b32;
+      --deus-yellow: #7a5c21;
       --deus-green: #487c53;
       --deus-teal: #127163;
       --deus-cyan: #1c7c81;
@@ -630,7 +630,7 @@
     --deus-fg: #584624;
     --deus-red: #9f5f58;
     --deus-orange: #86542f;
-    --deus-yellow: #8a6b32;
+    --deus-yellow: #7a5c21;
     --deus-green: #487c53;
     --deus-teal: #127163;
     --deus-cyan: #1c7c81;
