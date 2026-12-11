@@ -16,7 +16,7 @@ identity:
     en: "relmu (Mapudungun for “rainbow”) keeps a colour scheme as one semantic palette and writes it as every app’s theme: terminals, editors, desktops and CSS, each text colour held to WCAG 2 and APCA contrast in dark and light variants. It converts themes between formats, shows a colour in over 40 models, and its colour maths is a set of Go packages."
     es: "relmu (“arcoíris” en mapudungun) guarda un esquema de color como una paleta semántica y lo escribe como tema de cada app: terminales, editores, escritorios y CSS, con cada color de texto conforme a WCAG 2 y APCA en variantes oscura y clara. Convierte temas entre formatos, muestra un color en más de 40 modelos y su matemática está en paquetes Go."
     uk: "relmu (“веселка” мовою мапудунгун) зберігає колірну схему як одну семантичну палітру й записує її темою кожного застосунку: терміналів, редакторів, стільниць і CSS, а кожен колір тексту відповідає WCAG 2 та APCA у темному і світлому варіантах. Конвертує теми між форматами, показує колір у понад 40 моделях; кольорова математика — пакети Go."
-  version: 0.5.0
+  version: 0.108.1
   visibility: public
   released: "2026-12-10"
 includes:
