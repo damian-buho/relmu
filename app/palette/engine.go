@@ -12,7 +12,6 @@ import (
 	"maps"
 	"math"
 	"slices"
-	"strconv"
 	"strings"
 
 	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
@@ -90,7 +89,7 @@ type Variant struct {
 	Mappings   []Mapping
 	names      []string
 	colors     map[string]color.Color
-	origin     map[string]string
+	origin     map[string]Source
 	served     map[string]string
 	tagsOf     map[string][]string
 	picked     map[string]Picked
@@ -104,7 +103,7 @@ type Variant struct {
 // Picked is a tag’s final colour and where it came from.
 type Picked struct {
 	Color  color.Color
-	Source string
+	Source Source
 }
 
 type rule struct {
@@ -167,7 +166,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 
 func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color) (*Variant, error) {
 	v := &Variant{
-		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]string{},
+		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]Source{},
 		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, soul: map[string]color.Color{}, soulRef: map[string]string{},
 		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors),
 	}
@@ -202,7 +201,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		if err != nil {
 			return nil, fmt.Errorf("variant %s, colour %s: %w", name, e.Key, err)
 		}
-		v.add(e.Key, c, e.Key+" = "+e.Value.Value, append([]string{e.Key}, e.Value.Serves...))
+		v.add(e.Key, c, declaredSource(e.Key, e.Value.Value, e.Key), append([]string{e.Key}, e.Value.Serves...))
 	}
 	for _, rr := range [][2]string{{"normal", spec.Soul.Normal}, {"bright", spec.Soul.Bright}} {
 		role, ref := rr[0], rr[1]
@@ -223,7 +222,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 				continue
 			}
 			c := v.generate(pr[1], h.Centre)
-			v.add(tag, c, fmt.Sprintf("generated: %s L/C at %s°", v.soulRef[pr[1]], strconv.FormatFloat(h.Centre, 'f', -1, 64)), []string{tag})
+			v.add(tag, c, generatedSource(v.soulRef[pr[1]], h.Centre), []string{tag})
 			t.log.Info("hue generated", "variant", name, "tag", tag, "hue", h.Centre, "hex", c.Hex())
 		}
 	}
@@ -256,7 +255,7 @@ func (v *Variant) checkTiers() error {
 }
 
 // add declares a colour; the first colour to claim a tag owns it.
-func (v *Variant) add(name string, c color.Color, origin string, tags []string) {
+func (v *Variant) add(name string, c color.Color, origin Source, tags []string) {
 	v.names = append(v.names, name)
 	v.colors[name], v.origin[name], v.tagsOf[name] = c, origin, tags
 	for _, tag := range tags {
@@ -484,35 +483,39 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 	return col, nil
 }
 
-func (v *Variant) resolve(tag string, chain []string) (color.Color, string, error) {
+func (v *Variant) resolve(tag string, chain []string) (color.Color, Source, error) {
 	if c, ok := v.served[tag]; ok {
-		return v.colors[c], v.origin[c], nil
+		src := v.origin[c]
+		if src.Kind == SourceDeclared && c != tag {
+			src.Kind = SourceServedBy
+		}
+		return v.colors[c], src, nil
 	}
 	path := strings.Join(append(slices.Clone(chain), tag), " → ")
 	if slices.Contains(chain, tag) {
-		return color.Color{}, "", fmt.Errorf("variant %s: tag cycle %s", v.Name, path)
+		return color.Color{}, Source{}, fmt.Errorf("variant %s: tag cycle %s", v.Name, path)
 	}
 	if h, ok := v.theme.vocab.WheelHue(tag); ok {
 		return v.wheel(tag, h)
 	}
 	items, ok := v.theme.vocab.Fallback[tag]
 	if !ok {
-		return color.Color{}, "", fmt.Errorf("variant %s: nothing serves tag %s (chain %s)", v.Name, tag, path)
+		return color.Color{}, Source{}, fmt.Errorf("variant %s: nothing serves tag %s (chain %s)", v.Name, tag, path)
 	}
 	next := append(slices.Clone(chain), tag)
 	var errs []error
 	for _, item := range items {
 		var (
 			c   color.Color
-			src string
+			src Source
 			err error
 		)
 		if isMix(item) {
 			c, err = evaluate(item, func(t string) (color.Color, error) { return v.pick(t, next) })
-			src = item
+			src = Source{Kind: SourceMix, Mix: parseMix(item)}
 		} else {
 			c, err = v.pick(item, next)
-			src = "via " + item
+			src = Source{Kind: SourceFallback, Tag: item}
 		}
 		if err == nil {
 			return c, src, nil
@@ -520,20 +523,20 @@ func (v *Variant) resolve(tag string, chain []string) (color.Color, string, erro
 		v.theme.log.Info("fallback unresolved", "variant", v.Name, "tag", tag, "item", item, "error", err)
 		errs = append(errs, err)
 	}
-	return color.Color{}, "", fmt.Errorf("variant %s: no fallback of %s resolves: %w", v.Name, tag, errors.Join(errs...))
+	return color.Color{}, Source{}, fmt.Errorf("variant %s: no fallback of %s resolves: %w", v.Name, tag, errors.Join(errs...))
 }
 
 // wheel answers a wheel tag with the first declared colour on that step, else a colour generated from the soul.
-func (v *Variant) wheel(tag string, h float64) (color.Color, string, error) {
+func (v *Variant) wheel(tag string, h float64) (color.Color, Source, error) {
 	for _, n := range v.names {
 		if v.theme.vocab.WheelStep(v.colors[n]) == tag {
 			v.theme.log.Info("wheel step served", "variant", v.Name, "tag", tag, "by", n)
-			return v.colors[n], "nearest wheel step of " + n, nil
+			return v.colors[n], Source{Kind: SourceServedBy, Color: n, Value: v.origin[n].Value, Wheel: true}, nil
 		}
 	}
 	c := v.generate("normal", h)
 	v.theme.log.Info("wheel step generated", "variant", v.Name, "tag", tag, "hex", c.Hex())
-	return c, fmt.Sprintf("generated: %s L/C at %s°", v.soulRef["normal"], strconv.FormatFloat(h, 'f', -1, 64)), nil
+	return c, generatedSource(v.soulRef["normal"], h), nil
 }
 
 // PickAll picks tags in order and returns the first error.

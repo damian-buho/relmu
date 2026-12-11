@@ -59,7 +59,7 @@ type TagReport struct {
 	Tag    string  `json:"tag"`
 	Hex    string  `json:"hex"`
 	OKLCH  string  `json:"oklch"`
-	Source string  `json:"source"`
+	Source Source  `json:"source"`
 	WCAG   float64 `json:"wcag"`
 	APCA   float64 `json:"apca"`
 	Tier   string  `json:"tier,omitempty"`

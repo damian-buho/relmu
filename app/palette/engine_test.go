@@ -51,7 +51,7 @@ func TestResolve_FallbackChain(t *testing.T) {
 		t.Fatal(err)
 	}
 	p, _ := v.Get("info")
-	if c.Hex() != "#cccccc" || p.Source != "via accent" {
+	if c.Hex() != "#cccccc" || p.Source.String() != "via accent" {
 		t.Errorf("info = %s from %q", c.Hex(), p.Source)
 	}
 }
@@ -96,7 +96,7 @@ func TestGenerator_Suppressed(t *testing.T) {
 		if _, err := dark.Pick(tag); err != nil {
 			t.Fatal(err)
 		}
-		if p, _ := dark.Get(tag); p.Source != want {
+		if p, _ := dark.Get(tag); p.Source.String() != want {
 			t.Errorf("%s from %q, want %q", tag, p.Source, want)
 		}
 	}
@@ -112,7 +112,7 @@ func TestSolver_Borrowing(t *testing.T) {
 	faint, _ := dark.Pick("fg-faint")
 	line, _ := dark.Pick("bg-line")
 	p, _ := dark.Get("comment")
-	if p.Source != "via fg-faint" || comment == faint || contrast.WCAG(comment, line) < 4.5 {
+	if p.Source.String() != "via fg-faint" || comment == faint || contrast.WCAG(comment, line) < 4.5 {
 		t.Errorf("comment %s via %q, fg-faint %s, WCAG on bg-line %.2f", comment.Hex(), p.Source, faint.Hex(), contrast.WCAG(comment, line))
 	}
 }
@@ -224,14 +224,14 @@ func TestResolve_Wheel(t *testing.T) {
 	if _, err := v.Pick("h075"); err != nil {
 		t.Fatal(err)
 	}
-	if p, _ := v.Get("h075"); p.Source != "nearest wheel step of amber" {
+	if p, _ := v.Get("h075"); p.Source.String() != "nearest wheel step of amber" {
 		t.Errorf("h075 from %q", p.Source)
 	}
 	c, err := v.Pick("h240")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p, _ := v.Get("h240"); p.Source != "generated: s L/C at 240°" || c.H != 240 {
+	if p, _ := v.Get("h240"); p.Source.String() != "generated: s L/C at 240°" || c.H != 240 {
 		t.Errorf("h240 = %v from %q", c, p.Source)
 	}
 }

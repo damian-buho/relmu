@@ -98,7 +98,7 @@ func (v *Variant) spreadPair(p [2]string) (bool, error) {
 	}
 	var own []int
 	for i, n := range name {
-		if n == p[i] && strings.HasPrefix(v.origin[n], "generated:") {
+		if n == p[i] && v.origin[n].Kind == SourceGenerated {
 			own = append(own, i)
 		}
 	}

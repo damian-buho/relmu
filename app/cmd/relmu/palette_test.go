@@ -403,3 +403,26 @@ func TestBuild_TargetGamut(t *testing.T) {
 		t.Errorf("kitty cursor is not the sRGB theme’s %s %s:\n%s", accent.Tag, accent.Hex, conf)
 	}
 }
+
+// Each tag’s source is an object naming its kind and inputs, never prose.
+func TestBuild_SourceIsStructured(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "build", "example:dusk", "--format", "json", flagRules, t.TempDir())
+	var r palette.Report
+	if err := json.Unmarshal([]byte(out), &r); err != nil || code != exitOK {
+		t.Fatalf("%d %v", code, err)
+	}
+	want := map[string]string{
+		"accent":        `{"kind":"declared","color":"accent","value":"haze"}`,
+		"accent-strong": `{"kind":"fallback","tag":"accent"}`,
+		"blue":          `{"kind":"served-by","color":"accent","value":"haze"}`,
+		"bright-blue":   `{"kind":"generated","tone":"frost","hue":250}`,
+		"diff-added-bg": `{"kind":"mix","mix":{"a":"bg","b":"diff-added","percent":9,"space":"srgb"}}`,
+	}
+	for _, tr := range r.Variants[0].Tags {
+		if w, ok := want[tr.Tag]; ok {
+			if got, _ := json.Marshal(tr.Source); string(got) != w {
+				t.Errorf("%s source %s, want %s", tr.Tag, got, w)
+			}
+		}
+	}
+}
