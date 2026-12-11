@@ -220,9 +220,9 @@ Also: pair, pairs, text on backgrounds.
 
 ## tier
 
-The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30). Code roles have tiers of their own, so comments may be fainter than keywords.
+The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score. For text: body 7:1 and Lc 75 (body text), text 4.5:1 and Lc 60, dim 3:1 and Lc 45 (faint text), legible 3:1 and Lc 30 (just legible). For code: critical 7:1 and Lc 75 (code that must stand out), structural 5.5:1 and Lc 65 (code structure), semantic 4.5:1 and Lc 60 (code meaning), contextual 3.5:1 and Lc 50 (code context), ambient 3:1 and Lc 38 (background detail), so comments may be fainter than keywords.
 
-Also: tiers, body, text, dim, legible.
+Also: tiers, body, text, dim, legible, critical, structural, semantic, contextual, ambient.
 
 ## variant
 

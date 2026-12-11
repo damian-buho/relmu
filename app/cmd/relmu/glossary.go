@@ -61,7 +61,7 @@ func glossary() []entry {
 		{"sRGB", []string{"srgb", "rgb"}, i18n.T("The standard colour space of screens and the web. Every hex colour is sRGB; most terminal and editor themes can hold nothing else.")},
 		{"tag", []string{"tags", "role"}, i18n.T("A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.")},
 		{"target", []string{"targets", "format", "exporter"}, i18n.T("An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme. relmu convert --help lists every format.")},
-		{"tier", []string{"tiers", "body", "text", "dim", "legible"}, i18n.T("The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30). Code roles have tiers of their own, so comments may be fainter than keywords.")},
+		{"tier", []string{"tiers", "body", "text", "dim", "legible", "critical", "structural", "semantic", "contextual", "ambient"}, i18n.T("The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score. For text: body 7:1 and Lc 75 (body text), text 4.5:1 and Lc 60, dim 3:1 and Lc 45 (faint text), legible 3:1 and Lc 30 (just legible). For code: critical 7:1 and Lc 75 (code that must stand out), structural 5.5:1 and Lc 65 (code structure), semantic 4.5:1 and Lc 60 (code meaning), contextual 3.5:1 and Lc 50 (code context), ambient 3:1 and Lc 38 (background detail), so comments may be fainter than keywords.")},
 		{"variant", []string{"variants"}, i18n.T("One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.")},
 		{"vocabulary", nil, i18n.T("Every tag relmu knows, with its fallbacks, tier and the names editors use for it. Built in; --vocabulary replaces it.")},
 	}
@@ -69,11 +69,16 @@ func glossary() []entry {
 	return terms
 }
 
-// lookup finds an entry by name or alias, ignoring case.
+// fold is a word as lookup compares it: lower case, hyphens and underscores as spaces.
+func fold(word string) string {
+	return strings.Join(strings.Fields(strings.NewReplacer("-", " ", "_", " ").Replace(strings.ToLower(word))), " ")
+}
+
+// lookup finds an entry by name or alias, ignoring case, hyphens and underscores.
 func lookup(word string) (entry, bool) {
-	w := strings.ToLower(strings.TrimSpace(word))
+	w := fold(word)
 	for _, t := range glossary() {
-		if strings.ToLower(t.Name) == w || slices.ContainsFunc(t.Aliases, func(a string) bool { return strings.ToLower(a) == w }) {
+		if fold(t.Name) == w || slices.ContainsFunc(t.Aliases, func(a string) bool { return fold(a) == w }) {
 			return t, true
 		}
 	}
@@ -138,7 +143,16 @@ func (a *app) unknownTerm(word string) error {
 			near = append(near, t.Name)
 		}
 	}
-	a.log.Debug("unknown term", "word", word, "mentioned", len(near))
+	var close []string
+	for _, t := range glossary() {
+		if editDistance(fold(word), fold(t.Name)) <= 2 {
+			close = append(close, t.Name)
+		}
+	}
+	a.log.Debug("unknown term", "word", word, "mentioned", len(near), "close", close)
+	if len(close) > 0 {
+		return usageErr("The glossary has no entry %q. Did you mean %s?", word, strings.Join(close, ", "))
+	}
 	if len(near) > 0 {
 		return usageErr("The glossary has no entry %q; these mention it: %s.", word, strings.Join(near, ", "))
 	}
@@ -158,4 +172,25 @@ func glossaryMarkdown() string {
 		}
 	}
 	return b.String()
+}
+
+// editDistance is the Levenshtein distance between two words, by rune.
+func editDistance(x, y string) int {
+	a, b := []rune(x), []rune(y)
+	row := make([]int, len(b)+1)
+	for j := range row {
+		row[j] = j
+	}
+	for i := 1; i <= len(a); i++ {
+		prev := row[0]
+		row[0] = i
+		for j := 1; j <= len(b); j++ {
+			cost := 1
+			if a[i-1] == b[j-1] {
+				cost = 0
+			}
+			prev, row[j] = row[j], min(row[j]+1, row[j-1]+1, prev+cost)
+		}
+	}
+	return row[len(b)]
 }

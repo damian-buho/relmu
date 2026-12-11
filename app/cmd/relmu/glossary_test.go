@@ -91,16 +91,24 @@ func TestHelp_JargonIsExplained(t *testing.T) {
 
 // Lookups find a term by any spelling and the help command falls back to the glossary.
 func TestGlossary_Lookup(t *testing.T) {
-	for word, want := range map[string]string{"lc": "APCA", "SOUL": "soul", "cvd": "colour-vision deficiency", "ΔE00": "ΔE"} {
+	for word, want := range map[string]string{"lc": "APCA", "SOUL": "soul", "cvd": "colour-vision deficiency", "ΔE00": "ΔE", "host-config": "host config", "Host_Config": "host config", "ambient": "tier"} {
 		if got, ok := lookup(word); !ok || got.Name != want {
 			t.Errorf("lookup(%q) = %q, want %q", word, got.Name, want)
 		}
 	}
-	if code, out, _ := runCLI(t, env(), "help", "tier"); code != exitOK || !strings.Contains(out, "body 7:1") {
+	if code, out, _ := runCLI(t, env(), "help", "tier"); code != exitOK || !strings.Contains(out, "body 7:1") || !strings.Contains(out, "ambient 3:1 and Lc 38") {
 		t.Errorf("help tier: exit %d %q", code, out)
 	}
 	if code, _, errOut := runCLI(t, env(), "glossary", "contrast"); code != exitUsage || !strings.Contains(errOut, "APCA") {
 		t.Errorf("glossary contrast: exit %d %q, want the entries mentioning it", code, errOut)
+	}
+	if code, _, errOut := runCLI(t, env(), "glossary", "pallete"); code != exitUsage || !strings.Contains(errOut, "Did you mean palette?") {
+		t.Errorf("glossary pallete: exit %d %q, want a did-you-mean", code, errOut)
+	}
+	for x, y := range map[[2]string]int{{"", ""}: 0, {"", "ab"}: 2, {"tier", "tierz"}: 1, {"ΔE", "ΔF"}: 1, {"kitten", "sitting"}: 3} {
+		if got := editDistance(x[0], x[1]); got != y {
+			t.Errorf("editDistance(%q, %q) = %d, want %d", x[0], x[1], got, y)
+		}
 	}
 	if code, _, _ := runCLI(t, env(), "help", "no-such-word"); code != exitUsage {
 		t.Errorf("help no-such-word: exit %d", code)
