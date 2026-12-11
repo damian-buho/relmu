@@ -13,11 +13,11 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 )
 
-// With palette-lab’s vocabulary, build resolves exactly the 57 tags its report lists.
-func TestTags_LabSet(t *testing.T) {
-	th := labTheme(t)
+// With the embedded vocabulary, build resolves 80 tags, each once.
+func TestTags_EveryTagOnce(t *testing.T) {
+	th := deusTheme(t)
 	tags := th.Tags()
-	if len(tags) != 57 || tags[0] != "bg-panel" || !slices.Contains(tags, "bg") || !slices.Contains(tags, "diff-added-bg") {
+	if len(tags) != 80 || tags[0] != "bg-panel" || !slices.Contains(tags, "bg") || !slices.Contains(tags, "diff-added-bg") {
 		t.Errorf("%d tags: %v", len(tags), tags)
 	}
 	seen := map[string]bool{}

@@ -13,10 +13,10 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
-// palette-lab’s schemes survive import → export byte for byte.
+// Deus schemes survive import → export byte for byte.
 func TestImport_RoundTrip(t *testing.T) {
 	for _, name := range []string{"Deus Dark", "Deus Light"} {
-		in := importtest.Fixture(t, "palette-lab/dist", name+".icls")
+		in := importtest.Fixture(t, "jetbrains", name+".icls")
 		p, err := Importer{}.Import(in)
 		if err != nil {
 			t.Fatal(err)

@@ -17,7 +17,7 @@ import (
 
 	"github.com/pelletier/go-toml/v2"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
@@ -35,7 +35,7 @@ func golden(name string) string {
 // exportAll runs every editor format on Deus under the embedded vocabulary.
 func exportAll(t *testing.T) map[string]map[string][]byte {
 	t.Helper()
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	out := map[string]map[string][]byte{}
 	for _, e := range Exporters() {
 		files, err := e.Export(theme)
@@ -95,7 +95,7 @@ func TestExport_Parses(t *testing.T) {
 
 // Every Tree-sitter capture and LSP type of every role gets a Neovim group, and the colours follow the variant.
 func TestNeovim_EveryRoleGroup(t *testing.T) {
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	files, err := PerVariant("neovim", neovim)(theme)
 	if err != nil {
 		t.Fatal(err)
@@ -171,7 +171,7 @@ func TestComma(t *testing.T) {
 
 // Two variants slugging to one name collide; a tag nothing answers is an error naming the editor.
 func TestPerVariant_Errors(t *testing.T) {
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	same := func(_ *palette.Theme, _ View) (string, string) { return "one.lua", "" }
 	if _, err := PerVariant("neovim", same)(theme); err == nil || !strings.Contains(err.Error(), "two variants write one.lua") {
 		t.Errorf("collision: %v", err)
@@ -184,7 +184,7 @@ func TestPerVariant_Errors(t *testing.T) {
 
 // A newline in the theme name stays out of the one-line file comment.
 func TestViews_TitleOneLine(t *testing.T) {
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	theme.Name = "Deus\nTwo"
 	for _, v := range Views(theme) {
 		if strings.Contains(v.Title, "\n") || !strings.HasPrefix(v.Stem, "deustwo-") {

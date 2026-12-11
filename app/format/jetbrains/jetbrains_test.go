@@ -5,21 +5,24 @@
 package jetbrains
 
 import (
+	"flag"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 )
 
-// palette-lab targets/jetbrains.py render: Deus Dark and Light .icls, byte for byte.
-func TestJetBrains_LabParity(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.Theme(t))
+var update = flag.Bool("update", false, "rewrite testdata/jetbrains/ from the exporter")
+
+// Deus renders Deus Dark and Light .icls, equal to testdata/jetbrains/.
+func TestJetBrains_Deus(t *testing.T) {
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(files) != 2 {
 		t.Errorf("files = %d, want 2", len(files))
 	}
-	labtest.Golden(t, files)
+	deustest.Golden(t, "jetbrains", files, *update)
 }
 
 // Python xml.sax.saxutils.quoteattr outputs for each quoting branch.

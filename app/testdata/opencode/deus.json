@@ -170,7 +170,7 @@
       "light": "#836e42"
     },
     "syntaxKeyword": {
-      "dark": "#daab57",
+      "dark": "#e3b460",
       "light": "#7a5c21"
     },
     "syntaxFunction": {
@@ -190,11 +190,11 @@
       "light": "#90618b"
     },
     "syntaxType": {
-      "dark": "#36c4cb",
-      "light": "#1c7c81"
+      "dark": "#42cdd4",
+      "light": "#006e73"
     },
     "syntaxOperator": {
-      "dark": "#daab57",
+      "dark": "#e3b460",
       "light": "#7a5c21"
     },
     "syntaxPunctuation": {

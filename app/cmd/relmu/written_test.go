@@ -33,7 +33,7 @@ func TestBuild_ForeignTargetNeedsForce(t *testing.T) {
 	if err := os.WriteFile(target, []byte("{\"mine\": true}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{cmdBuild, deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
+	build := []string{cmdBuild, deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagNoInput}
 	code, _, errb := runCLI(t, getenv, append(build, "--dry-run")...)
 	if code != exitOK || !strings.Contains(errb, "would replace "+target+", which relmu did not write (needs --force)") {
 		t.Fatalf("dry run: %d %s", code, errb)
@@ -58,10 +58,10 @@ func TestBuild_IdenticalForeignTargetAdopted(t *testing.T) {
 	getenv, out := hostConfig(t, "  - {name: opencode, palette: deus, format: opencode, output: OUT/opencode.json}\n")
 	getenv = withState(t, getenv)
 	target := filepath.Join(out, "opencode.json")
-	if err := os.WriteFile(target, []byte(readFile(t, "../../testdata/palette-lab/dist/deus.json")), 0o600); err != nil {
+	if err := os.WriteFile(target, []byte(readFile(t, "../../testdata/opencode/deus.json")), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	build := []string{cmdBuild, deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput}
+	build := []string{cmdBuild, deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagNoInput}
 	if code, _, errb := runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "unchanged") {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -116,7 +116,7 @@ const (
 	flagRules      = "--rules"
 	flagVocab      = "--vocabulary"
 	flagNoInput    = "--no-input"
-	labVocabulary  = "../../testdata/palette-lab/vocabulary.yaml"
+	vocabFile      = "../../palette/vocabulary/default.yaml"
 	cmdGenerate    = "generate"
 	cmdRecolor     = "recolor"
 	flagFrom       = "--from"
@@ -154,7 +154,7 @@ func TestBuild_BrokenStateFile(t *testing.T) {
 	getenv, out := hostConfig(t, "  - {name: opencode, palette: deus, format: opencode, output: OUT/opencode.json}\n")
 	getenv = withState(t, getenv)
 	putFile(t, filepath.Join(getenv("XDG_STATE_HOME"), "relmu"), writtenFile, "{not json")
-	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), flagNoInput)
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagNoInput)
 	if code != exitFile || !strings.Contains(errb, writtenFile) || !strings.Contains(errb, "delete it") {
 		t.Fatalf("%d %s", code, errb)
 	}

@@ -5,19 +5,22 @@
 package konsole
 
 import (
+	"flag"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 )
 
-// palette-lab targets/konsole.py render: Deus Dark and Light, byte for byte.
-func TestKonsole_LabParity(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.Theme(t))
+var update = flag.Bool("update", false, "rewrite testdata/konsole/ from the exporter")
+
+// Deus renders Deus Dark and Light .colorscheme, equal to testdata/konsole/.
+func TestKonsole_Deus(t *testing.T) {
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(files) != 2 {
 		t.Errorf("files = %d, want 2", len(files))
 	}
-	labtest.Golden(t, files)
+	deustest.Golden(t, "konsole", files, *update)
 }

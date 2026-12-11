@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/desktop from the targets")
@@ -28,7 +28,7 @@ func golden() string {
 // rendered exports Deus under the embedded vocabulary through every desktop target, files keyed by name.
 func rendered(t *testing.T) map[string][]byte {
 	t.Helper()
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	all := map[string][]byte{}
 	for _, e := range Exporters(nil) {
 		files, err := e.Export(theme)

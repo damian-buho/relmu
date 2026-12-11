@@ -14,7 +14,7 @@ import (
 	"testing/fstest"
 
 	"kiota.ch/damian-buho/relmu/app/format"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
@@ -65,7 +65,7 @@ func TestExport_BothEngines(t *testing.T) {
 		"app/conf.tmpl", `{{.name}} {{.kind}} bg={{.colors.bg.hex}} info={{tag "info" | hex}} sel={{tag "accent" | rgba 0.5}}`,
 		"app/css.mustache", "{{slug}} {{kind}} bg={{colors.bg.hex_no_hash}} fg-faint={{colors.fg-faint.hex}}",
 	)
-	theme := labtest.Theme(t)
+	theme := deustest.Theme(t)
 	out, err := one(t, dir, "app").Export(theme)
 	if err != nil {
 		t.Fatal(err)
@@ -92,12 +92,12 @@ func TestExport_KindLimitsVariants(t *testing.T) {
 		"k.yaml", "version: 1\nname: k\nartifacts:\n  - {file: dark.txt, template: d.tmpl, kind: dark}\n  - {file: light.txt, template: d.tmpl, kind: light}\n",
 		"d.tmpl", "{{.variant}}",
 	)
-	out, err := one(t, dir, "k").Export(labtest.Theme(t))
+	out, err := one(t, dir, "k").Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
 	for file, kind := range map[string]string{"dark.txt": palette.KindDark, "light.txt": palette.KindLight} {
-		theme := labtest.Theme(t)
+		theme := deustest.Theme(t)
 		i := slices.IndexFunc(theme.Variants, func(v *palette.Variant) bool { return v.Kind == kind })
 		if got := string(out[file]); got != theme.Variants[i].Name {
 			t.Errorf("%s = %q, want %q", file, got, theme.Variants[i].Name)
@@ -107,7 +107,7 @@ func TestExport_KindLimitsVariants(t *testing.T) {
 
 func TestExport_SameFileTwiceFails(t *testing.T) {
 	dir := files("s.yaml", "version: 1\nname: s\nartifacts:\n  - {file: one.txt, template: t.tmpl}\n", "t.tmpl", "x")
-	if _, err := one(t, dir, "s").Export(labtest.Theme(t)); err == nil || !strings.Contains(err.Error(), "both write one.txt") {
+	if _, err := one(t, dir, "s").Export(deustest.Theme(t)); err == nil || !strings.Contains(err.Error(), "both write one.txt") {
 		t.Errorf("err = %v", err)
 	}
 }
@@ -116,7 +116,7 @@ func TestExport_FileOutsideOutputFails(t *testing.T) {
 	for _, name := range []string{"../x", "/etc/x", ""} {
 		dir := files("o.yaml", "version: 1\nname: o\nartifacts:\n  - {file: 'x{{\"\"}}', template: t.tmpl, kind: dark}\n", "t.tmpl", "x")
 		dir["o.yaml"].Data = []byte(strings.Replace(string(dir["o.yaml"].Data), "x{{\"\"}}", name+"{{\"\"}}", 1))
-		if _, err := one(t, dir, "o").Export(labtest.Theme(t)); err == nil {
+		if _, err := one(t, dir, "o").Export(deustest.Theme(t)); err == nil {
 			t.Errorf("file %q rendered", name)
 		}
 	}
@@ -124,14 +124,14 @@ func TestExport_FileOutsideOutputFails(t *testing.T) {
 
 func TestExport_UnknownTagFails(t *testing.T) {
 	dir := files("u.yaml", "version: 1\nname: u\nartifacts:\n  - {file: u.txt, template: t.tmpl, kind: dark}\n", "t.tmpl", `{{tag "no-such-tag" | hex}}`)
-	if _, err := one(t, dir, "u").Export(labtest.Theme(t)); err == nil || !strings.Contains(err.Error(), "no-such-tag") {
+	if _, err := one(t, dir, "u").Export(deustest.Theme(t)); err == nil || !strings.Contains(err.Error(), "no-such-tag") {
 		t.Errorf("err = %v", err)
 	}
 }
 
 func TestExport_MustacheTypoFails(t *testing.T) {
 	dir := files("m.yaml", "version: 1\nname: m\nartifacts:\n  - {file: m.txt, template: t.mustache, kind: dark}\n", "t.mustache", "{{colors.bgg.hex}}")
-	if _, err := one(t, dir, "m").Export(labtest.Theme(t)); err == nil || !strings.Contains(err.Error(), `missing variable "colors.bgg.hex"`) {
+	if _, err := one(t, dir, "m").Export(deustest.Theme(t)); err == nil || !strings.Contains(err.Error(), `missing variable "colors.bgg.hex"`) {
 		t.Errorf("err = %v", err)
 	}
 }
@@ -151,7 +151,7 @@ func TestLoad_ExtendsReplacesSameFile(t *testing.T) {
 	if !slices.Equal(order, []string{"a.txt", "b.txt", "c.txt"}) {
 		t.Errorf("artifact order %v", order)
 	}
-	out, err := e.Export(labtest.Theme(t))
+	out, err := e.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -182,7 +182,7 @@ func TestLoadDirs_AcrossDirs(t *testing.T) {
 	if err != nil || len(es) != 2 || es[1].Name() != "mine" || es[1].Origin() != "pack/mine.yaml" {
 		t.Fatalf("%v %v", es, err)
 	}
-	out, err := es[1].Export(labtest.Theme(t))
+	out, err := es[1].Export(deustest.Theme(t))
 	if err != nil || string(out["a.txt"]) != "user a" || string(out["b.txt"]) != "pack b" {
 		t.Errorf("%q %v", out, err)
 	}

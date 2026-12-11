@@ -57,7 +57,7 @@ func TestFormat_Canonical(t *testing.T) {
 
 // A second run changes nothing, on a fresh file and on the Deus port.
 func TestFormat_Idempotent(t *testing.T) {
-	deus, err := os.ReadFile(labDir + "deus.yaml")
+	deus, err := os.ReadFile(deusFile)
 	if err != nil {
 		t.Fatal(err)
 	}

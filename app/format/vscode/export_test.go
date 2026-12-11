@@ -14,15 +14,15 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/format/editor"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/vscode/deus-*-color-theme.json from the exporter")
 
 // Deus under the embedded vocabulary, one theme per variant, valid JSON with every role in tokenColors.
 func TestExport_Deus(t *testing.T) {
-	deus := labtest.EmbeddedTheme(t)
+	deus := deustest.Theme(t)
 	files, err := Exporter{}.Export(deus)
 	if err != nil {
 		t.Fatal(err)
@@ -31,7 +31,7 @@ func TestExport_Deus(t *testing.T) {
 		t.Fatalf("%d files", len(files))
 	}
 	for name, got := range files {
-		path := filepath.Join(labtest.Dir(), "..", "vscode", name)
+		path := filepath.Join(deustest.Testdata(), "vscode", name)
 		if *update {
 			if err := os.WriteFile(path, got, 0o600); err != nil {
 				t.Fatal(err)
@@ -55,7 +55,7 @@ func TestExport_Deus(t *testing.T) {
 
 // Every exported theme imports and exports again byte for byte, under the same file name.
 func TestExport_RoundTrip(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.EmbeddedTheme(t))
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}

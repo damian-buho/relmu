@@ -5,16 +5,19 @@
 package preview
 
 import (
+	"flag"
 	"strings"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/contrast"
 )
 
-// palette-lab targets/preview.py render: preview.html, byte for byte, up to the simulated sections it never had.
-func TestPreview_LabParity(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.Theme(t))
+var update = flag.Bool("update", false, "rewrite testdata/preview/preview.html from the exporter")
+
+// Deus renders preview.html, simulated sections included, equal to testdata/preview/.
+func TestPreview_Deus(t *testing.T) {
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -24,13 +27,12 @@ func TestPreview_LabParity(t *testing.T) {
 	if !strings.Contains(string(files["preview.html"]), SimulatedMarker) {
 		t.Fatal("no simulated sections")
 	}
-	files["preview.html"] = WithoutSimulations(files["preview.html"])
-	labtest.Golden(t, files)
+	deustest.Golden(t, "preview", files, *update)
 }
 
 // Each variant is shown once per deficiency, its error colour as that deficiency sees it.
 func TestPreview_SimulatedSections(t *testing.T) {
-	theme := labtest.Theme(t)
+	theme := deustest.Theme(t)
 	files, err := Exporter{}.Export(theme)
 	if err != nil {
 		t.Fatal(err)

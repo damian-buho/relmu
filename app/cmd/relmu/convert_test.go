@@ -18,7 +18,7 @@ import (
 // konsoleFormat is the Konsole format name.
 const konsoleFormat = "konsole"
 
-const deusDark = "../../testdata/palette-lab/dist/Deus Dark.colorscheme"
+const deusDark = "../../testdata/konsole/Deus Dark.colorscheme"
 
 // Konsole → Konsole is byte for byte; the report goes to stderr.
 func TestConvert_KonsoleRoundTrip(t *testing.T) {

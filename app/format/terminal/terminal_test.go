@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
@@ -48,7 +48,7 @@ func byName(t *testing.T, name string) Format {
 
 // Deus under the embedded vocabulary, every format, file for file.
 func TestExport_Deus(t *testing.T) {
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	for _, f := range Formats(nil) {
 		files, err := f.Export(theme)
 		if err != nil {
@@ -76,7 +76,7 @@ func TestExport_Deus(t *testing.T) {
 
 // Every exported file imports and exports again byte for byte, under the same file name.
 func TestImport_RoundTrip(t *testing.T) {
-	theme := labtest.EmbeddedTheme(t)
+	theme := deustest.Theme(t)
 	for _, f := range Formats(nil) {
 		files, err := f.Export(theme)
 		if err != nil {

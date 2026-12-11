@@ -13,8 +13,8 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/format"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/css/deus.css from the exporter")
@@ -30,7 +30,7 @@ func export(t *testing.T, e format.Exporter, options map[string]string) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	files, err := e.Export(labtest.EmbeddedTheme(t))
+	files, err := e.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}

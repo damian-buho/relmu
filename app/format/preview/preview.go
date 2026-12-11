@@ -45,18 +45,8 @@ type Exporter struct{}
 // Name is the format name.
 func (Exporter) Name() string { return "preview" }
 
-// SimulatedMarker opens the sections palette-lab’s preview never had: each variant under each colour-vision simulation.
+// SimulatedMarker opens the sections showing each variant under each colour-vision simulation.
 const SimulatedMarker = "\n<!-- colour-vision simulations -->"
-
-// WithoutSimulations cuts the simulated sections out of a rendered preview.html, leaving palette-lab’s page.
-func WithoutSimulations(html []byte) []byte {
-	s := string(html)
-	start, end := strings.Index(s, SimulatedMarker), strings.LastIndex(s, "</body>")
-	if start < 0 || end < start {
-		return html
-	}
-	return []byte(s[:start] + s[end:])
-}
 
 // Export renders preview.html with one section per variant, then each variant as protan, deutan and tritan see it.
 func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {

@@ -28,7 +28,7 @@
     </option>
     <option name="DEFAULT_KEYWORD">
       <value>
-        <option name="FOREGROUND" value="daab57" />
+        <option name="FOREGROUND" value="e3b460" />
         <option name="FONT_TYPE" value="1" />
       </value>
     </option>
@@ -68,7 +68,7 @@
     </option>
     <option name="DEFAULT_DOC_COMMENT_TAG">
       <value>
-        <option name="FOREGROUND" value="daab57" />
+        <option name="FOREGROUND" value="e3b460" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -101,17 +101,17 @@
     </option>
     <option name="DEFAULT_CLASS_NAME">
       <value>
-        <option name="FOREGROUND" value="36c4cb" />
+        <option name="FOREGROUND" value="42cdd4" />
       </value>
     </option>
     <option name="DEFAULT_CLASS_REFERENCE">
       <value>
-        <option name="FOREGROUND" value="36c4cb" />
+        <option name="FOREGROUND" value="42cdd4" />
       </value>
     </option>
     <option name="DEFAULT_INTERFACE_NAME">
       <value>
-        <option name="FOREGROUND" value="36c4cb" />
+        <option name="FOREGROUND" value="42cdd4" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -149,7 +149,7 @@
     </option>
     <option name="DEFAULT_OPERATION_SIGN">
       <value>
-        <option name="FOREGROUND" value="daab57" />
+        <option name="FOREGROUND" value="e3b460" />
       </value>
     </option>
     <option name="DEFAULT_BRACES">
@@ -184,7 +184,7 @@
     </option>
     <option name="DEFAULT_METADATA">
       <value>
-        <option name="FOREGROUND" value="9ed4d7" />
+        <option name="FOREGROUND" value="9cd4d7" />
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
@@ -209,7 +209,7 @@
     </option>
     <option name="DEFAULT_TAG">
       <value>
-        <option name="FOREGROUND" value="daab57" />
+        <option name="FOREGROUND" value="e3b460" />
       </value>
     </option>
     <option name="DEFAULT_ATTRIBUTE">
@@ -224,7 +224,7 @@
     </option>
     <option name="PY.SELF_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="daab57" />
+        <option name="FOREGROUND" value="e3b460" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -240,12 +240,12 @@
     </option>
     <option name="PY.DECORATOR">
       <value>
-        <option name="FOREGROUND" value="9ed4d7" />
+        <option name="FOREGROUND" value="9cd4d7" />
       </value>
     </option>
     <option name="PY.ANNOTATION">
       <value>
-        <option name="FOREGROUND" value="36c4cb" />
+        <option name="FOREGROUND" value="42cdd4" />
       </value>
     </option>
     <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
@@ -369,7 +369,7 @@
     </option>
     <option name="CONSOLE_CYAN_BRIGHT_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="9ed4d7" />
+        <option name="FOREGROUND" value="9cd4d7" />
       </value>
     </option>
     <option name="CONSOLE_WHITE_OUTPUT">

@@ -90,7 +90,7 @@ func TestResolve_Errors(t *testing.T) {
 
 // A declared colour serving a hue name suppresses the generated one; others are generated from the soul.
 func TestGenerator_Suppressed(t *testing.T) {
-	th := labTheme(t)
+	th := deusTheme(t)
 	dark := th.Variants[0]
 	for tag, want := range map[string]string{"yellow": "amber = amber", "red": "generated: amber L/C at 27°", "bright-red": "generated: gold L/C at 27°"} {
 		if _, err := dark.Pick(tag); err != nil {
@@ -104,7 +104,7 @@ func TestGenerator_Suppressed(t *testing.T) {
 
 // A borrowed colour is held to the borrowing tag’s gates: comment borrows fg-faint (dim) and must reach text.
 func TestSolver_Borrowing(t *testing.T) {
-	dark := labTheme(t).Variants[0]
+	dark := deusTheme(t).Variants[0]
 	comment, err := dark.Pick("comment")
 	if err != nil {
 		t.Fatal(err)
@@ -119,8 +119,8 @@ func TestSolver_Borrowing(t *testing.T) {
 
 // A third variant with stricter floors builds beside the other two.
 func TestVariants_HighContrast(t *testing.T) {
-	th := labTheme(t)
-	p, err := Load(labDir + "deus.yaml")
+	th := deusTheme(t)
+	p, err := Load(deusFile)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -368,4 +368,62 @@ func TestTheme_HueNames(t *testing.T) {
 	if got := strings.Join(th.HueNames(), " "); got != "crimson azure" {
 		t.Errorf("hue names %q", got)
 	}
+}
+
+// Meets holds text on white at WCAG 4.5 / APCA Lc 60: #767676 passes (4.54, Lc 71), #777777 fails (4.48, Lc 71).
+func TestVariant_MeetsTextFloor(t *testing.T) {
+	v := deusTheme(t).Variants[0]
+	white := color.MustParse("#ffffff")
+	for hex, want := range map[string]bool{"#767676": true, "#777777": false} {
+		got, err := v.Meets(color.MustParse(hex), white, "text")
+		if err != nil || got != want {
+			t.Errorf("Meets(%s on white, text) = %v, %v; want %v", hex, got, err, want)
+		}
+	}
+	if _, err := v.Meets(white, white, "nope"); err == nil || !strings.Contains(err.Error(), `unknown tier "nope"`) {
+		t.Errorf("unknown tier error = %v", err)
+	}
+}
+
+// For every pair, a fresh theme picking the background first gives the colours of one picking the foreground first (diff-added-bg is a mix of diff-added).
+func TestPick_PairOrderNeverChangesAColour(t *testing.T) {
+	for _, p := range deusTheme(t).Pairs {
+		fgFirst, bgFirst := deusTheme(t), deusTheme(t)
+		for i := range fgFirst.Variants {
+			fv, bv := fgFirst.Variants[i], bgFirst.Variants[i]
+			if err := fv.PickAll([]string{p.FG, p.BG}); err != nil {
+				t.Fatalf("%s %s→%s: %v", fv.Name, p.FG, p.BG, err)
+			}
+			if err := bv.PickAll([]string{p.BG, p.FG}); err != nil {
+				t.Fatalf("%s %s→%s: %v", bv.Name, p.BG, p.FG, err)
+			}
+			for _, tag := range []string{p.FG, p.BG} {
+				a, _ := fv.Pick(tag)
+				b, _ := bv.Pick(tag)
+				if a.Hex() != b.Hex() {
+					t.Errorf("%s %s: fg first %s, bg first %s", fv.Name, tag, a.Hex(), b.Hex())
+				}
+			}
+		}
+	}
+}
+
+// deusFile is the Deus fixture every golden of relmu’s own is built from.
+const deusFile = "../testdata/deus.yaml"
+
+func deusTheme(t *testing.T) *Theme {
+	t.Helper()
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Load(deusFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	theme, err := Resolve(p, Options{Vocabulary: vocab, Rules: mustRules(t)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return theme
 }

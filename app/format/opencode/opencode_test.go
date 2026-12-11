@@ -5,19 +5,22 @@
 package opencode
 
 import (
+	"flag"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 )
 
-// palette-lab targets/opencode.py render: deus.json, byte for byte.
-func TestOpenCode_LabParity(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.Theme(t))
+var update = flag.Bool("update", false, "rewrite testdata/opencode/ from the exporter")
+
+// Deus renders deus.json, equal to testdata/opencode/.
+func TestOpenCode_Deus(t *testing.T) {
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(files) != 1 {
 		t.Errorf("files = %d, want 1", len(files))
 	}
-	labtest.Golden(t, files)
+	deustest.Golden(t, "opencode", files, *update)
 }

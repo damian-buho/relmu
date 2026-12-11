@@ -32,9 +32,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `LicenseRef-Facts`) on linear sRGB, interpolated between tenths. colour-science 0.4.6 extrapolates from the next two
   tenths instead, so in-between goldens blend its table by hand. CEL `cvd(colour, type[, severity])`; the `vision`
   rule pack gates every two tags of each vocabulary `status` group (hard: OKLab 0.02 and ΔE00 1 for every type) and
-  hue pairs (soft). The report’s vision section and `preview`’s simulated sections (after `SimulatedMarker`) are not
-  in palette-lab’s output: parity tests run on palette-lab’s vocabulary (no `status`) and trim with
-  `preview.WithoutSimulations`
+  hue pairs (soft). The report’s vision section and `preview`’s simulated sections (after `SimulatedMarker`) show it
 - `color.Color` stores OKLCH; OKLab → sRGB uses Ottosson’s published matrices and sRGB → OKLab their exact float64
   inverse, so a round trip holds to 1e-12 and halves round up (`byte255`)
 - APCA is clean-room from the published formula; `apca-w3` (W3-only licence) is a black-box reference for
@@ -60,7 +58,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Exporters declare the gamut their files show (`format.Gamuted`; `css`, `dtcg` Display P3; declared targets `gamut:`,
   inherited through `extends`); every other is sRGB. `build` resolves once per gamut (`palette.Options.Gamut`), the
   engine maps an out-of-gamut colour with `gamut.MapInto` before the gate and records it in `Variant.Mappings`; solver
-  candidates keep palette-lab’s `ClipChroma` in sRGB (parity) and use `MapInto` in wider gamuts. `convert` is faithful
+  candidates keep palette-lab’s `ClipChroma` in sRGB and use `MapInto` in wider gamuts. `convert` is faithful
   and maps nothing
 - `generate` (`relmu generate`) runs `github.com/Nadim147c/material/v3` (Apache-2.0) dynamic schemes for dark and
   light and maps scheme roles to tags; souls are their own palette colours. Its Celebi quantizer merges distant
@@ -119,13 +117,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   reads metrics as `m.<name>` and the floor row as `floor.<column>`, declared per pack so typos fail at load.
   `relmu contrast` reads its tiers from the packs’ `floors`; `TestTiersPack_MatchesContrastTiers` keeps library
   `contrast.Tiers` equal to the pack
-- `palette` is the palette-lab engine: explicit server, then fallback chain, raw value cached before solving, solver
-  scanning L in 1/400 steps. `TestBuild_LabParity` replays palette-lab’s target pick order
-  (`testdata/palette-lab/pick-order.json`) and must match its `report.md` byte for byte, up to the `, srgb)` spelling;
-  pick order changes only the nudge order, never a colour
-- Exporters live in `format/<name>`, registered in `format/builtin`; each has a `_LabParity` test against palette-lab’s
-  `testdata/palette-lab/dist/`, and `TestBuild_LabParityAllTargets` runs palette-lab’s five (`labTargets`) in name
-  order (palette-lab’s glob order), which reproduces `report.md` with no pick-order replay. dircolors reads its
+- `palette` is the engine palette-lab proved: explicit server, then fallback chain, raw value cached before solving,
+  solver scanning L in 1/400 steps; pick order changes only the nudge order, never a colour
+  (`TestPick_PairOrderNeverChangesAColour`). Parity with palette-lab no longer matters: relmu’s own goldens pin output
+- Exporters live in `format/<name>`, registered in `format/builtin`; each pins Deus (`testdata/deus.yaml`, embedded
+  vocabulary, `deustest.Theme`) in `testdata/<name>/` (`go test ./format/<name> -update`). dircolors reads its
   database through `Exporter.Database`; tests pin uutils 0.10.0’s (`testdata/dircolors/`)
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
@@ -138,7 +134,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `format.Configure` refuses any option for one that does not. `css` takes `prefix`
 - `css` and `dtcg` print the canonical `oklch()` precision and derive every sRGB hex from that printed value, so a
   re-import re-exports byte for byte; their goldens (`testdata/css`, `testdata/dtcg`) are Deus under the embedded
-  vocabulary (`labtest.EmbeddedTheme`), rewritten with `go test ./format/<name> -update`. CSS custom properties are not
+  vocabulary (`deustest.Theme`), rewritten with `go test ./format/<name> -update`. CSS custom properties are not
   validated at parse, so the sRGB fallback lives in `@supports not (color: oklch(0% 0 0))`, never as a second declaration
 - Third-party fixtures and bundled data record source and licence in a `.license` sidecar: Tinted Theming schemes
   (MIT), OpenCode themes (MIT), IntelliJ’s `DefaultColorSchemesManager.xml` (Apache-2.0, embedded as JetBrains parents)

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/color"
 )
@@ -95,7 +95,7 @@ func TestExport_RoundTrip(t *testing.T) {
 
 // A relmu palette exports both variants, named after each; roleless slots take the export table’s tag.
 func TestExport_Deus(t *testing.T) {
-	th := labtest.Theme(t)
+	th := deustest.Theme(t)
 	files, err := Exporter{System: systemBase24}.Export(th)
 	if err != nil {
 		t.Fatal(err)

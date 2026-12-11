@@ -25,9 +25,9 @@ func importFile(t *testing.T, data []byte) *palette.Palette {
 	return p
 }
 
-// palette-lab’s deus.json survives import → export byte for byte, both modes.
+// Deus’s deus.json survives import → export byte for byte, both modes.
 func TestImport_V1RoundTrip(t *testing.T) {
-	in := importtest.Fixture(t, "palette-lab/dist", "deus.json")
+	in := importtest.Fixture(t, "opencode", "deus.json")
 	th := importtest.Resolve(t, importFile(t, in))
 	th.Name = "deus"
 	files, err := Exporter{}.Export(th)

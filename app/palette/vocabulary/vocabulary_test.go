@@ -159,8 +159,9 @@ func TestParse_Errors(t *testing.T) {
 }
 
 func TestLoad_File(t *testing.T) {
-	v, err := Load("../../testdata/palette-lab/vocabulary.yaml")
-	if err != nil || v.Wheel != 0 || len(v.Hues) != 6 || len(v.Roles) != 0 {
+	v, err := Load("default.yaml")
+	d, _ := Default()
+	if err != nil || len(v.Hues) != len(d.Hues) || len(v.Roles) != len(d.Roles) {
 		t.Fatalf("%+v %v", v, err)
 	}
 	if _, err := Load("/nonexistent/v.yaml"); err == nil {

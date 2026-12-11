@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
 	"kiota.ch/damian-buho/relmu/app/rules"
@@ -54,7 +54,7 @@ func roundTrip(t *testing.T, in []byte) (*palette.Palette, []byte) {
 // Every slot and the Description survive import → export byte for byte.
 func TestImport_RoundTrip(t *testing.T) {
 	for _, name := range []string{"Deus Dark", "Deus Light"} {
-		in, err := os.ReadFile(filepath.Join(labtest.Dir(), "dist", name+".colorscheme"))
+		in, err := os.ReadFile(filepath.Join(deustest.Testdata(), "konsole", name+".colorscheme"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -70,7 +70,7 @@ func TestImport_RoundTrip(t *testing.T) {
 
 // Hand-set Intense and Faint slots are served tags, so export keeps them instead of deriving.
 func TestImport_HandSetSlots(t *testing.T) {
-	in, err := os.ReadFile(filepath.Join(labtest.Dir(), "dist", "Deus Dark.colorscheme"))
+	in, err := os.ReadFile(filepath.Join(deustest.Testdata(), "konsole", "Deus Dark.colorscheme"))
 	if err != nil {
 		t.Fatal(err)
 	}

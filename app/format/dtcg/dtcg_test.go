@@ -15,8 +15,8 @@ import (
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/dtcg/ from the exporter")
@@ -29,7 +29,7 @@ const (
 
 // Deus renders one tokens file per variant and a resolver switching them; every file is valid JSON and golden.
 func TestExport_Deus(t *testing.T) {
-	files, err := Exporter{}.Export(labtest.EmbeddedTheme(t))
+	files, err := Exporter{}.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}

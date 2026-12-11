@@ -101,17 +101,17 @@
     </option>
     <option name="DEFAULT_CLASS_NAME">
       <value>
-        <option name="FOREGROUND" value="1c7c81" />
+        <option name="FOREGROUND" value="006e73" />
       </value>
     </option>
     <option name="DEFAULT_CLASS_REFERENCE">
       <value>
-        <option name="FOREGROUND" value="1c7c81" />
+        <option name="FOREGROUND" value="006e73" />
       </value>
     </option>
     <option name="DEFAULT_INTERFACE_NAME">
       <value>
-        <option name="FOREGROUND" value="1c7c81" />
+        <option name="FOREGROUND" value="006e73" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -199,7 +199,7 @@
     </option>
     <option name="DEFAULT_PREDEFINED_SYMBOL">
       <value>
-        <option name="FOREGROUND" value="ae574e" />
+        <option name="FOREGROUND" value="9e4941" />
       </value>
     </option>
     <option name="DEFAULT_LABEL">
@@ -235,7 +235,7 @@
     </option>
     <option name="PY.BUILTIN_NAME">
       <value>
-        <option name="FOREGROUND" value="ae574e" />
+        <option name="FOREGROUND" value="9e4941" />
       </value>
     </option>
     <option name="PY.DECORATOR">
@@ -245,7 +245,7 @@
     </option>
     <option name="PY.ANNOTATION">
       <value>
-        <option name="FOREGROUND" value="1c7c81" />
+        <option name="FOREGROUND" value="006e73" />
       </value>
     </option>
     <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">

@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -18,7 +17,7 @@ import (
 	"kiota.ch/damian-buho/relmu/gamut"
 )
 
-const deus = "../../testdata/palette-lab/deus.yaml"
+const deus = "../../testdata/deus.yaml"
 
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
@@ -50,25 +49,6 @@ func TestBuild_Deus(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &r); err != nil || code != exitOK || r.Name != "Deus" || len(r.Variants) != 2 {
 		t.Fatalf("%d %v %+v", code, err, r)
 	}
-}
-
-// palette-lab’s vocabulary through the CLI reproduces its report, up to nudge order and the spelled-out mix space.
-func TestBuild_LabVocabulary(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir(), "--all")
-	want, err := os.ReadFile("../../testdata/palette-lab/dist/report.md")
-	if err != nil {
-		t.Fatal(err)
-	}
-	got := strings.ReplaceAll(out, ", srgb)", ")")
-	if code != exitOK || len(got) != len(want) || sortedLines(got) != sortedLines(string(want)) {
-		t.Errorf("%d: report differs from palette-lab beyond line order", code)
-	}
-}
-
-func sortedLines(s string) string {
-	ls := strings.Split(s, "\n")
-	slices.Sort(ls)
-	return strings.Join(ls, "\n")
 }
 
 func TestBuild_BelowTier(t *testing.T) {
@@ -210,7 +190,7 @@ func readFile(t *testing.T, path string) string {
 	return string(b)
 }
 
-// build writes each target of the palette, whole or between its markers, byte-identical to palette-lab’s dist.
+// build writes each target of the palette, whole or between its markers, byte-identical to the exporter goldens.
 func TestBuild_WritesTargets(t *testing.T) {
 	getenv, out := hostConfig(t, `  - {name: konsole, palette: deus, variant: light, format: konsole, output: OUT/konsole/Deus Light.colorscheme}
   - {name: opencode, palette: deus, format: opencode, output: OUT/opencode.json}
@@ -220,7 +200,7 @@ func TestBuild_WritesTargets(t *testing.T) {
 	if err := os.WriteFile(region, []byte("before\n# relmu start\nold\n# relmu end\nafter\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	vocab := labVocabulary
+	vocab := vocabFile
 	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir(), "--dry-run")
 	if _, err := os.Stat(filepath.Join(out, "opencode.json")); code != exitOK || err == nil || !strings.Contains(errb, "opencode: would write") {
 		t.Fatalf("dry run: %d %v %s", code, err, errb)
@@ -229,13 +209,12 @@ func TestBuild_WritesTargets(t *testing.T) {
 	if code != exitOK || strings.Count(errb, ": wrote ") != 3 {
 		t.Fatalf("%d %s", code, errb)
 	}
-	dist := "../../testdata/palette-lab/dist/"
-	if got, want := readFile(t, filepath.Join(out, "konsole", "Deus Light.colorscheme")), readFile(t, dist+"Deus Light.colorscheme"); got != want {
-		t.Error("konsole target differs from palette-lab")
+	if got, want := readFile(t, filepath.Join(out, "konsole", "Deus Light.colorscheme")), readFile(t, "../../testdata/konsole/Deus Light.colorscheme"); got != want {
+		t.Error("konsole target differs from its golden")
 	}
-	json := readFile(t, dist+"deus.json")
+	json := readFile(t, "../../testdata/opencode/deus.json")
 	if got := readFile(t, filepath.Join(out, "opencode.json")); got != json {
-		t.Error("opencode target differs from palette-lab")
+		t.Error("opencode target differs from its golden")
 	}
 	if got, want := readFile(t, region), "before\n# relmu start\n"+json+"# relmu end\nafter\n"; got != want {
 		t.Errorf("region target:\n%s", got)
@@ -246,10 +225,10 @@ func TestBuild_WritesTargets(t *testing.T) {
 	}
 }
 
-// A target rendering several files writes each under output as a directory, byte-identical to palette-lab’s dist.
+// A target rendering several files writes each under output as a directory, byte-identical to the exporter goldens.
 func TestBuild_MultiFileTargetIsDirectory(t *testing.T) {
 	getenv, out := hostConfig(t, "  - {name: both, palette: deus, format: jetbrains, output: OUT/icls}\n")
-	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, labVocabulary, flagRules, t.TempDir())
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocabFile, flagRules, t.TempDir())
 	if code != exitOK || strings.Count(errb, ": wrote ") != 2 {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -258,8 +237,8 @@ func TestBuild_MultiFileTargetIsDirectory(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, e := range entries {
-		if got, want := readFile(t, filepath.Join(out, "icls", e.Name())), readFile(t, "../../testdata/palette-lab/dist/"+e.Name()); got != want {
-			t.Errorf("%s differs from palette-lab", e.Name())
+		if got, want := readFile(t, filepath.Join(out, "icls", e.Name())), readFile(t, "../../testdata/jetbrains/"+e.Name()); got != want {
+			t.Errorf("%s differs from its golden", e.Name())
 		}
 	}
 	if len(entries) != 2 {

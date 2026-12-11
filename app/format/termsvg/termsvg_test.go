@@ -15,8 +15,8 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/format"
+	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
-	"kiota.ch/damian-buho/relmu/app/internal/labtest"
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -28,7 +28,7 @@ func export(t *testing.T, options map[string]string) map[string][]byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	files, err := e.Export(labtest.EmbeddedTheme(t))
+	files, err := e.Export(deustest.Theme(t))
 	if err != nil {
 		t.Fatal(err)
 	}
