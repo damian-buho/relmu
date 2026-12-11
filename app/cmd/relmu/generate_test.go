@@ -17,7 +17,7 @@ import (
 func TestGenerate_FromColor(t *testing.T) {
 	code, out, errb := runCLI(t, env(), cmdGenerate, flagFromColor, "#eab308", flagRules, t.TempDir())
 	p, err := palette.Parse([]byte(out), "stdout")
-	if code != exitOK || err != nil || p.Name != "Seed eab308" || !strings.HasSuffix(errb, "seed #eab308 from #eab308\n") {
+	if code != exitOK || err != nil || p.Name != "Golden Rod" || strings.Contains(errb, "seed") {
 		t.Fatalf("%d %v %q", code, err, errb)
 	}
 	file := filepath.Join(t.TempDir(), "seed.yaml")
@@ -33,11 +33,35 @@ func TestGenerate_FromColor(t *testing.T) {
 func TestGenerate_FromImage(t *testing.T) {
 	dir := t.TempDir()
 	code, _, errb := runCLI(t, env(), cmdGenerate, "--from-image", wallpaperPNG, "--output", dir, flagRules, t.TempDir())
-	if code != exitOK || !strings.Contains(errb, "seed #d96a2b from ../../testdata/wallpaper.png, center") {
+	if code != exitOK || !strings.Contains(errb, "picked #d96a2b from the center of ../../testdata/wallpaper.png\n") {
 		t.Fatalf("%d %q", code, errb)
 	}
 	if p, err := palette.Load(filepath.Join(dir, "wallpaper.yaml")); err != nil || p.Name != "wallpaper" || p.Description != "Generated from ../../testdata/wallpaper.png, seed #d96a2b at its center." {
 		t.Errorf("%v %v", p, err)
+	}
+}
+
+// A positional argument is sniffed as an image, a list or a colour; with a --from flag too, or with nothing, it is a usage error.
+func TestGenerate_SniffsTheArgument(t *testing.T) {
+	for _, c := range []struct {
+		arg, want string
+	}{
+		{"#eab308", "name: Golden Rod"},
+		{"#1b1b1f #f7f3ea #e07a3f", "name: Dusty Orange"},
+		{wallpaperPNG, "name: wallpaper"},
+	} {
+		code, out, errb := runCLI(t, env(), cmdGenerate, c.arg, flagRules, t.TempDir())
+		if code != exitOK || !strings.Contains(out, c.want) {
+			t.Errorf("%s: %d %q %q", c.arg, code, out, errb)
+		}
+	}
+	if code, _, errb := runCLI(t, env(), cmdGenerate, "missing.png"); code != exitFile {
+		t.Errorf("missing image: %d %q", code, errb)
+	}
+	for _, args := range [][]string{{}, {"#eab308", flagFromColor, "#eab308"}} {
+		if code, _, errb := runCLI(t, env(), append([]string{cmdGenerate}, args...)...); code != exitUsage || !strings.Contains(errb, "relmu generate") && !strings.Contains(errb, "not both") {
+			t.Errorf("%v: %d %q", args, code, errb)
+		}
 	}
 }
 

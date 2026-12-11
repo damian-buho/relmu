@@ -84,7 +84,8 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 	}
 	name := opt.Name
 	if name == "" {
-		name = "Set " + strings.TrimPrefix(uniq[0].Hex(), "#")
+		vivid := slices.MaxFunc(uniq, func(x, y color.Color) int { return cmp.Compare(x.C, y.C) })
+		name = DefaultName(vivid)
 	}
 	p := &palette.Palette{Version: 1, Name: name, Description: opt.Description}
 	keys := make([]string, len(uniq))

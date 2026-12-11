@@ -87,7 +87,7 @@ func TestFromColor_Shape(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.Name != "Seed eab308" || len(p.Variants) != 2 || p.Variants[0].Key != palette.KindDark || p.Variants[1].Key != palette.KindLight {
+	if p.Name != "Golden Rod" || len(p.Variants) != 2 || p.Variants[0].Key != palette.KindDark || p.Variants[1].Key != palette.KindLight {
 		t.Errorf("%+v", p)
 	}
 	if v, _ := p.Colors.Get("seed"); v != "#eab308" {

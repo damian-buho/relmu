@@ -23,6 +23,7 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/rules"
 	"kiota.ch/damian-buho/relmu/color"
+	"kiota.ch/damian-buho/relmu/names"
 	"kiota.ch/damian-buho/relmu/gamut"
 )
 
@@ -221,7 +222,7 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 	}
 	name := opt.Name
 	if name == "" {
-		name = "Seed " + strings.TrimPrefix(seed.Hex(), "#")
+		name = DefaultName(seed)
 	}
 	p := &palette.Palette{Version: 1, Name: name, Description: opt.Description}
 	p.Colors = append(p.Colors, palette.Entry[string]{Key: "seed", Value: seed.Hex()})
@@ -328,4 +329,17 @@ func statusApart(p *palette.Palette, engine palette.Options) error {
 
 func fromARGB(c mcolor.ARGB) color.Color {
 	return color.MustParse(fmt.Sprintf("#%02x%02x%02x", c.Red(), c.Green(), c.Blue()))
+}
+
+// DefaultName is a palette name for a colour: its nearest xkcd colour name in title case, else its hex digits.
+func DefaultName(c color.Color) string {
+	set, ok := names.Find(names.Builtin(), "xkcd")
+	if !ok {
+		return "Palette " + strings.TrimPrefix(c.Hex(), "#")
+	}
+	words := strings.Fields(set.Nearest(c).Name)
+	for i, w := range words {
+		words[i] = strings.ToUpper(w[:1]) + w[1:]
+	}
+	return strings.Join(words, " ")
 }

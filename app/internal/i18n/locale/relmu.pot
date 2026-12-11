@@ -458,6 +458,12 @@ msgstr ""
 msgid "Formats (← also read by --from), with the apps relmu use themes through them:"
 msgstr ""
 
+msgid "Give a colour, a list of colours or an image: relmu generate '#eab308'."
+msgstr ""
+
+msgid "Give the colour, colours or image once: as the argument or with a --from flag, not both."
+msgstr ""
+
 msgid "Global flags:"
 msgstr ""
 
@@ -689,10 +695,13 @@ msgstr ""
 msgid "Run %s <command> --help for a command’s flags."
 msgstr ""
 
-msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
 msgstr ""
 
 msgid "Sample text 123"
+msgstr ""
+
+msgid "Save it: run the same command with > mine.yaml, then relmu use mine.yaml."
 msgstr ""
 
 msgid "Seeing fewer colour differences than most people. Protan (red-weak), deutan (green-weak, the most common) and tritan (blue-weak). relmu simulates each (Machado 2009) and keeps status colours apart for all three."
@@ -908,7 +917,7 @@ msgstr ""
 msgid "a straight path, no turn round the hue circle"
 msgstr ""
 
-msgid "a whole palette from one colour, on stdout"
+msgid "a whole palette from one colour: see it, then save it"
 msgstr ""
 
 msgid "a wide-gamut red in Material’s HCT"
@@ -1089,6 +1098,9 @@ msgid "from a pipe to stdout"
 msgstr ""
 
 msgid "from a pipe, naming the input format"
+msgstr ""
+
+msgid "from your wallpaper"
 msgstr ""
 
 msgid "from your wallpaper, toned down, into a directory"
@@ -1364,13 +1376,16 @@ msgstr ""
 msgid "palette `file` whose colours the image takes"
 msgstr ""
 
-msgid "palette `name` (default: the image file name, else Seed and the seed’s hex digits)"
+msgid "palette `name` (default: the image file name, else the nearest colour name)"
 msgstr ""
 
 msgid "palette `variant` (default: the first)"
 msgstr ""
 
 msgid "permission denied"
+msgstr ""
+
+msgid "picked %s from the %s of %s"
 msgstr ""
 
 msgid "print only the essential result"
@@ -1511,6 +1526,9 @@ msgstr ""
 msgid "save every licence and attribution to a file"
 msgstr ""
 
+msgid "say outright that the argument is a colour"
+msgstr ""
+
 msgid "say what would be written and switched, change nothing"
 msgstr ""
 
@@ -1521,9 +1539,6 @@ msgid "search matches"
 msgstr ""
 
 msgid "see one colour in every notation"
-msgstr ""
-
-msgid "seed %s from %s"
 msgstr ""
 
 msgid "seed `colour`, any CSS colour"

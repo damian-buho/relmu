@@ -295,7 +295,7 @@ Colours moved to meet their tier: 1.
 ### `relmu generate`
 
 ```text
-relmu generate (--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-) [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
+relmu generate [COLOUR | LIST | FILE] [--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-] [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
 ```
 
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
@@ -309,8 +309,12 @@ scales the souls’ chroma, so every generated hue’s, keeping the scheme’s s
 `subtle` ×0.4, `muted` ×0.7, `normal` ×1 (default), `vibrant` ×1.4; the solver moves only lightness, so every tier
 still holds. An image seed also names where it sits, the 3×3 cell of its pixels’ mean position (`top-left`, `top`, …,
 `center`, …, `bottom-right`), on stderr and in the palette’s description; an image with no colourful pixel seeds
-Material’s fallback `#4285f4`, which sits nowhere. The palette goes
-to stdout, or into `--output` as `<name>.yaml`; nothing is written and the exit code is 4 if it fails a gate.
+Material’s fallback `#4285f4`, which sits nowhere. The argument is sorted for you: an existing file or an image suffix
+is an image, two or more colours a list, anything else one colour; the `--from-…` flags say which outright. Without
+`--name` the palette is named after the image file, else after the nearest xkcd colour name (`#eab308` is Golden Rod).
+On a terminal `generate` shows each variant’s colours, every tag name in its own colour on the background, and says how
+to save it; piped, with `--format yaml` or into `--output` (as `<name>.yaml`) it writes the palette. Nothing is written
+and the exit code is 4 if it fails a gate.
 
 `--from-colors` keeps a set of colours exactly instead of running Material. The list is CSS colours split by commas,
 spaces or newlines (`rgb(1, 2, 3)` stays whole); `-` reads it from stdin. The darkest colour is `bg` and the lightest
@@ -347,8 +351,14 @@ variants:
 ```
 
 ```console
-$ relmu generate --from-color '#eab308' --style vibrant --name Amber
-seed #eab308 from #eab308
+$ relmu generate '#eab308'
+Golden Rod
+  dark    fg  fg-muted  accent  error  warning  success  red  orange  yellow  green  cyan  blue  purple
+  light   fg  fg-muted  accent  error  warning  success  red  orange  yellow  green  cyan  blue  purple
+
+Save it: run the same command with > mine.yaml, then relmu use mine.yaml.
+$ relmu generate '#eab308' --style vibrant --name Amber > amber.yaml
+$ cat amber.yaml
 version: 1
 name: Amber
 colors:

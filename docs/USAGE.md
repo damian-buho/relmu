@@ -740,7 +740,7 @@ Colours moved to meet their tier: 1.
 ### `relmu generate`
 
 ```text
-relmu generate (--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-) [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
+relmu generate [COLOUR | LIST | FILE] [--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-] [--style STYLE] [--chroma PRESET] [--name NAME] [--output DIR] [-f|--force]
 ```
 
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
@@ -754,8 +754,12 @@ scales the souls’ chroma, so every generated hue’s, keeping the scheme’s s
 `subtle` ×0.4, `muted` ×0.7, `normal` ×1 (default), `vibrant` ×1.4; the solver moves only lightness, so every tier
 still holds. An image seed also names where it sits, the 3×3 cell of its pixels’ mean position (`top-left`, `top`, …,
 `center`, …, `bottom-right`), on stderr and in the palette’s description; an image with no colourful pixel seeds
-Material’s fallback `#4285f4`, which sits nowhere. The palette goes
-to stdout, or into `--output` as `<name>.yaml`; nothing is written and the exit code is 4 if it fails a gate.
+Material’s fallback `#4285f4`, which sits nowhere. The argument is sorted for you: an existing file or an image suffix
+is an image, two or more colours a list, anything else one colour; the `--from-…` flags say which outright. Without
+`--name` the palette is named after the image file, else after the nearest xkcd colour name (`#eab308` is Golden Rod).
+On a terminal `generate` shows each variant’s colours, every tag name in its own colour on the background, and says how
+to save it; piped, with `--format yaml` or into `--output` (as `<name>.yaml`) it writes the palette. Nothing is written
+and the exit code is 4 if it fails a gate.
 
 `--from-colors` keeps a set of colours exactly instead of running Material. The list is CSS colours split by commas,
 spaces or newlines (`rgb(1, 2, 3)` stays whole); `-` reads it from stdin. The darkest colour is `bg` and the lightest
@@ -792,8 +796,14 @@ variants:
 ```
 
 ```console
-$ relmu generate --from-color '#eab308' --style vibrant --name Amber
-seed #eab308 from #eab308
+$ relmu generate '#eab308'
+Golden Rod
+  dark    fg  fg-muted  accent  error  warning  success  red  orange  yellow  green  cyan  blue  purple
+  light   fg  fg-muted  accent  error  warning  success  red  orange  yellow  green  cyan  blue  purple
+
+Save it: run the same command with > mine.yaml, then relmu use mine.yaml.
+$ relmu generate '#eab308' --style vibrant --name Amber > amber.yaml
+$ cat amber.yaml
 version: 1
 name: Amber
 colors:
@@ -1459,7 +1469,7 @@ Report a bug:
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
 --from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
@@ -1484,7 +1494,11 @@ Words used here:
 relmu glossary <word> says more.
 
 Examples:
-  # a whole palette from one colour, on stdout
+  # a whole palette from one colour: see it, then save it
+  relmu generate '#eab308' > mine.yaml
+  # from your wallpaper
+  relmu generate wallpaper.png
+  # say outright that the argument is a colour
   relmu generate --from-color '#eab308'
   # a livelier scheme with its own name
   relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml
@@ -1498,7 +1512,7 @@ Examples:
   relmu generate --from-color teal --output palettes/ --force --rules rules/ --vocabulary vocabulary.yaml
 
 Usage:
-  relmu generate (--from-color <colour> | --from-colors <list> | --from-image <file>) [flags]
+  relmu generate [<colour> | <colours> | <image>] [flags]
 
 Flags:
       --from-color colour  seed colour, any CSS colour
@@ -1508,7 +1522,7 @@ Flags:
       --chroma preset      chroma preset every generated hue takes from the souls (default normal)
   -f, --force              replace output files relmu did not write, without asking
   -h, --help               show this help
-      --name name          palette name (default: the image file name, else Seed and the seed’s hex digits)
+      --name name          palette name (default: the image file name, else the nearest colour name)
       --rules directory    rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
       --style style        Material scheme style (default tonal-spot)
       --vocabulary file    vocabulary file instead of the embedded one

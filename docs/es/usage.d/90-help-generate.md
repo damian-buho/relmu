@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
 --from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
@@ -34,7 +34,11 @@ Words used here:
 relmu glossary <word> says more.
 
 Ejemplos:
-  # a whole palette from one colour, on stdout
+  # a whole palette from one colour: see it, then save it
+  relmu generate '#eab308' > mine.yaml
+  # from your wallpaper
+  relmu generate wallpaper.png
+  # say outright that the argument is a colour
   relmu generate --from-color '#eab308'
   # a livelier scheme with its own name
   relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml
@@ -48,7 +52,7 @@ Ejemplos:
   relmu generate --from-color teal --output palettes/ --force --rules rules/ --vocabulary vocabulary.yaml
 
 Uso:
-  relmu generate (--from-color <colour> | --from-colors <list> | --from-image <file>) [flags]
+  relmu generate [<colour> | <colours> | <image>] [flags]
 
 Opciones:
       --from-color colour   seed colour, any CSS colour
@@ -58,7 +62,7 @@ Opciones:
       --chroma preset       chroma preset every generated hue takes from the souls (por defecto normal)
   -f, --force               reemplaza los archivos de salida que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
-      --name name           palette name (default: the image file name, else Seed and the seed’s hex digits)
+      --name name           palette name (default: the image file name, else the nearest colour name)
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)
       --style style         Material scheme style (por defecto tonal-spot)
       --vocabulary archivo  archivo de vocabulario en lugar del integrado
