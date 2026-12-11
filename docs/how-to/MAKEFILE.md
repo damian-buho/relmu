@@ -245,6 +245,14 @@ Format shell scripts with shfmt
 
 > Image: D9T_GO_TOOLS_IMAGE
 
+### `usage-capture`
+
+Capture each declared --help into docs/usage.d
+
+`.makefile/core/scripts/usage-capture.sh --default-lang=${org.projectfile.i18n.default-language} ${org.projectfile.i18n.languages[]}`
+
+> Image: host runner
+
 ### `yamlfmt`
 
 Format YAML files with yamlfmt
@@ -788,6 +796,14 @@ Verify every file carries licence information (REUSE)
 `reuse lint`
 
 > Image: D9T_PYTHON_TOOLS_IMAGE
+
+### `usage-check`
+
+Verify the committed --help captures match the declared executable
+
+`.makefile/core/scripts/usage-capture.sh --check --default-lang=${org.projectfile.i18n.default-language} ${org.projectfile.i18n.languages[]}`
+
+> Image: PF_CLI_IMAGE
 
 ### `vacuum`
 
