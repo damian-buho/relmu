@@ -8,9 +8,6 @@ msgstr ""
 msgid "$XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine. It stays out of the palette, so palettes can be shared."
 msgstr ""
 
-msgid "%d below tier"
-msgstr ""
-
 msgid "%d colours"
 msgstr ""
 
@@ -23,7 +20,7 @@ msgstr ""
 msgid "%d status pairs apart for every colour-vision type"
 msgstr ""
 
-msgid "%d tags, %d pairs, %d nudges"
+msgid "%d texts on %s"
 msgstr ""
 
 msgid "%q is not a hex digit"
@@ -35,10 +32,19 @@ msgstr ""
 msgid "%q takes no percentage"
 msgstr ""
 
+msgid "%s %% of %s in %s"
+msgstr ""
+
+msgid "%s (%s)"
+msgstr ""
+
 msgid "%s (%s), ΔE00 %.2f"
 msgstr ""
 
 msgid "%s (needs WCAG %v and Lc %v)"
+msgstr ""
+
+msgid "%s and %s"
 msgstr ""
 
 msgid "%s and every looser tier"
@@ -59,6 +65,9 @@ msgstr ""
 msgid "%s has no variant %q."
 msgstr ""
 
+msgid "%s in %s"
+msgstr ""
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr ""
 
@@ -68,13 +77,19 @@ msgstr ""
 msgid "%s on %s"
 msgstr ""
 
-msgid "%s palette"
-msgstr ""
-
 msgid "%s sets --%s to %q, which it can’t take."
 msgstr ""
 
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
+msgstr ""
+
+msgid "%s theme"
+msgstr ""
+
+msgid "%s, to read as %s"
+msgstr ""
+
+msgid "%s, to tell it from %s"
 msgstr ""
 
 msgid "%s: %d tags or pairs stay below their tier in %s."
@@ -83,7 +98,10 @@ msgstr ""
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr ""
 
-msgid "%s: %s unchanged"
+msgid "%s: %s already up to date"
+msgstr ""
+
+msgid "%s: %s would stay as it is"
 msgstr ""
 
 msgid "%s: %s.\nRun %s --help for every flag."
@@ -96,6 +114,9 @@ msgid "%s: defaults names --%s, which no relmu command has."
 msgstr ""
 
 msgid "%s: rewritten (%d colours)"
+msgstr ""
+
+msgid "%s: too low"
 msgstr ""
 
 msgid "%s: would replace %s, which relmu did not write (needs --force)"
@@ -248,6 +269,9 @@ msgstr ""
 msgid "Aliases:"
 msgstr ""
 
+msgid "All readable."
+msgstr ""
+
 msgid "An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme. relmu convert --help lists every format."
 msgstr ""
 
@@ -257,7 +281,7 @@ msgstr ""
 msgid "Asking %s for the latest release…"
 msgstr ""
 
-msgid "Below tier:"
+msgid "Backgrounds and lines"
 msgstr ""
 
 msgid "Blending two colours: mix(a, b, 20) is 20 % of b in a. In a palette or with relmu mix; OKLab by default, as CSS color-mix() offers."
@@ -279,6 +303,12 @@ msgid "CIE"
 msgstr ""
 
 msgid "CSS custom properties with your own prefix"
+msgstr ""
+
+msgid "Can people with colour blindness tell %s apart?"
+msgstr ""
+
+msgid "Can you read text on these backgrounds?"
 msgstr ""
 
 msgid "Can’t open %s: %s."
@@ -305,13 +335,28 @@ msgstr ""
 msgid "Check the path, then run the command again."
 msgstr ""
 
+msgid "Checked %d colours in each of %s (%s) for readability."
+msgstr ""
+
 msgid "Chroma presets, least chroma first: %s."
+msgstr ""
+
+msgid "Code"
 msgstr ""
 
 msgid "Colour commands:"
 msgstr ""
 
+msgid "Colours moved into %s, the colours this app can show"
+msgstr ""
+
 msgid "Colours moved to meet their tier: %d."
+msgstr ""
+
+msgid "Colours relmu adjusted so text stays readable"
+msgstr ""
+
+msgid "Colours that look almost the same"
 msgstr ""
 
 msgid "Commands:"
@@ -357,6 +402,9 @@ msgid "Each declared colour gets its passport, the facts relmu color prints (in 
 msgstr ""
 
 msgid "Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
+msgstr ""
+
+msgid "Every colour, before and after: relmu build %s --all"
 msgstr ""
 
 msgid "Every notation printed reads back as input. Models: %s."
@@ -488,9 +536,6 @@ msgstr ""
 msgid "New here? relmu example lists palettes to try, relmu glossary explains every colour word."
 msgstr ""
 
-msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
-msgstr ""
-
 msgid "No %s given; nothing to do."
 msgstr ""
 
@@ -498,6 +543,15 @@ msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --h
 msgstr ""
 
 msgid "No packs found. relmu searches:"
+msgstr ""
+
+msgid "None: every colour is easy to tell from the others."
+msgstr ""
+
+msgid "None: every colour was readable as you declared it."
+msgstr ""
+
+msgid "Notes"
 msgstr ""
 
 msgid "Nothing written."
@@ -542,6 +596,9 @@ msgstr ""
 msgid "Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
 msgstr ""
 
+msgid "Problems"
+msgstr ""
+
 msgid "RGB"
 msgstr ""
 
@@ -581,9 +638,6 @@ msgstr ""
 msgid "Run %s <command> --help for a command’s flags."
 msgstr ""
 
-msgid "Run relmu build %s --all for the full report."
-msgstr ""
-
 msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
 msgstr ""
 
@@ -597,6 +651,9 @@ msgid "Show a colour in every colour model, its gamut and its contrast on black 
 msgstr ""
 
 msgid "Show the help of relmu or of one command, or explain a word"
+msgstr ""
+
+msgid "Status"
 msgstr ""
 
 msgid "Stopped."
@@ -615,6 +672,12 @@ msgid "Tags that carry opposite meanings, such as error, warning and success, or
 msgstr ""
 
 msgid "Terminal"
+msgstr ""
+
+msgid "Terminal colours"
+msgstr ""
+
+msgid "Text"
 msgstr ""
 
 msgid "The 16 colours terminals name black, red, green, yellow, blue, magenta, cyan and white, each with a bright twin. Programs like ls and git colour their output with them; ansi256 adds a fixed 240-colour grid."
@@ -680,9 +743,6 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-msgid "WCAG %.2f, APCA Lc %.0f"
-msgstr ""
-
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr ""
 
@@ -716,6 +776,9 @@ msgstr ""
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr ""
 
+msgid "Wrote nothing: no app uses this palette yet."
+msgstr ""
+
 msgid "`background` colour the steps must contrast with"
 msgstr ""
 
@@ -746,6 +809,12 @@ msgstr ""
 msgid "a hue takes degrees or an angle, not %q"
 msgstr ""
 
+msgid "a little hard to read (note)"
+msgstr ""
+
+msgid "a little hard to read: the faintest %s, aims for %s"
+msgstr ""
+
 msgid "a livelier scheme with its own name"
 msgstr ""
 
@@ -767,9 +836,6 @@ msgstr ""
 msgid "against an example palette"
 msgstr ""
 
-msgid "all pass"
-msgstr ""
-
 msgid "also the nearest tag of this palette `file`"
 msgstr ""
 
@@ -782,16 +848,25 @@ msgstr ""
 msgid "any theme as a relmu palette to edit and build"
 msgstr ""
 
-msgid "as %s sees it: ΔE %.3f, ΔE00 %.1f"
+msgid "background detail"
 msgstr ""
 
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
+msgstr ""
+
+msgid "blue-weak (tritan)"
+msgstr ""
+
+msgid "body text"
 msgstr ""
 
 msgid "brighter or purer than any real surface (Pointer)"
 msgstr ""
 
 msgid "building %s…"
+msgstr ""
+
+msgid "buttons and fields"
 msgstr ""
 
 msgid "can’t read %q as a flag"
@@ -809,7 +884,25 @@ msgstr ""
 msgid "closest hues %s / %s, ΔE %.4f"
 msgstr ""
 
+msgid "code context"
+msgstr ""
+
+msgid "code meaning"
+msgstr ""
+
+msgid "code structure"
+msgstr ""
+
+msgid "code that must stand out"
+msgstr ""
+
+msgid "colour"
+msgstr ""
+
 msgid "colour vision"
+msgstr ""
+
+msgid "comes from"
 msgstr ""
 
 msgid "command"
@@ -869,6 +962,9 @@ msgstr ""
 msgid "expected %d values, got %d"
 msgstr ""
 
+msgid "faint text"
+msgstr ""
+
 msgid "first wavelength in `nm`"
 msgstr ""
 
@@ -896,6 +992,9 @@ msgstr ""
 msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
 msgstr ""
 
+msgid "from %s, hue %s°"
+msgstr ""
+
 msgid "from a pipe to stdout"
 msgstr ""
 
@@ -912,6 +1011,24 @@ msgid "gaussian width as an OKLab `distance`"
 msgstr ""
 
 msgid "generating from %s…"
+msgstr ""
+
+msgid "green-weak (deutan)"
+msgstr ""
+
+msgid "hard to read"
+msgstr ""
+
+msgid "hard to read on bg: %s, %s"
+msgstr ""
+
+msgid "hard to read: %s, %s"
+msgstr ""
+
+msgid "hard to tell apart; relmu parted them as far as it could without changing your colours. To fix: move one of them, or ignore this."
+msgstr ""
+
+msgid "has %s and %s"
 msgstr ""
 
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
@@ -956,6 +1073,9 @@ msgstr ""
 msgid "it is a directory"
 msgstr ""
 
+msgid "just legible"
+msgstr ""
+
 msgid "keep each pixel’s lightness and map only its hue and chroma"
 msgstr ""
 
@@ -992,6 +1112,27 @@ msgstr ""
 msgid "log each file as it is read"
 msgstr ""
 
+msgid "look alike to people who are %s"
+msgstr ""
+
+msgid "look almost the same; relmu parted them as far as it could without changing your colours"
+msgstr ""
+
+msgid "lowest %s"
+msgstr ""
+
+msgid "made darker"
+msgstr ""
+
+msgid "made less colourful"
+msgstr ""
+
+msgid "made lighter"
+msgstr ""
+
+msgid "made more colourful"
+msgstr ""
+
 msgid "make a Konsole scheme readable, same format"
 msgstr ""
 
@@ -1007,16 +1148,25 @@ msgstr ""
 msgid "nearest name"
 msgstr ""
 
+msgid "needs"
+msgstr ""
+
+msgid "needs "
+msgstr ""
+
 msgid "needs %s"
 msgstr ""
 
-msgid "needs to stay apart"
+msgid "needs %s:1 and Lc %s, %s"
 msgstr ""
 
 msgid "never prompt; fail instead when an argument is missing"
 msgstr ""
 
 msgid "nine shades of orange"
+msgstr ""
+
+msgid "no"
 msgstr ""
 
 msgid "no flag -%s"
@@ -1026,6 +1176,9 @@ msgid "no flag --%s"
 msgstr ""
 
 msgid "no generated hues"
+msgstr ""
+
+msgid "no lightness reaches its tier"
 msgstr ""
 
 msgid "no single wavelength (achromatic)"
@@ -1046,10 +1199,16 @@ msgstr ""
 msgid "none of the checked gamuts"
 msgstr ""
 
+msgid "note"
+msgstr ""
+
 msgid "number of stops, 2 or more"
 msgstr ""
 
 msgid "on"
+msgstr ""
+
+msgid "on bg"
 msgstr ""
 
 msgid "on black"
@@ -1127,7 +1286,13 @@ msgstr ""
 msgid "print the version and exit"
 msgstr ""
 
+msgid "problem"
+msgstr ""
+
 msgid "read the palette from a pipe"
+msgstr ""
+
+msgid "readable"
 msgstr ""
 
 msgid "recolour a wallpaper to a palette"
@@ -1137,6 +1302,9 @@ msgid "recolouring %s…"
 msgstr ""
 
 msgid "red and blue the way old CSS mixed them"
+msgstr ""
+
+msgid "red-weak (protan)"
 msgstr ""
 
 msgid "release API to ask"
@@ -1223,10 +1391,16 @@ msgstr ""
 msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
 msgstr ""
 
+msgid "same as %s"
+msgstr ""
+
 msgid "save every licence and attribution to a file"
 msgstr ""
 
 msgid "say which app files would change, write nothing"
+msgstr ""
+
+msgid "search matches"
 msgstr ""
 
 msgid "see one colour in every notation"
@@ -1241,7 +1415,13 @@ msgstr ""
 msgid "seed `image` (PNG, JPEG, GIF, WebP or TIFF); - reads stdin"
 msgstr ""
 
+msgid "selected text"
+msgstr ""
+
 msgid "show this help"
+msgstr ""
+
+msgid "side panels"
 msgstr ""
 
 msgid "smallest gamut"
@@ -1253,10 +1433,19 @@ msgstr ""
 msgid "temperature"
 msgstr ""
 
+msgid "terminal black, a common background"
+msgstr ""
+
+msgid "text"
+msgstr ""
+
 msgid "the blues readable on white at 3, 4.5 and 7 to 1"
 msgstr ""
 
 msgid "the colour list from a pipe"
+msgstr ""
+
+msgid "the current line"
 msgstr ""
 
 msgid "the default ratios on a dark background"
@@ -1266,6 +1455,9 @@ msgid "the full passports as JSON"
 msgstr ""
 
 msgid "the full report: every tag, text on background and adjustment"
+msgstr ""
+
+msgid "the main background"
 msgstr ""
 
 msgid "the nearest tag of a palette, dark variant only"
@@ -1353,6 +1545,15 @@ msgid "wrote %s"
 msgstr ""
 
 msgid "yes"
+msgstr ""
+
+msgid "your %s"
+msgstr ""
+
+msgid "your %s (%s)"
+msgstr ""
+
+msgid "your %s, the nearest to its hue"
 msgstr ""
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."

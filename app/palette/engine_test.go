@@ -427,3 +427,22 @@ func deusTheme(t *testing.T) *Theme {
 	}
 	return theme
 }
+
+// The report lists only adjustments that changed a colour, each with the way it moved.
+func TestReport_AdjustmentsChangeSomething(t *testing.T) {
+	th := deusTheme(t)
+	if err := th.PickAll(); err != nil {
+		t.Fatal(err)
+	}
+	r, err := th.Report()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range r.Variants {
+		for _, n := range v.Adjustments {
+			if n.FromHex == n.ToHex || n.Change == "" {
+				t.Errorf("%s %s: %s → %s (%q)", v.Name, n.Tag, n.FromHex, n.ToHex, n.Change)
+			}
+		}
+	}
+}

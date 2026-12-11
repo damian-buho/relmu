@@ -148,7 +148,7 @@ func (a *app) buildCmd() *cobra.Command {
 					return err
 				}
 			case all || a.verbose:
-				if err := a.page(report.Markdown()); err != nil {
+				if err := a.paged(func() { a.buildReport(report) }); err != nil {
 					return err
 				}
 			default:
@@ -163,7 +163,7 @@ func (a *app) buildCmd() *cobra.Command {
 				return err
 			}
 			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.structured() {
-				fmt.Fprintln(a.stderr, i18n.Tf("Next: list %s under palettes in %s, with targets, and build writes each app’s theme.", args[0], hostconfig.DefaultPath(a.getenv)))
+				fmt.Fprintln(a.stderr, i18n.T("Wrote nothing: no app uses this palette yet."))
 			}
 			return nil
 		},
@@ -360,8 +360,10 @@ func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun b
 		_, foreign := g.approved[absolute(r.path)]
 		switch {
 		case a.quiet:
+		case !changed && dryRun:
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s would stay as it is", r.target.Name, r.path))
 		case !changed:
-			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s unchanged", r.target.Name, r.path))
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: %s already up to date", r.target.Name, r.path))
 		case dryRun && foreign:
 			fmt.Fprintln(a.stderr, i18n.Tf("%s: would replace %s, which relmu did not write (needs --force)", r.target.Name, r.path))
 		case dryRun:

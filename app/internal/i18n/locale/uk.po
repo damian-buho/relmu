@@ -6,9 +6,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uk\n"
 
-msgid "%d below tier"
-msgstr "%d нижче рівня"
-
 msgid "%d of %d status pairs collapse under colour-vision simulation"
 msgstr "%d з %d пар статусів зливаються під час симуляції колірного зору"
 
@@ -17,9 +14,6 @@ msgstr "%d запит(ів) за %s."
 
 msgid "%d status pairs apart for every colour-vision type"
 msgstr "%d пар статусів розрізняються для кожного типу колірного зору"
-
-msgid "%d tags, %d pairs, %d nudges"
-msgstr "тегів: %d, пар: %d, корекцій: %d"
 
 msgid "%q is not a hex digit"
 msgstr "%q не є шістнадцятковою цифрою"
@@ -63,9 +57,6 @@ msgstr "%s потребує %s."
 msgid "%s on %s"
 msgstr "%s на %s"
 
-msgid "%s palette"
-msgstr "палітра %s"
-
 msgid "%s sets --%s to %q, which it can’t take."
 msgstr "%s задає --%s як %q, а це неприпустиме значення."
 
@@ -77,9 +68,6 @@ msgstr "%s: %d тегів або пар залишаються нижче сво
 
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d тегів або пар залишаються нижче свого рівня."
-
-msgid "%s: %s unchanged"
-msgstr "%s: %s без змін"
 
 msgid "%s: %s.\nRun %s --help for every flag."
 msgstr "%s: %s.\nЗапустіть %s --help, щоб побачити всі прапорці."
@@ -170,9 +158,6 @@ msgstr "Псевдоніми:"
 
 msgid "Asking %s for the latest release…"
 msgstr "Запитую в %s останній випуск…"
-
-msgid "Below tier:"
-msgstr "Нижче рівня:"
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
 msgstr "Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі"
@@ -297,9 +282,6 @@ msgstr "Вкажіть натомість файл."
 msgid "Name exactly one of --to and --templates."
 msgstr "Вкажіть рівно одну з --to і --templates."
 
-msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
-msgstr "Далі: додайте %s у palettes у %s разом із цілями, і build запише тему кожного застосунку."
-
 msgid "No %s given; nothing to do."
 msgstr "%s не вказано; робити нічого."
 
@@ -369,9 +351,6 @@ msgstr "Запустіть %s --help, щоб побачити всі прапо�
 msgid "Run %s <command> --help for a command’s flags."
 msgstr "Запустіть %s <команда> --help, щоб побачити прапорці команди."
 
-msgid "Run relmu build %s --all for the full report."
-msgstr "Запустіть relmu build %s --all, щоб побачити повний звіт."
-
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
 msgstr "Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому"
 
@@ -411,9 +390,6 @@ msgstr "Варіанти"
 msgid "Video"
 msgstr "Відео"
 
-msgid "WCAG %.2f, APCA Lc %.0f"
-msgstr "WCAG %.2f, APCA Lc %.0f"
-
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr "WCAG %.2f:1, APCA Lc %.1f"
 
@@ -447,14 +423,8 @@ msgstr "відтінок приймає градуси або кут, а не %q
 msgid "a second “/”"
 msgstr "другий “/”"
 
-msgid "all pass"
-msgstr "усі проходять"
-
 msgid "also the nearest tag of this palette `file`"
 msgstr "також найближчий тег цієї палітри `file`"
-
-msgid "as %s sees it: ΔE %.3f, ΔE00 %.1f"
-msgstr "як це бачить %s: ΔE %.3f, ΔE00 %.1f"
 
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: додайте рядок нижче до ~/.bashrc (потрібен пакет bash-completion)."
@@ -554,9 +524,6 @@ msgstr "найближча назва"
 
 msgid "needs %s"
 msgstr "потребує %s"
-
-msgid "needs to stay apart"
-msgstr "мають лишатися помітно різними"
 
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу"

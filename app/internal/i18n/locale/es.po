@@ -6,9 +6,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
-msgid "%d below tier"
-msgstr "%d por debajo del nivel"
-
 msgid "%d of %d status pairs collapse under colour-vision simulation"
 msgstr "%d de %d pares de estado colapsan en la simulación de visión del color"
 
@@ -17,9 +14,6 @@ msgstr "%d solicitud(es) en %s."
 
 msgid "%d status pairs apart for every colour-vision type"
 msgstr "%d pares de estado se distinguen en todos los tipos de visión del color"
-
-msgid "%d tags, %d pairs, %d nudges"
-msgstr "%d etiquetas, %d pares, %d ajustes"
 
 msgid "%q is not a hex digit"
 msgstr "%q no es un dígito hexadecimal"
@@ -63,9 +57,6 @@ msgstr "%s requiere %s."
 msgid "%s on %s"
 msgstr "%s sobre %s"
 
-msgid "%s palette"
-msgstr "paleta %s"
-
 msgid "%s sets --%s to %q, which it can’t take."
 msgstr "%s fija --%s en %q, que no admite."
 
@@ -77,9 +68,6 @@ msgstr "%s: %d etiquetas o pares quedan por debajo de su nivel en %s."
 
 msgid "%s: %d tags or pairs stay below their tier."
 msgstr "%s: %d etiquetas o pares quedan por debajo de su nivel."
-
-msgid "%s: %s unchanged"
-msgstr "%s: %s sin cambios"
 
 msgid "%s: %s.\nRun %s --help for every flag."
 msgstr "%s: %s.\nEjecuta %s --help para ver todas las opciones."
@@ -170,9 +158,6 @@ msgstr "Alias:"
 
 msgid "Asking %s for the latest release…"
 msgstr "Consultando a %s la última versión…"
-
-msgid "Below tier:"
-msgstr "Por debajo del nivel:"
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
 msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo"
@@ -297,9 +282,6 @@ msgstr "Indica un archivo en su lugar."
 msgid "Name exactly one of --to and --templates."
 msgstr "Indica exactamente una de --to y --templates."
 
-msgid "Next: list %s under palettes in %s, with targets, and build writes each app’s theme."
-msgstr "Siguiente: añade %s bajo palettes en %s, con destinos, y build escribe el tema de cada aplicación."
-
 msgid "No %s given; nothing to do."
 msgstr "No se indicó %s; no hay nada que hacer."
 
@@ -369,9 +351,6 @@ msgstr "Ejecuta %s --help para ver todas las opciones."
 msgid "Run %s <command> --help for a command’s flags."
 msgstr "Ejecuta %s <comando> --help para ver las opciones de un comando."
 
-msgid "Run relmu build %s --all for the full report."
-msgstr "Ejecuta relmu build %s --all para ver el informe completo."
-
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
 msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco"
 
@@ -411,9 +390,6 @@ msgstr "Variantes"
 msgid "Video"
 msgstr "Vídeo"
 
-msgid "WCAG %.2f, APCA Lc %.0f"
-msgstr "WCAG %.2f, APCA Lc %.0f"
-
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr "WCAG %.2f:1, APCA Lc %.1f"
 
@@ -447,14 +423,8 @@ msgstr "un tono admite grados o un ángulo, no %q"
 msgid "a second “/”"
 msgstr "una segunda “/”"
 
-msgid "all pass"
-msgstr "todos cumplen"
-
 msgid "also the nearest tag of this palette `file`"
 msgstr "también la etiqueta más cercana de esta paleta `file`"
-
-msgid "as %s sees it: ΔE %.3f, ΔE00 %.1f"
-msgstr "como lo ve %s: ΔE %.3f, ΔE00 %.1f"
 
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: añade la línea de abajo a ~/.bashrc (requiere el paquete bash-completion)."
@@ -554,9 +524,6 @@ msgstr "nombre más cercano"
 
 msgid "needs %s"
 msgstr "requiere %s"
-
-msgid "needs to stay apart"
-msgstr "tienen que seguir distinguiéndose"
 
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "nunca pregunta; falla cuando falta un argumento"

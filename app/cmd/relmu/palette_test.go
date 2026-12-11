@@ -22,14 +22,14 @@ const deus = "../../testdata/deus.yaml"
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
 	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules)
-	if code != exitOK || out != "Deus palette\n  dark   80 tags, 18 pairs, 25 nudges  all pass\n  light  80 tags, 18 pairs, 33 nudges  all pass\n" || !strings.Contains(errb, "--all for the full report") {
+	if code != exitOK || !strings.HasPrefix(out, "Deus\nChecked 80 colours in each of 2 themes (dark, light) for readability.\nAll readable. 1 note, listed below.\nAdjusted 52 colours so text stays readable.\n\nNotes\n  note  light  12 texts on ansi-black  a little hard to read: the faintest has 3.93:1 and Lc 27, aims for 3:1 and Lc 30, just legible\n") || !strings.Contains(errb, "relmu build "+deus+" --all") {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
 	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")
-	if code != exitOK || !strings.HasPrefix(out, "# Deus palette report\n\n## dark\n") || !strings.Contains(out, "\n## light\n") {
+	if code != exitOK || !strings.HasPrefix(out, "Deus\n\ndark theme\n\nBackgrounds and lines\n") || !strings.Contains(out, "\nlight theme\n") {
 		t.Fatalf("%d %q %s", code, out[:min(len(out), 200)], errb)
 	}
-	for _, row := range []string{"| keyword |", "| comment |", "| bright-pink |", "Lightness nudges:"} {
+	for _, row := range []string{"\n  keyword ", "\n  comment ", "\n  bright-pink ", "\nColours relmu adjusted so text stays readable\n", "\nCan you read text on these backgrounds?\n", "\nCan people with colour blindness tell error, warning and success apart?\n"} {
 		if !strings.Contains(out, row) {
 			t.Errorf("report lacks %q", row)
 		}
@@ -140,8 +140,8 @@ func TestFmt_Concurrent(t *testing.T) {
 func TestDocs_EmberExamples(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", flagRules, t.TempDir(), "--all")
 	for _, want := range []string{
-		"| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |\n| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |\n| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |\n",
-		"Lightness nudges:\n\n- accent: L 68.0% → 78.5% for text\n- comment: L 60.9% → 64.2% for ambient\n",
+		"  accent         #e67339 → #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      your ember\n  accent-strong            #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      same as accent\n",
+		"Colours relmu adjusted so text stays readable\n  accent          #e67339 → #ff9c6e  made lighter, to read as text\n  comment         #8a8178 → #948b82  made lighter, to read as background detail\n",
 	} {
 		if code != exitOK || !strings.Contains(out, want) {
 			t.Errorf("%d: build lacks %q", code, want)
@@ -220,8 +220,12 @@ func TestBuild_WritesTargets(t *testing.T) {
 		t.Errorf("region target:\n%s", got)
 	}
 	code, _, errb = runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir())
-	if code != exitOK || strings.Count(errb, " unchanged") != 3 {
+	if code != exitOK || strings.Count(errb, " already up to date") != 3 {
 		t.Errorf("second build: %d %s", code, errb)
+	}
+	code, _, errb = runCLI(t, getenv, "build", deus, flagVocab, vocab, flagRules, t.TempDir(), "--dry-run")
+	if code != exitOK || strings.Count(errb, " would stay as it is") != 3 {
+		t.Errorf("dry run on written targets: %d %s", code, errb)
 	}
 }
 
@@ -339,7 +343,7 @@ func TestBuild_VisionPairBelow(t *testing.T) {
 	ember := readFile(t, filepath.Join(repoRoot(t), "testdata", "ember.yaml"))
 	pal := strings.Replace(ember, "      comment: {value: ash}\n", "      comment: {value: ash}\n      error: {value: 'oklch(75% 0.15 30)'}\n      warning: {value: 'oklch(75% 0.15 30)'}\n", 1)
 	code, out, _ := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--format", "tsv")
-	if code != exitBelowTier || !strings.Contains(out, "below\tdark\terror / warning\t\tas ") || !strings.Contains(out, "needs to stay apart") {
+	if code != exitBelowTier || !strings.Contains(out, "status\tsrgb\tdark\terror\twarning\tdeutan\t0.0000\t0.00\tfalse\n") {
 		t.Errorf("%d %q", code, out)
 	}
 	if code, _, errb := runStdin(t, env(), ember, "build", "-", flagRules, t.TempDir(), "--quiet"); code != exitOK {
@@ -367,10 +371,10 @@ func TestBuild_TargetGamut(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("%d %s", code, errb)
 	}
-	if !strings.Contains(out, "Mapped into srgb before the contrast gate") || !strings.Contains(out, "- accent: oklch(71% 0.2411 42.31) → ") {
+	if !strings.Contains(out, "Colours moved into srgb, the colours this app can show\n  accent  oklch(71% 0.2411 42.31) → #ff6400") {
 		t.Errorf("report lacks the sRGB mapping:\n%s", out)
 	}
-	if !strings.Contains(out, "\n# Ember palette report in display-p3\n") {
+	if !strings.Contains(out, "\nEmber in display-p3\n") {
 		t.Errorf("report lacks the Display P3 theme css shows:\n%s", out)
 	}
 	wide := color.MustParse("color(display-p3 1 0.4 0)")

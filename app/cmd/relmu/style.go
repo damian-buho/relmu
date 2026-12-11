@@ -8,12 +8,14 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
 	"github.com/charmbracelet/colorprofile"
+	"github.com/charmbracelet/x/ansi"
 	"github.com/charmbracelet/x/term"
 
 	"kiota.ch/damian-buho/relmu/color"
@@ -75,15 +77,21 @@ func (a *app) applyColor() {
 	a.log.Debug("colour profiles", "stdout", a.stdout.Profile, "stdoutReason", a.outWhy, "stderr", a.stderr.Profile, "stderrReason", a.errWhy)
 }
 
+// nbsp and nbsp4 pad swatches and chips with spaces word-wrapping never breaks at.
+const (
+	nbsp  = "\u00a0"
+	nbsp4 = nbsp + nbsp + nbsp + nbsp
+)
+
 // swatch is a block of c for stdout, downsampled by its profile; empty where stdout shows no colour.
 func (a *app) swatch(c color.Color) string {
 	if a.stdout.Profile <= colorprofile.ASCII {
 		return ""
 	}
-	return lipgloss.NewStyle().Background(lipgloss.Color(c.Hex())).Render("    ") + " "
+	return lipgloss.NewStyle().Background(lipgloss.Color(c.Hex())).Render(nbsp4) + nbsp
 }
 
-// table prints rows aligned by display width, wrapped only past the terminal width, or tab-separated with --format tsv.
+// table prints rows aligned by display width, word-wrapping the widest column past the terminal width, or tab-separated with --format tsv.
 func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 	if a.tsv() {
 		for _, r := range rows {
@@ -91,27 +99,74 @@ func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
 		}
 		return
 	}
-	t := table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
-		BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
-		StyleFunc(func(row, col int) lipgloss.Style {
-			s := lipgloss.NewStyle().PaddingLeft(2)
-			if style != nil {
-				s = style(row, col).PaddingLeft(2)
-			}
-			return s
-		})
-	out := t.Render()
+	render := func(rows [][]string) string {
+		return table.New().Rows(rows...).BorderTop(false).BorderBottom(false).BorderLeft(false).
+			BorderRight(false).BorderColumn(false).BorderHeader(false).BorderRow(false).
+			StyleFunc(func(row, col int) lipgloss.Style {
+				s := lipgloss.NewStyle().PaddingLeft(2)
+				if style != nil {
+					s = style(row, col).PaddingLeft(2)
+				}
+				return s
+			}).Render()
+	}
+	out := render(rows)
 	if cols := a.columns(); cols > 0 && lipgloss.Width(out) > cols {
+		rows = wrapWidest(rows, lipgloss.Width(out)-cols)
 		a.log.Debug("table wraps", "width", lipgloss.Width(out), "columns", cols)
-		out = t.Width(cols).Render()
+		out = render(rows)
 	}
 	for line := range strings.Lines(out) {
 		fmt.Fprintln(a.stdout, strings.TrimRight(line, " \n"))
 	}
 }
 
+// minWrap is the narrowest a wrapped column gets; a word longer than it still stays whole.
+const minWrap = 12
+
+// wrapWidest word-wraps the last column, then the widest others, until the table shrinks by over display cells; a word stays whole.
+func wrapWidest(rows [][]string, over int) [][]string {
+	widths := map[int]int{}
+	last := 0
+	for _, r := range rows {
+		last = max(last, len(r)-1)
+		for i, c := range r {
+			widths[i] = max(widths[i], lipgloss.Width(c))
+		}
+	}
+	out := make([][]string, len(rows))
+	for i, r := range rows {
+		out[i] = slices.Clone(r)
+	}
+	for over > 0 {
+		col := last
+		if widths[last] <= minWrap {
+			for i, w := range widths {
+				if w > widths[col] {
+					col = i
+				}
+			}
+		}
+		if widths[col] <= minWrap {
+			return out
+		}
+		limit := max(widths[col]-over, minWrap)
+		over -= widths[col] - limit
+		widths[col] = limit
+		for _, r := range out {
+			if col < len(r) {
+				r[col] = ansi.Wordwrap(r[col], limit, "")
+			}
+		}
+	}
+	return out
+}
+
 // columns is the width tables wrap to: COLUMNS, else the stdout terminal’s width, else 0 for no wrapping.
 func (a *app) columns() int {
+	if a.width > 0 {
+		return a.width
+	}
 	if n, err := strconv.Atoi(a.getenv("COLUMNS")); err == nil && n > 0 {
 		return n
 	}

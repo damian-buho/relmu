@@ -84,26 +84,28 @@ type Mapping struct {
 
 // Variant resolves tags for one variant.
 type Variant struct {
-	Name, Kind string
-	Adjustments     []Adjustment
-	Mappings   []Mapping
-	names      []string
-	colors     map[string]color.Color
-	origin     map[string]Source
-	served     map[string]string
-	tagsOf     map[string][]string
-	picked     map[string]Picked
-	soul       map[string]color.Color
-	soulRef    map[string]string
-	tiers      map[string]string
-	floors     map[string]map[string]float64
-	theme      *Theme
+	Name, Kind  string
+	Adjustments []Adjustment
+	Mappings    []Mapping
+	names       []string
+	colors      map[string]color.Color
+	origin      map[string]Source
+	before      map[string]color.Color
+	served      map[string]string
+	tagsOf      map[string][]string
+	picked      map[string]Picked
+	soul        map[string]color.Color
+	soulRef     map[string]string
+	tiers       map[string]string
+	floors      map[string]map[string]float64
+	theme       *Theme
 }
 
-// Picked is a tag’s final colour and where it came from.
+// Picked is a tag’s final colour, where it came from and the colour it had before any adjustment.
 type Picked struct {
 	Color  color.Color
 	Source Source
+	Before color.Color
 }
 
 type rule struct {
@@ -166,7 +168,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 
 func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color) (*Variant, error) {
 	v := &Variant{
-		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]Source{},
+		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]Source{}, before: map[string]color.Color{},
 		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, soul: map[string]color.Color{}, soulRef: map[string]string{},
 		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors),
 	}
@@ -257,7 +259,7 @@ func (v *Variant) checkTiers() error {
 // add declares a colour; the first colour to claim a tag owns it.
 func (v *Variant) add(name string, c color.Color, origin Source, tags []string) {
 	v.names = append(v.names, name)
-	v.colors[name], v.origin[name], v.tagsOf[name] = c, origin, tags
+	v.colors[name], v.origin[name], v.tagsOf[name], v.before[name] = c, origin, tags, c
 	for _, tag := range tags {
 		if _, ok := v.served[tag]; !ok {
 			v.served[tag] = name
@@ -451,8 +453,12 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 	if err != nil {
 		return color.Color{}, err
 	}
+	before := raw
+	if c, ok := v.served[tag]; ok {
+		before = v.before[c]
+	}
 	// Cache first: a pair background may be derived from this very tag.
-	v.picked[tag] = Picked{raw, src}
+	v.picked[tag] = Picked{raw, src, before}
 	next := append(slices.Clone(chain), tag)
 	hard := v.onSurfaces(v.tiers[tag])
 	var soft []rule
@@ -479,7 +485,7 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 	if err != nil {
 		return color.Color{}, err
 	}
-	v.picked[tag] = Picked{col, src}
+	v.picked[tag] = Picked{col, src, before}
 	return col, nil
 }
 

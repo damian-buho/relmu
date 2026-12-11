@@ -31,19 +31,21 @@ type Report struct {
 	Gamut    string          `json:"gamut"`
 	Variants []VariantReport `json:"variants"`
 	Failures int             `json:"failures"`
+	Notes    int             `json:"notes"`
 	Wider    []*Report       `json:"wider,omitempty"`
 }
 
 // VariantReport is one variant of a Report.
 type VariantReport struct {
-	Name    string          `json:"name"`
-	Kind    string          `json:"kind"`
-	Tags    []TagReport     `json:"tags"`
-	TextOnBackground []PairReport `json:"textOnBackground"`
-	Closest []HuePair       `json:"closest"`
-	StatusColors []VisionPair `json:"statusColors"`
-	Adjustments  []AdjustmentReport   `json:"adjustments"`
-	Mapped  []MappingReport `json:"mapped"`
+	Name             string               `json:"name"`
+	Kind             string               `json:"kind"`
+	Tags             []TagReport          `json:"tags"`
+	TextOnBackground []PairReport         `json:"textOnBackground"`
+	Closest          []HuePair            `json:"closest"`
+	StatusColors     []VisionPair         `json:"statusColors"`
+	Adjustments      []AdjustmentReport   `json:"adjustments"`
+	Mapped           []MappingReport      `json:"mapped"`
+	Floors           map[string]FloorSpec `json:"floors"`
 }
 
 // MappingReport is a Mapping with its colours spelled out.
@@ -57,7 +59,9 @@ type MappingReport struct {
 // TagReport is one picked tag measured on the variant background.
 type TagReport struct {
 	Tag    string  `json:"tag"`
+	Group  string  `json:"group"`
 	Hex    string  `json:"hex"`
+	Before string  `json:"before,omitempty"`
 	OKLCH  string  `json:"oklch"`
 	Source Source  `json:"source"`
 	WCAG   float64 `json:"wcag"`
@@ -71,9 +75,11 @@ type TagReport struct {
 // PairReport is one contrast pair and its verdict.
 type PairReport struct {
 	RulePair
-	WCAG float64 `json:"wcag"`
-	APCA float64 `json:"apca"`
-	Pass bool    `json:"pass"`
+	FGHex string  `json:"fgHex"`
+	BGHex string  `json:"bgHex"`
+	WCAG  float64 `json:"wcag"`
+	APCA  float64 `json:"apca"`
+	Pass  bool    `json:"pass"`
 }
 
 // HuePair is two different hue names and their OKLab distance, with the soft distinctness verdict.
@@ -82,6 +88,8 @@ type HuePair struct {
 	B        string  `json:"b"`
 	DeltaE   float64 `json:"deltaE"`
 	Distinct bool    `json:"distinct"`
+	// LookAlike is set when a gate build solves (solve: chroma) still fails: the two look almost the same to anyone.
+	LookAlike bool `json:"lookAlike"`
 }
 
 // VisionPair is two status tags measured under each simulated colour-vision deficiency, with the gate verdict.
@@ -100,9 +108,30 @@ type VisionMeasure struct {
 	DeltaE00 float64 `json:"deltaE00"`
 }
 
-// AdjustmentReport is a Adjustment with its colours spelled out.
+// Adjustment directions.
+const (
+	ChangeLighter       = "lighter"
+	ChangeDarker        = "darker"
+	ChangeMoreColourful = "more-colorful"
+	ChangeLessColourful = "less-colorful"
+)
+
+// Tag groups, in the order the report shows them.
+const (
+	GroupBackground = "background"
+	GroupText       = "text"
+	GroupStatus     = "status"
+	GroupSyntax     = "syntax"
+	GroupTerminal   = "terminal"
+)
+
+// Groups lists every tag group in report order.
+var Groups = []string{GroupBackground, GroupText, GroupStatus, GroupSyntax, GroupTerminal}
+
+// AdjustmentReport is an Adjustment with its colours spelled out and the way it moved.
 type AdjustmentReport struct {
 	Adjustment
+	Change  string  `json:"change"`
 	FromL   float64 `json:"fromL"`
 	ToL     float64 `json:"toL"`
 	FromHex string  `json:"fromHex"`
@@ -114,13 +143,20 @@ func (t *Theme) Report() (*Report, error) {
 	r := &Report{Name: t.Name, Gamut: t.space.Name}
 	for _, v := range t.Variants {
 		vr := VariantReport{Name: v.Name, Kind: v.Kind}
+		vr.Floors = map[string]FloorSpec{}
+		for name, f := range v.floors {
+			vr.Floors[name] = FloorSpec{WCAG: f["wcag"], APCA: f["apca"]}
+		}
 		bg, _ := v.Background()
 		for _, tag := range v.Picked() {
 			p := v.picked[tag]
 			tr := TagReport{
-				Tag: tag, Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
+				Tag: tag, Group: t.group(v, tag), Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
 				WCAG: contrast.WCAG(p.Color, bg), APCA: math.Abs(contrast.APCA(p.Color, bg)),
 				Hue: t.vocab.HueName(p.Color), Wheel: t.vocab.WheelStep(p.Color),
+			}
+			if b := p.Before.Hex(); b != tr.Hex {
+				tr.Before = b
 			}
 			if tier, ok := v.tiers[tag]; ok {
 				pass, err := t.passes(p.Color, bg, v.floors[tier])
@@ -147,26 +183,41 @@ func (t *Theme) Report() (*Report, error) {
 			if err != nil {
 				return nil, err
 			}
-			if rp.Hard && !pass {
+			switch {
+			case rp.Hard && !pass:
 				r.Failures++
+			case !pass:
+				r.Notes++
 			}
-			vr.TextOnBackground = append(vr.TextOnBackground, PairReport{rp, contrast.WCAG(a, b), math.Abs(contrast.APCA(a, b)), pass})
+			vr.TextOnBackground = append(vr.TextOnBackground, PairReport{rp, a.Hex(), b.Hex(), contrast.WCAG(a, b), math.Abs(contrast.APCA(a, b)), pass})
 		}
 		closest, err := t.closest(v)
 		if err != nil {
 			return nil, err
 		}
 		vr.Closest = closest
+		for _, h := range closest {
+			if h.LookAlike {
+				r.Notes++
+			}
+		}
 		if vr.StatusColors, err = t.vision(v); err != nil {
 			return nil, err
 		}
 		for _, vp := range vr.StatusColors {
-			if vp.Hard && !vp.Pass {
+			switch {
+			case vp.Hard && !vp.Pass:
 				r.Failures++
+			case !vp.Pass:
+				r.Notes++
 			}
 		}
 		for _, n := range v.Adjustments {
-			vr.Adjustments = append(vr.Adjustments, AdjustmentReport{n, n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
+			if n.From.Hex() == n.To.Hex() {
+				t.log.Debug("adjustment left no trace", "variant", v.Name, "tag", n.Tag, "hex", n.To.Hex())
+				continue
+			}
+			vr.Adjustments = append(vr.Adjustments, AdjustmentReport{n, change(n.From, n.To), n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
 		}
 		for _, m := range v.Mappings {
 			vr.Mapped = append(vr.Mapped, MappingReport{m, m.From.String(), m.To.String(), m.To.Hex()})
@@ -174,6 +225,51 @@ func (t *Theme) Report() (*Report, error) {
 		r.Variants = append(r.Variants, vr)
 	}
 	return r, nil
+}
+
+// change names how an adjustment moved a colour: lightness first, then chroma.
+func change(from, to color.Color) string {
+	switch {
+	case to.L-from.L > lightnessEps:
+		return ChangeLighter
+	case from.L-to.L > lightnessEps:
+		return ChangeDarker
+	case to.C > from.C:
+		return ChangeMoreColourful
+	}
+	return ChangeLessColourful
+}
+
+// lightnessEps is the OKLCH lightness change under which an adjustment counts as a chroma move.
+const lightnessEps = 1e-4
+
+// group sorts a tag into the report’s groups by what the vocabulary says of it.
+func (t *Theme) group(v *Variant, tag string) string {
+	for _, r := range t.vocab.Roles {
+		if r.Name == tag {
+			return GroupSyntax
+		}
+	}
+	for _, g := range t.vocab.Status {
+		if slices.Contains(g, tag) {
+			return GroupStatus
+		}
+	}
+	if strings.HasPrefix(tag, "ansi-") {
+		return GroupTerminal
+	}
+	if _, ok := t.vocab.WheelHue(tag); ok {
+		return GroupTerminal
+	}
+	for _, h := range t.vocab.Hues {
+		if tag == h.Name || tag == "bright-"+h.Name {
+			return GroupTerminal
+		}
+	}
+	if _, ok := v.tiers[tag]; !ok {
+		return GroupBackground
+	}
+	return GroupText
 }
 
 // passes evaluates every tiered gate at floor on fg over bg; soft gates never fail it.
@@ -219,6 +315,7 @@ func (t *Theme) closest(v *Variant) ([]HuePair, error) {
 				return nil, err
 			}
 			hp.Distinct = hp.Distinct && ok
+			hp.LookAlike = hp.LookAlike || (!ok && g.Solve != "")
 		}
 		out = append(out, hp)
 	}

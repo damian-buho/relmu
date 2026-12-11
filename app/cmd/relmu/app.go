@@ -34,6 +34,7 @@ type app struct {
 	noInput        bool
 	colorMode      string
 	quiet, verbose bool
+	width          int
 	terminal       func(any) bool
 }
 

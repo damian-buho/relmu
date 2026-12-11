@@ -67,32 +67,44 @@ relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabular
 
 ```console
 $ relmu build ember.yaml
-Ember palette
-  dark   80 tags, 13 pairs, 17 nudges  all pass
-  light  80 tags, 13 pairs, 27 nudges  all pass
-Run relmu build ember.yaml --all for the full report.
-$ relmu build ember.yaml --all
-# Ember palette report
+Ember
+Checked 80 colours in each of 2 themes (dark, light) for readability.
+All readable. 1 note, listed below.
+Adjusted 75 colours so text stays readable.
 
-## dark
-
-| tag | colour | source | WCAG | APCA Lc | tier | ok |
-|---|---|---|---|---|---|---|
-| accent | `#ff9c6e` | accent = ember | 8.36 | 61 | text | yes |
-| accent-strong | `#ff9c6e` | via accent | 8.36 | 61 | text | yes |
-| ansi-black | `#1b1b1f` | via bg-element | 1.00 | 0 |  |  |
+Notes
+  note  dark  bright-indigo and bright-purple   look almost the same; relmu parted them as far as it could without changing your colours
+              bright-blue and bright-indigo
 …
-Lightness nudges:
+Every colour, before and after: relmu build ember.yaml --all
+Wrote nothing: no app uses this palette yet.
+$ relmu build ember.yaml --all
+Ember
 
-- accent: L 68.0% → 78.5% for text
-- comment: L 60.9% → 64.2% for ambient
+dark theme
+…
+Text
+                            colour    on bg   APCA  needs                  comes from
+  accent         #e67339 → #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      your ember
+  accent-strong            #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      same as accent
+…
+Colours relmu adjusted so text stays readable
+  accent          #e67339 → #ff9c6e  made lighter, to read as text
+  comment         #8a8178 → #948b82  made lighter, to read as background detail
 …
 ```
 
-By default `build` prints one line per variant and, under `Below tier:`, only the tags and hard pairs that miss their
-tier. `--all` (or `--verbose`) prints the full report, through `$PAGER` (default `less -FIRX`) when stdin and stdout
-are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each text on its background, the colours that look almost the same and
-every adjustment. `--format json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
+By default `build` says in sentences what it checked and adjusted, then lists only what needs attention: problems
+(a tag or a text on its background below its tier, status colours that look alike; exit 4, nothing written), then
+notes (soft checks: they pass, the exit code stays 0). On a terminal every colour shows as a swatch, every tag in its
+own colour on the background, and every text on a background as a sample. `--all` (or `--verbose`) prints the full
+report, through `$PAGER` (default `less -FIRX`) when stdin and stdout are terminals: each variant’s colours grouped as
+backgrounds, text, status, code and terminal colours, with their contrast on `bg`, what their tier needs and where
+they come from (an adjusted colour shows before → after); then one section per question: can you read text on these
+backgrounds, which colours relmu adjusted, which look almost the same, and whether people with colour blindness can
+tell the status colours apart. `--quiet` prints nothing: the exit code says whether anything stays below its tier.
+`--format json` or `yaml` gives every value, each tag’s source as an object (`kind`: declared, served-by, fallback,
+generated or mix); `markdown` the report for documents; `tsv` one record per line.
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than

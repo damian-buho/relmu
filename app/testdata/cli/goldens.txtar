@@ -70,7 +70,7 @@ Run relmu <command> --help for a command’s flags.
 $ relmu color red --color always
 exit 0
 --- stdout
-[48;2;255;0;0m    [m [1mred[m
+[48;2;255;0;0m    [m [1mred[m
   [1mRGB[m          [34mhex[m           #ff0000
                [34mrgb[m           rgb(255 0 0)
                [34msrgb[m          color(srgb 1 0 0)
@@ -124,7 +124,7 @@ exit 0
   [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
   [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
   [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
-  [34mcolour vision[m   protan [48;2;109;95;0m    [m #6d5f00, deutan [48;2;163;144;0m    [m #a39000, tritan [48;2;255;0;15m    [m #ff000f
+  [34mcolour vision[m   protan [48;2;109;95;0m    [m #6d5f00, deutan [48;2;163;144;0m    [m #a39000, tritan [48;2;255;0;15m    [m #ff000f
   [34mhue name[m        red, h030
   [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
@@ -132,13 +132,25 @@ exit 0
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
-[1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
+[1mEmber[m
+Checked 80 colours in each of 2 themes (dark, light) for readability.
+[32mAll readable.[m 1 note, listed below.
+Adjusted 75 colours so text stays readable.
+
+[1mNotes[m
+  [33mnote[m  [34mdark[m  [48;2;240;243;253m    [m [48;2;245;241;250m    [m bright-indigo and bright-purple   look almost the same; relmu parted them as far as it could without changing your colours
+              [48;2;235;245;255m    [m [48;2;240;243;253m    [m bright-blue and bright-indigo
+              [48;2;255;239;237m    [m [48;2;255;240;231m    [m bright-red and bright-orange
+              [48;2;255;239;237m    [m [48;2;255;238;244m    [m bright-red and bright-pink
+              [48;2;254;238;251m    [m [48;2;255;238;244m    [m bright-magenta and bright-pink
+              [48;2;245;241;250m    [m [48;2;254;238;251m    [m bright-purple and bright-magenta
+              [48;2;235;245;255m    [m [48;2;245;241;250m    [m bright-blue and bright-purple
+              [48;2;245;241;250m    [m [48;2;255;238;244m    [m bright-purple and bright-pink
+              [48;2;217;253;244m    [m [48;2;224;249;250m    [m bright-teal and bright-cyan
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
-[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
-Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+[2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
+Wrote nothing: no app uses this palette yet.
 -- 256 --help --
 $ relmu --help --color always
 exit 0
@@ -210,7 +222,7 @@ Run relmu <command> --help for a command’s flags.
 $ relmu color red --color always
 exit 0
 --- stdout
-[48;5;196m    [m [1mred[m
+[48;5;196m    [m [1mred[m
   [1mRGB[m          [34mhex[m           #ff0000
                [34mrgb[m           rgb(255 0 0)
                [34msrgb[m          color(srgb 1 0 0)
@@ -264,7 +276,7 @@ exit 0
   [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
   [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
   [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
-  [34mcolour vision[m   protan [48;5;58m    [m #6d5f00, deutan [48;5;136m    [m #a39000, tritan [48;5;196m    [m #ff000f
+  [34mcolour vision[m   protan [48;5;58m    [m #6d5f00, deutan [48;5;136m    [m #a39000, tritan [48;5;196m    [m #ff000f
   [34mhue name[m        red, h030
   [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
@@ -272,13 +284,25 @@ exit 0
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
-[1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
+[1mEmber[m
+Checked 80 colours in each of 2 themes (dark, light) for readability.
+[32mAll readable.[m 1 note, listed below.
+Adjusted 75 colours so text stays readable.
+
+[1mNotes[m
+  [33mnote[m  [34mdark[m  [48;5;255m    [m [48;5;255m    [m bright-indigo and bright-purple   look almost the same; relmu parted them as far as it could without changing your colours
+              [48;5;255m    [m [48;5;255m    [m bright-blue and bright-indigo
+              [48;5;255m    [m [48;5;230m    [m bright-red and bright-orange
+              [48;5;255m    [m [48;5;255m    [m bright-red and bright-pink
+              [48;5;255m    [m [48;5;255m    [m bright-magenta and bright-pink
+              [48;5;255m    [m [48;5;255m    [m bright-purple and bright-magenta
+              [48;5;255m    [m [48;5;255m    [m bright-blue and bright-purple
+              [48;5;255m    [m [48;5;255m    [m bright-purple and bright-pink
+              [48;5;195m    [m [48;5;195m    [m bright-teal and bright-cyan
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
-[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
-Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+[2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
+Wrote nothing: no app uses this palette yet.
 -- 16 --help --
 $ relmu --help --color always
 exit 0
@@ -350,7 +374,7 @@ Run relmu <command> --help for a command’s flags.
 $ relmu color red --color always
 exit 0
 --- stdout
-[101m    [m [1mred[m
+[101m    [m [1mred[m
   [1mRGB[m          [34mhex[m           #ff0000
                [34mrgb[m           rgb(255 0 0)
                [34msrgb[m          color(srgb 1 0 0)
@@ -404,7 +428,7 @@ exit 0
   [34mlight[m           dominant 611.3 nm (490.42 THz, 2.028 eV), purity 0.92; brighter or purer than any real surface (Pointer)
   [34mon black[m        WCAG 5.25:1, APCA Lc -37.5
   [34mon white[m        WCAG 4.00:1, APCA Lc 64.1
-  [34mcolour vision[m   protan [43m    [m #6d5f00, deutan [41m    [m #a39000, tritan [101m    [m #ff000f
+  [34mcolour vision[m   protan [43m    [m #6d5f00, deutan [41m    [m #a39000, tritan [101m    [m #ff000f
   [34mhue name[m        red, h030
   [34mnearest name[m    red (css), ΔE00 0.00
 --- stderr
@@ -412,13 +436,25 @@ exit 0
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
-[1mEmber palette[m
-  [34mdark[m   80 tags, 13 pairs, 31 nudges  [32mall pass[m
-  [34mlight[m  80 tags, 13 pairs, 47 nudges  [32mall pass[m
+[1mEmber[m
+Checked 80 colours in each of 2 themes (dark, light) for readability.
+[32mAll readable.[m 1 note, listed below.
+Adjusted 75 colours so text stays readable.
+
+[1mNotes[m
+  [33mnote[m  [34mdark[m  [107m    [m [107m    [m bright-indigo and bright-purple   look almost the same; relmu parted them as far as it could without changing your colours
+              [107m    [m [107m    [m bright-blue and bright-indigo
+              [107m    [m [103m    [m bright-red and bright-orange
+              [107m    [m [107m    [m bright-red and bright-pink
+              [107m    [m [107m    [m bright-magenta and bright-pink
+              [107m    [m [107m    [m bright-purple and bright-magenta
+              [107m    [m [107m    [m bright-blue and bright-purple
+              [107m    [m [107m    [m bright-purple and bright-pink
+              [106m    [m [106m    [m bright-teal and bright-cyan
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
-[2mRun relmu build ../../testdata/ember.yaml --all for the full report.[m
-Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+[2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
+Wrote nothing: no app uses this palette yet.
 -- nocolor --help --
 $ relmu --help --color auto
 exit 0
@@ -552,13 +588,25 @@ red
 $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color auto
 exit 0
 --- stdout
-Ember palette
-  dark   80 tags, 13 pairs, 31 nudges  all pass
-  light  80 tags, 13 pairs, 47 nudges  all pass
+Ember
+Checked 80 colours in each of 2 themes (dark, light) for readability.
+All readable. 1 note, listed below.
+Adjusted 75 colours so text stays readable.
+
+Notes
+  note  dark  bright-indigo and bright-purple   look almost the same; relmu parted them as far as it could without changing your colours
+              bright-blue and bright-indigo
+              bright-red and bright-orange
+              bright-red and bright-pink
+              bright-magenta and bright-pink
+              bright-purple and bright-magenta
+              bright-blue and bright-purple
+              bright-purple and bright-pink
+              bright-teal and bright-cyan
 --- stderr
 building ../../testdata/ember.yaml…
-Run relmu build ../../testdata/ember.yaml --all for the full report.
-Next: list ../../testdata/ember.yaml under palettes in /nonexistent/relmu/config.yaml, with targets, and build writes each app’s theme.
+Every colour, before and after: relmu build ../../testdata/ember.yaml --all
+Wrote nothing: no app uses this palette yet.
 -- en color 0 args --
 $ relmu color
 exit 2

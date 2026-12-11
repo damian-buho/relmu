@@ -48,7 +48,7 @@ func TestBuild_ForeignTargetNeedsForce(t *testing.T) {
 	if code, _, errb = runCLI(t, getenv, append(build, "--force")...); code != exitOK || !strings.Contains(errb, "wrote "+target) {
 		t.Fatalf("--force: %d %s", code, errb)
 	}
-	if code, _, errb = runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "unchanged") {
+	if code, _, errb = runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "already up to date") {
 		t.Fatalf("relmu’s own file: %d %s", code, errb)
 	}
 }
@@ -62,7 +62,7 @@ func TestBuild_IdenticalForeignTargetAdopted(t *testing.T) {
 		t.Fatal(err)
 	}
 	build := []string{cmdBuild, deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagNoInput}
-	if code, _, errb := runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "unchanged") {
+	if code, _, errb := runCLI(t, getenv, build...); code != exitOK || !strings.Contains(errb, "already up to date") {
 		t.Fatalf("%d %s", code, errb)
 	}
 	if data := readFile(t, filepath.Join(getenv("XDG_STATE_HOME"), "relmu", writtenFile)); !strings.Contains(data, target) {
