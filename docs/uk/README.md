@@ -31,7 +31,7 @@ relmu (“веселка” мовою мапудунгун) — набір ін
 Встановіть за допомогою інструментів Go:
 
 ```sh
-go install kiota.ch/damian-buho/relmu/cmd/relmu@latest
+go install kiota.ch/damian-buho/relmu/app/cmd/relmu@latest
 ```
 
 Потім виконайте `relmu --help`.

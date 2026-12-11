@@ -31,7 +31,7 @@ relmu (“arcoíris” en mapudungun) es un kit de color para Go y la línea de 
 Instala con las herramientas de Go:
 
 ```sh
-go install kiota.ch/damian-buho/relmu/cmd/relmu@latest
+go install kiota.ch/damian-buho/relmu/app/cmd/relmu@latest
 ```
 
 Después, ejecuta `relmu --help`.
