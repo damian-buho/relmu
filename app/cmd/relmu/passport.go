@@ -125,7 +125,7 @@ func (a *app) inspectCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			p, err := palette.Parse(data, origin)
+			p, err := a.parsePalette(data, origin)
 			if err != nil {
 				return badInput(err)
 			}

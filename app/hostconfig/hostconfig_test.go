@@ -87,9 +87,9 @@ func TestVariantName(t *testing.T) {
 name: deus
 colors: {s: "#808080"}
 variants:
-  dark: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
-  light: { kind: light, soul: {normal: s, bright: s}, colors: {} }
-  dark-high-contrast: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+  dark: { kind: dark, tone: {normal: s, bright: s}, colors: {} }
+  light: { kind: light, tone: {normal: s, bright: s}, colors: {} }
+  dark-high-contrast: { kind: dark, tone: {normal: s, bright: s}, colors: {} }
 `), "t")
 	if err != nil {
 		t.Fatal(err)
@@ -126,9 +126,9 @@ func TestVariants(t *testing.T) {
 name: deus
 colors: {s: "#808080"}
 variants:
-  dark: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
-  light: { kind: light, soul: {normal: s, bright: s}, colors: {} }
-  dark-high-contrast: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+  dark: { kind: dark, tone: {normal: s, bright: s}, colors: {} }
+  light: { kind: light, tone: {normal: s, bright: s}, colors: {} }
+  dark-high-contrast: { kind: dark, tone: {normal: s, bright: s}, colors: {} }
 `), "t")
 	if err != nil {
 		t.Fatal(err)
@@ -137,7 +137,7 @@ variants:
 name: deus
 colors: {s: "#808080"}
 variants:
-  night: { kind: dark, soul: {normal: s, bright: s}, colors: {} }
+  night: { kind: dark, tone: {normal: s, bright: s}, colors: {} }
 `), "t")
 	if err != nil {
 		t.Fatal(err)

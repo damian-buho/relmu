@@ -24,10 +24,10 @@ func slot(name, hex string, serves ...string) Slot {
 	return Slot{Name: name, Color: color.MustParse(hex), Serves: serves}
 }
 
-// Kind flips where the bg crosses OKLab L 0.5; the soul is the red slot, else the most chromatic one.
+// Kind flips where the bg crosses OKLab L 0.5; the tone is the red slot, else the most chromatic one.
 func TestNewPalette_KindAndSoul(t *testing.T) {
 	for _, tc := range []struct {
-		bg, kind, soul string
+		bg, kind, tone string
 		slots          []Slot
 	}{
 		{"#636363", palette.KindDark, "c1", []Slot{slot("c1", "#ff0000", "red"), slot("c2", "#00ff00")}},
@@ -39,8 +39,8 @@ func TestNewPalette_KindAndSoul(t *testing.T) {
 			t.Fatal(err)
 		}
 		v := p.Variants[0]
-		if v.Key != tc.kind || v.Value.Soul.Normal != tc.soul || v.Value.Soul.Bright != tc.soul {
-			t.Errorf("bg %s: %s soul %+v, want %s %s", tc.bg, v.Key, v.Value.Soul, tc.kind, tc.soul)
+		if v.Key != tc.kind || v.Value.Tone.Normal != tc.tone || v.Value.Tone.Bright != tc.tone {
+			t.Errorf("bg %s: %s tone %+v, want %s %s", tc.bg, v.Key, v.Value.Tone, tc.kind, tc.tone)
 		}
 	}
 }

@@ -59,7 +59,7 @@ func (a *app) recolorCmd() *cobra.Command {
 			if err != nil {
 				return badInput(err)
 			}
-			p, err := palette.Parse(data, file)
+			p, err := a.parsePalette(data, file)
 			if err != nil {
 				return badInput(err)
 			}

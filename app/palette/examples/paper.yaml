@@ -23,7 +23,7 @@ colors:
 variants:
   light:
     kind: light
-    soul: {normal: rust, bright: clay}
+    tone: {normal: rust, bright: clay}
     colors:
       bg: {value: cream}
       bg-panel: {value: '#fff1ed'}
@@ -41,7 +41,7 @@ variants:
       success: {value: 'oklch(50% 0.0885 145)', serves: [diff-added]}
   dark:
     kind: dark
-    soul: {normal: peach, bright: blush}
+    tone: {normal: peach, bright: blush}
     colors:
       bg: {value: char}
       bg-panel: {value: '#1a110f'}

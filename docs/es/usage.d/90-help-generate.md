@@ -9,9 +9,9 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
---from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
+--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
 Styles: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
 Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
@@ -19,7 +19,7 @@ Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
 Words used here:
   seed colour               The one colour relmu generate builds a whole palette from.
   Material                  Google’s Material Design 3 colour system, which derives a whole scheme from one seed colour.
-  soul                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
+  tone                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
   chroma                    How colourful a colour is: 0 is grey, higher is more vivid.
   tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
   serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
@@ -59,7 +59,7 @@ Opciones:
       --from-colors list    list of CSS colours kept as given; - reads stdin
       --from-image image    seed image (PNG, JPEG, GIF, WebP or TIFF); - reads stdin
   -o, --output directorio   directorio donde escribir los archivos de salida; - o none es stdout
-      --chroma preset       chroma preset every generated hue takes from the souls (por defecto normal)
+      --chroma preset       chroma preset every generated hue takes from the tones (por defecto normal)
   -f, --force               reemplaza los archivos de salida que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
       --name name           palette name (default: the image file name, else the nearest colour name)

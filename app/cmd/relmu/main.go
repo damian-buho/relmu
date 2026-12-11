@@ -18,12 +18,14 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"strings"
 	"syscall"
 	"time"
 
 	"github.com/spf13/cobra"
 
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
+	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -92,6 +94,20 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	return app.exitCode(ctx, root, args, err)
 }
 
+// labelError heads a failure of relmu’s own.
+func labelError() string { return i18n.T("error:") }
+
+// labelWarning heads a warning of relmu’s own.
+func labelWarning() string { return i18n.T("warning:") }
+
+// diagnose writes a message of relmu’s own to stderr headed by a bold error: or warning:; a message holding a help text prints as is.
+func (a *app) diagnose(label, msg string) {
+	if !strings.Contains(msg, "\n\n") {
+		msg = styleHeading.Render(label) + " " + msg
+	}
+	fmt.Fprintln(a.stderr, msg)
+}
+
 // exitCode prints a failure for humans and maps it to its exit code.
 func (a *app) exitCode(ctx context.Context, root *cobra.Command, args []string, err error) int {
 	var ee *exitError
@@ -105,22 +121,22 @@ func (a *app) exitCode(ctx context.Context, root *cobra.Command, args []string, 
 		fmt.Fprintln(a.stderr, i18n.T("Stopped."))
 		return exitInterrupted
 	case errors.As(err, &path):
-		fmt.Fprintln(a.stderr, fileMessage(path))
+		a.diagnose(labelError(), fileMessage(path))
 		return exitFile
 	case errors.As(err, &link):
-		fmt.Fprintln(a.stderr, i18n.Tf("Can’t replace %s: %v.", link.New, link.Err))
+		a.diagnose(labelError(), i18n.Tf("Can’t replace %s: %v.", link.New, link.Err))
 		return exitFile
 	case errors.As(err, &pe):
-		fmt.Fprintln(a.stderr, i18n.Tf("Can’t read %q as a colour at position %d: %s.", pe.Input, pe.Pos, parseMessage(pe)))
+		a.diagnose(labelError(), i18n.Tf("Can’t read %q as a colour at position %d: %s.", pe.Input, pe.Pos, parseMessage(pe)))
 		fmt.Fprintln(a.stderr, i18n.T("Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."))
 		return exitBadColour
 	case errors.As(err, &ee):
 		if ee.code != exitBelowTier {
-			fmt.Fprintln(a.stderr, err)
+			a.diagnose(labelError(), err.Error())
 		}
 		return ee.code
 	}
-	fmt.Fprintln(a.stderr, i18n.Tf("relmu failed unexpectedly: %v", err))
+	a.diagnose(labelError(), i18n.Tf("relmu failed unexpectedly: %v", err))
 	fmt.Fprintln(a.stderr, i18n.Tf("This is a bug. Please report it: %s", bugURL(root, args, err.Error())))
 	return exitInternal
 }
@@ -207,4 +223,19 @@ func dropTime(groups []string, attr slog.Attr) slog.Attr {
 		return slog.Attr{}
 	}
 	return attr
+}
+
+// parsePalette parses a palette and warns, once per finding, about what a later release will refuse.
+func (a *app) parsePalette(data []byte, origin string) (*palette.Palette, error) {
+	p, err := palette.Parse(data, origin)
+	if err != nil {
+		return nil, err
+	}
+	for _, w := range p.Warnings {
+		a.log.Debug("palette warning", "palette", origin, "warning", w)
+		if !a.quiet {
+			a.diagnose(labelWarning(), w)
+		}
+	}
+	return p, nil
 }

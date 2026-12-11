@@ -209,8 +209,8 @@ the same when no command has that name. Each command’s `--help` lists the word
 with the first sentence of each entry. An unknown term exits 2 and names the entries that mention it.
 
 ```console
-$ relmu glossary soul
-soul
+$ relmu glossary tone
+tone
   Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens.
 ```
 
@@ -467,7 +467,7 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: {normal: ember, bright: paper}
+    tone: {normal: ember, bright: paper}
     colors:
       bg: {value: ink}
       bg-line: {value: "mix(ink, ash, 8)"}
@@ -479,11 +479,12 @@ pairs:
 ```
 
 - `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
-- `variants`: each declares `kind: dark` or `light`, a `soul` and its colours in order. A value is a colour name, a
+- `variants`: each declares `kind: dark` or `light`, a `tone` and its colours in order. A value is a colour name, a
   CSS colour or `mix(a, b, percent-of-b[, srgb|oklab|oklch])`, `oklab` by default. A colour serves its own name and
   every tag in `serves`; the first colour to claim a tag owns it.
-- `soul`: the hue names nothing serves (red, orange, yellow, green, teal, cyan, blue, indigo, purple, magenta, pink,
-  and each `bright-` twin) are generated at the lightness and chroma of `normal` and `bright`.
+- `tone`: the hue names nothing serves (red, orange, yellow, green, teal, cyan, blue, indigo, purple, magenta, pink,
+  and each `bright-` twin) are generated at the lightness and chroma of `normal` and `bright`. Older palettes call it `soul`; relmu
+  reads that key as `tone` with a warning until a later release.
 - A tag nothing serves falls back along the vocabulary: `info` asks `blue`, then `cyan`, then `accent`. Wheel tags
   `h000`, `h015` … `h345` answer with the declared colour on that step, else a generated one.
 - `pairs`: hard pairs; the foreground must reach the tier on that background.
@@ -564,7 +565,7 @@ the same name in `$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
 Distinctness: two generated hue names must stay one just-noticeable difference apart (OKLab ΔE 0.02 and CIEDE2000 1).
 A pair below gets the least extra chroma that parts it, lightness and hue kept, and the report lists the move as an
 adjustment (`bright-teal: … for distinct from bright-cyan (chroma 0.055 → 0.058)`). Colours you declare never move. A hue
-gate opts in with `solve: chroma`; drop it in your own `distinctness` pack to keep the soul’s chroma everywhere.
+gate opts in with `solve: chroma`; drop it in your own `distinctness` pack to keep the tone’s chroma everywhere.
 
 Colour vision: the status tags of each vocabulary `status` group (`error`, `warning`, `success`; `diff-added`,
 `diff-removed`) must stay apart as people with protanopia, deuteranopia and tritanopia see them, simulated after
@@ -750,12 +751,12 @@ relmu generate [COLOUR | LIST | FILE] [--from-color COLOUR | --from-colors LIST|
 
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
 and a light variant whose surfaces, text, accent, border and error come from the scheme; its primary colours become
-the souls every missing hue is generated from. Warning and success are picked by relmu: the lightness nearest the soul
+the tones every missing hue is generated from. Warning and success are picked by relmu: the lightness nearest the tone
 and a hue from green to teal that meet their tier and keep the status colours apart under the `vision` gates, so error
 serves `diff-removed` and success `diff-added`. An image seeds from the colour Material’s scorer picks among its Wu
 clusters (PNG, JPEG, GIF, WebP or TIFF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
 `vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. `--chroma`
-scales the souls’ chroma, so every generated hue’s, keeping the scheme’s surfaces and accent: `industrial` ×0.15,
+scales the tones’ chroma, so every generated hue’s, keeping the scheme’s surfaces and accent: `industrial` ×0.15,
 `subtle` ×0.4, `muted` ×0.7, `normal` ×1 (default), `vibrant` ×1.4; the solver moves only lightness, so every tier
 still holds. An image seed also names where it sits, the 3×3 cell of its pixels’ mean position (`top-left`, `top`, …,
 `center`, …, `bottom-right`), on stderr and in the palette’s description; an image with no colourful pixel seeds
@@ -771,7 +772,7 @@ spaces or newlines (`rgb(1, 2, 3)` stays whole); `-` reads it from stdin. The da
 `fg` in the dark variant, swapped in the light one. A neutral (OKLCH chroma under the vocabulary’s `achromatic`) within
 0.15 lightness of `bg` serves `bg-line`, then `bg-selection`; the other neutrals serve `fg-muted`, then `comment`,
 nearest `fg` first. Each chromatic colour serves its nearest hue name (the most chromatic of a hue wins), and the most
-chromatic colour of all serves `accent` and is the soul every missing hue is generated from; its bright twin sits 0.1
+chromatic colour of all serves `accent` and is the tone every missing hue is generated from; its bright twin sits 0.1
 lightness towards `fg`. Warning and success are searched as above unless the set serves both `yellow` and `green`.
 Colours are named by hue and lightness (`orange-68`, `grey-22`), so no name shadows a tag. `--style` and `--chroma` do not apply.
 
@@ -784,14 +785,14 @@ colors:
   grey-96: '#f7f3ea'
   grey-61: '#8a8178'
   orange-68: oklch(68% 0.16 45)
-  soul-bright-dark: oklch(78% 0.1371 45)
-  soul-bright-light: oklch(58% 0.16 45)
+  tone-bright-dark: oklch(78% 0.1371 45)
+  tone-bright-light: oklch(58% 0.16 45)
 variants:
   dark:
     kind: dark
-    soul:
+    tone:
       normal: orange-68
-      bright: soul-bright-dark
+      bright: tone-bright-dark
     colors:
       bg: {value: grey-22}
       fg: {value: grey-96}
@@ -813,10 +814,10 @@ version: 1
 name: Amber
 colors:
   seed: '#eab308'
-  soul-bright-dark: '#ffe9bd'
-  soul-bright-light: '#7b5c00'
-  soul-dark: '#ebb300'
-  soul-light: '#785b00'
+  tone-bright-dark: '#ffe9bd'
+  tone-bright-light: '#7b5c00'
+  tone-dark: '#ebb300'
+  tone-light: '#785b00'
 variants:
   dark:
 …
@@ -1042,7 +1043,7 @@ relmu collects no telemetry: it sends nothing anywhere except the one request `c
 $ relmu build --help
 Resolve every tag of a palette, hold each to its contrast tier and report.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
+For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
 
 Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
@@ -1053,7 +1054,7 @@ Words used here:
   variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
   serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  soul                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
+  tone                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
   tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
@@ -1474,9 +1475,9 @@ Report a bug:
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
---from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
+--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
 Styles: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
 Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
@@ -1484,7 +1485,7 @@ Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
 Words used here:
   seed colour               The one colour relmu generate builds a whole palette from.
   Material                  Google’s Material Design 3 colour system, which derives a whole scheme from one seed colour.
-  soul                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
+  tone                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
   chroma                    How colourful a colour is: 0 is grey, higher is more vivid.
   tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
   serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
@@ -1524,7 +1525,7 @@ Flags:
       --from-colors list   list of CSS colours kept as given; - reads stdin
       --from-image image   seed image (PNG, JPEG, GIF, WebP or TIFF); - reads stdin
   -o, --output directory   directory to write the output files into; - or none is stdout
-      --chroma preset      chroma preset every generated hue takes from the souls (default normal)
+      --chroma preset      chroma preset every generated hue takes from the tones (default normal)
   -f, --force              replace output files relmu did not write, without asking
   -h, --help               show this help
       --name name          palette name (default: the image file name, else the nearest colour name)
@@ -1553,8 +1554,8 @@ With no term, every entry. A term matches its name or another spelling (lc finds
 Examples:
   # every entry
   relmu glossary
-  # what tier and soul mean
-  relmu glossary tier soul
+  # what tier and tone mean
+  relmu glossary tier tone
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools

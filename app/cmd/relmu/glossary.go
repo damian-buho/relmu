@@ -56,7 +56,7 @@ func glossary() []entry {
 		{"rule pack", []string{"rule packs", "rules", "cel"}, i18n.T("A file of rules (in CEL, a small expression language) holding the tiers, floors and gates. One of yours replaces the built-in one of the same name.")},
 		{"seed colour", []string{"seed", "seed color"}, i18n.T("The one colour relmu generate builds a whole palette from.")},
 		{"serves", []string{"serve", "served"}, i18n.T("In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.")},
-		{"soul", []string{"souls"}, i18n.T("Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens.")},
+		{"tone", []string{"tones", "soul", "souls"}, i18n.T("Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens. Palettes once called it soul; relmu still reads that key, with a warning.")},
 		{"status colours", []string{"status colors", "status", "status pair", "status pairs"}, i18n.T("Tags that carry opposite meanings, such as error, warning and success, or added and removed lines. relmu checks that people with each kind of colour blindness can still tell them apart.")},
 		{"sRGB", []string{"srgb", "rgb"}, i18n.T("The standard colour space of screens and the web. Every hex colour is sRGB; most terminal and editor themes can hold nothing else.")},
 		{"tag", []string{"tags", "role"}, i18n.T("A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.")},
@@ -112,7 +112,7 @@ func (a *app) glossaryCmd() *cobra.Command {
 			i18n.T("With no term, every entry. A term matches its name or another spelling (lc finds APCA, cvd finds colour-vision deficiency); relmu help <term> does the same."),
 		Example: exampleLines(
 			i18n.T("every entry"), "relmu glossary",
-			i18n.T("what tier and soul mean"), "relmu glossary tier soul",
+			i18n.T("what tier and tone mean"), "relmu glossary tier tone",
 			i18n.T("the same through help, by another spelling"), "relmu help lc",
 			i18n.T("every entry as JSON, for other tools"), "relmu glossary --format json"),
 		Args: cobra.ArbitraryArgs,

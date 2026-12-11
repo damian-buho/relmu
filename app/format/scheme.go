@@ -31,7 +31,7 @@ type Scheme struct {
 	Slots []Slot
 }
 
-// NewPalette builds a palette of one variant per scheme, keyed by name, else kind; each needs a bg and an fg, and its soul is the
+// NewPalette builds a palette of one variant per scheme, keyed by name, else kind; each needs a bg and an fg, and its tone is the
 // colour serving red (bright-red), else the most chromatic one.
 func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 	p := &palette.Palette{Version: 1, Name: name}
@@ -87,7 +87,7 @@ func NewPalette(name string, schemes ...Scheme) (*palette.Palette, error) {
 			bright = normal
 		}
 		p.Variants = append(p.Variants, palette.Entry[palette.VariantSpec]{Key: cmp.Or(key, kind), Value: palette.VariantSpec{
-			Kind: kind, Soul: palette.Soul{Normal: normal, Bright: bright}, Colors: colors,
+			Kind: kind, Tone: palette.Tone{Normal: normal, Bright: bright}, Colors: colors,
 		}})
 	}
 	return p, nil

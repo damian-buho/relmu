@@ -94,8 +94,8 @@ type Variant struct {
 	served      map[string]string
 	tagsOf      map[string][]string
 	picked      map[string]Picked
-	soul        map[string]color.Color
-	soulRef     map[string]string
+	tone        map[string]color.Color
+	toneRef     map[string]string
 	tiers       map[string]string
 	floors      map[string]map[string]float64
 	theme       *Theme
@@ -169,7 +169,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color) (*Variant, error) {
 	v := &Variant{
 		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]Source{}, before: map[string]color.Color{},
-		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, soul: map[string]color.Color{}, soulRef: map[string]string{},
+		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, tone: map[string]color.Color{}, toneRef: map[string]string{},
 		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors),
 	}
 	maps.Copy(v.tiers, spec.Tiers)
@@ -205,13 +205,13 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		}
 		v.add(e.Key, c, declaredSource(e.Key, e.Value.Value, e.Key), append([]string{e.Key}, e.Value.Serves...))
 	}
-	for _, rr := range [][2]string{{"normal", spec.Soul.Normal}, {"bright", spec.Soul.Bright}} {
+	for _, rr := range [][2]string{{"normal", spec.Tone.Normal}, {"bright", spec.Tone.Bright}} {
 		role, ref := rr[0], rr[1]
 		c, ok := base[ref]
 		if !ok {
-			return nil, fmt.Errorf("variant %s: soul %s names %q, not a palette colour", name, role, ref)
+			return nil, fmt.Errorf("variant %s: tone %s names %q, not a palette colour", name, role, ref)
 		}
-		v.soul[role], v.soulRef[role] = c, ref
+		v.tone[role], v.toneRef[role] = c, ref
 	}
 	for _, h := range t.vocab.Hues {
 		if !h.Generated() {
@@ -224,7 +224,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 				continue
 			}
 			c := v.generate(pr[1], h.Centre)
-			v.add(tag, c, generatedSource(v.soulRef[pr[1]], h.Centre), []string{tag})
+			v.add(tag, c, generatedSource(v.toneRef[pr[1]], h.Centre), []string{tag})
 			t.log.Info("hue generated", "variant", name, "tag", tag, "hue", h.Centre, "hex", c.Hex())
 		}
 	}
@@ -267,9 +267,9 @@ func (v *Variant) add(name string, c color.Color, origin Source, tags []string) 
 	}
 }
 
-// generate takes the soul’s lightness and chroma at hue h, chroma clipped into sRGB.
+// generate takes the tone’s lightness and chroma at hue h, chroma clipped into sRGB.
 func (v *Variant) generate(role string, h float64) color.Color {
-	s := v.soul[role]
+	s := v.tone[role]
 	return gamut.ClipChroma(color.OKLCH(s.L, s.C, h))
 }
 
@@ -590,7 +590,7 @@ func (v *Variant) resolve(tag string, chain []string) (color.Color, Source, erro
 	return color.Color{}, Source{}, fmt.Errorf("variant %s: no fallback of %s resolves: %w", v.Name, tag, errors.Join(errs...))
 }
 
-// wheel answers a wheel tag with the first declared colour on that step, else a colour generated from the soul.
+// wheel answers a wheel tag with the first declared colour on that step, else a colour generated from the tone.
 func (v *Variant) wheel(tag string, h float64) (color.Color, Source, error) {
 	for _, n := range v.names {
 		if v.theme.vocab.WheelStep(v.colors[n]) == tag {
@@ -600,7 +600,7 @@ func (v *Variant) wheel(tag string, h float64) (color.Color, Source, error) {
 	}
 	c := v.generate("normal", h)
 	v.theme.log.Info("wheel step generated", "variant", v.Name, "tag", tag, "hex", c.Hex())
-	return c, generatedSource(v.soulRef["normal"], h), nil
+	return c, generatedSource(v.toneRef["normal"], h), nil
 }
 
 // PickAll picks tags in order and returns the first error.

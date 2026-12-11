@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu build --help
 Resolve every tag of a palette, hold each to its contrast tier and report.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
+For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
 
 Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
@@ -20,7 +20,7 @@ Words used here:
   variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
   serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  soul                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
+  tone                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
   tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.

@@ -158,7 +158,7 @@ func (a *app) relmuPalette(input, from string, data []byte, origin string) (*pal
 	if from != relmuFormat && !ref && !yamlFile {
 		return nil, false, nil
 	}
-	p, err := palette.Parse(data, origin)
+	p, err := a.parsePalette(data, origin)
 	a.log.Debug("relmu palette", "input", input, "from", from, "ref", ref, "yaml", yamlFile, "error", err)
 	if err != nil && yamlFile && !ref {
 		return nil, false, nil

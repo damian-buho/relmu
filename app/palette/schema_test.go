@@ -49,7 +49,9 @@ func TestSchema_MatchesPalette(t *testing.T) {
 func yamlFields(t reflect.Type) []string {
 	var out []string
 	for f := range t.Fields() {
-		out = append(out, strings.Split(f.Tag.Get("yaml"), ",")[0])
+		if name := strings.Split(f.Tag.Get("yaml"), ",")[0]; name != "-" {
+			out = append(out, name)
+		}
 	}
 	slices.Sort(out)
 	return out

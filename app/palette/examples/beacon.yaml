@@ -19,7 +19,7 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: {normal: amber, bright: butter}
+    tone: {normal: amber, bright: butter}
     # Floors: this variant raises the text and dim tiers, so muted text must reach 7:1 too.
     floors: {text: {wcag: 7, apca: 75}, dim: {wcag: 4.5, apca: 60}}
     colors:
@@ -39,7 +39,7 @@ variants:
       success: {value: '#7ee08a', serves: [diff-added]}
   light:
     kind: light
-    soul: {normal: cobalt, bright: midnight}
+    tone: {normal: cobalt, bright: midnight}
     floors: {text: {wcag: 7, apca: 75}, dim: {wcag: 4.5, apca: 60}}
     colors:
       bg: {value: white}

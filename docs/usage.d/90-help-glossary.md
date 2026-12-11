@@ -14,8 +14,8 @@ With no term, every entry. A term matches its name or another spelling (lc finds
 Examples:
   # every entry
   relmu glossary
-  # what tier and soul mean
-  relmu glossary tier soul
+  # what tier and tone mean
+  relmu glossary tier tone
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools

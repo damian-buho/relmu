@@ -52,7 +52,7 @@ func slots() [][2]string {
 	return out
 }
 
-// Import parses the scheme; bg, fg, red and bright-red are required, the soul being red and bright-red, accent the most chromatic ANSI colour; a Description ending in the kind (“Deus Dark”) names the palette without it.
+// Import parses the scheme; bg, fg, red and bright-red are required, the tone being red and bright-red, accent the most chromatic ANSI colour; a Description ending in the kind (“Deus Dark”) names the palette without it.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
 	if log == nil {

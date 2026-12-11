@@ -177,7 +177,7 @@ func (a *app) nearestTags(c color.Color, path, variant string, opt palette.Optio
 	if err != nil {
 		return nil, err
 	}
-	p, err := palette.Parse(data, origin)
+	p, err := a.parsePalette(data, origin)
 	if err != nil {
 		return nil, badInput(err)
 	}

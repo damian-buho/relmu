@@ -25,8 +25,8 @@ colors:
 variants:
   dark:
     kind: dark
-    # The soul: colours every missing hue (red, cyan, …) copies its lightness and colourfulness from.
-    soul: {normal: haze, bright: frost}
+    # The tone: colours every missing hue (red, cyan, …) copies its lightness and colourfulness from.
+    tone: {normal: haze, bright: frost}
     # Tags are the roles apps ask for (bg = background, fg = text); the first colour claiming a tag owns it.
     colors:
       bg: {value: night}
@@ -44,7 +44,7 @@ variants:
       success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added]}
   light:
     kind: light
-    soul: {normal: denim, bright: navy}
+    tone: {normal: denim, bright: navy}
     colors:
       bg: {value: dawn}
       bg-panel: {value: '#f2f3fb'}

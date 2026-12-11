@@ -41,7 +41,7 @@ type Options struct {
 	Name, Description string
 	// Style is a Material scheme variant: tonal-spot, vibrant, expressive, neutral, fidelity, content, monochrome, rainbow, fruit-salad.
 	Style string
-	// Chroma is a preset scaling the souls’ chroma, so every generated hue: subtle, muted, normal, vibrant, industrial.
+	// Chroma is a preset scaling the tones’ chroma, so every generated hue: subtle, muted, normal, vibrant, industrial.
 	Chroma string
 	// Names are FromColors’ colour names, by index; an empty one, or one equal to a tag, falls back to `<hue|grey>-<L%>`.
 	Names []string
@@ -81,7 +81,7 @@ var roles = []role{
 // DefaultChroma keeps the scheme’s own chroma.
 const DefaultChroma = "normal"
 
-// chromaPresets scale the souls’ chroma; the solver still holds every tier, since it moves lightness only.
+// chromaPresets scale the tones’ chroma; the solver still holds every tier, since it moves lightness only.
 var chromaPresets = []struct {
 	name   string
 	factor float64
@@ -203,7 +203,7 @@ func oklab(c color.Color) [3]float64 {
 	return [3]float64{l, a, b}
 }
 
-// FromColor builds a dark and a light variant from one seed colour; the souls keep the seed’s character.
+// FromColor builds a dark and a light variant from one seed colour; the tones keep the seed’s character.
 func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 	v, err := style(opt.Style)
 	if err != nil {
@@ -213,7 +213,7 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 	if err != nil {
 		return nil, err
 	}
-	soulOf := func(c mcolor.ARGB) string {
+	toneOf := func(c mcolor.ARGB) string {
 		if factor == 1 {
 			return fromARGB(c).Hex()
 		}
@@ -237,9 +237,9 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 			bright = mc.OnPrimaryFixedVariant
 		}
 		p.Colors = append(p.Colors,
-			palette.Entry[string]{Key: "soul-" + kind, Value: soulOf(normal)},
-			palette.Entry[string]{Key: "soul-bright-" + kind, Value: soulOf(bright)})
-		spec := palette.VariantSpec{Kind: kind, Soul: palette.Soul{Normal: "soul-" + kind, Bright: "soul-bright-" + kind}}
+			palette.Entry[string]{Key: "tone-" + kind, Value: toneOf(normal)},
+			palette.Entry[string]{Key: "tone-bright-" + kind, Value: toneOf(bright)})
+		spec := palette.VariantSpec{Kind: kind, Tone: palette.Tone{Normal: "tone-" + kind, Bright: "tone-bright-" + kind}}
 		for _, r := range roles {
 			spec.Colors = append(spec.Colors, palette.Entry[palette.ColorSpec]{Key: r.tag, Value: palette.ColorSpec{Value: fromARGB(r.pick(mc)).Hex()}})
 		}
@@ -252,7 +252,7 @@ func FromColor(seed color.Color, opt Options) (*palette.Palette, error) {
 	return p, nil
 }
 
-// statusApart serves warning and success (diff-added) per variant at the lightness and hue nearest the soul that meet
+// statusApart serves warning and success (diff-added) per variant at the lightness and hue nearest the tone that meet
 // their tiers and keep every status pair apart under the rule packs’ status gates; error serves diff-removed.
 func statusApart(p *palette.Palette, engine palette.Options) error {
 	th, err := palette.Resolve(p, engine)
@@ -274,8 +274,8 @@ func statusApart(p *palette.Palette, engine palette.Options) error {
 		if err != nil {
 			return err
 		}
-		soul, _ := p.Colors.Get(p.Variants[i].Value.Soul.Normal)
-		sc := color.MustParse(soul)
+		tone, _ := p.Colors.Get(p.Variants[i].Value.Tone.Normal)
+		sc := color.MustParse(tone)
 		legible := func(tag string, c color.Color) bool {
 			ok, err := v.Meets(c, bg, v.Tier(tag))
 			return v.Tier(tag) == "" || (err == nil && ok)

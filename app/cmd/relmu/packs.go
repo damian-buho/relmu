@@ -161,7 +161,7 @@ func (a *app) checkPacks(found []pack.Pack) error {
 			if err != nil {
 				return err
 			}
-			pal, err := palette.Parse(data, f)
+			pal, err := a.parsePalette(data, f)
 			if err != nil {
 				return badInput(err)
 			}

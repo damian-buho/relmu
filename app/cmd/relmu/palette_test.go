@@ -52,7 +52,7 @@ func TestBuild_Deus(t *testing.T) {
 }
 
 func TestBuild_BelowTier(t *testing.T) {
-	pal := "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
+	pal := "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
 	code, out, errb := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--quiet")
 	if code != exitBelowTier || strings.TrimSpace(out) == "0" || !strings.Contains(errb, "stdin: 57 problems; run without --quiet to see them.") {
 		t.Errorf("%d %q %q", code, out, errb)
@@ -68,7 +68,7 @@ func TestBuild_BadInput(t *testing.T) {
 	}{
 		{"version: 2\n", nil, exitFile, "version 2"},
 		{"", []string{flagVocab, "/nonexistent/v.yaml"}, exitFile, "Can’t open /nonexistent/v.yaml: no such file."},
-		{"version: 1\nname: x\ncolors: {s: 'oklch(1 2'}\nvariants: {d: {kind: dark, soul: {normal: s, bright: s}, colors: {}}}\n", nil, exitBadColour, "as a colour"},
+		{"version: 1\nname: x\ncolors: {s: 'oklch(1 2'}\nvariants: {d: {kind: dark, tone: {normal: s, bright: s}, colors: {}}}\n", nil, exitBadColour, "as a colour"},
 	}
 	for _, c := range cases {
 		stdin := c.stdin
@@ -83,7 +83,7 @@ func TestBuild_BadInput(t *testing.T) {
 	}
 }
 
-const loose = "version: 1\nname: t\ncolors:\n  white: '#ffffff'\n  amber: '#eab308'\nvariants:\n  dark: {kind: dark, soul: {normal: amber, bright: amber}, colors: {bg: {value: white}}}\n"
+const loose = "version: 1\nname: t\ncolors:\n  white: '#ffffff'\n  amber: '#eab308'\nvariants:\n  dark: {kind: dark, tone: {normal: amber, bright: amber}, colors: {bg: {value: white}}}\n"
 
 func TestFmt_InPlaceDryRunStdin(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "p.yaml")
@@ -270,7 +270,7 @@ func TestBuild_TargetErrors(t *testing.T) {
 func TestBuild_BelowTierWritesNothing(t *testing.T) {
 	dir := t.TempDir()
 	pal := filepath.Join(dir, "grey.yaml")
-	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
+	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	cfg := filepath.Join(dir, "relmu", "config.yaml")
@@ -428,5 +428,21 @@ func TestBuild_SourceIsStructured(t *testing.T) {
 				t.Errorf("%s source %s, want %s", tr.Tag, got, w)
 			}
 		}
+	}
+}
+
+// A palette still saying soul builds, with a bold warning: once per variant; --quiet drops it.
+func TestBuild_SoulWarns(t *testing.T) {
+	data, err := os.ReadFile("../../testdata/ember.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := strings.ReplaceAll(string(data), "tone:", "soul:")
+	code, _, errb := runStdin(t, env(), old, "build", "-", flagRules, t.TempDir())
+	if code != exitOK || strings.Count(errb, "warning: palette stdin: variant ") != 2 || !strings.Contains(errb, "soul is now called tone") {
+		t.Errorf("%d %q", code, errb)
+	}
+	if _, _, errb := runStdin(t, env(), old, "build", "-", flagRules, t.TempDir(), "--quiet"); strings.Contains(errb, "warning:") {
+		t.Errorf("--quiet still warns: %q", errb)
 	}
 }

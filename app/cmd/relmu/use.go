@@ -89,7 +89,7 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 	if err != nil {
 		return err
 	}
-	p, err := palette.Parse(data, dest)
+	p, err := a.parsePalette(data, dest)
 	if err != nil {
 		return badInput(err)
 	}

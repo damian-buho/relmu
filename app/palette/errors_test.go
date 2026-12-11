@@ -38,7 +38,7 @@ func TestTags_EveryTagOnce(t *testing.T) {
 }
 
 func TestParse_Errors(t *testing.T) {
-	const ok = "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, soul: {normal: s, bright: s}, colors: {}}\n"
+	const ok = "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, tone: {normal: s, bright: s}, colors: {}}\n"
 	cases := map[string]string{
 		strings.Replace(ok, "version: 1", "version: 2", 1):                 "version 2",
 		strings.Replace(ok, "name: t\n", "", 1):                            "name and at least one variant",
@@ -81,7 +81,7 @@ func TestEvaluate_Errors(t *testing.T) {
 
 // A tag or pair whose tier no pack or floors entry defines fails at load.
 func TestResolve_UnknownTier(t *testing.T) {
-	const pal = "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, soul: {normal: s, bright: s}, colors: {}}\n"
+	const pal = "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, tone: {normal: s, bright: s}, colors: {}}\n"
 	if _, err := theme(t, bare+"tiers: {fg: shiny}\n", pal); err == nil || !strings.Contains(err.Error(), "tier \"shiny\"") {
 		t.Errorf("tag tier: %v", err)
 	}

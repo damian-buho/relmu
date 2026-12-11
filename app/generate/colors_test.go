@@ -88,15 +88,15 @@ func TestFromColors_SurfaceWindowEdge(t *testing.T) {
 	}
 }
 
-// The most chromatic colour is the accent and soul; a second colour of the same hue serves nothing.
+// The most chromatic colour is the accent and tone; a second colour of the same hue serves nothing.
 func TestFromColors_AccentAndSameHue(t *testing.T) {
 	p, err := FromColors(parseAll(t, "#101010", "#f0f0f0", "oklch(60% 0.08 250)", "oklch(60% 0.18 250)"), Options{Engine: engine(t)})
 	if err != nil {
 		t.Fatal(err)
 	}
 	v, _ := p.Variants.Get(palette.KindDark)
-	if b, ok := v.Colors.Get("blue"); !ok || b.Value != "blue-60-2" || !slices.Contains(b.Serves, "accent") || v.Soul.Normal != "blue-60-2" {
-		t.Errorf("%q soul %v", tags(t, p, palette.KindDark), v.Soul)
+	if b, ok := v.Colors.Get("blue"); !ok || b.Value != "blue-60-2" || !slices.Contains(b.Serves, "accent") || v.Tone.Normal != "blue-60-2" {
+		t.Errorf("%q tone %v", tags(t, p, palette.KindDark), v.Tone)
 	}
 }
 

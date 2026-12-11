@@ -20,7 +20,7 @@ import (
 	"kiota.ch/damian-buho/relmu/gamut"
 )
 
-// brightStep is how far the bright soul sits from the soul in OKLCH lightness, towards fg.
+// brightStep is how far the bright tone sits from the tone in OKLCH lightness, towards fg.
 const brightStep = 0.1
 
 // surfaceWindow is the OKLCH lightness distance from bg within which a neutral is a surface, not text.
@@ -61,7 +61,7 @@ func SplitColors(s string) []string {
 
 // FromColors builds a dark and a light variant keeping every given colour exactly: the extremes of lightness are bg
 // and fg, neutrals within surfaceWindow of bg serve the surface tags, other neutrals the text tags nearest fg, chromatic colours their nearest hue name, and the
-// most chromatic one is the accent and the soul every missing hue is generated from. Without rule packs
+// most chromatic one is the accent and the tone every missing hue is generated from. Without rule packs
 // (Engine.Rules nil, as importers call it) warning and success are not searched.
 func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 	vocab, log := opt.Engine.Vocabulary, opt.Engine.Log
@@ -96,7 +96,7 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 			hue = "grey"
 		}
 		base := fmt.Sprintf("%s-%.0f", hue, c.L*100)
-		if g := given[i]; g != "" && !slices.Contains(vocab.Order, g) && !strings.HasPrefix(g, "soul-bright-") {
+		if g := given[i]; g != "" && !slices.Contains(vocab.Order, g) && !strings.HasPrefix(g, "tone-bright-") {
 			base = g
 		}
 		log.Debug("colour named", "colour", c.Hex(), "given", given[i], "name", base)
@@ -172,18 +172,18 @@ func FromColors(cs []color.Color, opt Options) (*palette.Palette, error) {
 		}
 		served["yellow"], served["green"] = hues["yellow"], hues["green"]
 		log.Debug("variant tagged", "variant", kind, "bg", keys[bg], "fg", keys[fg], "surfaces", len(surf), "text", len(text), "hues", len(hues))
-		soul := fg
+		tone := fg
 		if len(chromatic) > 0 {
-			soul = chromatic[0]
+			tone = chromatic[0]
 		}
-		s := uniq[soul]
+		s := uniq[tone]
 		toward := brightStep
 		if kind == palette.KindLight {
 			toward = -brightStep
 		}
-		brightKey := "soul-bright-" + kind
+		brightKey := "tone-bright-" + kind
 		p.Colors = append(p.Colors, palette.Entry[string]{Key: brightKey, Value: gamut.ClipChroma(color.OKLCH(min(1, max(0, s.L+toward)), s.C, s.H)).String()})
-		spec.Soul = palette.Soul{Normal: keys[soul], Bright: brightKey}
+		spec.Tone = palette.Tone{Normal: keys[tone], Bright: brightKey}
 		p.Variants = append(p.Variants, palette.Entry[palette.VariantSpec]{Key: kind, Value: spec})
 	}
 	if served["yellow"] && served["green"] || opt.Engine.Rules == nil {

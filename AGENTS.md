@@ -61,7 +61,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   candidates keep palette-lab’s `ClipChroma` in sRGB and use `MapInto` in wider gamuts. `convert` is faithful
   and maps nothing
 - `generate` (`relmu generate`) runs `github.com/Nadim147c/material/v3` (Apache-2.0) dynamic schemes for dark and
-  light and maps scheme roles to tags; souls are their own palette colours. Its Celebi quantizer merges distant
+  light and maps scheme roles to tags; tones are their own palette colours. Its Celebi quantizer merges distant
   clusters (black and white into grey), so `Seed` takes Wu clusters and counts each pixel towards its nearest in
   OKLab before Material’s scorer (with its chroma filter on, as upstream defaults; the port leaves it off). Warning and success are searched per variant against the `vision` status gates and
   the tiers (`Variant.Meets`), never with a threshold in Go

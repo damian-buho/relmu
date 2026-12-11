@@ -173,7 +173,7 @@ msgstr ""
 msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
 msgstr ""
 
-msgid "--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply."
+msgid "--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply."
 msgstr ""
 
 msgid "--from-colors needs at least 2 colours."
@@ -449,7 +449,7 @@ msgstr ""
 msgid "For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background."
 msgstr ""
 
-msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short."
+msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short."
 msgstr ""
 
 msgid "Formats (← also read by --from), with the apps relmu use themes through them:"
@@ -707,7 +707,7 @@ msgstr ""
 msgid "Run %s <command> --help for a command’s flags."
 msgstr ""
 
-msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
 msgstr ""
 
 msgid "Sample text 123"
@@ -836,7 +836,7 @@ msgstr ""
 msgid "Tool commands:"
 msgstr ""
 
-msgid "Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens."
+msgid "Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens. Palettes once called it soul; relmu still reads that key, with a warning."
 msgstr ""
 
 msgid "Usage:"
@@ -989,7 +989,7 @@ msgstr ""
 msgid "check an example without saving it"
 msgstr ""
 
-msgid "chroma `preset` every generated hue takes from the souls"
+msgid "chroma `preset` every generated hue takes from the tones"
 msgstr ""
 
 msgid "close"
@@ -1038,6 +1038,9 @@ msgid "dominant %.1f nm (%.2f THz, %.3f eV), purity %.2f"
 msgstr ""
 
 msgid "empty input, expected a colour"
+msgstr ""
+
+msgid "error:"
 msgstr ""
 
 msgid "every 10 nm as JSON"
@@ -1721,10 +1724,13 @@ msgstr ""
 msgid "waiting for the answer…"
 msgstr ""
 
+msgid "warning:"
+msgstr ""
+
 msgid "what a word means, as relmu glossary says"
 msgstr ""
 
-msgid "what tier and soul mean"
+msgid "what tier and tone mean"
 msgstr ""
 
 msgid "when to colour the output"

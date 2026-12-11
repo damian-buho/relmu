@@ -25,7 +25,7 @@ var jargon = []struct {
 	{regexp.MustCompile(`ΔE`), "ΔE"},
 	{regexp.MustCompile(`(?i)\bok(lab|lch)\b`), "OKLCH"},
 	{regexp.MustCompile(`(?i)\bgamut\b`), "gamut"},
-	{regexp.MustCompile(`(?i)\bsouls?\b`), "soul"},
+	{regexp.MustCompile(`(?i)\bsouls?\b`), "tone"},
 	{regexp.MustCompile(`(?i)\bpacks?\b`), "pack"},
 	{regexp.MustCompile(`(?i)\brule packs?\b`), "rule pack"},
 	{regexp.MustCompile(`(?i)\btiers?\b`), "tier"},
@@ -91,7 +91,7 @@ func TestHelp_JargonIsExplained(t *testing.T) {
 
 // Lookups find a term by any spelling and the help command falls back to the glossary.
 func TestGlossary_Lookup(t *testing.T) {
-	for word, want := range map[string]string{"lc": "APCA", "SOUL": "soul", "cvd": "colour-vision deficiency", "ΔE00": "ΔE", "host-config": "host config", "Host_Config": "host config", "ambient": "tier"} {
+	for word, want := range map[string]string{"lc": "APCA", "SOUL": "tone", "cvd": "colour-vision deficiency", "ΔE00": "ΔE", "host-config": "host config", "Host_Config": "host config", "ambient": "tier"} {
 		if got, ok := lookup(word); !ok || got.Name != want {
 			t.Errorf("lookup(%q) = %q, want %q", word, got.Name, want)
 		}

@@ -86,20 +86,24 @@ type Palette struct {
 	Tiers       map[string]string    `yaml:"tiers,omitempty" json:"tiers,omitempty"`
 	Floors      map[string]FloorSpec `yaml:"floors,omitempty" json:"floors,omitempty"`
 	Surfaces    []string             `yaml:"surfaces,omitempty" json:"surfaces,omitempty"`
+	// Warnings are what Parse accepted but will refuse in a later release, such as the old key soul.
+	Warnings []string `yaml:"-" json:"-"`
 }
 
-// VariantSpec is one named variant: its kind, its soul and the colours it declares in order.
+// VariantSpec is one named variant: its kind, its tone and the colours it declares in order.
 type VariantSpec struct {
-	Kind   string             `yaml:"kind" json:"kind"`
-	Soul   Soul               `yaml:"soul" json:"soul"`
+	Kind string `yaml:"kind" json:"kind"`
+	Tone Tone   `yaml:"tone" json:"tone"`
+	// Soul is the old name of Tone, read until the next minor release.
+	Soul   *Tone              `yaml:"soul,omitempty" json:"-"`
 	Colors Ordered[ColorSpec] `yaml:"colors" json:"colors"`
 	// Tiers and Floors override the palette’s for this variant only.
 	Tiers  map[string]string    `yaml:"tiers,omitempty" json:"tiers,omitempty"`
 	Floors map[string]FloorSpec `yaml:"floors,omitempty" json:"floors,omitempty"`
 }
 
-// Soul names the palette colours that lend lightness and chroma to generated hues.
-type Soul struct {
+// Tone names the palette colours that lend lightness and chroma to generated hues.
+type Tone struct {
 	Normal string `yaml:"normal" json:"normal"`
 	Bright string `yaml:"bright" json:"bright"`
 }
@@ -157,10 +161,18 @@ func Parse(data []byte, origin string) (*Palette, error) {
 	if p.Name == "" || len(p.Variants) == 0 {
 		return nil, fmt.Errorf("palette %s: name and at least one variant are required", origin)
 	}
-	for _, v := range p.Variants {
+	for i, v := range p.Variants {
 		if v.Value.Kind != KindDark && v.Value.Kind != KindLight {
 			return nil, fmt.Errorf("palette %s: variant %s has kind %q, expected dark or light", origin, v.Key, v.Value.Kind)
 		}
+		if v.Value.Soul == nil {
+			continue
+		}
+		if v.Value.Tone != (Tone{}) {
+			return nil, fmt.Errorf("palette %s: variant %s has both tone and soul, the old name of tone; keep tone", origin, v.Key)
+		}
+		p.Variants[i].Value.Tone, p.Variants[i].Value.Soul = *v.Value.Soul, nil
+		p.Warnings = append(p.Warnings, fmt.Sprintf("palette %s: variant %s: soul is now called tone; rename the key, as soul stops working in a later release", origin, v.Key))
 	}
 	return &p, nil
 }

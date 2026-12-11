@@ -34,7 +34,7 @@ func theme(t *testing.T, vocabYAML, paletteYAML string) (*Theme, error) {
 
 func one(t *testing.T, vocabYAML, colorsYAML string) *Variant {
 	t.Helper()
-	th, err := theme(t, vocabYAML, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n"+colorsYAML)
+	th, err := theme(t, vocabYAML, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n"+colorsYAML)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,17 +78,17 @@ func TestResolve_Errors(t *testing.T) {
 	if _, err := v.Pick("nope"); err == nil || !strings.Contains(err.Error(), "nothing serves tag nope") {
 		t.Errorf("unknown: %v", err)
 	}
-	_, err := theme(t, bare, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      x: {value: y}\n      y: {value: x}\n")
+	_, err := theme(t, bare, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      x: {value: y}\n      y: {value: x}\n")
 	if err == nil || !strings.Contains(err.Error(), "refer to each other") {
 		t.Errorf("colour cycle: %v", err)
 	}
-	_, err = theme(t, bare, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: nope, bright: s}\n    colors: {}\n")
-	if err == nil || !strings.Contains(err.Error(), "soul normal names \"nope\"") {
-		t.Errorf("soul: %v", err)
+	_, err = theme(t, bare, "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: nope, bright: s}\n    colors: {}\n")
+	if err == nil || !strings.Contains(err.Error(), "tone normal names \"nope\"") {
+		t.Errorf("tone: %v", err)
 	}
 }
 
-// A declared colour serving a hue name suppresses the generated one; others are generated from the soul.
+// A declared colour serving a hue name suppresses the generated one; others are generated from the tone.
 func TestGenerator_Suppressed(t *testing.T) {
 	th := deusTheme(t)
 	dark := th.Variants[0]
@@ -153,7 +153,7 @@ func mustRules(t *testing.T) *rules.Set {
 
 // Body contrast on mid grey is unreachable: best effort, reported as a failure.
 func TestSolver_Infeasible(t *testing.T) {
-	th, err := theme(t, bare+"tiers: {fg: body}\n", "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n")
+	th, err := theme(t, bare+"tiers: {fg: body}\n", "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -179,7 +179,7 @@ func TestResolve_Faithful(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	p, err := Parse([]byte("version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#888888'}\n"), "test-palette")
+	p, err := Parse([]byte("version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#888888'}\n"), "test-palette")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -218,7 +218,7 @@ func TestSolver_SoftShort(t *testing.T) {
 	}
 }
 
-// A wheel step is served by a declared colour on it, else generated from the soul.
+// A wheel step is served by a declared colour on it, else generated from the tone.
 func TestResolve_Wheel(t *testing.T) {
 	v := one(t, "version: 1\nwheel: 15\nachromatic: 0.02\n", "      amber: {value: 'oklch(70% 0.12 80)'}\n")
 	if _, err := v.Pick("h075"); err != nil {
@@ -238,7 +238,7 @@ func TestResolve_Wheel(t *testing.T) {
 
 // A colour outside the theme’s gamut is mapped and recorded before the gate; one on its edge is kept.
 func TestResolve_GamutMapping(t *testing.T) {
-	src := "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n" +
+	src := "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n" +
 		"      edge: {value: 'color(srgb 1 0 0)'}\n      past: {value: 'color(srgb 1.001 0 0)'}\n      p3: {value: 'color(display-p3 1 0 0)'}\n"
 	vocab, err := vocabulary.Parse([]byte(bare), "test-vocabulary")
 	if err != nil {
@@ -283,7 +283,7 @@ func TestResolve_GamutMapping(t *testing.T) {
 const closeHues = bare + "hues:\n  - {name: teal, centre: 180}\n  - {name: cyan, centre: 200}\n"
 
 func closePalette(colors string) string {
-	return "version: 1\nname: t\ncolors: {s: 'oklch(80% 0.03 90)'}\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n" + colors
+	return "version: 1\nname: t\ncolors: {s: 'oklch(80% 0.03 90)'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n" + colors
 }
 
 // distinct reports whether the distinctness gate passes two colours.
@@ -449,7 +449,7 @@ func TestReport_AdjustmentsChangeSomething(t *testing.T) {
 
 // A declared text keeps its colour on a failing pair: a fallback background moves instead, and a declared one is reported with a fix.
 func TestPick_DeclaredTextNeverMovesForAPair(t *testing.T) {
-	const head = "version: 1\nname: t\ncolors: {s: '#808080'}\npairs: [{fg: fg, bg: bg-selection, tier: text}]\nvariants:\n  v:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#d0d0d0'}\n      fg: {value: '#fbfaff'}\n"
+	const head = "version: 1\nname: t\ncolors: {s: '#808080'}\npairs: [{fg: fg, bg: bg-selection, tier: text}]\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#d0d0d0'}\n      fg: {value: '#fbfaff'}\n"
 	for _, c := range []struct {
 		name, vocab, colors string
 		moves               bool

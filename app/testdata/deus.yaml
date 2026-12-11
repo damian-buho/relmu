@@ -20,7 +20,7 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: {normal: amber, bright: gold}
+    tone: {normal: amber, bright: gold}
     colors:
       bg: {value: black}
       bg-panel: {value: "mix(black, brown, 25, srgb)"}
@@ -38,7 +38,7 @@ variants:
       success: {value: success}
   light:
     kind: light
-    soul: {normal: bronze, bright: amber}
+    tone: {normal: bronze, bright: amber}
     colors:
       bg: {value: "mix(gold, white, 88, srgb)", serves: [ansi-bright-white]}
       bg-panel: {value: "mix(gold, white, 78, srgb)"}

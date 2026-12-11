@@ -122,7 +122,7 @@ the same when no command has that name. Each command’s `--help` lists the word
 with the first sentence of each entry. An unknown term exits 2 and names the entries that mention it.
 
 ```console
-$ relmu glossary soul
-soul
+$ relmu glossary tone
+tone
   Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens.
 ```

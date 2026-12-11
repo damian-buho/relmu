@@ -359,7 +359,7 @@ func (a *app) helpCmd(root *cobra.Command) *cobra.Command {
 		Short: i18n.T("Show the help of relmu or of one command, or explain a word"),
 		Example: exampleLines(
 			i18n.T("every flag and example of build"), "relmu help build",
-			i18n.T("what a word means, as relmu glossary says"), "relmu help soul"),
+			i18n.T("what a word means, as relmu glossary says"), "relmu help tone"),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			c, rest, err := root.Find(args)

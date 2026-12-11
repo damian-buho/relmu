@@ -99,7 +99,7 @@ func TestBuild_QuietPrintsNothing(t *testing.T) {
 
 func TestFileErrors_Exit6WithFix(t *testing.T) {
 	code, _, errb := runCLI(t, env(), "build", "nofile.yaml")
-	if code != exitFile || errb != "Can’t open nofile.yaml: no such file.\nCheck the path, then run the command again.\n" {
+	if code != exitFile || errb != "error: Can’t open nofile.yaml: no such file.\nCheck the path, then run the command again.\n" {
 		t.Errorf("%d %q", code, errb)
 	}
 }

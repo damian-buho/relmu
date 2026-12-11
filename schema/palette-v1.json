@@ -35,10 +35,19 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["kind", "soul", "colors"],
+        "required": ["kind", "colors"],
+        "oneOf": [{ "required": ["tone"] }, { "required": ["soul"] }],
         "properties": {
           "kind": { "enum": ["dark", "light"] },
+          "tone": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["normal", "bright"],
+            "properties": { "normal": { "type": "string" }, "bright": { "type": "string" } }
+          },
           "soul": {
+            "deprecated": true,
+            "description": "The old name of tone, read with a warning until a later release.",
             "type": "object",
             "additionalProperties": false,
             "required": ["normal", "bright"],

@@ -182,12 +182,6 @@ In a palette, the tags a colour fills beyond the one it is listed under: accent:
 
 Also: serve, served.
 
-## soul
-
-Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens.
-
-Also: souls.
-
 ## sRGB
 
 The standard colour space of screens and the web. Every hex colour is sRGB; most terminal and editor themes can hold nothing else.
@@ -223,6 +217,12 @@ Also: pair, pairs, text on backgrounds.
 The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score. For text: body 7:1 and Lc 75 (body text), text 4.5:1 and Lc 60, dim 3:1 and Lc 45 (faint text), legible 3:1 and Lc 30 (just legible). For code: critical 7:1 and Lc 75 (code that must stand out), structural 5.5:1 and Lc 65 (code structure), semantic 4.5:1 and Lc 60 (code meaning), contextual 3.5:1 and Lc 50 (code context), ambient 3:1 and Lc 38 (background detail), so comments may be fainter than keywords.
 
 Also: tiers, body, text, dim, legible, critical, structural, semantic, contextual, ambient.
+
+## tone
+
+Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens. Palettes once called it soul; relmu still reads that key, with a warning.
+
+Also: tones, soul, souls.
 
 ## variant
 

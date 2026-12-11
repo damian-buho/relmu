@@ -642,7 +642,7 @@ $ relmu color red blue
 exit 2
 --- stdout
 --- stderr
-relmu color needs <colour> (got 2).
+error: relmu color needs <colour> (got 2).
 Usage: relmu color <colour> [flags]
 Run relmu color --help for every flag.
 -- en contrast 0 args --
@@ -673,7 +673,7 @@ $ relmu contrast red
 exit 2
 --- stdout
 --- stderr
-relmu contrast needs <foreground> <background> (got 1).
+error: relmu contrast needs <foreground> <background> (got 1).
 Usage: relmu contrast <foreground> <background> [flags]
 Run relmu contrast --help for every flag.
 -- en contrast 3 args --
@@ -681,7 +681,7 @@ $ relmu contrast red blue green
 exit 2
 --- stdout
 --- stderr
-relmu contrast needs <foreground> <background> (got 3).
+error: relmu contrast needs <foreground> <background> (got 3).
 Usage: relmu contrast <foreground> <background> [flags]
 Run relmu contrast --help for every flag.
 -- en mix 0 args --
@@ -713,7 +713,7 @@ $ relmu mix red
 exit 2
 --- stdout
 --- stderr
-relmu mix needs <colour> <colour> (got 1).
+error: relmu mix needs <colour> <colour> (got 1).
 Usage: relmu mix <colour> <colour> [flags]
 Run relmu mix --help for every flag.
 -- en mix 3 args --
@@ -721,7 +721,7 @@ $ relmu mix red blue green
 exit 2
 --- stdout
 --- stderr
-relmu mix needs <colour> <colour> (got 3).
+error: relmu mix needs <colour> <colour> (got 3).
 Usage: relmu mix <colour> <colour> [flags]
 Run relmu mix --help for every flag.
 -- en gradient 0 args --
@@ -752,7 +752,7 @@ $ relmu gradient red
 exit 2
 --- stdout
 --- stderr
-relmu gradient needs <from> <to> (got 1).
+error: relmu gradient needs <from> <to> (got 1).
 Usage: relmu gradient <from> <to> [flags]
 Run relmu gradient --help for every flag.
 -- en gradient 3 args --
@@ -760,7 +760,7 @@ $ relmu gradient red blue green
 exit 2
 --- stdout
 --- stderr
-relmu gradient needs <from> <to> (got 3).
+error: relmu gradient needs <from> <to> (got 3).
 Usage: relmu gradient <from> <to> [flags]
 Run relmu gradient --help for every flag.
 -- en scale 0 args --
@@ -792,7 +792,7 @@ $ relmu scale red blue
 exit 2
 --- stdout
 --- stderr
-relmu scale needs <colour> (got 2).
+error: relmu scale needs <colour> (got 2).
 Usage: relmu scale <colour> [flags]
 Run relmu scale --help for every flag.
 -- en build 0 args --
@@ -824,7 +824,7 @@ $ relmu build a.yaml b.yaml
 exit 2
 --- stdout
 --- stderr
-relmu build needs <palette.yaml> (got 2).
+error: relmu build needs <palette.yaml> (got 2).
 Usage: relmu build <palette.yaml> [flags]
 Run relmu build --help for every flag.
 -- en convert 0 args --
@@ -857,7 +857,7 @@ $ relmu convert a b
 exit 2
 --- stdout
 --- stderr
-relmu convert needs <theme-file> (got 2).
+error: relmu convert needs <theme-file> (got 2).
 Usage: relmu convert <theme-file> [flags]
 Run relmu convert --help for every flag.
 -- en fmt 0 args --
@@ -888,21 +888,21 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "extra".
+error: relmu pack has no command "extra".
 Run relmu pack --help to see every command.
 -- en pack 2 args --
 $ relmu pack list extra
 exit 2
 --- stdout
 --- stderr
-relmu pack list takes no arguments (got 1).
+error: relmu pack list takes no arguments (got 1).
 Run relmu pack list --help for every flag.
 -- en check-updates 1 args --
 $ relmu check-updates extra
 exit 2
 --- stdout
 --- stderr
-relmu check-updates takes no arguments (got 1).
+error: relmu check-updates takes no arguments (got 1).
 Run relmu check-updates --help for every flag.
 -- en completion 0 args --
 $ relmu completion
@@ -931,54 +931,54 @@ $ relmu completion fish
 exit 2
 --- stdout
 --- stderr
-relmu completes bash and zsh, not "fish".
+error: relmu completes bash and zsh, not "fish".
 -- en colr --
 $ relmu colr
 exit 2
 --- stdout
 --- stderr
-relmu has no command "colr". Did you mean color?
+error: relmu has no command "colr". Did you mean color?
 Run relmu --help to see every command.
 -- en color red --plian --
 $ relmu color red --plian
 exit 2
 --- stdout
 --- stderr
-relmu color: no flag --plian.
+error: relmu color: no flag --plian.
 Run relmu color --help for every flag.
 -- en mix red blue --amount --
 $ relmu mix red blue --amount
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount needs a value.
+error: relmu mix: --amount needs a value.
 Run relmu mix --help for every flag.
 -- en mix red blue --amount lots --
 $ relmu mix red blue --amount lots
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount can’t take "lots".
+error: relmu mix: --amount can’t take "lots".
 Run relmu mix --help for every flag.
 -- en color red -q -v --
 $ relmu color red -q -v
 exit 2
 --- stdout
 --- stderr
---quiet and --verbose cancel each other; pass one.
+error: --quiet and --verbose cancel each other; pass one.
 -- en color nope --
 $ relmu color nope
 exit 3
 --- stdout
 --- stderr
-Can’t read "nope" as a colour at position 1: unknown colour name "nope".
+error: Can’t read "nope" as a colour at position 1: unknown colour name "nope".
 Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again.
 -- en pack lst --
 $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-relmu pack has no command "lst". Did you mean list?
+error: relmu pack has no command "lst". Did you mean list?
 Run relmu pack --help to see every command.
 -- es color 0 args --
 $ relmu color
@@ -1011,7 +1011,7 @@ $ relmu color red blue
 exit 2
 --- stdout
 --- stderr
-relmu color requiere <colour> (recibidos: 2).
+error: relmu color requiere <colour> (recibidos: 2).
 Uso: relmu color <colour> [flags]
 Ejecuta relmu color --help para ver todas las opciones.
 -- es contrast 0 args --
@@ -1042,7 +1042,7 @@ $ relmu contrast red
 exit 2
 --- stdout
 --- stderr
-relmu contrast requiere <foreground> <background> (recibidos: 1).
+error: relmu contrast requiere <foreground> <background> (recibidos: 1).
 Uso: relmu contrast <foreground> <background> [flags]
 Ejecuta relmu contrast --help para ver todas las opciones.
 -- es contrast 3 args --
@@ -1050,7 +1050,7 @@ $ relmu contrast red blue green
 exit 2
 --- stdout
 --- stderr
-relmu contrast requiere <foreground> <background> (recibidos: 3).
+error: relmu contrast requiere <foreground> <background> (recibidos: 3).
 Uso: relmu contrast <foreground> <background> [flags]
 Ejecuta relmu contrast --help para ver todas las opciones.
 -- es mix 0 args --
@@ -1082,7 +1082,7 @@ $ relmu mix red
 exit 2
 --- stdout
 --- stderr
-relmu mix requiere <colour> <colour> (recibidos: 1).
+error: relmu mix requiere <colour> <colour> (recibidos: 1).
 Uso: relmu mix <colour> <colour> [flags]
 Ejecuta relmu mix --help para ver todas las opciones.
 -- es mix 3 args --
@@ -1090,7 +1090,7 @@ $ relmu mix red blue green
 exit 2
 --- stdout
 --- stderr
-relmu mix requiere <colour> <colour> (recibidos: 3).
+error: relmu mix requiere <colour> <colour> (recibidos: 3).
 Uso: relmu mix <colour> <colour> [flags]
 Ejecuta relmu mix --help para ver todas las opciones.
 -- es gradient 0 args --
@@ -1121,7 +1121,7 @@ $ relmu gradient red
 exit 2
 --- stdout
 --- stderr
-relmu gradient requiere <from> <to> (recibidos: 1).
+error: relmu gradient requiere <from> <to> (recibidos: 1).
 Uso: relmu gradient <from> <to> [flags]
 Ejecuta relmu gradient --help para ver todas las opciones.
 -- es gradient 3 args --
@@ -1129,7 +1129,7 @@ $ relmu gradient red blue green
 exit 2
 --- stdout
 --- stderr
-relmu gradient requiere <from> <to> (recibidos: 3).
+error: relmu gradient requiere <from> <to> (recibidos: 3).
 Uso: relmu gradient <from> <to> [flags]
 Ejecuta relmu gradient --help para ver todas las opciones.
 -- es scale 0 args --
@@ -1161,7 +1161,7 @@ $ relmu scale red blue
 exit 2
 --- stdout
 --- stderr
-relmu scale requiere <colour> (recibidos: 2).
+error: relmu scale requiere <colour> (recibidos: 2).
 Uso: relmu scale <colour> [flags]
 Ejecuta relmu scale --help para ver todas las opciones.
 -- es build 0 args --
@@ -1193,7 +1193,7 @@ $ relmu build a.yaml b.yaml
 exit 2
 --- stdout
 --- stderr
-relmu build requiere <palette.yaml> (recibidos: 2).
+error: relmu build requiere <palette.yaml> (recibidos: 2).
 Uso: relmu build <palette.yaml> [flags]
 Ejecuta relmu build --help para ver todas las opciones.
 -- es convert 0 args --
@@ -1226,7 +1226,7 @@ $ relmu convert a b
 exit 2
 --- stdout
 --- stderr
-relmu convert requiere <theme-file> (recibidos: 2).
+error: relmu convert requiere <theme-file> (recibidos: 2).
 Uso: relmu convert <theme-file> [flags]
 Ejecuta relmu convert --help para ver todas las opciones.
 -- es fmt 0 args --
@@ -1257,21 +1257,21 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu pack no tiene el comando "extra".
+error: relmu pack no tiene el comando "extra".
 Ejecuta relmu pack --help para ver todos los comandos.
 -- es pack 2 args --
 $ relmu pack list extra
 exit 2
 --- stdout
 --- stderr
-relmu pack list no admite argumentos (recibidos: 1).
+error: relmu pack list no admite argumentos (recibidos: 1).
 Ejecuta relmu pack list --help para ver todas las opciones.
 -- es check-updates 1 args --
 $ relmu check-updates extra
 exit 2
 --- stdout
 --- stderr
-relmu check-updates no admite argumentos (recibidos: 1).
+error: relmu check-updates no admite argumentos (recibidos: 1).
 Ejecuta relmu check-updates --help para ver todas las opciones.
 -- es completion 0 args --
 $ relmu completion
@@ -1300,54 +1300,54 @@ $ relmu completion fish
 exit 2
 --- stdout
 --- stderr
-relmu completa bash y zsh, no "fish".
+error: relmu completa bash y zsh, no "fish".
 -- es colr --
 $ relmu colr
 exit 2
 --- stdout
 --- stderr
-relmu no tiene el comando "colr". ¿Quisiste decir color?
+error: relmu no tiene el comando "colr". ¿Quisiste decir color?
 Ejecuta relmu --help para ver todos los comandos.
 -- es color red --plian --
 $ relmu color red --plian
 exit 2
 --- stdout
 --- stderr
-relmu color: no existe la opción --plian.
+error: relmu color: no existe la opción --plian.
 Ejecuta relmu color --help para ver todas las opciones.
 -- es mix red blue --amount --
 $ relmu mix red blue --amount
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount requiere un valor.
+error: relmu mix: --amount requiere un valor.
 Ejecuta relmu mix --help para ver todas las opciones.
 -- es mix red blue --amount lots --
 $ relmu mix red blue --amount lots
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount no admite "lots".
+error: relmu mix: --amount no admite "lots".
 Ejecuta relmu mix --help para ver todas las opciones.
 -- es color red -q -v --
 $ relmu color red -q -v
 exit 2
 --- stdout
 --- stderr
---quiet y --verbose se anulan entre sí; indica solo una.
+error: --quiet y --verbose se anulan entre sí; indica solo una.
 -- es color nope --
 $ relmu color nope
 exit 3
 --- stdout
 --- stderr
-No se puede leer "nope" como color en la posición 1: nombre de color desconocido "nope".
+error: No se puede leer "nope" como color en la posición 1: nombre de color desconocido "nope".
 Escríbelo como hex (#eab308), un nombre CSS (gold) o una función CSS (oklch(79.5% 0.16 86)) y vuelve a ejecutar el comando.
 -- es pack lst --
 $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-relmu pack no tiene el comando "lst". ¿Quisiste decir list?
+error: relmu pack no tiene el comando "lst". ¿Quisiste decir list?
 Ejecuta relmu pack --help para ver todos los comandos.
 -- uk color 0 args --
 $ relmu color
@@ -1380,7 +1380,7 @@ $ relmu color red blue
 exit 2
 --- stdout
 --- stderr
-relmu color потребує <colour> (отримано 2).
+error: relmu color потребує <colour> (отримано 2).
 Використання: relmu color <colour> [flags]
 Запустіть relmu color --help, щоб побачити всі прапорці.
 -- uk contrast 0 args --
@@ -1411,7 +1411,7 @@ $ relmu contrast red
 exit 2
 --- stdout
 --- stderr
-relmu contrast потребує <foreground> <background> (отримано 1).
+error: relmu contrast потребує <foreground> <background> (отримано 1).
 Використання: relmu contrast <foreground> <background> [flags]
 Запустіть relmu contrast --help, щоб побачити всі прапорці.
 -- uk contrast 3 args --
@@ -1419,7 +1419,7 @@ $ relmu contrast red blue green
 exit 2
 --- stdout
 --- stderr
-relmu contrast потребує <foreground> <background> (отримано 3).
+error: relmu contrast потребує <foreground> <background> (отримано 3).
 Використання: relmu contrast <foreground> <background> [flags]
 Запустіть relmu contrast --help, щоб побачити всі прапорці.
 -- uk mix 0 args --
@@ -1451,7 +1451,7 @@ $ relmu mix red
 exit 2
 --- stdout
 --- stderr
-relmu mix потребує <colour> <colour> (отримано 1).
+error: relmu mix потребує <colour> <colour> (отримано 1).
 Використання: relmu mix <colour> <colour> [flags]
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk mix 3 args --
@@ -1459,7 +1459,7 @@ $ relmu mix red blue green
 exit 2
 --- stdout
 --- stderr
-relmu mix потребує <colour> <colour> (отримано 3).
+error: relmu mix потребує <colour> <colour> (отримано 3).
 Використання: relmu mix <colour> <colour> [flags]
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk gradient 0 args --
@@ -1490,7 +1490,7 @@ $ relmu gradient red
 exit 2
 --- stdout
 --- stderr
-relmu gradient потребує <from> <to> (отримано 1).
+error: relmu gradient потребує <from> <to> (отримано 1).
 Використання: relmu gradient <from> <to> [flags]
 Запустіть relmu gradient --help, щоб побачити всі прапорці.
 -- uk gradient 3 args --
@@ -1498,7 +1498,7 @@ $ relmu gradient red blue green
 exit 2
 --- stdout
 --- stderr
-relmu gradient потребує <from> <to> (отримано 3).
+error: relmu gradient потребує <from> <to> (отримано 3).
 Використання: relmu gradient <from> <to> [flags]
 Запустіть relmu gradient --help, щоб побачити всі прапорці.
 -- uk scale 0 args --
@@ -1530,7 +1530,7 @@ $ relmu scale red blue
 exit 2
 --- stdout
 --- stderr
-relmu scale потребує <colour> (отримано 2).
+error: relmu scale потребує <colour> (отримано 2).
 Використання: relmu scale <colour> [flags]
 Запустіть relmu scale --help, щоб побачити всі прапорці.
 -- uk build 0 args --
@@ -1562,7 +1562,7 @@ $ relmu build a.yaml b.yaml
 exit 2
 --- stdout
 --- stderr
-relmu build потребує <palette.yaml> (отримано 2).
+error: relmu build потребує <palette.yaml> (отримано 2).
 Використання: relmu build <palette.yaml> [flags]
 Запустіть relmu build --help, щоб побачити всі прапорці.
 -- uk convert 0 args --
@@ -1595,7 +1595,7 @@ $ relmu convert a b
 exit 2
 --- stdout
 --- stderr
-relmu convert потребує <theme-file> (отримано 2).
+error: relmu convert потребує <theme-file> (отримано 2).
 Використання: relmu convert <theme-file> [flags]
 Запустіть relmu convert --help, щоб побачити всі прапорці.
 -- uk fmt 0 args --
@@ -1626,21 +1626,21 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-relmu pack не має команди "extra".
+error: relmu pack не має команди "extra".
 Запустіть relmu pack --help, щоб побачити всі команди.
 -- uk pack 2 args --
 $ relmu pack list extra
 exit 2
 --- stdout
 --- stderr
-relmu pack list не приймає аргументів (отримано 1).
+error: relmu pack list не приймає аргументів (отримано 1).
 Запустіть relmu pack list --help, щоб побачити всі прапорці.
 -- uk check-updates 1 args --
 $ relmu check-updates extra
 exit 2
 --- stdout
 --- stderr
-relmu check-updates не приймає аргументів (отримано 1).
+error: relmu check-updates не приймає аргументів (отримано 1).
 Запустіть relmu check-updates --help, щоб побачити всі прапорці.
 -- uk completion 0 args --
 $ relmu completion
@@ -1669,52 +1669,52 @@ $ relmu completion fish
 exit 2
 --- stdout
 --- stderr
-relmu доповнює bash і zsh, а не "fish".
+error: relmu доповнює bash і zsh, а не "fish".
 -- uk colr --
 $ relmu colr
 exit 2
 --- stdout
 --- stderr
-relmu не має команди "colr". Можливо, ви мали на увазі color?
+error: relmu не має команди "colr". Можливо, ви мали на увазі color?
 Запустіть relmu --help, щоб побачити всі команди.
 -- uk color red --plian --
 $ relmu color red --plian
 exit 2
 --- stdout
 --- stderr
-relmu color: немає прапорця --plian.
+error: relmu color: немає прапорця --plian.
 Запустіть relmu color --help, щоб побачити всі прапорці.
 -- uk mix red blue --amount --
 $ relmu mix red blue --amount
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount потребує значення.
+error: relmu mix: --amount потребує значення.
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk mix red blue --amount lots --
 $ relmu mix red blue --amount lots
 exit 2
 --- stdout
 --- stderr
-relmu mix: --amount не може приймати "lots".
+error: relmu mix: --amount не може приймати "lots".
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk color red -q -v --
 $ relmu color red -q -v
 exit 2
 --- stdout
 --- stderr
---quiet і --verbose виключають одне одного; вкажіть одне.
+error: --quiet і --verbose виключають одне одного; вкажіть одне.
 -- uk color nope --
 $ relmu color nope
 exit 3
 --- stdout
 --- stderr
-Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
+error: Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
 Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз.
 -- uk pack lst --
 $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-relmu pack не має команди "lst". Можливо, ви мали на увазі list?
+error: relmu pack не має команди "lst". Можливо, ви мали на увазі list?
 Запустіть relmu pack --help, щоб побачити всі команди.

@@ -46,7 +46,7 @@ func (a *app) buildCmd() *cobra.Command {
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
-			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.") + "\n\n" +
+			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.") + "\n\n" +
 			i18n.T("Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
 		Example: exampleLines(
@@ -68,7 +68,7 @@ func (a *app) buildCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			p, err := palette.Parse(data, origin)
+			p, err := a.parsePalette(data, origin)
 			if err != nil {
 				return badInput(err)
 			}
@@ -143,7 +143,7 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "soul", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
+	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "tone", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
 }
 
 // check picks every tag of theme and reports it, each wider gamut in themes appended with its failures counted.

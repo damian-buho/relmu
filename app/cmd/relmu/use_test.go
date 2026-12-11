@@ -106,7 +106,7 @@ func TestUse_UsageErrors(t *testing.T) {
 func TestUse_BelowTierWritesNothing(t *testing.T) {
 	getenv, home := useEnv(t)
 	pal := filepath.Join(t.TempDir(), "grey.yaml")
-	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    soul: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
+	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	code, _, errb := runCLI(t, getenv, "use", pal, "--for", "kitty", "--yes", flagRules, t.TempDir())

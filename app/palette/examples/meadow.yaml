@@ -22,7 +22,7 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: {normal: leaf, bright: lime}
+    tone: {normal: leaf, bright: lime}
     colors:
       bg: {value: forest}
       bg-panel: {value: 'mix(forest, moss, 6)'}
@@ -39,7 +39,7 @@ variants:
       success: {value: 'oklch(75% 0.1946 145)', serves: [diff-added]}
   light:
     kind: light
-    soul: {normal: grass, bright: clover}
+    tone: {normal: grass, bright: clover}
     colors:
       bg: {value: mint}
       bg-panel: {value: 'mix(mint, fern, 10)'}

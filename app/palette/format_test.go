@@ -23,7 +23,7 @@ colors:
 variants:
   dark:
     kind: dark
-    soul: { normal: amber, bright: amber }
+    tone: { normal: amber, bright: amber }
     colors:
       bg: { value: black }
       fg: { value: "#eab308", serves: [accent] }
@@ -122,5 +122,21 @@ func TestColorSpec_FlowStyle(t *testing.T) {
 	var back Ordered[ColorSpec]
 	if err := yaml.Unmarshal(out, &back); err != nil || !reflect.DeepEqual(back, in) {
 		t.Errorf("round trip %v, %v", back, err)
+	}
+}
+
+// The old key soul still reads, as tone, with a warning; both keys in one variant are an error.
+func TestParse_SoulIsDeprecatedTone(t *testing.T) {
+	old := "version: 1\nname: x\ncolors: {s: '#808080'}\nvariants:\n  dark: {kind: dark, soul: {normal: s, bright: s}, colors: {}}\n"
+	p, err := Parse([]byte(old), "old.yaml")
+	if err != nil || p.Variants[0].Value.Tone != (Tone{Normal: "s", Bright: "s"}) || p.Variants[0].Value.Soul != nil || len(p.Warnings) != 1 || !strings.Contains(p.Warnings[0], "soul is now called tone") {
+		t.Fatalf("%+v %v", p, err)
+	}
+	both := strings.Replace(old, "soul: {normal: s, bright: s}", "tone: {normal: s, bright: s}, soul: {normal: s, bright: s}", 1)
+	if _, err := Parse([]byte(both), "both.yaml"); err == nil || !strings.Contains(err.Error(), "both tone and soul") {
+		t.Errorf("both keys: %v", err)
+	}
+	if p, err := Parse([]byte(strings.Replace(old, "soul:", "tone:", 1)), "new.yaml"); err != nil || len(p.Warnings) != 0 {
+		t.Errorf("tone: %v %v", p.Warnings, err)
 	}
 }
