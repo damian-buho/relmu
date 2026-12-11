@@ -29,7 +29,7 @@ relmu (Mapudungun for “rainbow”) is a colour toolkit for Go and the command 
 Install with the Go toolchain:
 
 ```sh
-go install kiota.ch/damian-buho/relmu/cmd/relmu@latest
+go install kiota.ch/damian-buho/relmu/app/cmd/relmu@latest
 ```
 
 Then run `relmu --help`.

@@ -126,7 +126,7 @@ relmu notices
 
 Prints the licence and NOTICE files of every Go module linked into the binary, then the attribution of embedded data
 (the CIE 1931 colour-matching functions, CC BY-SA 4.0). The text is generated at build time by `go generate
-./internal/notices`; a test fails when the linked modules change and it was not rerun.
+./app/internal/notices`; a test fails when the linked modules change and it was not rerun.
 
 ### `relmu glossary`
 

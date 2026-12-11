@@ -23,6 +23,6 @@ log() { printf '[build-binaries] %s\n' "$*" >&2; }
 log "building relmu ${version} for ${goos}/${goarch}"
 
 mkdir -p dist
-CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${version}" -o "${out}" ./cmd/relmu
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${version}" -o "${out}" ./app/cmd/relmu
 
 printf '%s\n' "${out}"

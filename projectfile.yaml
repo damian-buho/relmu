@@ -99,7 +99,7 @@ org:
       go-binary:
         command: relmu
         kind: binary
-        module: kiota.ch/damian-buho/relmu/cmd/relmu
+        module: kiota.ch/damian-buho/relmu/app/cmd/relmu
         path: dist/relmu
         architecture: [amd64, arm64, riscv64]
     ci:

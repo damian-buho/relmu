@@ -6,7 +6,7 @@
 # Records the ANSI transcripts the term-svg exporter draws, from real ls and git runs in a throwaway repository.
 set -euo pipefail
 
-out="$(cd "$(dirname "${BASH_SOURCE[0]}")/../format/termsvg/scenes" && pwd)"
+out="$(cd "$(dirname "${BASH_SOURCE[0]}")/../app/format/termsvg/scenes" && pwd)"
 work="$(mktemp --directory)"
 trap 'rm -rf -- "${work}"' EXIT
 

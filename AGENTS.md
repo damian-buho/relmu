@@ -10,9 +10,14 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 
 ## Key facts
 
-- Module `kiota.ch/damian-buho/relmu` (v0, `v`-prefixed tags), CLI in `cmd/relmu`, cobra for flags
+- Two modules, one `go.work`: the library `kiota.ch/damian-buho/relmu` at the root (tags `vX.Y.Z`) holds only the
+  pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names`, `recolor`, which import only the standard
+  library and log nothing, so its `go.mod` has no `require`; everything else is `kiota.ch/damian-buho/relmu/app` in
+  `app/` (tags `app/vX.Y.Z`, CLI in `app/cmd/relmu`, cobra for flags). Paths below outside those seven packages, `docs/`
+  and `schema/` are under `app/`. Run Go over both with the `work` pattern (`go test work`): `./...` stops at `app/`
+- Releasing: tag `vX.Y.Z`, then set `app/go.mod`’s `require kiota.ch/damian-buho/relmu` to it, commit, tag
+  `app/vX.Y.Z` (by hand); `app/go.mod` never carries a `replace`, which would break `go install …@latest`
 - Licence `MIT OR Apache-2.0` everywhere; no GPL, AGPL or otherwise restricted dependency or copied code
-- Pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names`, `recolor` import only the standard library and log nothing
 - `spectral` embeds the CIE 1931 2° CMFs unmodified (`cie-xyz-1931-2deg.csv`, CC BY-SA 4.0, sidecar holds DOI and
   sha256; code stays MIT OR Apache-2.0) and Pointer’s 1980 table (`pointer-1980.csv`, `LicenseRef-Facts`). Locus and
   purple line span 380–780 nm (CIE 015), `Display` 380–750 nm; goldens are colour-science 0.4.6 (Ohno 2013 CCT,
