@@ -68,6 +68,9 @@ msgstr ""
 msgid "%s is %s for %s; %s, for example %s."
 msgstr ""
 
+msgid "%s lists no targets, so there is nothing to apply; relmu use <palette> --for <app> adds one."
+msgstr ""
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr ""
 
@@ -122,6 +125,12 @@ msgstr ""
 msgid "%s: defaults names --%s, which no relmu command has."
 msgstr ""
 
+msgid "%s: hook %s failed: %v"
+msgstr ""
+
+msgid "%s: ran %s"
+msgstr ""
+
 msgid "%s: rewritten (%d colours)"
 msgstr ""
 
@@ -135,6 +144,9 @@ msgid "%s: would replace %s, which relmu did not write (needs --force)"
 msgstr ""
 
 msgid "%s: would rewrite (%d colours)"
+msgstr ""
+
+msgid "%s: would run %s"
 msgstr ""
 
 msgid "%s: would write %s"
@@ -179,6 +191,9 @@ msgstr ""
 msgid "--from-colors needs at least 2 colours."
 msgstr ""
 
+msgid "--hook-timeout must be above zero, not %s."
+msgstr ""
+
 msgid "--option applies to --to, not --templates."
 msgstr ""
 
@@ -189,6 +204,9 @@ msgid "--ratio needs --on <background>."
 msgstr ""
 
 msgid "--set takes a named set (%s), not %q."
+msgstr ""
+
+msgid "--shell takes sh or fish, not %q."
 msgstr ""
 
 msgid "--space takes srgb, oklab or oklch, not %q."
@@ -236,6 +254,9 @@ msgstr ""
 msgid "A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue. OKLab is the same space in x/y form. relmu keeps every colour in it."
 msgstr ""
 
+msgid "A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme. It sees every tag as RELMU_<TAG>_HEX."
+msgstr ""
+
 msgid "A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes. A pack.yaml names it; relmu pack list shows what is found."
 msgstr ""
 
@@ -281,6 +302,9 @@ msgstr ""
 msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text."
 msgstr ""
 
+msgid "After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run."
+msgstr ""
+
 msgid "Aliases:"
 msgstr ""
 
@@ -315,6 +339,12 @@ msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a 
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background."
+msgstr ""
+
+msgid "Build every palette of the host config and write all its targets"
+msgstr ""
+
+msgid "Build every palette of the host config and write all its targets."
 msgstr ""
 
 msgid "CIE"
@@ -414,6 +444,9 @@ msgid "Each declared colour gets its passport, the facts relmu color prints (in 
 msgstr ""
 
 msgid "Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."
+msgstr ""
+
+msgid "Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette."
 msgstr ""
 
 msgid "Every colour fits %s."
@@ -605,6 +638,9 @@ msgstr ""
 msgid "Nothing was written: fix the problems above, then build again."
 msgstr ""
 
+msgid "Nothing was written: fix the problems above, then run relmu apply again."
+msgstr ""
+
 msgid "Nothing written."
 msgstr ""
 
@@ -630,6 +666,12 @@ msgid "Print evenly spaced stops between two colours"
 msgstr ""
 
 msgid "Print evenly spaced stops between two colours."
+msgstr ""
+
+msgid "Print every tag of a palette variant as shell variables"
+msgstr ""
+
+msgid "Print every tag of a palette variant as shell variables."
 msgstr ""
 
 msgid "Print one with relmu example <name>; build one with relmu build example:<name>."
@@ -962,6 +1004,9 @@ msgstr ""
 msgid "any theme as a relmu palette to edit and build"
 msgstr ""
 
+msgid "apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force."
+msgstr ""
+
 msgid "background detail"
 msgstr ""
 
@@ -1067,6 +1112,9 @@ msgstr ""
 msgid "every pack with its version, licence and contents"
 msgstr ""
 
+msgid "every variable as JSON"
+msgstr ""
+
 msgid "everything as JSON, for scripts"
 msgstr ""
 
@@ -1140,6 +1188,9 @@ msgid "gaussian width as an OKLab `distance`"
 msgstr ""
 
 msgid "generating from %s…"
+msgstr ""
+
+msgid "give slow hooks a minute each"
 msgstr ""
 
 msgid "green-weak (deutan)"
@@ -1239,6 +1290,9 @@ msgid "load every pack’s targets, rule packs, named sets and palettes"
 msgstr ""
 
 msgid "load everything they hold, failing on the first broken file"
+msgstr ""
+
+msgid "load the first variant into this shell"
 msgstr ""
 
 msgid "log each decision and every file read to stderr"
@@ -1514,6 +1568,9 @@ msgstr ""
 msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
 msgstr ""
 
+msgid "render the targets and say which files would change and which hooks would run, without writing"
+msgstr ""
+
 msgid "render the targets and say which files would change, without writing"
 msgstr ""
 
@@ -1565,6 +1622,9 @@ msgstr ""
 msgid "say which app files would change, write nothing"
 msgstr ""
 
+msgid "say which files would change and which hooks would run, write nothing"
+msgstr ""
+
 msgid "search matches"
 msgstr ""
 
@@ -1604,6 +1664,9 @@ msgstr ""
 msgid "start your own palette from an example, then tidy it"
 msgstr ""
 
+msgid "stop a hook still running after this `duration`"
+msgstr ""
+
 msgid "switch the apps without asking"
 msgstr ""
 
@@ -1631,7 +1694,13 @@ msgstr ""
 msgid "the `apps` to theme, comma-separated (default: ask among the apps found)"
 msgstr ""
 
+msgid "the `shell` syntax: sh or fish"
+msgstr ""
+
 msgid "the `variant` apps switch to (default: the first)"
+msgstr ""
+
+msgid "the `variant` to print: a name, dark or light (default the palette’s first)"
 msgstr ""
 
 msgid "the blues readable on white at 3, 4.5 and 7 to 1"
@@ -1650,6 +1719,9 @@ msgid "the full passports as JSON"
 msgstr ""
 
 msgid "the full report: every tag, text on background and adjustment"
+msgstr ""
+
+msgid "the light variant for fish, saved to source later"
 msgstr ""
 
 msgid "the main background"
@@ -1674,6 +1746,9 @@ msgid "the same through help, by another spelling"
 msgstr ""
 
 msgid "the same to the eye"
+msgstr ""
+
+msgid "theme every app the host config lists"
 msgstr ""
 
 msgid "theme kitty and Zed with your palette"
@@ -1761,6 +1836,12 @@ msgid "would copy the palette to %s"
 msgstr ""
 
 msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"
+msgstr ""
+
+msgid "write the files but run no hook"
+msgstr ""
+
+msgid "write the targets but run none of their hooks"
 msgstr ""
 
 msgid "wrote %s"

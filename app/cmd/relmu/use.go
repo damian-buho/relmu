@@ -164,7 +164,7 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 		}
 		fmt.Fprintln(a.stderr, say)
 	}
-	if err := a.writeTargets(ctx, outs, o.force, o.dryRun); err != nil {
+	if _, err := a.writeTargets(ctx, outs, o.force, o.dryRun); err != nil {
 		return err
 	}
 	return a.switchApps(ctx, apps, plans, active, o)

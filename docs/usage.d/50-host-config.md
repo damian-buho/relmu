@@ -14,6 +14,14 @@ the lines between `markers` inside it. A target rendering several files (JetBrai
 variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change.
 
+`relmu apply` does the same for every palette the host config lists with targets, all at once: nothing is written
+when any palette fails, when two targets write the same file (two different `markers` regions of one file are fine),
+or when a file relmu did not write would be replaced. It then runs the `hooks` of each target whose file changed, in
+config order, each with a `--hook-timeout` (30 s); a hook sees every tag of the target’s variant as
+`RELMU_<TAG>_HEX` and `RELMU_<TAG>_R`, `_G`, `_B`, plus `RELMU_PALETTE`, `RELMU_VARIANT`, `RELMU_TARGET` and
+`RELMU_OUTPUT`. A failing hook exits 8 after the other hooks ran; `--no-hooks` skips them. `relmu env <palette>`
+prints the same variables for a shell (`--shell sh|fish`, `--format json`).
+
 relmu replaces a whole `output` file only when it wrote that file itself, or when the file already holds the new
 content: it records a SHA-256 of every file it writes in `$XDG_STATE_HOME/relmu/written.json`. Any other existing
 file, such as a theme you edited by hand or one another tool made, is left alone: on a terminal relmu lists them and
@@ -84,6 +92,7 @@ targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
   - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
   - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
+  - {name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/current-theme.conf, hooks: [[pkill, -USR1, -x, kitty]]}
   - {name: web, palette: ember, format: css, output: ~/src/site/ember.css, options: {prefix: ui}}
 rings:
   daynight: [ember/dark, ember/light]

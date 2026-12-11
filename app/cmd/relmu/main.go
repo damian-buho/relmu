@@ -42,6 +42,7 @@ const (
 	exitNetworkErr  = 5
 	exitFile        = 6
 	exitForeign     = 7
+	exitHook        = 8
 	exitInterrupted = 130
 )
 

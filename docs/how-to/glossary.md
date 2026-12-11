@@ -102,6 +102,12 @@ A colour as #rrggbb: red, green and blue from 00 to ff. The most common way apps
 
 Also: hex colour, hex color.
 
+## hook
+
+A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme. It sees every tag as RELMU_<TAG>_HEX.
+
+Also: hooks.
+
 ## host config
 
 $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine. It stays out of the palette, so palettes can be shared.

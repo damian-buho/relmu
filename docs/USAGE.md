@@ -40,8 +40,10 @@ Colour commands:
   spectrum  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 Palette commands:
+  apply     Build every palette of the host config and write all its targets
   build     Resolve every tag of a palette, hold each to its contrast tier and report
   convert   Convert an app’s theme to another format, colour for colour
+  env       Print every tag of a palette variant as shell variables
   example   List the example palettes relmu ships, or print one to start your own from
   fix       Make an app’s theme meet every contrast tier, in its own format
   fmt       Rewrite every colour of a palette as canonical oklch()
@@ -854,6 +856,14 @@ the lines between `markers` inside it. A target rendering several files (JetBrai
 variant) treats `output` as a directory and writes each file at its own name inside; `markers` need one file. Nothing is written while a tag or pair stays below its tier; `--dry-run` names
 the files that would change.
 
+`relmu apply` does the same for every palette the host config lists with targets, all at once: nothing is written
+when any palette fails, when two targets write the same file (two different `markers` regions of one file are fine),
+or when a file relmu did not write would be replaced. It then runs the `hooks` of each target whose file changed, in
+config order, each with a `--hook-timeout` (30 s); a hook sees every tag of the target’s variant as
+`RELMU_<TAG>_HEX` and `RELMU_<TAG>_R`, `_G`, `_B`, plus `RELMU_PALETTE`, `RELMU_VARIANT`, `RELMU_TARGET` and
+`RELMU_OUTPUT`. A failing hook exits 8 after the other hooks ran; `--no-hooks` skips them. `relmu env <palette>`
+prints the same variables for a shell (`--shell sh|fish`, `--format json`).
+
 relmu replaces a whole `output` file only when it wrote that file itself, or when the file already holds the new
 content: it records a SHA-256 of every file it writes in `$XDG_STATE_HOME/relmu/written.json`. Any other existing
 file, such as a theme you edited by hand or one another tool made, is left alone: on a terminal relmu lists them and
@@ -924,6 +934,7 @@ targets:
   - {name: konsole, palette: ember, variant: dark, format: konsole, output: ~/.local/share/konsole/Ember.colorscheme}
   - {name: opencode, palette: ember, format: opencode, output: ~/.config/opencode/themes/ember.json}
   - {name: ls, palette: ember, variant: dark, format: dircolors, output: ~/.dircolors}
+  - {name: kitty, palette: ember, variant: dark, format: kitty, output: ~/.config/kitty/current-theme.conf, hooks: [[pkill, -USR1, -x, kitty]]}
   - {name: web, palette: ember, format: css, output: ~/src/site/ember.css, options: {prefix: ui}}
 rings:
   daynight: [ember/dark, ember/light]
@@ -1028,7 +1039,8 @@ Loads every target, rule pack and palette of every pack, exits 6 on the first br
 | 4 | the pair is below `--tier`, no lightness reaches a `--ratio`, `build` left a tag or pair below its tier, or a `convert` exporter refused a colour | pick another colour, or a lower tier or ratio; read the report’s `NO` rows |
 | 5 | `check-updates` could not reach kiota.ch after 3 attempts | check the network, raise `--timeout` |
 | 6 | a file is missing, unreadable or broken: palette, vocabulary, rule pack, pack, declared target or config | the message names the file and the fix |
-| 7 | `build` or `convert --output` would replace a file relmu did not write | move the file aside, or run the command again with `--force` |
+| 7 | `build`, `apply` or `convert --output` would replace a file relmu did not write | move the file aside, or run the command again with `--force` |
+| 8 | an `apply` hook failed or ran past `--hook-timeout` | run the hook by hand; the files were written, so fix it and run `relmu apply` again, or raise `--hook-timeout` |
 | 130 | stopped by Ctrl-C | run the command again; a second Ctrl-C quits at once and may leave a `.<name>.*` temporary file beside a target |
 
 From 0.3.0, a missing or broken file exits 6 instead of 2, `build` prints a summary instead of the full report and
@@ -1036,6 +1048,64 @@ nothing with `--quiet`, `completion` offers bash and zsh only, and `relmu packs`
 `relmu pack list` and `relmu pack check`.
 
 relmu collects no telemetry: it sends nothing anywhere except the one request `check-updates` makes when you run it.
+
+## relmu apply
+
+```console
+$ relmu apply --help
+Build every palette of the host config and write all its targets.
+
+apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force.
+
+After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run.
+
+Words used here:
+  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  tier         The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
+  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
+  hook         A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme.
+  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+relmu glossary <word> says more.
+
+Examples:
+  # theme every app the host config lists
+  relmu apply
+  # say which files would change and which hooks would run, write nothing
+  relmu apply --dry-run
+  # replace app files relmu did not write, without asking
+  relmu apply --force
+  # write the files but run no hook
+  relmu apply --no-hooks
+  # give slow hooks a minute each
+  relmu apply --hook-timeout 1m
+  # with your own rule packs, targets and vocabulary
+  relmu apply --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
+
+Usage:
+  relmu apply [flags]
+
+Flags:
+  -n, --dry-run                render the targets and say which files would change and which hooks would run, without writing
+  -f, --force                  replace target files relmu did not write, without asking
+  -h, --help                   show this help
+      --hook-timeout duration  stop a hook still running after this duration (default 30s)
+      --no-hooks               write the targets but run none of their hooks
+      --rules directory        rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
+      --targets directory      declared target directory (default $XDG_CONFIG_HOME/relmu/targets)
+      --vocabulary file        vocabulary file instead of the embedded one
+
+Global flags:
+  …
+
+Documentation:
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-apply
+
+Report a bug:
+  https://github.com/damian-buho/relmu/issues
+```
 
 ## relmu build
 
@@ -1325,6 +1395,52 @@ Global flags:
 
 Documentation:
   https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-convert
+
+Report a bug:
+  https://github.com/damian-buho/relmu/issues
+```
+
+## relmu env
+
+```console
+$ relmu env --help
+Print every tag of a palette variant as shell variables.
+
+Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette.
+
+Words used here:
+  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
+  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+relmu glossary <word> says more.
+
+Examples:
+  # load the first variant into this shell
+  eval "$(relmu env ember.yaml)"
+  # the light variant for fish, saved to source later
+  relmu env ember.yaml --variant light --shell fish > ember-light.fish
+  # every variable as JSON
+  relmu env example:beacon --format json
+  # with your own rule packs and vocabulary
+  relmu env ember.yaml --rules rules/ --vocabulary vocabulary.yaml
+
+Usage:
+  relmu env <palette.yaml> [flags]
+
+Flags:
+  -h, --help             show this help
+      --rules directory  rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
+      --shell shell      the shell syntax: sh or fish (default sh)
+      --variant variant  the variant to print: a name, dark or light (default the palette’s first)
+      --vocabulary file  vocabulary file instead of the embedded one
+
+Global flags:
+  …
+
+Documentation:
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-env
 
 Report a bug:
   https://github.com/damian-buho/relmu/issues

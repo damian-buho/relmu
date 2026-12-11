@@ -60,41 +60,11 @@ func (a *app) buildCmd() *cobra.Command {
 			i18n.T("with your own rule packs, targets and vocabulary"), "relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml"),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			file, err := a.palettePath(args[0])
+			b, err := a.buildPalette(cmd.Context(), args[0], args[0] != "-", engineDirs{vocabPath, rulesDir, targetsDir}, nil)
 			if err != nil {
 				return err
 			}
-			data, origin, err := a.readInput(file)
-			if err != nil {
-				return err
-			}
-			p, err := a.parsePalette(data, origin)
-			if err != nil {
-				return badInput(err)
-			}
-			var outs []rendered
-			var report *palette.Report
-			err = a.work(cmd.Context(), i18n.Tf("building %s…", origin), func() error {
-				opt, err := a.engine(vocabPath, rulesDir)
-				if err != nil {
-					return err
-				}
-				a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "packs", opt.Rules.Names())
-				theme, themes, themeIn, err := a.resolve(p, opt, origin)
-				if err != nil {
-					return err
-				}
-				if args[0] != "-" {
-					if outs, err = a.renderTargets(origin, targetsDir, p, themeIn); err != nil {
-						return err
-					}
-				}
-				report, err = a.check(theme, themes, origin)
-				return err
-			})
-			if err != nil {
-				return err
-			}
+			origin, outs, report := b.origin, b.outs, b.report
 			switch {
 			case a.structured():
 				if err := a.printData(report); err != nil {
@@ -124,7 +94,7 @@ func (a *app) buildCmd() *cobra.Command {
 				a.log.Info("targets not written", "palette", origin, "targets", len(outs), "failures", report.Failures)
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
-			if err := a.writeTargets(cmd.Context(), outs, force, dryRun); err != nil {
+			if _, err := a.writeTargets(cmd.Context(), outs, force, dryRun); err != nil {
 				return err
 			}
 			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.structured() {
@@ -278,15 +248,15 @@ type rendered struct {
 	data   []byte
 }
 
-// renderTargets exports every host-config target of the palette at origin, in config order; a target rendering several files writes them under output as a directory.
-func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error)) ([]rendered, error) {
+// hostConfig reads the host config at its default path.
+func (a *app) hostConfig() (*hostconfig.Config, string, error) {
 	cfgPath := hostconfig.DefaultPath(a.getenv)
 	cfg, err := hostconfig.Load(cfgPath, a.getenv)
 	a.log.Debug("host config read", "file", cfgPath, "error", err)
 	if err != nil {
-		return nil, badInput(err)
+		return nil, cfgPath, badInput(err)
 	}
-	return a.renderConfig(cfg, cfgPath, origin, targetsDir, p, themeIn)
+	return cfg, cfgPath, nil
 }
 
 // renderConfig exports every target cfg lists for the palette at origin.
@@ -361,24 +331,34 @@ func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir s
 	return outs, nil
 }
 
-// writeTargets writes each rendered target, whole or into its marker region; a whole file relmu did not write needs approval.
-func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun bool) error {
+// writeTargets writes each rendered target, whole or into its marker region, and returns the names of the targets whose files changed; a whole file relmu did not write needs approval, and two targets writing one path write nothing.
+func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun bool) (map[string]bool, error) {
 	whole := map[string][]byte{}
+	owners := map[string][]hostconfig.Target{}
 	for _, r := range outs {
+		abs := absolute(r.path)
+		for _, other := range owners[abs] {
+			if other.Markers == nil || r.target.Markers == nil || other.Markers.Start == r.target.Markers.Start {
+				a.log.Debug("path collision", "path", abs, "targets", []string{other.Name, r.target.Name})
+				return nil, badInput(fmt.Errorf("targets %s and %s both write %s; nothing was written", other.Name, r.target.Name, r.path))
+			}
+		}
+		owners[abs] = append(owners[abs], r.target)
 		if r.target.Markers == nil {
 			whole[r.path] = r.data
 		}
 	}
 	g, err := a.loadGuard()
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := a.approve(ctx, g, whole, force, dryRun); err != nil {
-		return err
+		return nil, err
 	}
+	changedTargets := map[string]bool{}
 	for _, r := range outs {
 		if ctx.Err() != nil {
-			return interrupted()
+			return changedTargets, interrupted()
 		}
 		changed, err := updateFile(r.path, true, dryRun, func(old []byte) ([]byte, error) {
 			if m := r.target.Markers; m != nil {
@@ -387,7 +367,10 @@ func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun b
 			return g.replace(r.path, old, r.data)
 		})
 		if err != nil {
-			return fmt.Errorf("target %s: %w", r.target.Name, err)
+			return changedTargets, fmt.Errorf("target %s: %w", r.target.Name, err)
+		}
+		if changed {
+			changedTargets[r.target.Name] = true
 		}
 		a.log.Debug("target", "target", r.target.Name, "path", r.path, "changed", changed, "dryRun", dryRun)
 		_, foreign := g.approved[absolute(r.path)]
@@ -406,9 +389,9 @@ func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun b
 		}
 	}
 	if dryRun {
-		return nil
+		return changedTargets, nil
 	}
-	return a.record(whole)
+	return changedTargets, a.record(whole)
 }
 
 func (a *app) fmtCmd() *cobra.Command {

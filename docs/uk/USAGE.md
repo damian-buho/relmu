@@ -42,8 +42,10 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   spectrum  Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі
 
 Команди палітри:
+  apply     Build every palette of the host config and write all its targets
   build     Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує
   convert   Перетворює тему застосунку в інший формат, колір за кольором
+  env       Print every tag of a palette variant as shell variables
   example   List the example palettes relmu ships, or print one to start your own from
   fix       Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі
   fmt       Переписує кожен колір палітри як канонічний oklch()
@@ -508,6 +510,64 @@ kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
 | 4 | пара нижча за `--tier`, жодна світлота не досягає `--ratio`, `build` залишив тег чи пару нижче їхнього рівня, або експортер `convert` відмовився від кольору | оберіть інший колір, нижчий рівень або менше співвідношення; перегляньте рядки `NO` у звіті |
 | 5 | `check-updates` не зміг зʼєднатися з kiota.ch після 3 спроб | перевірте мережу, збільшіть `--timeout` |
 
+## relmu apply
+
+```console
+$ relmu apply --help
+Build every palette of the host config and write all its targets.
+
+apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force.
+
+After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run.
+
+Words used here:
+  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  tier         The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
+  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
+  hook         A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme.
+  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+relmu glossary <word> says more.
+
+Приклади:
+  # theme every app the host config lists
+  relmu apply
+  # say which files would change and which hooks would run, write nothing
+  relmu apply --dry-run
+  # replace app files relmu did not write, without asking
+  relmu apply --force
+  # write the files but run no hook
+  relmu apply --no-hooks
+  # give slow hooks a minute each
+  relmu apply --hook-timeout 1m
+  # with your own rule packs, targets and vocabulary
+  relmu apply --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
+
+Використання:
+  relmu apply [flags]
+
+Прапорці:
+  -n, --dry-run                render the targets and say which files would change and which hooks would run, without writing
+  -f, --force                  замінює файли цілей, яких relmu не записував, без запиту
+  -h, --help                   показати цю довідку
+      --hook-timeout duration  stop a hook still running after this duration (типово 30s)
+      --no-hooks               write the targets but run none of their hooks
+      --rules каталог          каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
+      --targets каталог        каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)
+      --vocabulary файл        файл словника замість убудованого
+
+Глобальні прапорці:
+  …
+
+Документація:
+  https://github.com/damian-buho/relmu/blob/main/docs/uk/USAGE.md#relmu-apply
+
+Повідомити про помилку:
+  https://github.com/damian-buho/relmu/issues
+```
+
 ## relmu build
 
 ```console
@@ -796,6 +856,52 @@ relmu glossary <word> says more.
 
 Документація:
   https://github.com/damian-buho/relmu/blob/main/docs/uk/USAGE.md#relmu-convert
+
+Повідомити про помилку:
+  https://github.com/damian-buho/relmu/issues
+```
+
+## relmu env
+
+```console
+$ relmu env --help
+Print every tag of a palette variant as shell variables.
+
+Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette.
+
+Words used here:
+  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
+  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+relmu glossary <word> says more.
+
+Приклади:
+  # load the first variant into this shell
+  eval "$(relmu env ember.yaml)"
+  # the light variant for fish, saved to source later
+  relmu env ember.yaml --variant light --shell fish > ember-light.fish
+  # every variable as JSON
+  relmu env example:beacon --format json
+  # with your own rule packs and vocabulary
+  relmu env ember.yaml --rules rules/ --vocabulary vocabulary.yaml
+
+Використання:
+  relmu env <palette.yaml> [flags]
+
+Прапорці:
+  -h, --help             показати цю довідку
+      --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
+      --shell shell      the shell syntax: sh or fish (типово sh)
+      --variant variant  the variant to print: a name, dark or light (default the palette’s first)
+      --vocabulary файл  файл словника замість убудованого
+
+Глобальні прапорці:
+  …
+
+Документація:
+  https://github.com/damian-buho/relmu/blob/main/docs/uk/USAGE.md#relmu-env
 
 Повідомити про помилку:
   https://github.com/damian-buho/relmu/issues

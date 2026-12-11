@@ -41,6 +41,7 @@ func glossary() []entry {
 		{"Hald CLUT", []string{"hald", "clut", "lut"}, i18n.T("An image that encodes a colour mapping. Photo and video tools (GIMP, darktable, ImageMagick, ffmpeg) apply it to recolour anything the same way.")},
 		{"hex", []string{"hex colour", "hex color"}, i18n.T("A colour as #rrggbb: red, green and blue from 00 to ff. The most common way apps store colours.")},
 		{"host config", []string{"config", "config.yaml"}, i18n.T("$XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine. It stays out of the palette, so palettes can be shared.")},
+		{"hook", []string{"hooks"}, i18n.T("A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme. It sees every tag as RELMU_<TAG>_HEX.")},
 		{"hue", []string{"h", "hue name", "hue names"}, i18n.T("Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360. relmu names twelve hues.")},
 		{"hue wheel", []string{"wheel", "wheel step", "h000"}, i18n.T("The 360° circle of hues cut into 24 steps of 15°, tagged h000, h015 … h345, for apps that ask for a hue by angle.")},
 		{"kind", nil, i18n.T("Whether a variant is dark (light text on a dark background) or light. Apps that switch with the system read it.")},

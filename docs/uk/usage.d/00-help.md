@@ -36,8 +36,10 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   spectrum  Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі
 
 Команди палітри:
+  apply     Build every palette of the host config and write all its targets
   build     Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує
   convert   Перетворює тему застосунку в інший формат, колір за кольором
+  env       Print every tag of a palette variant as shell variables
   example   List the example palettes relmu ships, or print one to start your own from
   fix       Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі
   fmt       Переписує кожен колір палітри як канонічний oklch()
