@@ -35,7 +35,7 @@ func withMarkdown(cmd *cobra.Command) *cobra.Command {
 	if cmd.Annotations == nil {
 		cmd.Annotations = map[string]string{}
 	}
-	cmd.Annotations[markdownAnnotation] = "yes"
+	cmd.Annotations[markdownAnnotation] = annotationOn
 	return cmd
 }
 

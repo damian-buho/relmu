@@ -21,6 +21,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/spf13/cobra"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/notices"
 	"kiota.ch/damian-buho/relmu/color"
 )
@@ -348,5 +349,26 @@ func TestFormat_Values(t *testing.T) {
 	}
 	if code, out, _ := runCLI(t, env(), "build", "example:dusk", "--format", "markdown", flagRules, t.TempDir()); code != exitOK || !strings.HasPrefix(out, "# Dusk palette report") {
 		t.Errorf("build markdown: %d %q", code, out[:min(40, len(out))])
+	}
+}
+
+// The app picker moves, wraps, toggles, accepts and cancels.
+func TestPickModel_Keys(t *testing.T) {
+	var m tea.Model = pickModel{items: []format.App{{Name: kittyApp, Title: "kitty"}, {Name: "zed", Title: "Zed"}}, chosen: []bool{true, true}}
+	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyUp})
+	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeySpace, Text: " "})
+	if view := m.View().Content; !strings.Contains(view, "> [ ] Zed (zed)") || !strings.Contains(view, "  [x] kitty (kitty)") {
+		t.Errorf("view after up and space:\n%s", view)
+	}
+	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyDown})
+	if m.(pickModel).cursor != 0 {
+		t.Errorf("cursor %d after down from the last item, want 0", m.(pickModel).cursor)
+	}
+	if _, cmd := m.Update(tea.KeyPressMsg{Code: tea.KeyEnter}); cmd == nil {
+		t.Error("enter does not quit")
+	}
+	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyEscape})
+	if !m.(pickModel).cancelled {
+		t.Error("escape does not cancel")
 	}
 }

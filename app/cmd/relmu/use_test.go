@@ -11,6 +11,14 @@ import (
 	"testing"
 )
 
+// Shared test values: the apps flag, the tutorial palette, a tier name used as an unknown variant.
+const (
+	flagFor  = "--for"
+	duskRef  = "example:dusk"
+	dimTier  = "dim"
+	kittyApp = "kitty"
+)
+
 // useEnv is a scratch home with XDG under it and no binaries on PATH.
 func useEnv(t *testing.T) (func(string) string, string) {
 	t.Helper()
@@ -29,7 +37,7 @@ func read(t *testing.T, path string) string {
 func TestUse_ExampleWritesAndSwitches(t *testing.T) {
 	getenv, home := useEnv(t)
 	cfg := filepath.Join(home, ".config")
-	code, _, errb := runCLI(t, getenv, "use", "example:dusk", "--for", "kitty,zed,dircolors,helix", "--yes", flagRules, t.TempDir())
+	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, "kitty,zed,dircolors,helix", "--yes", flagRules, t.TempDir())
 	if code != exitOK {
 		t.Fatalf("exit %d: %s", code, errb)
 	}
@@ -53,7 +61,7 @@ func TestUse_ExampleWritesAndSwitches(t *testing.T) {
 	if strings.Contains(copied, "SPDX") {
 		t.Error("the copy keeps the licence header")
 	}
-	code, _, errb = runCLI(t, getenv, "use", "example:dusk", "--for", "kitty,zed", "--yes", "--variant", "light", flagRules, t.TempDir())
+	code, _, errb = runCLI(t, getenv, "use", duskRef, flagFor, "kitty,zed", "--yes", flagVariant, "light", flagRules, t.TempDir())
 	if code != exitOK || !strings.Contains(errb, "zed: already switched") || !strings.Contains(read(t, filepath.Join(cfg, "kitty", "kitty.conf")), "dusk-light.conf\n") {
 		t.Errorf("rerun: exit %d: %s", code, errb)
 	}
@@ -70,11 +78,11 @@ func TestUse_UserFileDryRunAndConsent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	code, _, errb := runCLI(t, getenv, "use", pal, "--for", "kitty", "--dry-run", flagRules, t.TempDir())
+	code, _, errb := runCLI(t, getenv, "use", pal, flagFor, kittyApp, "--dry-run", flagRules, t.TempDir())
 	if _, err := os.Stat(cfg); code != exitOK || err == nil || !strings.Contains(errb, "kitty: would add include") {
 		t.Errorf("dry run: exit %d, config dir %v: %s", code, err, errb)
 	}
-	code, _, errb = runCLI(t, getenv, "use", pal, "--for", "kitty", flagRules, t.TempDir())
+	code, _, errb = runCLI(t, getenv, "use", pal, flagFor, kittyApp, flagRules, t.TempDir())
 	if code != exitOK || !strings.Contains(errb, "Not switched: run again with --yes") || read(t, filepath.Join(cfg, "kitty", "kitty.conf")) != "" {
 		t.Errorf("no consent: exit %d: %s", code, errb)
 	}
@@ -90,10 +98,10 @@ func TestUse_UsageErrors(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"example:dusk"}, "Name the apps to theme with --for"},
-		{[]string{"example:dusk", "--for", "kity"}, `relmu themes no app "kity". Apps:`},
-		{[]string{"example:dusk", "--for", "kitty", "--variant", "dim"}, `no variant "dim"`},
-		{[]string{"-", "--for", "kitty"}, "not stdin"},
+		{[]string{duskRef}, "Name the apps to theme with --for"},
+		{[]string{duskRef, flagFor, "kity"}, `relmu themes no app "kity". Apps:`},
+		{[]string{duskRef, flagFor, kittyApp, flagVariant, dimTier}, `no variant "dim"`},
+		{[]string{"-", flagFor, kittyApp}, "not stdin"},
 	} {
 		code, _, errb := runCLI(t, getenv, append([]string{"use"}, c.args...)...)
 		if code != exitUsage || !strings.Contains(errb, c.want) {
@@ -109,7 +117,7 @@ func TestUse_BelowTierWritesNothing(t *testing.T) {
 	if err := os.WriteFile(pal, []byte("version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	code, _, errb := runCLI(t, getenv, "use", pal, "--for", "kitty", "--yes", flagRules, t.TempDir())
+	code, _, errb := runCLI(t, getenv, "use", pal, flagFor, "kitty", "--yes", flagRules, t.TempDir())
 	if _, err := os.Stat(filepath.Join(home, ".config")); code != exitBelowTier || err == nil || !strings.Contains(errb, "Nothing was written") {
 		t.Errorf("exit %d, config dir %v: %s", code, err, errb)
 	}
@@ -139,7 +147,7 @@ func TestUseHint_NamesFoundApps(t *testing.T) {
 		}
 	}
 	want := "  relmu use example:dusk --for kitty\nAlso found: zed, dircolors.\n"
-	if code, _, errb := runCLI(t, getenv, "build", "example:dusk", flagRules, t.TempDir()); code != exitOK || !strings.HasSuffix(errb, "Theme kitty with it:\n"+want) {
+	if code, _, errb := runCLI(t, getenv, "build", duskRef, flagRules, t.TempDir()); code != exitOK || !strings.HasSuffix(errb, "Theme kitty with it:\n"+want) {
 		t.Errorf("build: exit %d\n%s", code, errb)
 	}
 	if code, out, _ := runCLI(t, getenv); code != exitOK || !strings.HasSuffix(out, want) {
@@ -158,5 +166,51 @@ func TestUseHint_NamesFoundApps(t *testing.T) {
 	}
 	if _, _, errb := runCLI(t, getenv, "build", pal, flagRules, t.TempDir()); !strings.Contains(errb, "relmu use '"+pal+"' --for kitty") {
 		t.Errorf("build of a path with a space does not quote it:\n%s", errb)
+	}
+}
+
+// ghostty takes both variants, opencode the theme file name, Konsole its scheme through KDE’s tools.
+func TestUse_SwitchesGhosttyOpencodeKonsole(t *testing.T) {
+	getenv, home := useEnv(t)
+	tools := t.TempDir()
+	argv := filepath.Join(t.TempDir(), "argv")
+	writeTool(t, tools, "kreadconfig6", "echo Main.profile")
+	writeTool(t, tools, "kwriteconfig6", `echo "$@" > `+shellQuote(argv))
+	t.Setenv("PATH", tools)
+	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, "ghostty,opencode,konsole", "--yes", flagRules, t.TempDir())
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, errb)
+	}
+	cfg := filepath.Join(home, ".config")
+	for _, c := range []struct{ got, want string }{
+		{read(t, filepath.Join(cfg, "ghostty", "config")), "theme = light:Dusk Light,dark:Dusk Dark\n"},
+		{read(t, filepath.Join(cfg, "opencode", "opencode.json")), `"theme": "dusk"`},
+		{read(t, argv), "--group Appearance --key ColorScheme Dusk"},
+	} {
+		if !strings.Contains(c.got, c.want) {
+			t.Errorf("no %q in\n%s\n%s", c.want, c.got, errb)
+		}
+	}
+}
+
+// writeTool is an executable shell script named name in dir.
+func writeTool(t *testing.T, dir, name, body string) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\n"+body+"\n"), 0o700); err != nil { // #nosec G306 -- a test tool must run
+		t.Fatal(err)
+	}
+}
+
+// shellRC is ZDOTDIR’s or home’s .zshrc for zsh, .bashrc for bash, empty for any other shell.
+func TestShellRC(t *testing.T) {
+	for _, c := range []struct{ shell, zdot, want string }{
+		{"/bin/zsh", "/z", "/z/.zshrc"},
+		{"/usr/bin/zsh", "", "/h/.zshrc"},
+		{"/bin/bash", "/z", "/h/.bashrc"},
+		{"/usr/bin/fish", "", ""},
+	} {
+		if got := shellRC(env("HOME", "/h", "SHELL", c.shell, "ZDOTDIR", c.zdot)); got != c.want {
+			t.Errorf("shellRC(%s, %q) = %q, want %q", c.shell, c.zdot, got, c.want)
+		}
 	}
 }

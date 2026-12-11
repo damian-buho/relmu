@@ -39,10 +39,13 @@ func count(n int, one, many string) string {
 	return i18n.Tf(many, n)
 }
 
+// tierBody is the strictest text tier.
+const tierBody = "body"
+
 // tierLabel is what a tier is for, in plain words; a tier relmu does not know keeps its name.
 func tierLabel(tier string) string {
 	switch tier {
-	case "body":
+	case tierBody:
 		return i18n.T("body text")
 	case "text":
 		return i18n.T("text")

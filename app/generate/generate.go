@@ -23,8 +23,8 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/rules"
 	"kiota.ch/damian-buho/relmu/color"
-	"kiota.ch/damian-buho/relmu/names"
 	"kiota.ch/damian-buho/relmu/gamut"
+	"kiota.ch/damian-buho/relmu/names"
 )
 
 // DefaultStyle is the Material scheme variant Android uses by default.

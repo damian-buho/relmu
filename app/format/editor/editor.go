@@ -72,11 +72,11 @@ type Exporter struct {
 // Exporters lists every editor format.
 func Exporters() []Exporter {
 	return []Exporter{
-		{"helix", PerVariant("helix", helix)},
+		{helixName, PerVariant(helixName, helix)},
 		{"neovim", PerVariant("neovim", neovim)},
 		{"sublime", PerVariant("sublime", sublime)},
-		{"vim", PerVariant("vim", vim)},
-		{"zed", zed},
+		{vimName, PerVariant(vimName, vim)},
+		{zedName, zed},
 	}
 }
 

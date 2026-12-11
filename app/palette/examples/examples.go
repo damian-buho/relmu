@@ -55,7 +55,8 @@ func Unlicensed(data []byte) []byte {
 	for {
 		line, after, _ := bytes.Cut(rest, []byte("\n"))
 		t := bytes.TrimSpace(line)
-		if len(rest) == 0 || !(bytes.Equal(t, []byte("#")) || bytes.HasPrefix(t, []byte("# SPDX-")) || len(t) == 0 && len(rest) < len(data)) {
+		header := bytes.Equal(t, []byte("#")) || bytes.HasPrefix(t, []byte("# SPDX-")) || len(t) == 0 && len(rest) < len(data)
+		if len(rest) == 0 || !header {
 			return rest
 		}
 		rest = after

@@ -187,7 +187,7 @@ func TestConvert_OptionNotForTemplates(t *testing.T) {
 
 // Several output files without --output is a usage error naming them, with nothing written to stdout.
 func TestConvert_SeveralFilesNeedOutput(t *testing.T) {
-	code, out, errb := runCLI(t, env(), "convert", "example:dusk", flagTo, "kitty", flagRules, t.TempDir())
+	code, out, errb := runCLI(t, env(), "convert", duskRef, flagTo, "kitty", flagRules, t.TempDir())
 	if code != exitUsage || out != "" || !strings.Contains(errb, "kitty writes 2 files (dusk-dark.conf, dusk-light.conf); name a directory with --output.") {
 		t.Errorf("--to: %d %q %q", code, out, errb)
 	}
@@ -242,12 +242,12 @@ func TestConvert_VocabularyReachesImporter(t *testing.T) {
 
 // A relmu palette converts by example: reference or --from relmu on stdin, adjusted as build adjusts it.
 func TestConvert_FromRelmu(t *testing.T) {
-	dusk, ok, err := examples.Ref("example:dusk")
+	dusk, ok, err := examples.Ref(duskRef)
 	if !ok || err != nil {
 		t.Fatal(err)
 	}
 	for _, args := range [][]string{
-		{cmdConvert, "example:dusk"},
+		{cmdConvert, duskRef},
 		{cmdConvert, "--from", relmuFormat, "-"},
 	} {
 		dir := t.TempDir()
@@ -263,7 +263,7 @@ func TestConvert_FromRelmu(t *testing.T) {
 
 // fix refuses a relmu palette and names build instead.
 func TestFix_RelmuPaletteIsUsage(t *testing.T) {
-	code, _, errb := runCLI(t, env(), "fix", "example:dusk")
+	code, _, errb := runCLI(t, env(), "fix", duskRef)
 	if code != exitUsage || !strings.Contains(errb, "relmu build") {
 		t.Errorf("%d %q", code, errb)
 	}

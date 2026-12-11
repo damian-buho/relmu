@@ -418,7 +418,7 @@ func TestBuild_SourceIsStructured(t *testing.T) {
 	want := map[string]string{
 		"accent":        `{"kind":"declared","color":"accent","value":"haze"}`,
 		"accent-strong": `{"kind":"fallback","tag":"accent"}`,
-		"blue":          `{"kind":"served-by","color":"accent","value":"haze"}`,
+		blueHue:         `{"kind":"served-by","color":"accent","value":"haze"}`,
 		"bright-blue":   `{"kind":"generated","tone":"frost","hue":250}`,
 		"diff-added-bg": `{"kind":"mix","mix":{"a":"bg","b":"diff-added","percent":9,"space":"srgb"}}`,
 	}

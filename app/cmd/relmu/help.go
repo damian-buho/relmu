@@ -80,7 +80,7 @@ func common(c *cobra.Command, names ...string) *cobra.Command {
 		if f.Annotations == nil {
 			f.Annotations = map[string][]string{}
 		}
-		f.Annotations[commonFlag] = []string{"yes"}
+		f.Annotations[commonFlag] = []string{annotationOn}
 	}
 	return c
 }
@@ -390,13 +390,13 @@ func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
 			i18n.T("install for bash, loaded in every new shell"), "relmu completion bash > ~/.local/share/bash-completion/completions/relmu",
 			i18n.T("install for zsh, into the first directory of fpath"), "relmu completion zsh > \"${fpath[1]}/_relmu\""),
 		Args:      cobra.ExactArgs(1),
-		ValidArgs: []string{"bash", "zsh"},
+		ValidArgs: []string{shellBash, shellZsh},
 		RunE: func(_ *cobra.Command, args []string) error {
 			a.log.Debug("completion", "shell", args[0])
 			switch args[0] {
-			case "bash":
+			case shellBash:
 				return root.GenBashCompletionV2(a.rawOut, true)
-			case "zsh":
+			case shellZsh:
 				return root.GenZshCompletion(a.rawOut)
 			}
 			return usageErr("relmu completes bash and zsh, not %q.", args[0])

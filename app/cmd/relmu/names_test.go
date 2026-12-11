@@ -77,8 +77,8 @@ func TestName_Refuses(t *testing.T) {
 	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
 	for want, args := range map[string][]string{
 		`not "ghost"`:               {nameCmd, gold, "--set", "ghost"},
-		"--variant needs --palette": {nameCmd, gold, "--variant", "dark"},
-		`no variant "dim"`:          {nameCmd, gold, "--palette", ember, "--variant", "dim"},
+		"--variant needs --palette": {nameCmd, gold, flagVariant, "dark"},
+		`no variant "dim"`:          {nameCmd, gold, "--palette", ember, flagVariant, dimTier},
 	} {
 		if code, _, errb := runCLI(t, env(), args...); code != exitUsage || !strings.Contains(errb, want) {
 			t.Errorf("%v: %d %q", args, code, errb)

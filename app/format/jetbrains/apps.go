@@ -7,8 +7,8 @@ package jetbrains
 import "kiota.ch/damian-buho/relmu/app/format"
 
 // Apps are the applications this format themes.
-func (Exporter) Apps() []format.App {
-	return []format.App{
-		{Name: "jetbrains", Title: "JetBrains IDEs", Kind: format.KindEditor, Format: "jetbrains", Binaries: []string{"idea", "pycharm", "goland", "webstorm", "clion", "rider", "phpstorm", "rubymine", "rustrover", "datagrip"}, Config: "$XDG_CONFIG_HOME/JetBrains", Themes: "$XDG_DATA_HOME/relmu/jetbrains", Switch: "Settings → Editor → Color Scheme → ⋮ → Import Scheme → {file}"},
-	}
+func (e Exporter) Apps() []format.App {
+	return format.Named([]format.App{
+		{Title: "JetBrains IDEs", Kind: format.KindEditor, Binaries: []string{"idea", "pycharm", "goland", "webstorm", "clion", "rider", "phpstorm", "rubymine", "rustrover", "datagrip"}, Config: "$XDG_CONFIG_HOME/JetBrains", Themes: "$XDG_DATA_HOME/relmu/jetbrains", Switch: "Settings → Editor → Color Scheme → ⋮ → Import Scheme → {file}"},
+	}, e.Name())
 }

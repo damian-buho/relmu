@@ -65,6 +65,20 @@ func AppsOf(r *Registry) []App {
 	return out
 }
 
+// Named copies apps with Format set to name; a row leaving Name, Title or Binaries empty takes the name.
+func Named(apps []App, name string) []App {
+	out := slices.Clone(apps)
+	for i := range out {
+		out[i].Format = name
+		out[i].Name = cmp.Or(out[i].Name, name)
+		out[i].Title = cmp.Or(out[i].Title, out[i].Name)
+		if len(out[i].Binaries) == 0 {
+			out[i].Binaries = []string{out[i].Name}
+		}
+	}
+	return out
+}
+
 // Expand resolves $XDG_CONFIG_HOME, $XDG_DATA_HOME and ~ in an App path, with the XDG defaults under $HOME.
 func Expand(path string, getenv func(string) string) string {
 	home := getenv("HOME")

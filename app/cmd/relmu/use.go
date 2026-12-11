@@ -108,7 +108,7 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 	var targets []hostconfig.Target
 	plans := map[string]switchPlan{}
 	for _, app := range apps {
-		t, plan, err := a.planApp(reg, app, name, theme.Name, p, themeIn, active)
+		t, plan, err := a.planApp(reg, app, name, theme.Name, themeIn, active)
 		if err != nil {
 			return err
 		}
@@ -299,7 +299,7 @@ type switchPlan struct {
 }
 
 // planApp is the host-config target writing every variant for app, and where each variant’s theme lands.
-func (a *app) planApp(reg *format.Registry, app format.App, name, title string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error), active string) (hostconfig.Target, switchPlan, error) {
+func (a *app) planApp(reg *format.Registry, app format.App, name, title string, themeIn func(*color.RGBSpace) (*palette.Theme, error), active string) (hostconfig.Target, switchPlan, error) {
 	e, err := reg.Exporter(app.Format)
 	if err != nil {
 		return hostconfig.Target{}, switchPlan{}, err
@@ -513,15 +513,15 @@ func (a *app) jsonChange(app format.App, conf, value string) *switchChange {
 
 // konsoleChange sets the default profile’s colour scheme through kwriteconfig6, or is nil when KDE’s tools or a default profile are missing.
 func (a *app) konsoleChange(app format.App, title string) *switchChange {
-	read, errR := exec.LookPath("kreadconfig6")
-	write, errW := exec.LookPath("kwriteconfig6")
+	_, errR := exec.LookPath("kreadconfig6")
+	_, errW := exec.LookPath("kwriteconfig6")
 	if errR != nil || errW != nil {
 		a.log.Debug("konsole switch unavailable", "kreadconfig6", errR, "kwriteconfig6", errW)
 		return nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), commandTimeout)
 	defer cancel()
-	out, err := exec.CommandContext(ctx, read, "--file", "konsolerc", "--group", "Desktop Entry", "--key", "DefaultProfile").Output()
+	out, err := exec.CommandContext(ctx, "kreadconfig6", "--file", "konsolerc", "--group", "Desktop Entry", "--key", "DefaultProfile").Output()
 	profile := strings.TrimSpace(string(out))
 	a.log.Debug("konsole profile", "profile", profile, "error", err)
 	if err != nil || profile == "" || !filepath.IsLocal(profile) {
@@ -534,22 +534,31 @@ func (a *app) konsoleChange(app format.App, title string) *switchChange {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), commandTimeout)
 		defer cancel()
-		out, err := exec.CommandContext(ctx, write, "--file", file, "--group", "Appearance", "--key", konsoleKey, title).CombinedOutput()
+		out, err := exec.CommandContext(ctx, "kwriteconfig6", "--file", file, "--group", "Appearance", "--key", konsoleKey, title).CombinedOutput() // #nosec G204 -- argv without a shell: the profile file and the scheme relmu wrote
 		a.log.Debug("kwriteconfig6", "file", file, "scheme", title, "output", string(out), "error", err)
 		return err == nil, err
 	}}
 }
 
+// Shell names as $SHELL and completion take them.
+const (
+	shellBash = "bash"
+	shellZsh  = "zsh"
+)
+
+// annotationOn marks a cobra annotation set, and is the English yes a prompt takes.
+const annotationOn = "yes"
+
 // shellRC is the rc file of the user’s shell for zsh or bash, else empty.
 func shellRC(getenv func(string) string) string {
 	home := getenv("HOME")
 	switch filepath.Base(getenv("SHELL")) {
-	case "zsh":
+	case shellZsh:
 		if z := getenv("ZDOTDIR"); z != "" {
 			return filepath.Join(z, ".zshrc")
 		}
 		return filepath.Join(home, ".zshrc")
-	case "bash":
+	case shellBash:
 		return filepath.Join(home, ".bashrc")
 	}
 	return ""

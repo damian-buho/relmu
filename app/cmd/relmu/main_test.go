@@ -155,7 +155,7 @@ func TestUsageErrors_Exit2(t *testing.T) {
 	for _, args := range [][]string{
 		{"color"},
 		{"mix", "red", "navy", "--amount", "101"},
-		{"mix", "crimson", "blue", "--space", "hsl"},
+		{"mix", "crimson", blueHue, "--space", "hsl"},
 		{"scale", "tomato", "--ratio", "3"},
 		{"gradient", "coral", "blue", "--steps", "1"},
 		{"nonsense"},

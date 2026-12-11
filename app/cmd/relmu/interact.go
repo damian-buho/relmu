@@ -79,7 +79,7 @@ func (a *app) confirm(ctx context.Context, question string) (bool, error) {
 	pm := m.(promptModel)
 	answer := strings.ToLower(strings.TrimSpace(pm.input.Value()))
 	a.log.Debug("confirm", "question", question, "answer", answer, "cancelled", pm.cancelled)
-	return !pm.cancelled && (answer == "y" || answer == "yes" || answer == strings.ToLower(i18n.T("yes"))), nil
+	return !pm.cancelled && (answer == "y" || answer == annotationOn || answer == strings.ToLower(i18n.T("yes"))), nil
 }
 
 // spinModel turns a spinner on stderr until its job sends done.

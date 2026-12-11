@@ -13,9 +13,12 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
+// seedHex is the seed colour the generate tests share.
+const seedHex = "#eab308"
+
 // A seed colour prints a palette that parses back and builds.
 func TestGenerate_FromColor(t *testing.T) {
-	code, out, errb := runCLI(t, env(), cmdGenerate, flagFromColor, "#eab308", flagRules, t.TempDir())
+	code, out, errb := runCLI(t, env(), cmdGenerate, flagFromColor, seedHex, flagRules, t.TempDir())
 	p, err := palette.Parse([]byte(out), "stdout")
 	if code != exitOK || err != nil || p.Name != "Golden Rod" || strings.Contains(errb, "seed") {
 		t.Fatalf("%d %v %q", code, err, errb)
@@ -46,7 +49,7 @@ func TestGenerate_SniffsTheArgument(t *testing.T) {
 	for _, c := range []struct {
 		arg, want string
 	}{
-		{"#eab308", "name: Golden Rod"},
+		{seedHex, "name: Golden Rod"},
 		{"#1b1b1f #f7f3ea #e07a3f", "name: Dusty Orange"},
 		{wallpaperPNG, "name: wallpaper"},
 	} {
@@ -58,7 +61,7 @@ func TestGenerate_SniffsTheArgument(t *testing.T) {
 	if code, _, errb := runCLI(t, env(), cmdGenerate, "missing.png"); code != exitFile {
 		t.Errorf("missing image: %d %q", code, errb)
 	}
-	for _, args := range [][]string{{}, {"#eab308", flagFromColor, "#eab308"}} {
+	for _, args := range [][]string{{}, {seedHex, flagFromColor, seedHex}} {
 		if code, _, errb := runCLI(t, env(), append([]string{cmdGenerate}, args...)...); code != exitUsage || !strings.Contains(errb, "relmu generate") && !strings.Contains(errb, "not both") {
 			t.Errorf("%v: %d %q", args, code, errb)
 		}
@@ -91,9 +94,9 @@ func TestGenerate_Errors(t *testing.T) {
 	}{
 		{[]string{cmdGenerate}, exitUsage},
 		{[]string{cmdGenerate, flagFromColor, "#ff0000", "--from-image", notImage}, exitUsage},
-		{[]string{cmdGenerate, flagFromColor, "#eab308", "--style", "loud"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColor, seedHex, "--style", "loud"}, exitUsage},
 		{[]string{cmdGenerate, flagFromColor, "not-a-colour"}, exitBadColour},
-		{[]string{cmdGenerate, flagFromColor, "#eab308", "--chroma", "loud"}, exitUsage},
+		{[]string{cmdGenerate, flagFromColor, seedHex, "--chroma", "loud"}, exitUsage},
 		{[]string{cmdGenerate, "--from-image", notImage}, exitFile},
 		{[]string{cmdGenerate, flagFromColor, "#ff0000", flagFromColors, blackWhite}, exitUsage},
 		{[]string{cmdGenerate, flagFromColors, blackWhite, "--style", "vibrant"}, exitUsage},

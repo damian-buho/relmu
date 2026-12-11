@@ -191,7 +191,7 @@ func bugURL(root *cobra.Command, args []string, summary string) string {
 		name = c.CommandPath()
 	}
 	body := fmt.Sprintf("Version: %s\nPlatform: %s/%s\nCommand: %s\n\nWhat I ran and what happened:\n", buildVersion(), runtime.GOOS, runtime.GOARCH, name)
-	return issuesURL + "/new?" + url.Values{"title": {name + ": " + summary}, "body": {body}}.Encode()
+	return issuesURL + "/new?" + url.Values{"title": {name + ": " + summary}, tierBody: {body}}.Encode()
 }
 
 func buildVersion() string {

@@ -10,12 +10,15 @@ import (
 	"testing"
 )
 
+// spdx is the SPDX tag prefix, split so REUSE does not read the fixtures as this file’s licence.
+const spdx = "# SPDX" + "-"
+
 // Unlicensed drops only the leading SPDX block and the blank line after it.
 func TestUnlicensed(t *testing.T) {
 	for in, want := range map[string]string{
-		"# SPDX-FileCopyrightText: x\n#\n# SPDX-License-Identifier: MIT\n\n---\nversion: 1\n": "---\nversion: 1\n",
-		"# mine\nversion: 1\n":                       "# mine\nversion: 1\n",
-		"version: 1\n# SPDX-License-Identifier: x\n": "version: 1\n# SPDX-License-Identifier: x\n",
+		spdx + "FileCopyrightText: x\n#\n" + spdx + "License-Identifier: MIT\n\n---\nversion: 1\n": "---\nversion: 1\n",
+		"# mine\nversion: 1\n":                            "# mine\nversion: 1\n",
+		"version: 1\n" + spdx + "License-Identifier: x\n": "version: 1\n" + spdx + "License-Identifier: x\n",
 		"": "",
 	} {
 		if got := string(Unlicensed([]byte(in))); got != want {

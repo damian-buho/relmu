@@ -10,13 +10,16 @@ import (
 	"testing"
 )
 
+// homeVar is the home directory variable.
+const homeVar = "HOME"
+
 // env is a getenv over a fixed map.
 func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
 
 // Expand uses XDG variables when set, their defaults under HOME when empty, and leaves other paths alone.
 func TestExpand(t *testing.T) {
-	set := env(map[string]string{"HOME": "/h", "XDG_CONFIG_HOME": "/c", "XDG_DATA_HOME": "/d"})
-	unset := env(map[string]string{"HOME": "/h"})
+	set := env(map[string]string{homeVar: "/h", "XDG_CONFIG_HOME": "/c", "XDG_DATA_HOME": "/d"})
+	unset := env(map[string]string{homeVar: "/h"})
 	for _, c := range []struct {
 		get        func(string) string
 		path, want string
@@ -53,7 +56,7 @@ func TestApp_Found(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(home, ".config", "app-file"), nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	get := env(map[string]string{"HOME": home, "PATH": bin})
+	get := env(map[string]string{homeVar: home, "PATH": bin})
 	for _, c := range []struct {
 		app  App
 		want bool
