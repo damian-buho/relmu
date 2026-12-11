@@ -13,9 +13,9 @@ identity:
     uk: Математика кольору для Go і командного рядка з OKLCH, відображенням гами CSS і контрастом WCAG 2 та APCA
   title: relmu
   description:
-    en: relmu (Mapudungun for “rainbow”) is a colour toolkit for Go and the command line. It parses and formats CSS colours, converts between OKLCH, OKLab and sRGB, mixes like CSS color-mix(), maps colours into sRGB by the CSS Color 4 algorithm, measures WCAG 2 and APCA contrast against named tiers, and builds ramps and gradients.
-    es: relmu (“arcoíris” en mapudungun) es un kit de color para Go y la línea de comandos. Lee y formatea colores CSS, convierte entre OKLCH, OKLab y sRGB, mezcla como color-mix() de CSS, lleva colores a sRGB con el algoritmo de CSS Color 4, mide contraste WCAG 2 y APCA por niveles, y crea rampas y degradados.
-    uk: relmu (“веселка” мовою мапудунгун) — набір інструментів для кольору в Go і командному рядку. Читає та форматує кольори CSS, перетворює між OKLCH, OKLab і sRGB, змішує, як color-mix() у CSS, відображає кольори в sRGB за алгоритмом CSS Color 4, вимірює контраст WCAG 2 і APCA за рівнями, будує рампи й градієнти.
+    en: "relmu (Mapudungun for “rainbow”) keeps a colour scheme as one semantic palette and writes it as every app’s theme: terminals, editors, desktops and CSS, each text colour held to WCAG 2 and APCA contrast in dark and light variants. It converts themes between formats, shows a colour in over 40 models, and its colour maths is a set of Go packages."
+    es: "relmu (“arcoíris” en mapudungun) guarda un esquema de color como una paleta semántica y lo escribe como tema de cada app: terminales, editores, escritorios y CSS, con cada color de texto conforme a WCAG 2 y APCA en variantes oscura y clara. Convierte temas entre formatos, muestra un color en más de 40 modelos y su matemática está en paquetes Go."
+    uk: "relmu (“веселка” мовою мапудунгун) зберігає колірну схему як одну семантичну палітру й записує її темою кожного застосунку: терміналів, редакторів, стільниць і CSS, а кожен колір тексту відповідає WCAG 2 та APCA у темному і світлому варіантах. Конвертує теми між форматами, показує колір у понад 40 моделях; кольорова математика — пакети Go."
   version: 0.5.0
   visibility: public
   released: "2026-12-10"
