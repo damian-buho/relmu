@@ -66,11 +66,11 @@ oklch(70% 0.3 150)
   smallest gamut  a98-rgb
   leaves          srgb ΔE 0.0910, display-p3 ΔE 0.0184, dci-p3 ΔE 0.0411
   light           dominant 537.9 nm (557.34 THz, 2.305 eV), purity 0.76; brighter or purer than any real surface (Pointer)
-  on black        WCAG 8.81:1, APCA Lc -55.9
-  on white        WCAG 2.38:1, APCA Lc 46.2
+  on black        WCAG 2 8.81:1, APCA Lc 56
+  on white        WCAG 2 2.38:1, APCA Lc 46
   colour vision   protan #c4af39, deutan #b3a352, tritan #00bda8
   hue name        green, h150
-  nearest name    vivid yellowish green (iscc-nbs), ΔE00 5.71
+  nearest name    vivid yellowish green (iscc-nbs), similar
 ```
 
 On a terminal a swatch of the colour heads the output. Models grouped by family: RGB spaces (CSS `color()` spaces plus
@@ -166,15 +166,17 @@ relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--format FO
 
 ```console
 $ relmu name '#eab308' --set xkcd --set css --set meodai
-#eab308
-  hue name    yellow
-  wheel step  h090
-  xkcd        golden rod  #f9bc08  ΔE00 2.90
-  css         goldenrod  #daa520  ΔE00 4.42
-  meodai      Trumpet Gold  #e9b413  ΔE00 0.51
+#eab308  hue yellow, wheel step h090
+
+Nearest names, closest first
+  Trumpet Gold  the same to the eye  meodai: meodai/color-names (color-name-list)
+  golden rod    close                xkcd: xkcd colour survey
+  goldenrod     close                css: CSS Color 4 named colours
 ```
 
-Distances are CIEDE2000; about 1 is a just-noticeable difference. Without `--set`, every named set answers. With
+Names come closest first, each with a swatch on a colour terminal and its distance in words, from CIEDE2000: the same
+to the eye (under 1, about one just-noticeable difference), almost the same (under 2), close (under 5), similar
+(under 10) or far off; `--format json` gives the numbers. Without `--set`, every named set answers. With
 `--palette`, each variant also gives the tag nearest the colour, tags sharing that colour joined.
 
 Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0), `meodai`

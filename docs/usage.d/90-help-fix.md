@@ -14,7 +14,7 @@ For a theme you did not make, such as one downloaded for your terminal, whose te
 Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
 
 Words used here:
-  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
   lightness           How light a colour looks, from 0 % (black) to 100 % (white).

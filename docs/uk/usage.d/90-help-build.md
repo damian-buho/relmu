@@ -21,7 +21,7 @@ Words used here:
   serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
   soul                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
   rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.

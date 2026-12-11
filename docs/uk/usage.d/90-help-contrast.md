@@ -16,7 +16,7 @@ Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): 
 Words used here:
   contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
   APCA            Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read.
-  tier            The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier            The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   floor           The two numbers that make a tier: a WCAG ratio and an APCA Lc.
   rule pack       A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
 relmu glossary <word> says more.

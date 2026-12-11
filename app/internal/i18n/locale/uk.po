@@ -6,14 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uk\n"
 
-msgid "%d of %d status pairs collapse under colour-vision simulation"
-msgstr "%d з %d пар статусів зливаються під час симуляції колірного зору"
-
 msgid "%d request(s) in %s."
 msgstr "%d запит(ів) за %s."
-
-msgid "%d status pairs apart for every colour-vision type"
-msgstr "%d пар статусів розрізняються для кожного типу колірного зору"
 
 msgid "%q is not a hex digit"
 msgstr "%q не є шістнадцятковою цифрою"
@@ -23,9 +17,6 @@ msgstr "%q не є числом"
 
 msgid "%q takes no percentage"
 msgstr "%q не приймає відсотків"
-
-msgid "%s (%s), ΔE00 %.2f"
-msgstr "%s (%s), ΔE00 %.2f"
 
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s змінився, поки працював relmu; запустіть команду ще раз."
@@ -360,9 +351,6 @@ msgstr "Варіанти"
 msgid "Video"
 msgstr "Відео"
 
-msgid "WCAG %.2f:1, APCA Lc %.1f"
-msgstr "WCAG %.2f:1, APCA Lc %.1f"
-
 msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "`співвідношення` WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
 
@@ -404,9 +392,6 @@ msgstr "збираю %s…"
 
 msgid "can’t read %q as a flag"
 msgstr "не вдалося прочитати %q як прапорець"
-
-msgid "closest hues %s / %s, ΔE %.4f"
-msgstr "найближчі відтінки %s / %s, ΔE %.4f"
 
 msgid "colour vision"
 msgstr "колірний зір"
@@ -486,9 +471,6 @@ msgstr "більше за будь-який перевірений гамут"
 msgid "nearest name"
 msgstr "найближча назва"
 
-msgid "needs %s"
-msgstr "потребує %s"
-
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу"
 
@@ -498,9 +480,6 @@ msgstr "немає прапорця -%s"
 msgid "no flag --%s"
 msgstr "немає прапорця --%s"
 
-msgid "no generated hues"
-msgstr "немає згенерованих відтінків"
-
 msgid "no single wavelength (achromatic)"
 msgstr "немає єдиної довжини хвилі (ахроматичний)"
 
@@ -509,9 +488,6 @@ msgstr "немає єдиної довжини хвилі; комплемент�
 
 msgid "no such file"
 msgstr "такого файлу немає"
-
-msgid "none (achromatic)"
-msgstr "немає (ахроматичний)"
 
 msgid "none of the checked gamuts"
 msgstr "жоден із перевірених гамутів"
@@ -542,9 +518,6 @@ msgstr "поза sRGB; відображення гамута CSS дає %s (%s),
 
 msgid "outside the spectral locus, no real light"
 msgstr "поза спектральним локусом, не реальне світло"
-
-msgid "palette %s"
-msgstr "палітра %s"
 
 msgid "permission denied"
 msgstr "відмовлено в доступі"
@@ -638,9 +611,6 @@ msgstr "`файл` словника замість убудованого"
 
 msgid "waiting for the answer…"
 msgstr "чекаю на відповідь…"
-
-msgid "wheel step"
-msgstr "крок кола"
 
 msgid "when to colour the output"
 msgstr "коли розфарбовувати вивід"

@@ -68,7 +68,7 @@ func TestNoArgsShowsHelp(t *testing.T) {
 
 func TestColor_TextAndJSON(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "color", "#eab308")
-	if code != exitOK || !strings.HasPrefix(out, "#eab308\n  RGB          hex           #eab308\n") || !strings.Contains(out, "\n               oklch         oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "  gamut           inside sRGB\n") || !strings.Contains(out, "  nearest name    Trumpet Gold (meodai), ΔE00 0.51\n") {
+	if code != exitOK || !strings.HasPrefix(out, "#eab308\n  RGB          hex           #eab308\n") || !strings.Contains(out, "\n               oklch         oklch(79.52% 0.1617 86.05)\n") || !strings.Contains(out, "  gamut           inside sRGB\n") || !strings.Contains(out, "  nearest name    Trumpet Gold (meodai), the same to the eye\n") || !strings.Contains(out, "  on black        WCAG 2 10.95:1, APCA Lc 66\n") {
 		t.Fatalf("%d %q", code, out)
 	}
 	if strings.Contains(out, "\x1b[") {

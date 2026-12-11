@@ -15,8 +15,9 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
 | `relmu spectrum` | prints the visible spectrum: each wavelength’s colour, frequency and photon energy |
 | `relmu build` | resolves every tag of a palette, holds each to its contrast tier and prints a report |
+| `relmu use` | writes every variant of a palette as your apps’ themes, lists them in the host config and switches the apps to it |
 | `relmu fmt` | rewrites every colour of a palette as canonical `oklch()` |
-| `relmu inspect` | describes every colour of a palette and sums up each variant: gamut, closest hues, colour vision |
+| `relmu inspect` | describes every colour of a palette and sums up each variant: gamut, the most alike hues, colour vision |
 | `relmu convert` | converts an app’s theme to another format, or to a palette, colour for colour |
 | `relmu example` | lists the example palettes relmu ships, or prints one to start your own from |
 | `relmu pack list` | lists the packs relmu finds and where each comes from |

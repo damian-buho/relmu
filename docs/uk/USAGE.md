@@ -526,7 +526,7 @@ Words used here:
   serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
   soul                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
   rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
@@ -666,7 +666,7 @@ Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): 
 Words used here:
   contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
   APCA            Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read.
-  tier            The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier            The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   floor           The two numbers that make a tier: a WCAG ratio and an APCA Lc.
   rule pack       A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
 relmu glossary <word> says more.
@@ -748,7 +748,7 @@ Formats (← also read by --from), with the apps relmu use themes through them:
   terminal-sexy ←     (лише читання)
 
 Words used here:
-  tier        The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
   base16      A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight.
   palette     A relmu YAML file: named colours, and per variant which colour serves which tag.
@@ -852,7 +852,7 @@ For a theme you did not make, such as one downloaded for your terminal, whose te
 Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
 
 Words used here:
-  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
   text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
   lightness           How light a colour looks, from 0 % (black) to 100 % (white).
@@ -961,7 +961,7 @@ Words used here:
   tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
   serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  tier                      The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier                      The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   text on background        A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
   status colours            Tags that carry opposite meanings, such as error, warning and success, or added and removed lines.
   variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
@@ -1179,7 +1179,7 @@ relmu glossary <word> says more.
 $ relmu name --help
 Називає колір: назва відтінку, крок кола, найближчий запис кожного іменованого набору та палітри.
 
-Distances are ΔE00 (CIEDE2000); about 1 is just noticeable. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to.
+Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to.
 
 Words used here:
   hue         Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.

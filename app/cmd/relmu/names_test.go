@@ -88,3 +88,20 @@ func TestName_Refuses(t *testing.T) {
 		t.Errorf("bad colour: %d", code)
 	}
 }
+
+// name lists matches closest first with the closeness in words; inspect says what each variant needs in sentences.
+func TestName_ClosenessInWords(t *testing.T) {
+	for d, want := range map[float64]string{0: "the same to the eye", 0.999: "the same to the eye", 1: "almost the same", 2: "close", 5: "similar", 10: "far off"} {
+		if got := closeness(d); got != want {
+			t.Errorf("closeness(%v) = %q, want %q", d, got, want)
+		}
+	}
+	code, out, _ := runCLI(t, env("RELMU_NO_PACKS", "1"), "name", "#eab308")
+	if code != exitOK || !strings.Contains(out, "#eab308  hue yellow, wheel step h090\n") || strings.Index(out, "Trumpet Gold") > strings.Index(out, "goldenrod2") || strings.Contains(out, "ΔE") {
+		t.Errorf("name: %d\n%s", code, out)
+	}
+	code, out, _ = runCLI(t, env("RELMU_NO_PACKS", "1"), "inspect", "example:dusk")
+	if code != exitOK || !strings.Contains(out, "fits sRGB") || strings.Contains(out, "needs srgb") || !strings.Contains(out, "Status colours stay apart in every kind of colour blindness.") {
+		t.Errorf("inspect: %d\n%s", code, out)
+	}
+}

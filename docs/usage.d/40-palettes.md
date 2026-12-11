@@ -174,13 +174,15 @@ relmu inspect <palette.yaml> [--format FORMAT]
 ```console
 $ relmu inspect ember.yaml
 Ember colours
-  ink    #1b1b1f  srgb  zinc-900 (tailwind), ΔE00 1.15
-  paper  #f7f3ea  srgb  Cheviot (meodai), ΔE00 0.49
-  ember  #e67339  srgb  Camel Red (meodai), ΔE00 0.38
-  ash    #8a8178  srgb  Purri Sticks (meodai), ΔE00 0.61
+  ink    #1b1b1f  fits sRGB  looks like zinc-900 (tailwind)
+  paper  #f7f3ea  fits sRGB  looks like Cheviot (meodai)
+  ember  #e67339  fits sRGB  looks like Camel Red (meodai)
+  ash    #8a8178  fits sRGB  looks like Purri Sticks (meodai)
 Variants
-  dark   needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0044  4 status pairs apart for every colour-vision type
-  light  needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0060  4 status pairs apart for every colour-vision type
+  dark   Every colour fits sRGB. bright-indigo and bright-purple are the most alike (ΔE 0.0069). Status colours stay apart in
+         every kind of colour blindness.
+  light  Every colour fits sRGB. bright-purple and bright-magenta are the most alike (ΔE 0.0200). Status colours stay apart in
+         every kind of colour blindness.
 ```
 
 Each declared colour gets its smallest gamut and nearest name; `--format json` gives each its full passport, as `relmu color`

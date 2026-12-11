@@ -11,13 +11,10 @@ msgstr ""
 msgid "%d colours"
 msgstr ""
 
-msgid "%d of %d status pairs collapse under colour-vision simulation"
+msgid "%d of %d pairs of status colours look alike in some kind of colour blindness."
 msgstr ""
 
 msgid "%d request(s) in %s."
-msgstr ""
-
-msgid "%d status pairs apart for every colour-vision type"
 msgstr ""
 
 msgid "%d texts on %s"
@@ -38,13 +35,16 @@ msgstr ""
 msgid "%s (%s)"
 msgstr ""
 
-msgid "%s (%s), ΔE00 %.2f"
+msgid "%s (%s), %s"
 msgstr ""
 
 msgid "%s already lists %s and its apps"
 msgstr ""
 
 msgid "%s and %s"
+msgstr ""
+
+msgid "%s and %s are the most alike (ΔE %.4f)."
 msgstr ""
 
 msgid "%s changed while relmu ran; run the command again."
@@ -278,7 +278,7 @@ msgstr ""
 msgid "A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more. relmu color prints a colour in every model it knows, and reads each back."
 msgstr ""
 
-msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 106 (negative for light text on dark): Lc 75 suits body text, 60 other text, 45 large or faint text."
+msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text."
 msgstr ""
 
 msgid "Aliases:"
@@ -407,13 +407,16 @@ msgstr ""
 msgid "Details: %s"
 msgstr ""
 
-msgid "Distances are ΔE00 (CIEDE2000); about 1 is just noticeable. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."
-msgstr ""
-
 msgid "Documentation:"
 msgstr ""
 
 msgid "Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."
+msgstr ""
+
+msgid "Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."
+msgstr ""
+
+msgid "Every colour fits %s."
 msgstr ""
 
 msgid "Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
@@ -557,6 +560,12 @@ msgstr ""
 msgid "Name the palette with --palette <palette.yaml>."
 msgstr ""
 
+msgid "Nearest names, closest first"
+msgstr ""
+
+msgid "Nearest tags of the palette"
+msgstr ""
+
 msgid "New here? relmu example lists palettes to try, relmu glossary explains every colour word."
 msgstr ""
 
@@ -567,6 +576,9 @@ msgid "No app picked; nothing to do."
 msgstr ""
 
 msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format."
+msgstr ""
+
+msgid "No generated hues."
 msgstr ""
 
 msgid "No packs found. relmu searches:"
@@ -719,6 +731,9 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+msgid "Status colours stay apart in every kind of colour blindness."
+msgstr ""
+
 msgid "Stopped."
 msgstr ""
 
@@ -833,9 +848,6 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-msgid "WCAG %.2f:1, APCA Lc %.1f"
-msgstr ""
-
 msgid "WCAG 2 %s, APCA %s"
 msgstr ""
 
@@ -935,6 +947,9 @@ msgstr ""
 msgid "against an example palette"
 msgstr ""
 
+msgid "almost the same"
+msgstr ""
+
 msgid "also the nearest tag of this palette `file`"
 msgstr ""
 
@@ -977,7 +992,7 @@ msgstr ""
 msgid "chroma `preset` every generated hue takes from the souls"
 msgstr ""
 
-msgid "closest hues %s / %s, ΔE %.4f"
+msgid "close"
 msgstr ""
 
 msgid "code context"
@@ -1064,7 +1079,16 @@ msgstr ""
 msgid "faint text"
 msgstr ""
 
+msgid "far off"
+msgstr ""
+
 msgid "first wavelength in `nm`"
+msgstr ""
+
+msgid "fits %s"
+msgstr ""
+
+msgid "fits none of the checked gamuts"
 msgstr ""
 
 msgid "five stops from black to gold"
@@ -1137,6 +1161,9 @@ msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr ""
 
 msgid "how readable is brown text on cream?"
+msgstr ""
+
+msgid "hue %s, wheel step %s"
 msgstr ""
 
 msgid "hue name"
@@ -1223,6 +1250,9 @@ msgstr ""
 msgid "look almost the same; relmu parted them as far as it could without changing your colours"
 msgstr ""
 
+msgid "looks like %s (%s)"
+msgstr ""
+
 msgid "lowest %s"
 msgstr ""
 
@@ -1268,9 +1298,6 @@ msgstr ""
 msgid "needs "
 msgstr ""
 
-msgid "needs %s"
-msgstr ""
-
 msgid "needs %s:1 and Lc %s"
 msgstr ""
 
@@ -1298,7 +1325,7 @@ msgstr ""
 msgid "no flag --%s"
 msgstr ""
 
-msgid "no generated hues"
+msgid "no hue: a grey"
 msgstr ""
 
 msgid "no lightness reaches its tier"
@@ -1311,9 +1338,6 @@ msgid "no single wavelength; complementary %.1f nm, purity %.2f"
 msgstr ""
 
 msgid "no such file"
-msgstr ""
-
-msgid "none (achromatic)"
 msgstr ""
 
 msgid "none of the checked gamuts"
@@ -1374,9 +1398,6 @@ msgid "outside the spectral locus, no real light"
 msgstr ""
 
 msgid "pack names only"
-msgstr ""
-
-msgid "palette %s"
 msgstr ""
 
 msgid "palette `file` whose colours the image takes"
@@ -1568,6 +1589,9 @@ msgstr ""
 msgid "side panels"
 msgstr ""
 
+msgid "similar"
+msgstr ""
+
 msgid "smallest gamut"
 msgstr ""
 
@@ -1646,6 +1670,9 @@ msgstr ""
 msgid "the same through help, by another spelling"
 msgstr ""
 
+msgid "the same to the eye"
+msgstr ""
+
 msgid "theme kitty and Zed with your palette"
 msgstr ""
 
@@ -1685,6 +1712,9 @@ msgstr ""
 msgid "using your copy %s"
 msgstr ""
 
+msgid "variant %s"
+msgstr ""
+
 msgid "vocabulary `file` instead of the embedded one"
 msgstr ""
 
@@ -1695,9 +1725,6 @@ msgid "what a word means, as relmu glossary says"
 msgstr ""
 
 msgid "what tier and soul mean"
-msgstr ""
-
-msgid "wheel step"
 msgstr ""
 
 msgid "when to colour the output"

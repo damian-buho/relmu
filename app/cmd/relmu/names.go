@@ -5,6 +5,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"path/filepath"
 	"slices"
@@ -37,7 +38,7 @@ func (a *app) nameCmd() *cobra.Command {
 		Use:   "name <colour>",
 		Short: i18n.T("Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"),
 		Long: i18n.T("Name a colour: hue name, wheel step, nearest entry of each named set and of a palette.") + "\n\n" +
-			i18n.T("Distances are ΔE00 (CIEDE2000); about 1 is just noticeable. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."),
+			i18n.T("Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."),
 		Example: exampleLines(
 			i18n.T("hue name, wheel step and the nearest name of every set"), "relmu name '#eab308'",
 			i18n.T("only the xkcd and CSS names"), "relmu name gold --set xkcd --set css",
@@ -105,23 +106,42 @@ func (a *app) nameCmd() *cobra.Command {
 				_, err := fmt.Fprintln(a.stdout, name)
 				return err
 			}
-			if !a.tsv() {
-				fmt.Fprintln(a.stdout, a.swatch(c)+styleHeading.Render(args[0]))
-			}
-			dash := func(s string) string {
-				if s == "" {
-					return i18n.T("none (achromatic)")
+			if a.tsv() {
+				rows := [][]string{{"hue", out.Hue}, {"wheel", out.Wheel}}
+				for _, m := range out.Sets {
+					rows = append(rows, []string{"set", m.Set, m.Name, m.Hex, fmt.Sprintf("%.2f", m.DeltaE)})
 				}
-				return s
+				for _, m := range out.Palette {
+					rows = append(rows, []string{"palette", m.Variant, m.Name, m.Hex, fmt.Sprintf("%.2f", m.DeltaE)})
+				}
+				a.table(rows, labelled)
+				return nil
 			}
-			rows := [][]string{{i18n.T("hue name"), dash(out.Hue)}, {i18n.T("wheel step"), dash(out.Wheel)}}
-			for _, m := range out.Sets {
-				rows = append(rows, []string{m.Set, fmt.Sprintf("%s  %s  ΔE00 %.2f", m.Name, m.Hex, m.DeltaE)})
+			hue := i18n.T("no hue: a grey")
+			if out.Hue != "" {
+				hue = i18n.Tf("hue %s, wheel step %s", out.Hue, out.Wheel)
 			}
-			for _, m := range out.Palette {
-				rows = append(rows, []string{i18n.Tf("palette %s", m.Variant), fmt.Sprintf("%s  %s  ΔE00 %.2f", m.Name, m.Hex, m.DeltaE)})
+			fmt.Fprintln(a.stdout, a.swatch(c)+styleHeading.Render(args[0])+"  "+hue)
+			titles := map[string]string{}
+			for _, s := range sets {
+				titles[s.ID] = s.Title
 			}
+			byCloseness := slices.Clone(out.Sets)
+			slices.SortStableFunc(byCloseness, func(x, y nameMatch) int { return cmp.Compare(x.DeltaE, y.DeltaE) })
+			rows := make([][]string, 0, len(byCloseness))
+			for _, m := range byCloseness {
+				rows = append(rows, []string{a.hexSwatch(m.Hex) + m.Name, closeness(m.DeltaE), m.Set + ": " + titles[m.Set]})
+			}
+			fmt.Fprintln(a.stdout, "\n"+styleHeading.Render(i18n.T("Nearest names, closest first")))
 			a.table(rows, labelled)
+			if len(out.Palette) > 0 {
+				rows = rows[:0]
+				for _, m := range out.Palette {
+					rows = append(rows, []string{a.hexSwatch(m.Hex) + m.Name, closeness(m.DeltaE), i18n.Tf("variant %s", m.Variant)})
+				}
+				fmt.Fprintln(a.stdout, "\n"+styleHeading.Render(i18n.T("Nearest tags of the palette")))
+				a.table(rows, labelled)
+			}
 			return nil
 		},
 	}
@@ -130,6 +150,21 @@ func (a *app) nameCmd() *cobra.Command {
 	cmd.Flags().StringVar(&variantName, "variant", "", i18n.T("only this palette `variant`"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	return explains(common(cmd, "set", "palette"), "hue", "hue wheel", "named set", "ΔE", "pack", "tag", "variant", "vocabulary")
+}
+
+// closeness says in words how far a ΔE00 distance is.
+func closeness(d float64) string {
+	switch {
+	case d < 1:
+		return i18n.T("the same to the eye")
+	case d < 2:
+		return i18n.T("almost the same")
+	case d < 5:
+		return i18n.T("close")
+	case d < 10:
+		return i18n.T("similar")
+	}
+	return i18n.T("far off")
 }
 
 // nearestTags resolves the palette and returns, per variant, the picked tag nearest c; tags sharing its colour join.

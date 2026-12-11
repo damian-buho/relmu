@@ -61,8 +61,8 @@ func (a *app) passportFacts(p passport.Passport) [][]string {
 		rows = append(rows, []string{i18n.T("temperature"), fmt.Sprintf("%.0f K, Duv %.4f", t.Kelvin, t.Duv)})
 	}
 	rows = append(rows,
-		[]string{i18n.T("on black"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", p.Perception.OnBlack.WCAG, p.Perception.OnBlack.APCA)},
-		[]string{i18n.T("on white"), i18n.Tf("WCAG %.2f:1, APCA Lc %.1f", p.Perception.OnWhite.WCAG, p.Perception.OnWhite.APCA)})
+		[]string{i18n.T("on black"), i18n.Tf("WCAG 2 %s, APCA %s", ratio(p.Perception.OnBlack.WCAG), lc(p.Perception.OnBlack.APCA))},
+		[]string{i18n.T("on white"), i18n.Tf("WCAG 2 %s, APCA %s", ratio(p.Perception.OnWhite.WCAG), lc(p.Perception.OnWhite.APCA))})
 	seen := make([]string, 0, len(contrast.Deficiencies))
 	for _, d := range contrast.Deficiencies {
 		seen = append(seen, d+" "+a.hexSwatch(p.Perception.Vision[d])+p.Perception.Vision[d])
@@ -78,7 +78,7 @@ func (a *app) passportFacts(p passport.Passport) [][]string {
 				best = m
 			}
 		}
-		rows = append(rows, []string{i18n.T("nearest name"), i18n.Tf("%s (%s), ΔE00 %.2f", best.Name, best.Set, best.DeltaE00)})
+		rows = append(rows, []string{i18n.T("nearest name"), i18n.Tf("%s (%s), %s", best.Name, best.Set, closeness(best.DeltaE00))})
 	}
 	return rows
 }
@@ -205,11 +205,11 @@ func (a *app) inspectCmd() *cobra.Command {
 							m = n
 						}
 					}
-					best = i18n.Tf("%s (%s), ΔE00 %.2f", m.Name, m.Set, m.DeltaE00)
+					best = i18n.Tf("looks like %s (%s)", m.Name, m.Set)
 				}
-				smallest := c.Gamut.Smallest
-				if smallest == "" {
-					smallest = i18n.T("none of the checked gamuts")
+				smallest := i18n.Tf("fits %s", gamutTitle(c.Gamut.Smallest))
+				if c.Gamut.Smallest == "" {
+					smallest = i18n.T("fits none of the checked gamuts")
 				}
 				rows = append(rows, []string{c.Name, a.hexSwatch(c.Perception.Shown) + c.Hex, smallest, best})
 			}
@@ -219,15 +219,15 @@ func (a *app) inspectCmd() *cobra.Command {
 			a.table(rows, labelled)
 			rows = nil
 			for _, s := range out.Variants {
-				hues := i18n.T("no generated hues")
+				hues := i18n.T("No generated hues.")
 				if s.ClosestHues != nil {
-					hues = i18n.Tf("closest hues %s / %s, ΔE %.4f", s.ClosestHues.A, s.ClosestHues.B, s.ClosestHues.DeltaE)
+					hues = i18n.Tf("%s and %s are the most alike (ΔE %.4f).", s.ClosestHues.A, s.ClosestHues.B, s.ClosestHues.DeltaE)
 				}
-				vision := i18n.Tf("%d status pairs apart for every colour-vision type", s.VisionPairs)
+				vision := i18n.T("Status colours stay apart in every kind of colour blindness.")
 				if s.VisionFailing > 0 {
-					vision = i18n.Tf("%d of %d status pairs collapse under colour-vision simulation", s.VisionFailing, s.VisionPairs)
+					vision = i18n.Tf("%d of %d pairs of status colours look alike in some kind of colour blindness.", s.VisionFailing, s.VisionPairs)
 				}
-				rows = append(rows, []string{s.Name, i18n.Tf("needs %s", s.WidestGamut), hues, vision})
+				rows = append(rows, []string{s.Name, i18n.Tf("Every colour fits %s.", gamutTitle(s.WidestGamut)) + " " + hues + " " + vision})
 			}
 			if !a.quiet {
 				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.T("Variants")))
@@ -239,6 +239,27 @@ func (a *app) inspectCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	return explains(cmd, "gamut", "hue", "tag", "variant", "colour-vision deficiency", "rule pack", "vocabulary")
+}
+
+// gamutTitle is a gamut’s usual name: sRGB, Display P3 …
+func gamutTitle(name string) string {
+	switch name {
+	case "srgb":
+		return "sRGB"
+	case "display-p3":
+		return "Display P3"
+	case "dci-p3":
+		return "DCI-P3"
+	case "a98-rgb":
+		return "Adobe RGB (1998)"
+	case "prophoto-rgb":
+		return "ProPhoto RGB"
+	case "rec2020":
+		return "Rec. 2020"
+	case "acescg":
+		return "ACEScg"
+	}
+	return name
 }
 
 // widestGamut is the widest of the checked gamuts any picked tag of v needs, by xy area.

@@ -6,14 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
-msgid "%d of %d status pairs collapse under colour-vision simulation"
-msgstr "%d de %d pares de estado colapsan en la simulación de visión del color"
-
 msgid "%d request(s) in %s."
 msgstr "%d solicitud(es) en %s."
-
-msgid "%d status pairs apart for every colour-vision type"
-msgstr "%d pares de estado se distinguen en todos los tipos de visión del color"
 
 msgid "%q is not a hex digit"
 msgstr "%q no es un dígito hexadecimal"
@@ -23,9 +17,6 @@ msgstr "%q no es un número"
 
 msgid "%q takes no percentage"
 msgstr "%q no admite porcentaje"
-
-msgid "%s (%s), ΔE00 %.2f"
-msgstr "%s (%s), ΔE00 %.2f"
 
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
@@ -360,9 +351,6 @@ msgstr "Variantes"
 msgid "Video"
 msgstr "Vídeo"
 
-msgid "WCAG %.2f:1, APCA Lc %.1f"
-msgstr "WCAG %.2f:1, APCA Lc %.1f"
-
 msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "`ratio` WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)"
 
@@ -404,9 +392,6 @@ msgstr "construyendo %s…"
 
 msgid "can’t read %q as a flag"
 msgstr "no se puede leer %q como opción"
-
-msgid "closest hues %s / %s, ΔE %.4f"
-msgstr "tonos más cercanos %s / %s, ΔE %.4f"
 
 msgid "colour vision"
 msgstr "visión del color"
@@ -486,9 +471,6 @@ msgstr "más que cualquier gamut comprobado"
 msgid "nearest name"
 msgstr "nombre más cercano"
 
-msgid "needs %s"
-msgstr "requiere %s"
-
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "nunca pregunta; falla cuando falta un argumento"
 
@@ -498,9 +480,6 @@ msgstr "no existe la opción -%s"
 msgid "no flag --%s"
 msgstr "no existe la opción --%s"
 
-msgid "no generated hues"
-msgstr "sin tonos generados"
-
 msgid "no single wavelength (achromatic)"
 msgstr "sin longitud de onda única (acromático)"
 
@@ -509,9 +488,6 @@ msgstr "sin longitud de onda única; complementaria %.1f nm, pureza %.2f"
 
 msgid "no such file"
 msgstr "no existe el archivo"
-
-msgid "none (achromatic)"
-msgstr "ninguno (acromático)"
 
 msgid "none of the checked gamuts"
 msgstr "ninguno de los gamuts comprobados"
@@ -542,9 +518,6 @@ msgstr "fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
 
 msgid "outside the spectral locus, no real light"
 msgstr "fuera del locus espectral, no es luz real"
-
-msgid "palette %s"
-msgstr "paleta %s"
 
 msgid "permission denied"
 msgstr "permiso denegado"
@@ -638,9 +611,6 @@ msgstr "`archivo` de vocabulario en lugar del integrado"
 
 msgid "waiting for the answer…"
 msgstr "esperando la respuesta…"
-
-msgid "wheel step"
-msgstr "paso de la rueda"
 
 msgid "when to colour the output"
 msgstr "cuándo colorear la salida"

@@ -26,7 +26,7 @@ Also: ansi, ansi16, ansi256.
 
 ## APCA
 
-Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 106 (negative for light text on dark): Lc 75 suits body text, 60 other text, 45 large or faint text.
+Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text.
 
 Also: lc, apca lc.
 

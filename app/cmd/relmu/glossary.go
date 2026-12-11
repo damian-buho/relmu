@@ -26,7 +26,7 @@ func glossary() []entry {
 	terms := []entry{
 		{"accent", nil, i18n.T("The palette’s signature colour: links, highlights, the cursor. A tag like any other.")},
 		{"ANSI colours", []string{"ansi", "ansi16", "ansi256"}, i18n.T("The 16 colours terminals name black, red, green, yellow, blue, magenta, cyan and white, each with a bright twin. Programs like ls and git colour their output with them; ansi256 adds a fixed 240-colour grid.")},
-		{"APCA", []string{"lc", "apca lc"}, i18n.T("Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 106 (negative for light text on dark): Lc 75 suits body text, 60 other text, 45 large or faint text.")},
+		{"APCA", []string{"lc", "apca lc"}, i18n.T("Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text.")},
 		{"base16", []string{"base24", "tinted theming"}, i18n.T("A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight. relmu exports it and renders Tinted Theming template repositories.")},
 		{"chroma", []string{"c", "colourfulness", "colorfulness", "saturation"}, i18n.T("How colourful a colour is: 0 is grey, higher is more vivid. The C of OKLCH; about 0.37 is the most a screen shows.")},
 		{"colour model", []string{"color model", "model", "notation"}, i18n.T("A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more. relmu color prints a colour in every model it knows, and reads each back.")},

@@ -55,7 +55,7 @@ Formats (← also read by --from), with the apps relmu use themes through them:
   terminal-sexy ←     (solo lectura)
 
 Words used here:
-  tier        The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
   base16      A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight.
   palette     A relmu YAML file: named colours, and per variant which colour serves which tag.
