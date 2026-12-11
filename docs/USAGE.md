@@ -222,8 +222,8 @@ relmu color <colour> [--to <model>] [--json|--plain]
 ```console
 $ relmu color 'oklch(70% 0.3 150)'
 oklch(70% 0.3 150)
-  RGB          hex           #00cb00
-               rgb           rgb(0 203 0)
+  RGB          hex           #00c248
+               rgb           rgb(0 194 72)
                srgb          color(srgb -0.4526 0.7968 -0.0839)
                srgb-linear   color(srgb-linear -0.1728 0.5984 -0.0077)
                display-p3    color(display-p3 -0.2087 0.7814 0.2008)
@@ -232,14 +232,14 @@ oklch(70% 0.3 150)
                prophoto-rgb  color(prophoto-rgb 0.286 0.6845 0.2111)
                rec2020       color(rec2020 0.3638 0.7725 0.2694)
                acescg        acescg(0.0969 0.5361 0.0553)
-  Cylindrical  hsl           hsl(120 100% 39.84%)
-               hsv           hsv(120 100% 79.68%)
-               hsi           hsi(120 100% 26.56%)
-               hwb           hwb(120 0% 20.32%)
-               hcg           hcg(120 79.68% 0%)
-  Subtractive  cmy           cmy(1 0.2032 1)
-               cmyk          device-cmyk(1 0 1 0.2032)
-               ryb           ryb(0.2032 1 1)
+  Cylindrical  hsl           hsl(142.17 100% 38.03%)
+               hsv           hsv(142.17 100% 76.06%)
+               hsi           hsi(142.17 100% 34.72%)
+               hwb           hwb(142.17 0% 23.94%)
+               hcg           hcg(142.17 76.06% 0%)
+  Subtractive  cmy           cmy(1 0.2394 0.719)
+               cmyk          device-cmyk(1 0 0.6305 0.2394)
+               ryb           ryb(0.2394 0.7948 1)
   CIE          xyz-d65       color(xyz-d65 0.141339 0.390682 0.060666)
                xyz-d50       color(xyz-d50 0.154034 0.390097 0.050189)
                xyy           xyy(0.2385 0.6592 0.3907)
@@ -254,20 +254,20 @@ oklch(70% 0.3 150)
                hunter-lab    hunter-lab(62.5 -66.72 35.93)
   Perceptual   oklab         oklab(70% -0.2598 0.15)
                oklch         oklch(70% 0.3 150)
-               okhsl         okhsl(142.5 100% 68.63%)
-               okhsv         okhsv(142.5 100% 81.33%)
+               okhsl         okhsl(147.07 100% 66.19%)
+               okhsv         okhsv(147.07 100% 77.94%)
                cam16-ucs     cam16-ucs(68.15 -39.08 23.49)
                hct           hct(148.93 111.48 68.8)
                jzazbz        jzazbz(0.133095 -0.132395 0.103356)
                jzczhz        jzczhz(0.133095 0.167961 142.02)
                ictcp         ictcp(0.477464 -0.291426 -0.082502)
-  Video        yiq           yiq(0.4674 -0.2185 -0.4164)
-               yuv           yuv(0.4677 -0.2302 -0.4103)
-               ycbcr-601     ycbcr-601(118.43 68.87 53.27)
-               ycbcr-709     ycbcr-709(140.8 59.21 46.94)
+  Video        yiq           yiq(0.4784 -0.299 -0.3101)
+               yuv           yuv(0.4785 -0.0972 -0.4198)
+               ycbcr-601     ycbcr-601(120.8 103.03 51.54)
+               ycbcr-709     ycbcr-709(139.58 93.81 47.73)
                ycbcr-2020    ycbcr-2020(155.13 84.43 86.75)
-               ycocg         ycocg(0.3984 0 0.3984)
-  Terminal     ansi256       40
+               ycocg         ycocg(0.4506 -0.1405 0.3101)
+  Terminal     ansi256       70
                ansi16        2
 
   gamut           outside sRGB; CSS gamut mapping gives oklch(70.91% 0.2103 147.07) (#00c248), ΔE 0.0910
@@ -278,7 +278,7 @@ oklch(70% 0.3 150)
   on white        WCAG 2.38:1, APCA Lc 46.2
   colour vision   protan #c4af39, deutan #b3a352, tritan #00bda8
   hue name        green, h150
-  nearest name    Vivid Malachite (meodai), ΔE00 6.56
+  nearest name    vivid yellowish green (iscc-nbs), ΔE00 5.71
 ```
 
 On a terminal a swatch of the colour heads the output. Models grouped by family: RGB spaces (CSS `color()` spaces plus
@@ -288,9 +288,13 @@ HSLuv, HPLuv, Hunter Lab), perceptual (OKLab, OKLCH, Okhsl, Okhsv, CAM16-UCS und
 Material’s HCT, Jzazbz, JzCzhz, ICtCp with white at 203 cd/m²), video (YIQ, PAL YUV, 8-bit studio-range YCbCr after
 BT.601, BT.709 and BT.2020, YCoCg) and the nearest xterm colour. `--to <model>` prints that one notation.
 
-Models defined on sRGB (hex, `rgb`, the cylindrical, subtractive and video ones, the ANSI indexes) clamp a colour
-outside sRGB per channel; the wide-gamut and CIE models keep it. The mapped colour on the `gamut` line is the CSS
-Color 4 gamut mapping, which keeps hue and lightness closer. Contrast is measured on the mapped colour. Munsell and
+Models defined on sRGB (hex, `rgb`, the cylindrical and subtractive ones, Okhsl, Okhsv, YIQ, YUV, BT.601 and BT.709
+YCbCr, YCoCg, the ANSI indexes) show a colour outside sRGB as the mapped colour on the `gamut` line, the CSS Color 4
+gamut mapping, which keeps hue and lightness closer than clamping each channel; `--json` marks those notations
+`mapped`. The wide-gamut, CIE and perceptual models keep the colour itself. Contrast is measured on the mapped colour.
+Okhsl and Okhsv saturation can pass 100 % for colours inside sRGB (pure blue reads `okhsl(264.05 102.34% 36.66%)`):
+the OKLab hue line leaves sRGB before the primary, and relmu keeps the raw value as Ottosson’s reference and culori
+do, so it reads back to the same colour. Munsell and
 Pantone are left out: relmu bundles no proprietary colour system.
 
 Below the models comes the colour’s passport. `smallest gamut` is the narrowest of sRGB, Display P3, DCI-P3, A98,

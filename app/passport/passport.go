@@ -38,6 +38,8 @@ type Notation struct {
 	Model  string `json:"model"`
 	Family string `json:"family"`
 	Value  string `json:"value"`
+	// Mapped says the model, defined on sRGB, shows the colour mapped into sRGB (CSS Color 4).
+	Mapped bool `json:"mapped,omitempty"`
 }
 
 // Gamut is the narrowest checked space holding the colour and its fit in each.
@@ -110,9 +112,11 @@ type Match struct {
 
 // For describes c.
 func For(c color.Color, opt Options) Passport {
-	p := Passport{Color: c.String(), Hex: c.Hex()}
+	shown := gamut.MapCSS(c)
+	p := Passport{Color: c.String(), Hex: shown.Hex()}
 	for _, m := range color.Models {
-		p.Notations = append(p.Notations, Notation{Model: m.Name, Family: string(m.Family), Value: m.String(c)})
+		v, mapped := gamut.ForModel(m, c)
+		p.Notations = append(p.Notations, Notation{Model: m.Name, Family: string(m.Family), Value: m.String(v), Mapped: mapped})
 	}
 	if s := gamut.Smallest(c); s != nil {
 		p.Gamut.Smallest = s.Name
@@ -136,7 +140,6 @@ func For(c color.Color, opt Options) Passport {
 	if k, duv, ok := spectral.WhiteCCT(c); ok {
 		p.Physical.CCT = &Temperature{Kelvin: round(k, 0), Duv: round(duv, 4)}
 	}
-	shown := gamut.MapCSS(c)
 	black, white := color.OKLCH(0, 0, 0), color.OKLCH(1, 0, 0)
 	p.Perception = Perception{
 		Shown: shown.Hex(), Luminance: round(contrast.Luminance(shown), 4),

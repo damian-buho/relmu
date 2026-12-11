@@ -47,6 +47,8 @@ type Model struct {
 	From       func([]float64) Color
 	// Format replaces the component notation, as hex and the ANSI indexes do.
 	Format func(Color) string
+	// SRGB marks a model defined on sRGB, which clamps each channel of an out-of-gamut colour; show it gamut-mapped.
+	SRGB bool
 }
 
 // String is c in the model’s notation, with `/ alpha` when translucent.
@@ -108,9 +110,9 @@ func rgbModel(s *RGBSpace, css bool) Model {
 	return m
 }
 
-func ycbcrModel(name string, k [2]float64) Model {
+func ycbcrModel(name string, k [2]float64, srgb bool) Model {
 	return Model{
-		Name: name, Family: FamilyVideo, Components: []Component{free2, free2, free2},
+		Name: name, SRGB: srgb, Family: FamilyVideo, Components: []Component{free2, free2, free2},
 		To:   three(func(c Color) (float64, float64, float64) { return c.YCbCr(k) }),
 		From: from3(func(y, cb, cr float64) Color { return FromYCbCr(k, y, cb, cr) }),
 	}
@@ -130,8 +132,8 @@ func index(f func(Color) int) func(Color) string {
 
 // Models lists every model relmu prints, grouped by family in display order.
 var Models = []Model{
-	{Name: "hex", Family: FamilyRGB, Format: Color.Hex},
-	{Name: "rgb", Family: FamilyRGB, Format: Color.RGBString},
+	{Name: "hex", SRGB: true, Family: FamilyRGB, Format: Color.Hex},
+	{Name: "rgb", SRGB: true, Family: FamilyRGB, Format: Color.RGBString},
 	rgbModel(SRGBSpace, true),
 	rgbModel(SRGBLinearSpace, true),
 	rgbModel(DisplayP3, true),
@@ -141,19 +143,19 @@ var Models = []Model{
 	rgbModel(Rec2020, true),
 	rgbModel(ACEScg, false),
 
-	{Name: "hsl", Family: FamilyCylindrical, Format: Color.HSLString},
-	{Name: "hsv", Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HSV), From: from3(FromHSV)},
-	{Name: "hsi", Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HSI), From: from3(FromHSI)},
-	{Name: "hwb", Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HWB), From: from3(FromHWB)},
-	{Name: "hcg", Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HCG), From: from3(FromHCG)},
+	{Name: "hsl", SRGB: true, Family: FamilyCylindrical, Format: Color.HSLString},
+	{Name: "hsv", SRGB: true, Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HSV), From: from3(FromHSV)},
+	{Name: "hsi", SRGB: true, Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HSI), From: from3(FromHSI)},
+	{Name: "hwb", SRGB: true, Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HWB), From: from3(FromHWB)},
+	{Name: "hcg", SRGB: true, Family: FamilyCylindrical, Components: []Component{hue, unitPct, unitPct}, To: three(Color.HCG), From: from3(FromHCG)},
 
-	{Name: "cmy", Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.CMY), From: from3(func(c, m, y float64) Color { return FromSRGB(1-c, 1-m, 1-y) })},
+	{Name: "cmy", SRGB: true, Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.CMY), From: from3(func(c, m, y float64) Color { return FromSRGB(1-c, 1-m, 1-y) })},
 	{
-		Name: "cmyk", Family: FamilySubtractive, Prefix: "device-cmyk(", Components: []Component{unit, unit, unit, unit},
+		Name: "cmyk", SRGB: true, Family: FamilySubtractive, Prefix: "device-cmyk(", Components: []Component{unit, unit, unit, unit},
 		To:   func(c Color) []float64 { cy, m, y, k := c.CMYK(); return []float64{cy, m, y, k} },
 		From: func(v []float64) Color { return FromCMYK(v[0], v[1], v[2], v[3]) },
 	},
-	{Name: "ryb", Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.RYB), From: from3(FromRYB)},
+	{Name: "ryb", SRGB: true, Family: FamilySubtractive, Components: []Component{unit, unit, unit}, To: three(Color.RYB), From: from3(FromRYB)},
 
 	{Name: "xyz-d65", Family: FamilyCIE, Prefix: "color(xyz-d65 ", Components: []Component{unit6, unit6, unit6}, To: three(Color.XYZ), From: from3(FromXYZ)},
 	{Name: "xyz-d50", Family: FamilyCIE, Prefix: "color(xyz-d50 ", Components: []Component{unit6, unit6, unit6}, To: three(Color.XYZD50), From: from3(FromXYZD50)},
@@ -179,8 +181,8 @@ var Models = []Model{
 
 	{Name: "oklab", Family: FamilyPerceptual, Format: Color.OKLabString},
 	{Name: "oklch", Family: FamilyPerceptual, Format: Color.String},
-	{Name: "okhsl", Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsl), From: from3(FromOkhsl)},
-	{Name: "okhsv", Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsv), From: from3(FromOkhsv)},
+	{Name: "okhsl", SRGB: true, Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsl), From: from3(FromOkhsl)},
+	{Name: "okhsv", SRGB: true, Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsv), From: from3(FromOkhsv)},
 	{Name: "cam16-ucs", Family: FamilyPerceptual, Components: []Component{lab100, free2, free2}, To: three(Color.CAM16UCS), From: from3(FromCAM16UCS)},
 	{Name: "hct", Family: FamilyPerceptual, Components: []Component{hue, free2, lab100}, To: three(Color.HCT), From: from3(FromHCT)},
 	{Name: "jzazbz", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.Jzazbz), From: from3(FromJzazbz)},
@@ -190,15 +192,15 @@ var Models = []Model{
 	},
 	{Name: "ictcp", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.ICtCp), From: from3(FromICtCp)},
 
-	{Name: "yiq", Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YIQ), From: from3(FromYIQ)},
-	{Name: "yuv", Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YUV), From: from3(FromYUV)},
-	ycbcrModel("ycbcr-601", BT601),
-	ycbcrModel("ycbcr-709", BT709),
-	ycbcrModel("ycbcr-2020", BT2020),
-	{Name: "ycocg", Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YCoCg), From: from3(FromYCoCg)},
+	{Name: "yiq", SRGB: true, Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YIQ), From: from3(FromYIQ)},
+	{Name: "yuv", SRGB: true, Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YUV), From: from3(FromYUV)},
+	ycbcrModel("ycbcr-601", BT601, true),
+	ycbcrModel("ycbcr-709", BT709, true),
+	ycbcrModel("ycbcr-2020", BT2020, false),
+	{Name: "ycocg", SRGB: true, Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YCoCg), From: from3(FromYCoCg)},
 
-	{Name: "ansi256", Family: FamilyTerminal, Format: index(ANSI256)},
-	{Name: "ansi16", Family: FamilyTerminal, Format: index(ANSI16)},
+	{Name: "ansi256", SRGB: true, Family: FamilyTerminal, Format: index(ANSI256)},
+	{Name: "ansi16", SRGB: true, Family: FamilyTerminal, Format: index(ANSI16)},
 }
 
 // ModelByName finds a model by its Name.

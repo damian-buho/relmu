@@ -149,3 +149,24 @@ func TestMapInto_ColorjsParity(t *testing.T) {
 		}
 	}
 }
+
+// ForModel maps only for a model defined on sRGB, and only once the colour leaves sRGB.
+func TestForModel_EdgeOfSRGB(t *testing.T) {
+	hsl, lab := color.Models[0], color.Model{}
+	for _, m := range color.Models {
+		if m.Name == "hsl" {
+			hsl = m
+		}
+	}
+	inside, outside := color.FromSRGB(1, 0.5, 0), color.FromSRGB(1+10*Eps, 0.5, 0)
+	for _, tc := range []struct {
+		m      color.Model
+		c      color.Color
+		mapped bool
+	}{{hsl, inside, false}, {hsl, outside, true}, {lab, outside, false}} {
+		got, mapped := ForModel(tc.m, tc.c)
+		if mapped != tc.mapped || (mapped && got != MapCSS(tc.c)) || (!mapped && got != tc.c) {
+			t.Errorf("%s %v: got %v mapped %v", tc.m.Name, tc.c, got, mapped)
+		}
+	}
+}

@@ -21,7 +21,8 @@
       "properties": {
         "model": { "type": "string" },
         "family": { "enum": ["rgb", "cylindrical", "subtractive", "cie", "perceptual", "video", "terminal"] },
-        "value": { "type": "string", "description": "Reads back as input, RYB excepted." }
+        "value": { "type": "string", "description": "Reads back as input, RYB excepted." },
+        "mapped": { "type": "boolean", "description": "The model is defined on sRGB and shows the colour mapped into sRGB by CSS Color 4 gamut mapping." }
       }
     },
     "gamut": {

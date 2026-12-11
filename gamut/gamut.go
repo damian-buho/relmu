@@ -44,6 +44,14 @@ func ClipChroma(c color.Color) color.Color {
 // MapCSS is the CSS Color 4 §13.2 gamut mapping into sRGB: chroma reduction with a JND-bounded clip.
 func MapCSS(c color.Color) color.Color { return MapInto(c, color.SRGBSpace) }
 
+// ForModel is the colour model m shows for c: mapped into sRGB by MapCSS when m is defined on sRGB and c lies outside, else c.
+func ForModel(m color.Model, c color.Color) (shown color.Color, mapped bool) {
+	if !m.SRGB || InSRGB(c, Eps) {
+		return c, false
+	}
+	return MapCSS(c), true
+}
+
 // MapInto is the CSS Color 4 §13.2 gamut mapping into any RGB space.
 func MapInto(c color.Color, s *color.RGBSpace) color.Color {
 	if c.L >= 1 {

@@ -172,3 +172,15 @@ func deltaEOK(a, b Color) float64 {
 	l2, a2, b2 := b.OKLab()
 	return math.Sqrt((l1-l2)*(l1-l2) + (a1-a2)*(a1-a2) + (b1-b2)*(b1-b2))
 }
+
+// SRGB marks exactly the models that clamp an out-of-gamut colour per sRGB channel.
+func TestModels_SRGBMarksTheClampingOnes(t *testing.T) {
+	c := MustParse("oklch(70% 0.3 150)")
+	r, g, b := c.SRGB()
+	clamped := FromSRGB(clamp01(r), clamp01(g), clamp01(b))
+	for _, m := range Models {
+		if clamps := m.String(c) == m.String(clamped); clamps != m.SRGB {
+			t.Errorf("%s: clamps %v, SRGB %v", m.Name, clamps, m.SRGB)
+		}
+	}
+}

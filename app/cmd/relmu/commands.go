@@ -25,7 +25,8 @@ import (
 func notate(c color.Color) map[string]any {
 	out := map[string]any{"inSRGB": gamut.InSRGB(c, gamut.Eps)}
 	for _, m := range color.Models {
-		out[m.Name] = m.String(c)
+		v, _ := gamut.ForModel(m, c)
+		out[m.Name] = m.String(v)
 	}
 	return out
 }
@@ -103,7 +104,9 @@ func (a *app) colorCmd() *cobra.Command {
 			}
 			if to != "" {
 				a.log.Debug("one model", "model", model.Name, "input", args[0])
-				_, err := fmt.Fprintln(a.stdout, model.String(c))
+				v, mapped := gamut.ForModel(model, c)
+				a.log.Debug("one model", "model", model.Name, "mapped", mapped)
+				_, err := fmt.Fprintln(a.stdout, model.String(v))
 				return err
 			}
 			pp, err := a.passport(c)
@@ -120,8 +123,8 @@ func (a *app) colorCmd() *cobra.Command {
 			shown := color.MustParse(pp.Perception.Shown)
 			facts := a.passportFacts(pp)
 			if a.plain {
-				for _, m := range color.Models {
-					fmt.Fprintln(a.stdout, m.Name+"\t"+m.String(c))
+				for _, n := range pp.Notations {
+					fmt.Fprintln(a.stdout, n.Model+"\t"+n.Value)
 				}
 				a.table(facts, labelled)
 				return nil
@@ -133,7 +136,7 @@ func (a *app) colorCmd() *cobra.Command {
 				if i == 0 || color.Models[i-1].Family != m.Family {
 					family = familyTitle(m.Family)
 				}
-				rows[i] = []string{family, m.Name, m.String(c)}
+				rows[i] = []string{family, m.Name, pp.Notations[i].Value}
 			}
 			a.log.Debug("colour models", "count", len(rows), "smallest", pp.Gamut.Smallest)
 			a.table(rows, func(row, col int) lipgloss.Style {
