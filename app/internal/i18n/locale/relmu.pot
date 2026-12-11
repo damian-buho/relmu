@@ -218,6 +218,9 @@ msgstr ""
 msgid "A relmu YAML file: named colours, and per variant which colour serves which tag. Build turns it into every app’s theme. relmu example shows four."
 msgstr ""
 
+msgid "A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes."
+msgstr ""
+
 msgid "A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app."
 msgstr ""
 
@@ -762,6 +765,9 @@ msgid "all pass"
 msgstr ""
 
 msgid "also the nearest tag of this palette `file`"
+msgstr ""
+
+msgid "an example palette as kitty themes, one per variant"
 msgstr ""
 
 msgid "an example palette, no file needed"

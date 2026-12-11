@@ -22,7 +22,9 @@ import (
 	"kiota.ch/damian-buho/relmu/app/format/base16"
 	"kiota.ch/damian-buho/relmu/app/format/builtin"
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
+	"kiota.ch/damian-buho/relmu/app/pack"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/examples"
 	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
 )
 
@@ -39,10 +41,12 @@ func (a *app) convertCmd() *cobra.Command {
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
 			i18n.T("A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.") + "\n\n" +
 			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
+			i18n.T("A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes.") + "\n\n" +
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
 		Example: exampleLines(
 			i18n.T("a Konsole scheme as an OpenCode theme, on stdout"), "relmu convert ember-dark.colorscheme --to opencode",
 			i18n.T("any theme as a relmu palette to edit and build"), "relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml",
+			i18n.T("an example palette as kitty themes, one per variant"), "relmu convert example:dusk --to kitty --output out/",
 			i18n.T("from a pipe, naming the input format"), "relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme",
 			i18n.T("CSS custom properties with your own prefix"), "relmu convert ember-dark.colorscheme --to css --option prefix=ember",
 			i18n.T("into a directory, replacing files from an earlier run"), "relmu convert ember-dark.colorscheme --to kitty --output out/ --force",
@@ -57,7 +61,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if (to == "") == (templates == "") {
 				return usageErr("Name exactly one of --to and --templates.")
 			}
-			im, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
+			source, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
 			if err != nil {
 				return err
 			}
@@ -68,7 +72,7 @@ func (a *app) convertCmd() *cobra.Command {
 				if err != nil {
 					return err
 				}
-				opt.Faithful = true
+				opt.Faithful = source != relmuFormat
 				if theme, err = palette.Resolve(p, opt); err != nil {
 					return badInput(fmt.Errorf("%s: %w", origin, err))
 				}
@@ -78,7 +82,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			a.log.Debug("converted", "input", origin, "from", im.Name(), "to", to, "templates", templates, "files", len(files), "output", outDir)
+			a.log.Debug("converted", "input", origin, "from", source, "to", to, "templates", templates, "files", len(files), "output", outDir)
 			if err := a.convertReport(theme); err != nil {
 				return err
 			}
@@ -95,26 +99,33 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	cmd.Long += "\n\n" + formatList(a)
-	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary")
+	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary", "pack", "nudge")
 }
 
 // importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.
-func (a *app) importFile(reg *format.Registry, input, from, vocabPath string) (format.Importer, *palette.Palette, string, error) {
+func (a *app) importFile(reg *format.Registry, input, from, vocabPath string) (string, *palette.Palette, string, error) {
 	if input == "-" && from == "" {
-		return nil, nil, "", usageErr("Reading stdin needs --from <format>.")
+		return "", nil, "", usageErr("Reading stdin needs --from <format>.")
 	}
-	data, origin, err := a.readInput(input)
+	file, err := a.palettePath(input)
 	if err != nil {
-		return nil, nil, "", err
+		return "", nil, "", err
+	}
+	data, origin, err := a.readInput(file)
+	if err != nil {
+		return "", nil, "", err
+	}
+	if p, ok, err := a.relmuPalette(input, from, data, origin); ok {
+		return relmuFormat, p, origin, err
 	}
 	im, err := a.importer(reg, input, from, data)
 	if err != nil {
-		return nil, nil, "", err
+		return "", nil, "", err
 	}
 	if v, ok := im.(format.Vocabularied); ok && vocabPath != "" {
 		vocab, err := vocabulary.Load(vocabPath)
 		if err != nil {
-			return nil, nil, "", badInput(err)
+			return "", nil, "", badInput(err)
 		}
 		im = v.WithVocabulary(vocab)
 		a.log.Debug("importer vocabulary", "format", im.Name(), "vocabulary", vocabPath)
@@ -125,13 +136,31 @@ func (a *app) importFile(reg *format.Registry, input, from, vocabPath string) (f
 	}
 	p, err := im.Import(data)
 	if err != nil {
-		return nil, nil, "", badInput(fmt.Errorf("%s: %w", origin, err))
+		return "", nil, "", badInput(fmt.Errorf("%s: %w", origin, err))
 	}
 	if p.Name == "" {
 		p.Name = strings.TrimSuffix(filepath.Base(origin), filepath.Ext(origin))
 		a.log.Debug("theme names nothing, named after its file", "input", origin, "name", p.Name)
 	}
-	return im, p, origin, nil
+	return im.Name(), p, origin, nil
+}
+
+// relmuPalette parses a relmu palette: --from relmu, an example: or pack: reference, or a .yaml file that is one.
+func (a *app) relmuPalette(input, from string, data []byte, origin string) (*palette.Palette, bool, error) {
+	ref := strings.HasPrefix(input, examples.Scheme) || strings.HasPrefix(input, pack.Scheme)
+	yamlFile := from == "" && slices.Contains([]string{".yaml", ".yml"}, strings.ToLower(filepath.Ext(input)))
+	if from != relmuFormat && !ref && !yamlFile {
+		return nil, false, nil
+	}
+	p, err := palette.Parse(data, origin)
+	a.log.Debug("relmu palette", "input", input, "from", from, "ref", ref, "yaml", yamlFile, "error", err)
+	if err != nil && yamlFile && !ref {
+		return nil, false, nil
+	}
+	if err != nil {
+		return nil, true, badInput(err)
+	}
+	return p, true, nil
 }
 
 // importer picks the --from format, else the one claiming the input’s suffix and content.

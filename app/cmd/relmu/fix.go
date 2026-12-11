@@ -50,15 +50,18 @@ func (a *app) fixCmd() *cobra.Command {
 					return err
 				}
 			}
-			im, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
+			source, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
 			if err != nil {
 				return err
 			}
-			if err := writable(im.Name()); err != nil {
+			if source == relmuFormat {
+				return usageErr("fix writes app formats; relmu build checks a relmu palette.")
+			}
+			if err := writable(source); err != nil {
 				return err
 			}
 			if to == "" {
-				to = im.Name()
+				to = source
 			}
 			var theme *palette.Theme
 			var files map[string][]byte
@@ -93,7 +96,7 @@ func (a *app) fixCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			a.log.Debug("fixed", "input", origin, "from", im.Name(), "to", to, "files", len(files), "failures", report.Failures)
+			a.log.Debug("fixed", "input", origin, "from", source, "to", to, "files", len(files), "failures", report.Failures)
 			switch {
 			case a.quiet:
 			case a.json:

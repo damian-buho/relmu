@@ -5,12 +5,14 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/examples"
 )
 
 // konsoleFormat is the Konsole format name.
@@ -224,5 +226,35 @@ func TestConvert_VocabularyReachesImporter(t *testing.T) {
 		if code != exitOK || !strings.Contains(out, c.want) {
 			t.Errorf("%v: %d, want %q in\n%s%s", c.args, code, c.want, out, errb)
 		}
+	}
+}
+
+// A relmu palette converts by example: reference or --from relmu on stdin, nudged as build nudges it.
+func TestConvert_FromRelmu(t *testing.T) {
+	dusk, ok, err := examples.Ref("example:dusk")
+	if !ok || err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{
+		{"convert", "example:dusk"},
+		{"convert", "--from", relmuFormat, "-"},
+	} {
+		dir := t.TempDir()
+		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir(), "--json")...)
+		var report struct{ Failures int }
+		if code != exitOK || json.NewDecoder(strings.NewReader(errb[strings.Index(errb, "{"):])).Decode(&report) != nil || report.Failures != 0 {
+			t.Fatalf("%v: %d failures %d, not nudged: %q", args, code, report.Failures, errb)
+		}
+		if _, err := os.Stat(filepath.Join(dir, "dusk-light.conf")); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+// fix refuses a relmu palette and names build instead.
+func TestFix_RelmuPaletteIsUsage(t *testing.T) {
+	code, _, errb := runCLI(t, env(), "fix", "example:dusk")
+	if code != exitUsage || !strings.Contains(errb, "relmu build") {
+		t.Errorf("%d %q", code, errb)
 	}
 }
