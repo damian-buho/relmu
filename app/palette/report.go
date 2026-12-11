@@ -39,10 +39,10 @@ type VariantReport struct {
 	Name    string          `json:"name"`
 	Kind    string          `json:"kind"`
 	Tags    []TagReport     `json:"tags"`
-	Pairs   []PairReport    `json:"pairs"`
+	TextOnBackground []PairReport `json:"textOnBackground"`
 	Closest []HuePair       `json:"closest"`
-	Vision  []VisionPair    `json:"vision"`
-	Nudges  []NudgeReport   `json:"nudges"`
+	StatusColors []VisionPair `json:"statusColors"`
+	Adjustments  []AdjustmentReport   `json:"adjustments"`
 	Mapped  []MappingReport `json:"mapped"`
 }
 
@@ -100,9 +100,9 @@ type VisionMeasure struct {
 	DeltaE00 float64 `json:"deltaE00"`
 }
 
-// NudgeReport is a Nudge with its colours spelled out.
-type NudgeReport struct {
-	Nudge
+// AdjustmentReport is a Adjustment with its colours spelled out.
+type AdjustmentReport struct {
+	Adjustment
 	FromL   float64 `json:"fromL"`
 	ToL     float64 `json:"toL"`
 	FromHex string  `json:"fromHex"`
@@ -150,23 +150,23 @@ func (t *Theme) Report() (*Report, error) {
 			if rp.Hard && !pass {
 				r.Failures++
 			}
-			vr.Pairs = append(vr.Pairs, PairReport{rp, contrast.WCAG(a, b), math.Abs(contrast.APCA(a, b)), pass})
+			vr.TextOnBackground = append(vr.TextOnBackground, PairReport{rp, contrast.WCAG(a, b), math.Abs(contrast.APCA(a, b)), pass})
 		}
 		closest, err := t.closest(v)
 		if err != nil {
 			return nil, err
 		}
 		vr.Closest = closest
-		if vr.Vision, err = t.vision(v); err != nil {
+		if vr.StatusColors, err = t.vision(v); err != nil {
 			return nil, err
 		}
-		for _, vp := range vr.Vision {
+		for _, vp := range vr.StatusColors {
 			if vp.Hard && !vp.Pass {
 				r.Failures++
 			}
 		}
-		for _, n := range v.Nudges {
-			vr.Nudges = append(vr.Nudges, NudgeReport{n, n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
+		for _, n := range v.Adjustments {
+			vr.Adjustments = append(vr.Adjustments, AdjustmentReport{n, n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
 		}
 		for _, m := range v.Mappings {
 			vr.Mapped = append(vr.Mapped, MappingReport{m, m.From.String(), m.To.String(), m.To.Hex()})
@@ -297,7 +297,7 @@ func (r *Report) Markdown() string {
 			lines = append(lines, fmt.Sprintf("| %s | `%s` | %s | %.2f | %.0f | %s | %s |", tr.Tag, tr.Hex, tr.Source, tr.WCAG, tr.APCA, tr.Tier, ok))
 		}
 		lines = append(lines, "", "Pairs:", "")
-		for _, p := range v.Pairs {
+		for _, p := range v.TextOnBackground {
 			verdict := verdictYes
 			switch {
 			case !p.Pass && p.Hard:
@@ -315,9 +315,9 @@ func (r *Report) Markdown() string {
 			}
 			lines = append(lines, fmt.Sprintf("- %s / %s: %.3f%s", h.A, h.B, h.DeltaE, flag))
 		}
-		if len(v.Vision) > 0 {
+		if len(v.StatusColors) > 0 {
 			lines = append(lines, "", VisionHeading, "")
-			for _, vp := range v.Vision {
+			for _, vp := range v.StatusColors {
 				seen := make([]string, 0, len(contrast.Deficiencies))
 				for _, d := range contrast.Deficiencies {
 					seen = append(seen, fmt.Sprintf("%s %.3f/%.1f", d, vp.Seen[d].DeltaE, vp.Seen[d].DeltaE00))
@@ -330,7 +330,7 @@ func (r *Report) Markdown() string {
 			}
 		}
 		lines = append(lines, "", "Lightness nudges:", "")
-		for _, n := range v.Nudges {
+		for _, n := range v.Adjustments {
 			lines = append(lines, "- "+n.String())
 		}
 		if len(v.Mapped) > 0 {

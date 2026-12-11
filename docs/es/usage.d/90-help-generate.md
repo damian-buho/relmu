@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
 --from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
@@ -25,7 +25,8 @@ Words used here:
   serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
   tier                      The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
-  pair                      Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection.
+  text on background        A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
+  status colours            Tags that carry opposite meanings, such as error, warning and success, or added and removed lines.
   variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
   colour-vision deficiency  Seeing fewer colour differences than most people.
   rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.

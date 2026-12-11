@@ -59,8 +59,8 @@ type RulePair struct {
 	Hard bool   `json:"hard"`
 }
 
-// Nudge records one lightness move by the solver.
-type Nudge struct {
+// Adjustment records one lightness move by the solver.
+type Adjustment struct {
 	Tag   string      `json:"tag"`
 	From  color.Color `json:"-"`
 	To    color.Color `json:"-"`
@@ -70,7 +70,7 @@ type Nudge struct {
 }
 
 // String is the nudge as palette-lab’s report prints it.
-func (n Nudge) String() string {
+func (n Adjustment) String() string {
 	return fmt.Sprintf("%s: L %.1f%% → %.1f%% for %s%s", n.Tag, n.From.L*100, n.To.L*100, strings.Join(n.Tiers, ", "), n.Note)
 }
 
@@ -85,7 +85,7 @@ type Mapping struct {
 // Variant resolves tags for one variant.
 type Variant struct {
 	Name, Kind string
-	Nudges     []Nudge
+	Adjustments     []Adjustment
 	Mappings   []Mapping
 	names      []string
 	colors     map[string]color.Color
@@ -404,7 +404,7 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 	for _, r := range append(slices.Clone(hard), soft...) {
 		tierSet[r.tier] = true
 	}
-	n := Nudge{Tag: label, From: col, To: best.c, Note: note}
+	n := Adjustment{Tag: label, From: col, To: best.c, Note: note}
 	for tier := range tierSet {
 		n.Tiers = append(n.Tiers, tier)
 	}
@@ -412,7 +412,7 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 	for _, g := range v.theme.tiered {
 		n.Gates = append(n.Gates, g.String())
 	}
-	v.Nudges = append(v.Nudges, n)
+	v.Adjustments = append(v.Adjustments, n)
 	v.theme.log.Info("nudged", "variant", v.Name, "tag", label, "from", col.Hex(), "to", best.c.Hex(), "tiers", strings.Join(n.Tiers, ","), "note", strings.TrimSpace(note))
 	return best.c, nil
 }

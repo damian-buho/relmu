@@ -630,9 +630,6 @@ msgstr "виводити лише основний результат"
 msgid "print only this colour `model`, e.g. hct or display-p3"
 msgstr "вивести лише цю `модель` кольору, напр. hct або display-p3"
 
-msgid "print the full report: every tag, pair, close hue pair and nudge"
-msgstr "вивести повний звіт: кожен тег, пару, близьку пару відтінків і корекцію"
-
 msgid "print the version and exit"
 msgstr "вивести версію й вийти"
 
@@ -746,9 +743,6 @@ msgstr "виправляю %s…"
 
 msgid "fix writes app formats; relmu build checks a relmu palette."
 msgstr "fix записує формати застосунків; relmu build перевіряє палітру relmu."
-
-msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or pair cannot reach its tier. Use - with --from to read stdin."
-msgstr "Імпортує файл так, як це робить convert, зсуває кожен колір нижче його рівня до найближчої світлоти, що проходить (хрома й відтінок лишаються), виводить кожен зсув у stderr і записує тему назад у її власному форматі або в --to. Один вихідний файл іде в stdout, кілька потребують --output. Завершується з кодом 4 і нічого не записує, якщо тег або пара не може досягти свого рівня. Використайте - разом із --from, щоб читати stdin."
 
 msgid "Make an app’s theme meet every contrast tier, in its own format."
 msgstr "Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі."

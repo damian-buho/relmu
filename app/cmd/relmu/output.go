@@ -52,13 +52,13 @@ func (a *app) buildSummary(r *palette.Report, input string) {
 				below = append(below, []string{v.Name, t.Tag, a.hexSwatch(t.Hex) + t.Hex, i18n.Tf("WCAG %.2f, APCA Lc %.0f", t.WCAG, t.APCA), i18n.Tf("needs %s", t.Tier)})
 			}
 		}
-		for _, p := range v.Pairs {
+		for _, p := range v.TextOnBackground {
 			if p.Hard && !p.Pass {
 				n++
 				below = append(below, []string{v.Name, i18n.Tf("%s on %s", p.FG, p.BG), "", i18n.Tf("WCAG %.2f, APCA Lc %.0f", p.WCAG, p.APCA), i18n.Tf("needs %s", p.Tier)})
 			}
 		}
-		for _, p := range v.Vision {
+		for _, p := range v.StatusColors {
 			if p.Hard && !p.Pass {
 				n++
 				worst := contrast.Deficiencies[0]
@@ -75,7 +75,7 @@ func (a *app) buildSummary(r *palette.Report, input string) {
 			status = i18n.Tf("%d below tier", n)
 		}
 		a.log.Debug("variant summary", "variant", v.Name, "below", n)
-		variants = append(variants, []string{v.Name, i18n.Tf("%d tags, %d pairs, %d nudges", len(v.Tags), len(v.Pairs), len(v.Nudges)), status})
+		variants = append(variants, []string{v.Name, i18n.Tf("%d tags, %d pairs, %d nudges", len(v.Tags), len(v.TextOnBackground), len(v.Adjustments)), status})
 	}
 	if a.tsv() {
 		for _, row := range variants {

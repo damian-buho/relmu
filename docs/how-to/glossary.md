@@ -12,6 +12,12 @@ Words the relmu help, reports and docs use, in plain terms. The CLI prints the s
 
 The palette’s signature colour: links, highlights, the cursor. A tag like any other.
 
+## adjustment
+
+A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart. The hue stays, so the colour keeps its character.
+
+Also: adjustments, nudge, nudges.
+
 ## ANSI colours
 
 The 16 colours terminals name black, red, green, yellow, blue, magenta, cyan and white, each with a bright twin. Programs like ls and git colour their output with them; ansi256 adds a fixed 240-colour grid.
@@ -142,12 +148,6 @@ A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind 
 
 Also: named sets, set, colour names, color names.
 
-## nudge
-
-A lightness change build makes so a tag reaches its tier. Hue and chroma stay, so the colour keeps its character.
-
-Also: nudges.
-
 ## OKLCH
 
 A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue. OKLab is the same space in x/y form. relmu keeps every colour in it.
@@ -159,12 +159,6 @@ Also: oklab, lch, perceptual.
 A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes. A pack.yaml names it; relmu pack list shows what is found.
 
 Also: packs.
-
-## pair
-
-Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection. The vocabulary declares many; a palette may add its own.
-
-Also: pairs.
 
 ## palette
 
@@ -200,6 +194,12 @@ The standard colour space of screens and the web. Every hex colour is sRGB; most
 
 Also: srgb, rgb.
 
+## status colours
+
+Tags that carry opposite meanings, such as error, warning and success, or added and removed lines. relmu checks that people with each kind of colour blindness can still tell them apart.
+
+Also: status colors, status, status pair, status pairs.
+
 ## tag
 
 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
@@ -211,6 +211,12 @@ Also: tags, role.
 An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme. relmu convert --help lists every format.
 
 Also: targets, format, exporter.
+
+## text on background
+
+A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable. The vocabulary declares many; a palette may add its own under pairs.
+
+Also: pair, pairs, text on backgrounds.
 
 ## tier
 

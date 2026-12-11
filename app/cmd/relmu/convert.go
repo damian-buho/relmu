@@ -40,7 +40,7 @@ func (a *app) convertCmd() *cobra.Command {
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
 			i18n.T("A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.") + "\n\n" +
 			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
-			i18n.T("A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes.") + "\n\n" +
+			i18n.T("A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.") + "\n\n" +
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
 		Example: exampleLines(
 			i18n.T("a Konsole scheme as an OpenCode theme, on stdout"), "relmu convert ember-dark.colorscheme --to opencode",
@@ -98,7 +98,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	cmd.Long += "\n\n" + formatList(a)
-	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary", "pack", "nudge")
+	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary", "pack", "adjustment")
 }
 
 // importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.

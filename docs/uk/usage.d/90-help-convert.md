@@ -13,7 +13,7 @@ A format is one app’s theme file (konsole, kitty, vscode …); the list below 
 
 Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin.
 
-A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes.
+A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.
 
 --templates рендерить репозиторій шаблонів Tinted Theming замість --to: кожен шаблон base16 і base24, кожен файл за власним шляхом у --output.
 
@@ -61,7 +61,7 @@ Words used here:
   rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
   vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
   pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  nudge       A lightness change build makes so a tag reaches its tier.
+  adjustment  A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
 relmu glossary <word> says more.
 
 Приклади:

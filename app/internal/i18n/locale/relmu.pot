@@ -182,6 +182,9 @@ msgstr ""
 msgid "60 % white into gold: a pastel gold"
 msgstr ""
 
+msgid "A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart. The hue stays, so the colour keeps its character."
+msgstr ""
+
 msgid "A check build runs before it writes anything. A hard gate failing stops the build (exit 4); a soft gate is only reported."
 msgstr ""
 
@@ -206,9 +209,6 @@ msgstr ""
 msgid "A gamut about a quarter wider than sRGB, shown by most phones and recent laptops; its greens and reds go further."
 msgstr ""
 
-msgid "A lightness change build makes so a tag reaches its tier. Hue and chroma stay, so the colour keeps its character."
-msgstr ""
-
 msgid "A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …). relmu name finds the nearest entry of each."
 msgstr ""
 
@@ -221,13 +221,16 @@ msgstr ""
 msgid "A relmu YAML file: named colours, and per variant which colour serves which tag. Build turns it into every app’s theme. relmu example shows four."
 msgstr ""
 
-msgid "A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes."
+msgid "A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes."
 msgstr ""
 
 msgid "A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app."
 msgstr ""
 
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
+msgstr ""
+
+msgid "A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable. The vocabulary declares many; a palette may add its own under pairs."
 msgstr ""
 
 msgid "A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight. relmu exports it and renders Tinted Theming template repositories."
@@ -404,7 +407,7 @@ msgstr ""
 msgid "How light a colour looks, from 0 % (black) to 100 % (white). The L of OKLCH; relmu fixes contrast by moving lightness only."
 msgstr ""
 
-msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or pair cannot reach its tier. Use - with --from to read stdin."
+msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."
 msgstr ""
 
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
@@ -536,7 +539,7 @@ msgstr ""
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
 msgstr ""
 
-msgid "Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
+msgid "Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
 msgstr ""
 
 msgid "RGB"
@@ -581,7 +584,7 @@ msgstr ""
 msgid "Run relmu build %s --all for the full report."
 msgstr ""
 
-msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
 msgstr ""
 
 msgid "Seeing fewer colour differences than most people. Protan (red-weak), deutan (green-weak, the most common) and tritan (blue-weak). relmu simulates each (Machado 2009) and keeps status colours apart for all three."
@@ -606,6 +609,9 @@ msgid "Styles: %s."
 msgstr ""
 
 msgid "Subtractive"
+msgstr ""
+
+msgid "Tags that carry opposite meanings, such as error, warning and success, or added and removed lines. relmu checks that people with each kind of colour blindness can still tell them apart."
 msgstr ""
 
 msgid "Terminal"
@@ -663,9 +669,6 @@ msgid "Tool commands:"
 msgstr ""
 
 msgid "Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens."
-msgstr ""
-
-msgid "Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection. The vocabulary declares many; a palette may add its own."
 msgstr ""
 
 msgid "Usage:"
@@ -1118,7 +1121,7 @@ msgstr ""
 msgid "print only this colour `model`, e.g. hct or display-p3"
 msgstr ""
 
-msgid "print the full report: every tag, pair, close hue pair and nudge"
+msgid "print the full report: every tag, text on background, look-alike colour and adjustment"
 msgstr ""
 
 msgid "print the version and exit"
@@ -1262,7 +1265,7 @@ msgstr ""
 msgid "the full passports as JSON"
 msgstr ""
 
-msgid "the full report: every tag, pair and nudge"
+msgid "the full report: every tag, text on background and adjustment"
 msgstr ""
 
 msgid "the nearest tag of a palette, dark variant only"

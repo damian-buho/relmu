@@ -47,12 +47,12 @@ func (a *app) buildCmd() *cobra.Command {
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
 			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.") + "\n\n" +
-			i18n.T("Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
+			i18n.T("Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
 		Example: exampleLines(
 			i18n.T("is every text of this palette readable?"), "relmu build ember.yaml",
 			i18n.T("try an example palette, no file needed"), "relmu build example:beacon",
-			i18n.T("the full report: every tag, pair and nudge"), "relmu build ember.yaml --all",
+			i18n.T("the full report: every tag, text on background and adjustment"), "relmu build ember.yaml --all",
 			i18n.T("say which app files would change, write nothing"), "relmu build ember.yaml --dry-run",
 			i18n.T("replace app files relmu did not write, without asking"), "relmu build ember.yaml --force",
 			i18n.T("the report as JSON, for scripts"), "relmu build ember.yaml --format json",
@@ -108,7 +108,7 @@ func (a *app) buildCmd() *cobra.Command {
 					if err := v.PickAll(theme.Tags()); err != nil {
 						return badInput(err)
 					}
-					a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "nudges", len(v.Nudges))
+					a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "adjustments", len(v.Adjustments))
 				}
 				if report, err = theme.Report(); err != nil {
 					return err
@@ -170,11 +170,11 @@ func (a *app) buildCmd() *cobra.Command {
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("render the targets and say which files would change, without writing"))
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace target files relmu did not write, without asking"))
-	cmd.Flags().BoolVarP(&all, "all", "a", false, i18n.T("print the full report: every tag, pair, close hue pair and nudge"))
+	cmd.Flags().BoolVarP(&all, "all", "a", false, i18n.T("print the full report: every tag, text on background, look-alike colour and adjustment"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "soul", "tier", "nudge", "pair", "rule pack", "host config", "target", "vocabulary")
+	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "soul", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
 }
 
 // engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.

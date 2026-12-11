@@ -515,23 +515,23 @@ $ relmu build --help
 
 For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.
 
-Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
 Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) містить файл палітри, build записує кожну його ціль: цілий файл або ділянку між його маркерами; нічого не записується, доки щось залишається нижче свого рівня.
 
 Words used here:
-  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  serves       In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  fallback     Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  soul         Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier         The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
-  nudge        A lightness change build makes so a tag reaches its tier.
-  pair         Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
+  fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
+  soul                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
+  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
+  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
+  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  host config         $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
+  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
+  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
 relmu glossary <word> says more.
 
 Приклади:
@@ -539,7 +539,7 @@ relmu glossary <word> says more.
   relmu build ember.yaml
   # try an example palette, no file needed
   relmu build example:beacon
-  # the full report: every tag, pair and nudge
+  # the full report: every tag, text on background and adjustment
   relmu build ember.yaml --all
   # say which app files would change, write nothing
   relmu build ember.yaml --dry-run
@@ -556,7 +556,7 @@ relmu glossary <word> says more.
   relmu build <palette.yaml> [flags]
 
 Прапорці:
-  -a, --all              вивести повний звіт: кожен тег, пару, близьку пару відтінків і корекцію
+  -a, --all              print the full report: every tag, text on background, look-alike colour and adjustment
   -n, --dry-run          сформувати цілі й повідомити, які файли змінилися б, без запису
   -f, --force            замінює файли цілей, яких relmu не записував, без запиту
   -h, --help             показати цю довідку
@@ -705,7 +705,7 @@ A format is one app’s theme file (konsole, kitty, vscode …); the list below 
 
 Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin.
 
-A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, nudges included, so the files equal what build writes.
+A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.
 
 --templates рендерить репозиторій шаблонів Tinted Theming замість --to: кожен шаблон base16 і base24, кожен файл за власним шляхом у --output.
 
@@ -753,7 +753,7 @@ Words used here:
   rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
   vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
   pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  nudge       A lightness change build makes so a tag reaches its tier.
+  adjustment  A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
 relmu glossary <word> says more.
 
 Приклади:
@@ -847,18 +847,18 @@ $ relmu fix --help
 
 For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.
 
-Імпортує файл так, як це робить convert, зсуває кожен колір нижче його рівня до найближчої світлоти, що проходить (хрома й відтінок лишаються), виводить кожен зсув у stderr і записує тему назад у її власному форматі або в --to. Один вихідний файл іде в stdout, кілька потребують --output. Завершується з кодом 4 і нічого не записує, якщо тег або пара не може досягти свого рівня. Використайте - разом із --from, щоб читати stdin.
+Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
 
 Words used here:
-  tier        The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
-  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  pair        Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection.
-  lightness   How light a colour looks, from 0 % (black) to 100 % (white).
-  chroma      How colourful a colour is: 0 is grey, higher is more vivid.
-  hue         Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+  tier                The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
+  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
+  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
+  lightness           How light a colour looks, from 0 % (black) to 100 % (white).
+  chroma              How colourful a colour is: 0 is grey, higher is more vivid.
+  hue                 Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
+  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
+  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
 relmu glossary <word> says more.
 
 Приклади:
@@ -944,7 +944,7 @@ relmu glossary <word> says more.
 $ relmu generate --help
 Make a dark and light palette from a seed colour, a set of colours or an image.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so every status pair stays apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or pair stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
 
 --from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the soul every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
 
@@ -960,7 +960,8 @@ Words used here:
   serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
   hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
   tier                      The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
-  pair                      Two tags, a text and a background, that must reach a tier together, such as fg on bg-selection.
+  text on background        A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
+  status colours            Tags that carry opposite meanings, such as error, warning and success, or added and removed lines.
   variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
   colour-vision deficiency  Seeing fewer colour differences than most people.
   rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.

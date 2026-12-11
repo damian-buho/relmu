@@ -183,7 +183,7 @@ func (a *app) inspectCmd() *cobra.Command {
 				if len(vr.Closest) > 0 {
 					s.ClosestHues = &closest{vr.Closest[0].A, vr.Closest[0].B, round(vr.Closest[0].DeltaE, 4)}
 				}
-				for _, vp := range vr.Vision {
+				for _, vp := range vr.StatusColors {
 					s.VisionPairs++
 					if !vp.Pass {
 						s.VisionFailing++

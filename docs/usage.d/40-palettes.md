@@ -91,8 +91,8 @@ Lightness nudges:
 
 By default `build` prints one line per variant and, under `Below tier:`, only the tags and hard pairs that miss their
 tier. `--all` (or `--verbose`) prints the full report, through `$PAGER` (default `less -FIRX`) when stdin and stdout
-are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
-lightness nudge. `--format json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
+are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each text on its background, the colours that look almost the same and
+every adjustment. `--format json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
@@ -100,8 +100,8 @@ keywords. The tiers, the surfaces, the distinctness check and the colour-vision 
 the same name in `$XDG_CONFIG_HOME/relmu/rules/` replaces the embedded one.
 
 Distinctness: two generated hue names must stay one just-noticeable difference apart (OKLab ΔE 0.02 and CIEDE2000 1).
-A pair below gets the least extra chroma that parts it, lightness and hue kept, and the report lists the move as a
-nudge (`bright-teal: … for distinct from bright-cyan (chroma 0.055 → 0.058)`). Colours you declare never move. A hue
+A pair below gets the least extra chroma that parts it, lightness and hue kept, and the report lists the move as an
+adjustment (`bright-teal: … for distinct from bright-cyan (chroma 0.055 → 0.058)`). Colours you declare never move. A hue
 gate opts in with `solve: chroma`; drop it in your own `distinctness` pack to keep the soul’s chroma everywhere.
 
 Colour vision: the status tags of each vocabulary `status` group (`error`, `warning`, `success`; `diff-added`,
@@ -109,7 +109,7 @@ Colour vision: the status tags of each vocabulary `status` group (`error`, `warn
 [Machado, Oliveira and Fernandes 2009](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html)
 at severity 1. Both distances must reach one just-noticeable difference: OKLab ΔE 0.02 and CIEDE2000 1. Near black
 the second is the stricter. A pair below fails the build like a tag below its tier; other hue pairs are checked
-best effort. The report lists every status pair with its distance under each simulation, and the `preview` target
+best effort. The report shows the status colours under each simulation, and the `preview` target
 shows every variant once more as each type sees it. In your own rule packs, `cvd(colour, 'deutan')` (or `'protan'`,
 `'tritan'`, with an optional severity 0…1) gives the simulated colour.
 
@@ -133,7 +133,7 @@ Variants
 
 Each declared colour gets its smallest gamut and nearest name; `--format json` gives each its full passport, as `relmu color`
 prints it. Each variant then shows the widest gamut any of its resolved tags needs, its two closest generated hues
-(OKLab ΔE, 0.02 is just noticeable) and how many of its status pairs stay apart under colour-vision simulation.
+(OKLab ΔE, 0.02 is just noticeable) and whether its status colours stay apart under colour-vision simulation.
 
 ### `relmu fmt`
 
@@ -177,7 +177,7 @@ $ relmu convert ember-dark.colorscheme --to opencode > ember.json
 …
 ```
 
-`convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
+`convert` keeps every colour as the file declares it: nothing is adjusted. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
 `--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON or YAML with `--format`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
@@ -247,7 +247,7 @@ relmu generate (--from-color COLOUR | --from-colors LIST|- | --from-image FILE|-
 Makes a palette from a seed: Material’s dynamic colour scheme (through `github.com/Nadim147c/material/v3`) gives a dark
 and a light variant whose surfaces, text, accent, border and error come from the scheme; its primary colours become
 the souls every missing hue is generated from. Warning and success are picked by relmu: the lightness nearest the soul
-and a hue from green to teal that meet their tier and keep every status pair apart under the `vision` gates, so error
+and a hue from green to teal that meet their tier and keep the status colours apart under the `vision` gates, so error
 serves `diff-removed` and success `diff-added`. An image seeds from the colour Material’s scorer picks among its Wu
 clusters (PNG, JPEG, GIF, WebP or TIFF, read on a 128×128 grid). `--style` is a Material scheme variant: `tonal-spot` (default),
 `vibrant`, `expressive`, `neutral`, `fidelity`, `content`, `monochrome`, `rainbow` or `fruit-salad`. `--chroma`

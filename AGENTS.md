@@ -118,7 +118,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `relmu contrast` reads its tiers from the packs’ `floors`; `TestTiersPack_MatchesContrastTiers` keeps library
   `contrast.Tiers` equal to the pack
 - `palette` is the engine palette-lab proved: explicit server, then fallback chain, raw value cached before solving,
-  solver scanning L in 1/400 steps; pick order changes only the nudge order, never a colour
+  solver scanning L in 1/400 steps; pick order changes only the adjustment order, never a colour
   (`TestPick_PairOrderNeverChangesAColour`). Parity with palette-lab no longer matters: relmu’s own goldens pin output
 - Exporters live in `format/<name>`, registered in `format/builtin`; each pins Deus (`testdata/deus.yaml`, embedded
   vocabulary, `deustest.Theme`) in `testdata/<name>/` (`go test ./format/<name> -update`). dircolors reads its
@@ -128,7 +128,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
 - Importers live in `format/<name>` (in `import.go` beside an exporter), build through `format.NewPalette` from a
   slot table, claim suffixes (longest wins) and implement `Sniff` when they share one (`.json`). One with an exporter
-  must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no nudges).
+  must round-trip byte for byte through `convert`, which resolves with `palette.Options.Faithful` (no adjustments).
   `NewPalette` stores hex only when hex holds the colour exactly, else canonical `oklch()`, so no import clips or rounds
 - Exporter options: an exporter implementing `format.Configurable` takes host-config `options` and `convert --option`;
   `format.Configure` refuses any option for one that does not. `css` takes `prefix`

@@ -22,7 +22,7 @@ func (a *app) fixCmd() *cobra.Command {
 		Short: i18n.T("Make an app’s theme meet every contrast tier, in its own format"),
 		Long: i18n.T("Make an app’s theme meet every contrast tier, in its own format.") + "\n\n" +
 			i18n.T("For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.") + "\n\n" +
-			i18n.T("Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or pair cannot reach its tier. Use - with --from to read stdin."),
+			i18n.T("Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."),
 		Example: exampleLines(
 			i18n.T("make a Konsole scheme readable, same format"), "relmu fix ember-dark.colorscheme > ember-fixed.colorscheme",
 			i18n.T("fix it and write a kitty theme"), "relmu fix ember-dark.colorscheme --to kitty",
@@ -64,7 +64,7 @@ func (a *app) fixCmd() *cobra.Command {
 			}
 			var theme *palette.Theme
 			var files map[string][]byte
-			var moved []palette.Nudge
+			var moved []palette.Adjustment
 			err = a.work(cmd.Context(), i18n.Tf("fixing %s…", origin), func() error {
 				opt, err := a.engine(vocabPath, rulesDir)
 				if err != nil {
@@ -78,7 +78,7 @@ func (a *app) fixCmd() *cobra.Command {
 				}
 				for _, v := range theme.Variants {
 					seen := map[string]bool{}
-					for _, n := range v.Nudges {
+					for _, n := range v.Adjustments {
 						if _, ok := v.Get(n.Tag); ok && !seen[n.Tag] {
 							seen[n.Tag] = true
 							n.Tag = v.Name + ": " + n.Tag
@@ -123,5 +123,5 @@ func (a *app) fixCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(common(cmd, "from", "to", "output"), "tier", "tag", "pair", "lightness", "chroma", "hue", "target", "rule pack", "vocabulary")
+	return explains(common(cmd, "from", "to", "output"), "tier", "tag", "text on background", "lightness", "chroma", "hue", "target", "rule pack", "vocabulary")
 }

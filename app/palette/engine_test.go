@@ -165,8 +165,8 @@ func TestSolver_Infeasible(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(v.Nudges) == 0 || !strings.Contains(v.Nudges[0].Note, "no lightness passes") || r.Failures == 0 {
-		t.Errorf("nudges %v, failures %d", v.Nudges, r.Failures)
+	if len(v.Adjustments) == 0 || !strings.Contains(v.Adjustments[0].Note, "no lightness passes") || r.Failures == 0 {
+		t.Errorf("nudges %v, failures %d", v.Adjustments, r.Failures)
 	}
 	if !strings.Contains(r.Markdown(), "| fg |") || !strings.Contains(r.Markdown(), "| body | NO |") {
 		t.Errorf("report lacks the failing row:\n%s", r.Markdown())
@@ -196,8 +196,8 @@ func TestResolve_Faithful(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c.Hex() != "#888888" || len(v.Nudges) != 0 || r.Failures != 1 {
-		t.Errorf("fg %s, nudges %v, failures %d", c.Hex(), v.Nudges, r.Failures)
+	if c.Hex() != "#888888" || len(v.Adjustments) != 0 || r.Failures != 1 {
+		t.Errorf("fg %s, nudges %v, failures %d", c.Hex(), v.Adjustments, r.Failures)
 	}
 	if !v.Serves("fg") || v.Serves("fg-muted") {
 		t.Errorf("Serves(fg) %v, Serves(fg-muted) %v", v.Serves("fg"), v.Serves("fg-muted"))
@@ -212,7 +212,7 @@ func TestSolver_SoftShort(t *testing.T) {
 		t.Fatal(err)
 	}
 	bg, _ := v.Pick("bg")
-	last := v.Nudges[len(v.Nudges)-1]
+	last := v.Adjustments[len(v.Adjustments)-1]
 	if !strings.Contains(last.Note, "soft rules short") || contrast.WCAG(c, bg) < 3 {
 		t.Errorf("nudge %v, WCAG %.2f", last, contrast.WCAG(c, bg))
 	}
@@ -311,8 +311,8 @@ func TestSpread_RaisesGeneratedChromaToTheEdge(t *testing.T) {
 	if distinct(t, th, less(teal), less(cyan)) {
 		t.Errorf("chroma %.4f also passes: not the least", teal.C-spreadStep)
 	}
-	if len(v.Nudges) == 0 || !strings.Contains(v.Nudges[0].String(), "distinct from") {
-		t.Errorf("nudges %v", v.Nudges)
+	if len(v.Adjustments) == 0 || !strings.Contains(v.Adjustments[0].String(), "distinct from") {
+		t.Errorf("nudges %v", v.Adjustments)
 	}
 }
 
@@ -323,7 +323,7 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := th.Variants[0]
-	for _, n := range v.Nudges {
+	for _, n := range v.Adjustments {
 		if n.Tag == "teal" || n.Tag == "cyan" {
 			t.Errorf("declared %s nudged: %v", n.Tag, n)
 		}
@@ -343,8 +343,8 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if v := ft.Variants[0]; math.Abs(v.colors["teal"].C-0.03) > 1e-9 || len(v.Nudges) != 0 {
-		t.Errorf("faithful teal %v, nudges %v", v.colors["teal"], v.Nudges)
+	if v := ft.Variants[0]; math.Abs(v.colors["teal"].C-0.03) > 1e-9 || len(v.Adjustments) != 0 {
+		t.Errorf("faithful teal %v, nudges %v", v.colors["teal"], v.Adjustments)
 	}
 }
 
