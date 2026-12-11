@@ -5,7 +5,7 @@
 ---
 version: 1
 name: Dusk
-description: Cool night blue, dark first; the tutorial palette, every key explained.
+description: Cool night blue, with a pale day variant.
 author: relmu examples
 # Named colours: any CSS colour; the variants below use them by name.
 colors:

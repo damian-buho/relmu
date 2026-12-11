@@ -5,7 +5,7 @@
 ---
 version: 1
 name: Meadow
-description: Vivid green on deep forest and on pale mint; surfaces mixed from two colours.
+description: Vivid green on deep forest and on pale mint.
 author: relmu examples
 colors:
   forest: '#001207'

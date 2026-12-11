@@ -86,10 +86,16 @@ msgstr ""
 msgid "%s sets --%s to %q, which it can’t take."
 msgstr ""
 
+msgid "%s shows which."
+msgstr ""
+
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr ""
 
 msgid "%s theme"
+msgstr ""
+
+msgid "%s writes %d files (%s); name a directory with --output."
 msgstr ""
 
 msgid "%s, to read as %s"
@@ -201,6 +207,9 @@ msgid "--style and --chroma do not apply to --from-colors."
 msgstr ""
 
 msgid "--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."
+msgstr ""
+
+msgid "--templates writes one file per template; name a directory with --output."
 msgstr ""
 
 msgid "--tier takes one of %s, not %q."
@@ -473,7 +482,7 @@ msgstr ""
 msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."
 msgstr ""
 
-msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
+msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr ""
 
 msgid "In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too."
@@ -1590,9 +1599,6 @@ msgid "the nearest tag of a palette, dark variant only"
 msgstr ""
 
 msgid "the numbers alone, tab-separated, for scripts"
-msgstr ""
-
-msgid "the output is %d files; name a directory with --output"
 msgstr ""
 
 msgid "the report as JSON, for scripts"

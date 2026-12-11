@@ -237,9 +237,6 @@ msgstr "Opciones:"
 msgid "Global flags:"
 msgstr "Opciones globales:"
 
-msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
-msgstr "Importa el archivo en el formato que indica su sufijo (o --from), conserva cada color tal como se declara y lo exporta con --to; --to relmu escribe una paleta de relmu. Un solo archivo de salida va a stdout; varios requieren --output. El informe de contraste va a stderr y nunca cambia el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin."
-
 msgid "List and check the packs relmu finds"
 msgstr "Lista y comprueba los paquetes que relmu encuentra"
 
@@ -653,9 +650,6 @@ msgstr "gamut más pequeño"
 
 msgid "temperature"
 msgstr "temperatura"
-
-msgid "the output is %d files; name a directory with --output"
-msgstr "la salida son %d archivos; indica un directorio con --output"
 
 msgid "unexpected %q after alpha"
 msgstr "%q inesperado tras el alfa"

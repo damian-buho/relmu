@@ -667,14 +667,16 @@ colors:
   fg: '#f7f3ea'
 …
 $ relmu convert ember-dark.colorscheme --to opencode > ember.json
-# Ember palette report
-…
+7 colours stay below their tier in this theme; relmu fix ember-dark.colorscheme shows which.
+$ relmu convert example:dusk --to kitty
+kitty writes 2 files (dusk-dark.conf, dusk-light.conf); name a directory with --output.
 ```
 
 `convert` keeps every colour as the file declares it: nothing is adjusted. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
-`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON or YAML with `--format`, none with `--quiet`) and never changes the exit
-code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
+`--output -` or `--output none`), several need `--output DIR`: without it `convert` stops with a usage error (exit 2) naming the files, before it
+writes anything. stderr says only what was written and how many colours stay below their tier (nothing with
+`--quiet`), which never changes the exit code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
 configures the `--to` format, as `options` does a host-config target; a format taking none refuses any. `--vocabulary FILE`
 also reaches the importers that map roles or hues (`vscode`, Tinted8 `syntax`, untagged swatches).
 
@@ -1212,7 +1214,7 @@ Convert an app’s theme to another format, colour for colour.
 
 A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.
 
-Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.
+Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.
 
 A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.
 
@@ -1256,6 +1258,7 @@ Formats (← also read by --from), with the apps relmu use themes through them:
   terminal-sexy ←     (read only)
 
 Words used here:
+  tier        The least contrast a tag must keep on every background it sits on: body 7:1 (Lc 75), text 4.5:1 (Lc 60), dim 3:1 (Lc 45), legible 3:1 (Lc 30).
   target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
   base16      A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight.
   palette     A relmu YAML file: named colours, and per variant which colour serves which tag.

@@ -40,7 +40,7 @@ func (a *app) convertCmd() *cobra.Command {
 		Short: i18n.T("Convert an app’s theme to another format, colour for colour"),
 		Long: i18n.T("Convert an app’s theme to another format, colour for colour.") + "\n\n" +
 			i18n.T("A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.") + "\n\n" +
-			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
+			i18n.T("Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.") + "\n\n" +
 			i18n.T("A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.") + "\n\n" +
 			i18n.T("--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."),
 		Example: exampleLines(
@@ -60,6 +60,9 @@ func (a *app) convertCmd() *cobra.Command {
 			}
 			if (to == "") == (templates == "") {
 				return usageErr("Name exactly one of --to and --templates.")
+			}
+			if templates != "" && toStdout(outDir) {
+				return usageErr("--templates writes one file per template; name a directory with --output.")
 			}
 			source, p, origin, err := a.importFile(reg, args[0], from, vocabPath)
 			if err != nil {
@@ -83,10 +86,13 @@ func (a *app) convertCmd() *cobra.Command {
 				return err
 			}
 			a.log.Debug("converted", "input", origin, "from", source, "to", to, "templates", templates, "files", len(files), "output", outDir)
-			if err := a.convertReport(theme); err != nil {
+			if toStdout(outDir) && len(files) != 1 {
+				return usageErr("%s writes %d files (%s); name a directory with --output.", to, len(files), strings.Join(slices.Sorted(maps.Keys(files)), ", "))
+			}
+			if err := a.writeConverted(files, outDir, force); err != nil {
 				return err
 			}
-			return a.writeConverted(files, outDir, force)
+			return a.convertFailures(theme, args[0], source == relmuFormat)
 		},
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
@@ -99,7 +105,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	cmd.Long += "\n\n" + formatList(a)
-	return explains(common(cmd, "from", "to", "output"), "target", "base16", "palette", "rule pack", "vocabulary", "pack", "adjustment")
+	return explains(common(cmd, "from", "to", "output"), "tier", "target", "base16", "palette", "rule pack", "vocabulary", "pack", "adjustment")
 }
 
 // importFile reads a theme file (or stdin with --from) through its importer; a theme naming nothing is named after its file.
@@ -217,8 +223,8 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 	return files, err
 }
 
-// convertReport prints the contrast report of the theme to stderr, Markdown or JSON.
-func (a *app) convertReport(theme *palette.Theme) error {
+// convertFailures counts on stderr the colours below their tier and names the command that shows them; it never fails the run.
+func (a *app) convertFailures(theme *palette.Theme, input string, isPalette bool) error {
 	for _, v := range theme.Variants {
 		if err := v.PickAll(theme.Tags()); err != nil {
 			return err
@@ -228,23 +234,27 @@ func (a *app) convertReport(theme *palette.Theme) error {
 	if err != nil {
 		return err
 	}
-	a.log.Debug("convert report", "name", theme.Name, "failures", report.Failures)
-	switch {
-	case a.quiet:
+	a.log.Debug("convert check", "name", theme.Name, "failures", report.Failures)
+	if a.quiet || report.Failures == 0 {
 		return nil
-	case a.structured():
-		return a.encode(a.stderr, report)
 	}
-	_, err = fmt.Fprint(a.stderr, report.Markdown())
-	return err
+	if input == "-" {
+		input = "<file>"
+	}
+	show := "relmu fix " + input
+	if isPalette {
+		show = "relmu build " + input
+	}
+	fmt.Fprintln(a.stderr, count(report.Failures, "%d colour stays below its tier in this theme; ", "%d colours stay below their tier in this theme; ")+i18n.Tf("%s shows which.", show))
+	return nil
 }
+
+// toStdout says whether the --output value means stdout.
+func toStdout(dir string) bool { return dir == "" || dir == "-" || dir == "none" }
 
 // writeConverted prints a single file to stdout, or writes every file into dir at its relative path.
 func (a *app) writeConverted(files map[string][]byte, dir string, force bool) error {
-	if dir == "" || dir == "-" || dir == "none" {
-		if len(files) != 1 {
-			return badInput(fmt.Errorf("%s", i18n.Tf("the output is %d files; name a directory with --output", len(files))))
-		}
+	if toStdout(dir) {
 		for _, data := range files {
 			_, err := a.rawOut.Write(data)
 			return err

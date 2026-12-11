@@ -5,7 +5,7 @@
 ---
 version: 1
 name: Beacon
-description: High contrast for low vision or bright rooms; every text tag held to WCAG AAA (7:1).
+description: High contrast for low vision or bright rooms, text at 7:1.
 author: relmu examples
 colors:
   black: '#000000'

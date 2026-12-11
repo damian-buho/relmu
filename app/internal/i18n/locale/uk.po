@@ -237,9 +237,6 @@ msgstr "Прапорці:"
 msgid "Global flags:"
 msgstr "Глобальні прапорці:"
 
-msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout, several need --output. The contrast report goes to stderr and never changes the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
-msgstr "Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір так, як його оголошено, і експортує його з --to; --to relmu записує палітру relmu. Один вихідний файл іде в stdout, кілька потребують --output. Звіт про контраст іде в stderr і ніколи не змінює код завершення; експортер, що відмовляється від кольору, завершується з кодом 4. Використайте - разом із --from, щоб читати stdin."
-
 msgid "List and check the packs relmu finds"
 msgstr "Показує й перевіряє пакети, які знаходить relmu"
 
@@ -653,9 +650,6 @@ msgstr "найменший гамут"
 
 msgid "temperature"
 msgstr "температура"
-
-msgid "the output is %d files; name a directory with --output"
-msgstr "вивід складається з %d файлів; укажіть каталог через --output"
 
 msgid "unexpected %q after alpha"
 msgstr "неочікуване %q після альфа-каналу"

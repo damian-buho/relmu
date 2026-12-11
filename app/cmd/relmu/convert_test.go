@@ -5,7 +5,6 @@
 package main
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,14 +19,14 @@ const konsoleFormat = "konsole"
 
 const deusDark = "../../testdata/konsole/Deus Dark.colorscheme"
 
-// Konsole → Konsole is byte for byte; the report goes to stderr.
+// Konsole → Konsole is byte for byte; stderr only counts the colours below their tier.
 func TestConvert_KonsoleRoundTrip(t *testing.T) {
 	want, err := os.ReadFile(deusDark)
 	if err != nil {
 		t.Fatal(err)
 	}
 	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir())
-	if code != exitOK || out != string(want) || !strings.HasPrefix(errb, "converting "+deusDark+"…\n# Deus palette report\n") {
+	if code != exitOK || out != string(want) || errb != "converting "+deusDark+"…\n8 colours stay below their tier in this theme; relmu fix "+deusDark+" shows which.\n" {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
 }
@@ -59,8 +58,8 @@ func TestConvert_OutputDir(t *testing.T) {
 // A scheme below every tier still converts: convert is faithful and exits 0.
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
-	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir(), "--format", "json")
-	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, `"failures": `) || strings.Contains(errb, `"failures": 0`) {
+	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir())
+	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, "59 colours stay below their tier in this theme; relmu fix <file> shows which.") {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
 }
@@ -180,9 +179,21 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 
 // --option configures an exporter, so a template repository refuses it.
 func TestConvert_OptionNotForTemplates(t *testing.T) {
-	code, _, errb := runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--option", "prefix=x", flagRules, t.TempDir())
+	code, _, errb := runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), "--option", "prefix=x", "--output", t.TempDir(), flagRules, t.TempDir())
 	if code != exitUsage || !strings.Contains(errb, "--option applies to --to, not --templates") {
 		t.Errorf("%d %q", code, errb)
+	}
+}
+
+// Several output files without --output is a usage error naming them, with nothing written to stdout.
+func TestConvert_SeveralFilesNeedOutput(t *testing.T) {
+	code, out, errb := runCLI(t, env(), "convert", "example:dusk", flagTo, "kitty", flagRules, t.TempDir())
+	if code != exitUsage || out != "" || !strings.Contains(errb, "kitty writes 2 files (dusk-dark.conf, dusk-light.conf); name a directory with --output.") {
+		t.Errorf("--to: %d %q %q", code, out, errb)
+	}
+	code, out, errb = runCLI(t, env(), "convert", deusDark, "--templates", t.TempDir(), flagRules, t.TempDir())
+	if code != exitUsage || out != "" || !strings.Contains(errb, "--templates writes one file per template") {
+		t.Errorf("--templates: %d %q %q", code, out, errb)
 	}
 }
 
@@ -229,7 +240,7 @@ func TestConvert_VocabularyReachesImporter(t *testing.T) {
 	}
 }
 
-// A relmu palette converts by example: reference or --from relmu on stdin, nudged as build nudges it.
+// A relmu palette converts by example: reference or --from relmu on stdin, adjusted as build adjusts it.
 func TestConvert_FromRelmu(t *testing.T) {
 	dusk, ok, err := examples.Ref("example:dusk")
 	if !ok || err != nil {
@@ -240,11 +251,9 @@ func TestConvert_FromRelmu(t *testing.T) {
 		{cmdConvert, "--from", relmuFormat, "-"},
 	} {
 		dir := t.TempDir()
-		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir(), "--format", "json")...)
-		var report struct{ Failures int }
-		_, js, found := strings.Cut(errb, "{")
-		if code != exitOK || !found || json.NewDecoder(strings.NewReader("{"+js)).Decode(&report) != nil || report.Failures != 0 {
-			t.Fatalf("%v: %d failures %d, not nudged: %q", args, code, report.Failures, errb)
+		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir())...)
+		if code != exitOK || strings.Contains(errb, "below") || !strings.Contains(errb, "wrote "+filepath.Join(dir, "dusk-dark.conf")+"\n") {
+			t.Fatalf("%v: %d, not adjusted: %q", args, code, errb)
 		}
 		if _, err := os.Stat(filepath.Join(dir, "dusk-light.conf")); err != nil {
 			t.Error(err)

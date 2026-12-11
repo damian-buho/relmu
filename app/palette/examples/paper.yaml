@@ -5,7 +5,7 @@
 ---
 version: 1
 name: Paper
-description: Warm brown ink on cream paper with a rust accent, light first.
+description: Warm brown ink on cream paper with a rust accent.
 author: relmu examples
 colors:
   cream: '#fff8f6'

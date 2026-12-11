@@ -225,14 +225,16 @@ colors:
   fg: '#f7f3ea'
 …
 $ relmu convert ember-dark.colorscheme --to opencode > ember.json
-# Ember palette report
-…
+7 colours stay below their tier in this theme; relmu fix ember-dark.colorscheme shows which.
+$ relmu convert example:dusk --to kitty
+kitty writes 2 files (dusk-dark.conf, dusk-light.conf); name a directory with --output.
 ```
 
 `convert` keeps every colour as the file declares it: nothing is adjusted. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
-`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON or YAML with `--format`, none with `--quiet`) and never changes the exit
-code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
+`--output -` or `--output none`), several need `--output DIR`: without it `convert` stops with a usage error (exit 2) naming the files, before it
+writes anything. stderr says only what was written and how many colours stay below their tier (nothing with
+`--quiet`), which never changes the exit code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
 configures the `--to` format, as `options` does a host-config target; a format taking none refuses any. `--vocabulary FILE`
 also reaches the importers that map roles or hues (`vscode`, Tinted8 `syntax`, untagged swatches).
 
