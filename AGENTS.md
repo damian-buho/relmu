@@ -108,6 +108,8 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `subcommands` lists them, `usage-check` gates drift), `10`…`80` are hand-written with real output (rerun when output
   changes; `TestDocs_EmberExamples` pins the palette ones on `testdata/ember.yaml`). Only a fragment’s H1 is demoted,
   so its sections are `###`; help links `USAGE.md#relmu-<command>`, the hand-written section winning the anchor
+- English prose spells `colour`, code `color` (`TestProse_SpellsColour` over `docs/how-to`, hand-written usage
+  fragments, help msgids and projectfile `en:`; code, links, flags, `relmu color` and CSS/Adobe/Open Color pass)
 - CEL is `cel.dev/cel-go` (the repo moved to `github.com/cel-expr/cel-go`; the old `github.com/google/cel-go` path is
   frozen); YAML is `go.yaml.in/yaml/v3`, strict (`KnownFields`) everywhere
 - Generated hue pairs failing a `hues` gate marked `solve: chroma` (only `distinctness`: OKLab 0.02 and ΔE00 1) get
