@@ -1286,9 +1286,6 @@ msgstr ""
 msgid "try an example palette, no file needed"
 msgstr ""
 
-msgid "turn a terminal scheme into an editor theme"
-msgstr ""
-
 msgid "unexpected %q after alpha"
 msgstr ""
 
@@ -1341,6 +1338,9 @@ msgid "with your own vocabulary of tags"
 msgstr ""
 
 msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"
+msgstr ""
+
+msgid "write an example palette as VS Code themes"
 msgstr ""
 
 msgid "wrote %s"

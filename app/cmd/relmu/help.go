@@ -278,9 +278,9 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 
 // docsLink is the usage page in the active language, at the command’s own anchor.
 func docsLink(c *cobra.Command) string {
-	page := docsBase + "how-to/cli.md"
+	page := docsBase + "USAGE.md"
 	if lang := i18n.Lang(); lang != "en" {
-		page = docsBase + lang + "/how-to/cli.md"
+		page = docsBase + lang + "/USAGE.md"
 	}
 	if !c.HasParent() {
 		return page

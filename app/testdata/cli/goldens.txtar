@@ -16,8 +16,8 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
   # check an example palette
   relmu build example:dusk
-  # turn a terminal scheme into an editor theme
-  relmu convert ember-dark.colorscheme --to vscode
+  # write an example palette as VS Code themes
+  relmu convert example:dusk --to vscode --output dusk/
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -60,7 +60,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   [34m-V, --version[m                  print the version and exit
 
 [1mDocumentation:[m
-  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md
 
 [1mReport a bug:[m
   https://github.com/damian-buho/relmu/issues
@@ -157,8 +157,8 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
   # check an example palette
   relmu build example:dusk
-  # turn a terminal scheme into an editor theme
-  relmu convert ember-dark.colorscheme --to vscode
+  # write an example palette as VS Code themes
+  relmu convert example:dusk --to vscode --output dusk/
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -201,7 +201,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   [34m-V, --version[m                  print the version and exit
 
 [1mDocumentation:[m
-  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md
 
 [1mReport a bug:[m
   https://github.com/damian-buho/relmu/issues
@@ -298,8 +298,8 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
   # check an example palette
   relmu build example:dusk
-  # turn a terminal scheme into an editor theme
-  relmu convert ember-dark.colorscheme --to vscode
+  # write an example palette as VS Code themes
+  relmu convert example:dusk --to vscode --output dusk/
 
 [1mUsage:[m
   relmu <command> [flags]
@@ -342,7 +342,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   [34m-V, --version[m                  print the version and exit
 
 [1mDocumentation:[m
-  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md
 
 [1mReport a bug:[m
   https://github.com/damian-buho/relmu/issues
@@ -439,8 +439,8 @@ Examples:
   relmu contrast '#7a5c21' '#fcf9f0' --tier text
   # check an example palette
   relmu build example:dusk
-  # turn a terminal scheme into an editor theme
-  relmu convert ember-dark.colorscheme --to vscode
+  # write an example palette as VS Code themes
+  relmu convert example:dusk --to vscode --output dusk/
 
 Usage:
   relmu <command> [flags]
@@ -483,7 +483,7 @@ Flags:
   -V, --version                  print the version and exit
 
 Documentation:
-  https://github.com/damian-buho/relmu/blob/main/docs/how-to/cli.md
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md
 
 Report a bug:
   https://github.com/damian-buho/relmu/issues

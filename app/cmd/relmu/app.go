@@ -59,7 +59,7 @@ func (a *app) root() *cobra.Command {
 			i18n.T("see one colour in every notation"), "relmu color '#eab308'",
 			i18n.T("is this text readable on this background?"), "relmu contrast '#7a5c21' '#fcf9f0' --tier text",
 			i18n.T("check an example palette"), "relmu build example:dusk",
-			i18n.T("turn a terminal scheme into an editor theme"), "relmu convert ember-dark.colorscheme --to vscode"),
+			i18n.T("write an example palette as VS Code themes"), "relmu convert example:dusk --to vscode --output dusk/"),
 		Version:       buildVersion(),
 		Args:          cobra.ArbitraryArgs,
 		SilenceUsage:  true,

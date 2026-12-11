@@ -156,7 +156,7 @@ func TestFmt_Concurrent(t *testing.T) {
 	}
 }
 
-// The Ember examples in docs/how-to/cli.md are this output.
+// The Ember examples in docs/usage.d/40-palettes.md are this output.
 func TestDocs_EmberExamples(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", flagRules, t.TempDir(), "--all")
 	for _, want := range []string{

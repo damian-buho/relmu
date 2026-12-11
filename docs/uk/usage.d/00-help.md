@@ -1,0 +1,73 @@
+<!--
+SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+SPDX-License-Identifier: MIT OR Apache-2.0
+-->
+
+# relmu
+
+```console
+$ relmu --help
+Перетворює, змішує, масштабує та перевіряє контраст кольорів.
+
+Keep your colours in one palette file that says what each colour is for (background, text, accent, error …); build checks every text stays readable on its background and writes the theme of each app from it.
+
+New here? relmu example lists palettes to try, relmu glossary explains every colour word.
+
+Приклади:
+  # see one colour in every notation
+  relmu color '#eab308'
+  # is this text readable on this background?
+  relmu contrast '#7a5c21' '#fcf9f0' --tier text
+  # check an example palette
+  relmu build example:dusk
+  # write an example palette as VS Code themes
+  relmu convert example:dusk --to vscode --output dusk/
+
+Використання:
+  relmu <команда> [прапорці]
+
+Команди для кольорів:
+  color     Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому
+  contrast  Вимірює контраст WCAG 2 і APCA кольору на тлі
+  gradient  Виводить рівномірно розташовані точки між двома кольорами
+  mix       Змішує два кольори, як color-mix() у CSS
+  name      Називає колір: назва відтінку, крок кола, найближчий запис кожного іменованого набору та палітри
+  scale     Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі
+  spectrum  Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі
+
+Команди палітри:
+  build     Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує
+  convert   Перетворює тему застосунку в інший формат, колір за кольором
+  example   List the example palettes relmu ships, or print one to start your own from
+  fix       Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі
+  fmt       Переписує кожен колір палітри як канонічний oklch()
+  generate  Make a dark and light palette from a seed colour, a set of colours or an image
+  inspect   Описує кожен колір палітри та підсумовує кожен варіант
+  pack      Показує й перевіряє пакети, які знаходить relmu
+  recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
+
+Команди інструментів:
+  check-updates  Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)
+  completion     Виводить скрипт автодоповнення для bash або zsh
+  glossary       Explain the colour and relmu words the help and reports use
+  help           Show the help of relmu or of one command, or explain a word
+  notices        Print the licences and notices of the code and data relmu ships
+
+Прапорці:
+      --json                     виводити JSON з відступами замість тексту
+      --plain                    один запис на рядок, розділений табуляцією, без кольору й вирівнювання
+  -q, --quiet                    виводити лише основний результат
+      --color auto|always|never  коли розфарбовувати вивід (типово auto)
+  -h, --help                     показати цю довідку
+      --no-input                 ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу
+  -v, --verbose                  записувати в stderr кожне рішення і кожен прочитаний файл
+  -V, --version                  вивести версію й вийти
+
+Документація:
+  https://github.com/damian-buho/relmu/blob/main/docs/uk/USAGE.md
+
+Повідомити про помилку:
+  https://github.com/damian-buho/relmu/issues
+
+Запустіть relmu <команда> --help, щоб побачити прапорці команди.
+```

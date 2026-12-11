@@ -160,7 +160,7 @@ jobs:
           run: pf-cli validate
   published:
     runs-on: ubuntu-26.04
-    needs: ["binaries-are-built", "go-install-is-ok", "projectfile-is-ok", "projectfile-is-valid", "release-is-published", "release-notes-are-published", "release-tag", "runner-is-ready", "source-is-compliant", "source-is-secure", "source-is-tested", "source-passes-lint"]
+    needs: ["binaries-are-built", "go-install-is-ok", "projectfile-is-ok", "projectfile-is-valid", "release-is-published", "release-notes-are-published", "release-tag", "runner-is-ready", "source-is-compliant", "source-is-secure", "source-is-tested", "source-passes-lint", "usage-is-current"]
     if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     steps:
       - name: published verdict
@@ -180,12 +180,13 @@ jobs:
             source-is-secure=${{ needs.source-is-secure.result }}
             source-is-tested=${{ needs.source-is-tested.result }}
             source-passes-lint=${{ needs.source-passes-lint.result }}
+            usage-is-current=${{ needs.usage-is-current.result }}
   release-is-published:
     runs-on: ubuntu-26.04
-    needs: ["binaries-are-built", "projectfile-is-ok", "release-tag", "runner-is-ready", "source-is-compliant", "source-is-secure", "source-is-tested", "source-passes-lint"]
+    needs: ["binaries-are-built", "projectfile-is-ok", "release-tag", "runner-is-ready", "source-is-compliant", "source-is-secure", "source-is-tested", "source-passes-lint", "usage-is-current"]
     permissions:
       contents: write
-    if: ${{ !cancelled() && needs.binaries-are-built.result == 'success' && needs.projectfile-is-ok.result == 'success' && needs.release-tag.result == 'success' && needs.runner-is-ready.result == 'success' && needs.source-is-compliant.result == 'success' && needs.source-is-secure.result == 'success' && needs.source-is-tested.result == 'success' && needs.source-passes-lint.result == 'success' && (needs.release-tag.outputs.tag != '') }}
+    if: ${{ !cancelled() && needs.binaries-are-built.result == 'success' && needs.projectfile-is-ok.result == 'success' && needs.release-tag.result == 'success' && needs.runner-is-ready.result == 'success' && needs.source-is-compliant.result == 'success' && needs.source-is-secure.result == 'success' && needs.source-is-tested.result == 'success' && needs.source-passes-lint.result == 'success' && needs.usage-is-current.result == 'success' && (needs.release-tag.outputs.tag != '') }}
     env:
       M6E_RELEASE_TAG: ${{ needs.release-tag.outputs.tag }}
       RELEASE_PATH: dist/relmu
@@ -588,3 +589,34 @@ jobs:
         with:
           path: ${{ runner.temp }}/ci-cache/gomodcache
           key: ci-cache-gomodcache-${{ steps.stamp-gomodcache.outputs.stamp }}
+  usage-is-current:
+    runs-on: ubuntu-26.04
+    needs: ["binaries-are-built"]
+    if: ${{ !cancelled() && needs.binaries-are-built.result == 'success' && ((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository)) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: vars.CI_SKIP_BINARIES_ARE_BUILT != 'true' && vars.CI_SKIP_BUILD_BINARIES != 'true'
+        with:
+          name: build-binaries-amd64-linux-${{ github.run_id }}
+          path: dist
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: vars.CI_SKIP_BINARIES_ARE_BUILT != 'true' && vars.CI_SKIP_BUILD_BINARIES != 'true'
+        with:
+          name: build-binaries-arm64-linux-${{ github.run_id }}
+          path: dist
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: vars.CI_SKIP_BINARIES_ARE_BUILT != 'true' && vars.CI_SKIP_BUILD_BINARIES != 'true'
+        with:
+          name: build-binaries-riscv64-linux-${{ github.run_id }}
+          path: dist
+      - name: usage-check
+        if: vars.CI_SKIP_USAGE_IS_CURRENT != 'true' && vars.CI_SKIP_USAGE_CHECK != 'true'
+        uses: projectfile-org/actions/run-tool@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
+        with:
+          image: ${{ vars.PF_CLI_IMAGE || format('{0}/cli', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/projectfile-org') }}
+          version: ${{ env.M6E_TAG }}
+          run: .makefile/core/scripts/usage-capture.sh --check --default-lang= es uk

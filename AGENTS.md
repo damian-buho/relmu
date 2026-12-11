@@ -99,8 +99,11 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   `TestHelpExamples_CoverEveryFlag` wants every local flag in an example and a comment first
 - Unset flags fill from `RELMU_<FLAG>` (`--verbose` also from a `DEBUG` list holding the word `relmu`), then `defaults:` of the project, user and `$XDG_CONFIG_DIRS` configs
   (`defaults.go`); a default naming no flag is an error
-- Docs examples in `docs/how-to/cli.md` are real output; rerun them when output changes (`TestDocs_EmberExamples` pins the
-  palette ones on `testdata/ember.yaml`)
+- `docs/USAGE.md` (and `docs/<lang>/USAGE.md`) is assembled from `docs/usage.d/`: `00-help.md` and `90-help-*.md` are
+  `--help` captured from `dist/relmu` (`make build-binaries usage-capture pf-bridge-fragments-generate`; projectfile
+  `subcommands` lists them, `usage-check` gates drift), `10`…`80` are hand-written with real output (rerun when output
+  changes; `TestDocs_EmberExamples` pins the palette ones on `testdata/ember.yaml`). Only a fragment’s H1 is demoted,
+  so its sections are `###`; help links `USAGE.md#relmu-<command>`, the hand-written section winning the anchor
 - CEL is `cel.dev/cel-go` (the repo moved to `github.com/cel-expr/cel-go`; the old `github.com/google/cel-go` path is
   frozen); YAML is `go.yaml.in/yaml/v3`, strict (`KnownFields`) everywhere
 - Generated hue pairs failing a `hues` gate marked `solve: chroma` (only `distinctness`: OKLab 0.02 and ΔE00 1) get

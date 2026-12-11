@@ -232,7 +232,7 @@ func TestVerbose_LogsWithoutTimestamps(t *testing.T) {
 }
 
 func TestHelpCommand(t *testing.T) {
-	if code, out, _ := runCLI(t, env("LANGUAGE", "es"), "help", "color"); code != exitOK || !strings.Contains(out, "docs/es/how-to/cli.md#relmu-color") {
+	if code, out, _ := runCLI(t, env("LANGUAGE", "es"), "help", "color"); code != exitOK || !strings.Contains(out, "docs/es/USAGE.md#relmu-color") {
 		t.Errorf("help color: %d %q", code, out)
 	}
 	if code, _, errb := runCLI(t, env(), "help", "nope"); code != exitUsage || !strings.Contains(errb, `no command or glossary entry "nope"`) {
@@ -273,7 +273,7 @@ func TestParseMessage_FallsBackToEnglish(t *testing.T) {
 
 // Every help screen links a heading of the English usage page that exists.
 func TestDocsLink_AnchorExists(t *testing.T) {
-	doc, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "how-to", "cli.md"))
+	doc, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "USAGE.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -286,7 +286,7 @@ func TestDocsLink_AnchorExists(t *testing.T) {
 	var walk func(*cobra.Command)
 	walk = func(c *cobra.Command) {
 		if _, anchor, ok := strings.Cut(docsLink(c), "#"); ok && c.Name() != helpName && !anchors[anchor] {
-			t.Errorf("%s links #%s, which no heading of docs/how-to/cli.md makes", c.CommandPath(), anchor)
+			t.Errorf("%s links #%s, which no heading of docs/USAGE.md makes", c.CommandPath(), anchor)
 		}
 		for _, sub := range c.Commands() {
 			walk(sub)

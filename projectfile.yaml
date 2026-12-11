@@ -102,6 +102,8 @@ org:
         module: kiota.ch/damian-buho/relmu/app/cmd/relmu
         path: dist/relmu
         architecture: [amd64, arm64, riscv64]
+        executable: dist/relmu
+        subcommands: [color, contrast, gradient, mix, name, scale, spectrum, build, convert, example, fix, fmt, generate, inspect, pack, pack list, pack check, recolor, check-updates, glossary, notices]
     ci:
       nodes:
         binaries-are-built:
