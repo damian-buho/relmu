@@ -3,13 +3,12 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 ---
-version: 1
-name: Dusk
-description: Cool night blue, with a pale day variant.
-author: relmu examples
-# Named colours: any CSS colour; the variants below use them by name.
-colors:
-  night: '#0c0e12'
+version: 1  # the palette format’s version; always 1 for now
+name: Dusk  # shown in every theme relmu writes, such as “Dusk Dark” in Konsole
+description: Cool night blue, with a pale day variant.  # one line apps show beside the name
+author: relmu examples  # who made it; apps that list theme authors show it
+colors:  # your named colours: any CSS colour, used by name in the variants below
+  night: '#0c0e12'  # hex, as most apps write colours
   slate: '#171a20'
   steel: '#50545d'
   mist: '#9fa3ad'
@@ -21,31 +20,28 @@ colors:
   ink: '#2f323b'
   denim: '#4a5f8b'
   navy: '#374c78'
-# A variant is one complete theme; name it freely, kind says if it is dark or light.
-variants:
-  dark:
-    kind: dark
-    # The tone: colours every missing hue (red, cyan, …) copies its lightness and colourfulness from.
-    tone: {normal: haze, bright: frost}
-    # Tags are the roles apps ask for (bg = background, fg = text); the first colour claiming a tag owns it.
-    colors:
-      bg: {value: night}
-      bg-panel: {value: '#111318'}
-      bg-element: {value: slate}
-      bg-line: {value: 'mix(night, steel, 12)'}  # mix(a, b, p): p % of b blended into a
-      bg-selection: {value: '#22262e'}
-      fg: {value: snow}
-      fg-muted: {value: mist}
-      fg-faint: {value: '#7f838d'}
-      border: {value: steel}
-      accent: {value: haze, serves: [blue]}  # serves: further tags this colour also fills
-      error: {value: '#ff7b6e', serves: [diff-removed]}
-      warning: {value: 'oklch(82.5% 0.0571 85)'}
-      success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added]}
-  light:
-    kind: light
-    tone: {normal: denim, bright: navy}
-    colors:
+variants:  # each variant is one complete theme; name them freely, the first is the default
+  dark:  # the night theme
+    kind: dark  # dark or light: apps that follow the system setting pick by it
+    tone: {normal: haze, bright: frost}  # every hue you leave out (red, cyan …) copies the lightness and colourfulness of these two
+    colors:  # which colour fills which tag, the role an app asks for (bg is the background, fg the text)
+      bg: {value: night}  # value names a colour above …
+      bg-panel: {value: '#111318'}  # … or gives one directly
+      bg-element: {value: slate}  # buttons and fields
+      bg-line: {value: 'mix(night, steel, 12)'}  # mix(a, b, p): p % of b blended into a, here the current line
+      bg-selection: {value: '#22262e'}  # selected text
+      fg: {value: snow}  # body text, held to the strictest tier
+      fg-muted: {value: mist}  # secondary text
+      fg-faint: {value: '#7f838d'}  # hints and line numbers, allowed to be fainter
+      border: {value: steel}  # lines between panels
+      accent: {value: haze, serves: [blue]}  # serves: other tags this colour fills too, so blue is haze here
+      error: {value: '#ff7b6e', serves: [diff-removed]}  # removed lines in a diff share the error colour
+      warning: {value: 'oklch(82.5% 0.0571 85)'}  # oklch(lightness chroma hue) works too, handy to keep one lightness across hues
+      success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added]}  # added lines share the success colour
+  light:  # the day theme, the same tags with light colours
+    kind: light  # apps switch to it when the system goes light
+    tone: {normal: denim, bright: navy}  # darker tones, so generated hues stay readable on a light background
+    colors:  # every tag left out is generated or falls back, as in dark
       bg: {value: dawn}
       bg-panel: {value: '#f2f3fb'}
       bg-element: {value: cloud}
@@ -59,6 +55,5 @@ variants:
       error: {value: '#bb1b1b', serves: [diff-removed]}
       warning: {value: 'oklch(50% 0.0757 85)'}
       success: {value: 'oklch(50% 0.0757 145)', serves: [diff-added]}
-# Pairs: your own contrast rules; here selected text must stay readable at the text tier.
-pairs:
-  - {fg: fg, bg: bg-selection, tier: text}
+pairs:  # your own readability rules: this text must stay readable on that background in every variant
+  - {fg: fg, bg: bg-selection, tier: text}  # tier text: 4.5:1 and Lc 60; relmu glossary tier lists them all

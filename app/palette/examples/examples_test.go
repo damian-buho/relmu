@@ -6,6 +6,7 @@ package examples
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -25,6 +26,30 @@ func TestUnlicensed(t *testing.T) {
 		data, _ := Read(n)
 		if out := Unlicensed(data); bytes.Contains(out, []byte("SPDX")) || !bytes.HasPrefix(out, []byte("---\n")) {
 			t.Errorf("%s keeps its header: %.80q", n, out)
+		}
+	}
+}
+
+// Dusk is the tutorial: the first line naming each key of the palette format carries a comment.
+func TestDusk_EveryKeyExplained(t *testing.T) {
+	data, err := Read("dusk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	keys := []string{"version:", "name:", "description:", "author:", "colors:", "variants:", "kind:", "tone:", "value:", "serves:", "pairs:", "tier:", "mix("}
+	for _, k := range keys {
+		found := false
+		for line := range strings.Lines(string(data)) {
+			if strings.Contains(line, k) && !strings.HasPrefix(strings.TrimSpace(line), "#") {
+				if !strings.Contains(line, " # ") {
+					t.Errorf("first line with %s has no comment: %q", k, line)
+				}
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("dusk shows no %s", k)
 		}
 	}
 }
