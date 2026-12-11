@@ -5,6 +5,7 @@
 package format
 
 import (
+	"cmp"
 	"os"
 	"path/filepath"
 	"slices"
@@ -17,6 +18,8 @@ type App struct {
 	Name string `json:"name"`
 	// Title is the app’s own name.
 	Title string `json:"title"`
+	// Kind is what the app is, which orders apps in lists: terminal, editor, graphics or shell.
+	Kind string `json:"kind"`
 	// Format is the relmu format that writes its theme.
 	Format string `json:"format"`
 	// Binaries are the commands whose presence on PATH means the app is installed.
@@ -31,12 +34,23 @@ type App struct {
 	Auto bool `json:"auto,omitempty"`
 }
 
+// App kinds, in the order lists show them.
+const (
+	KindTerminal = "terminal"
+	KindEditor   = "editor"
+	KindGraphics = "graphics"
+	KindShell    = "shell"
+)
+
+// kindOrder ranks the kinds.
+var kindOrder = []string{KindTerminal, KindEditor, KindGraphics, KindShell}
+
 // Apps is a format that themes known applications.
 type Apps interface {
 	Apps() []App
 }
 
-// AppsOf lists the applications every exporter of r themes, sorted by name.
+// AppsOf lists the applications every exporter of r themes, sorted by kind, then name.
 func AppsOf(r *Registry) []App {
 	var out []App
 	for _, name := range r.ExporterNames() {
@@ -45,7 +59,9 @@ func AppsOf(r *Registry) []App {
 			out = append(out, a.Apps()...)
 		}
 	}
-	slices.SortFunc(out, func(a, b App) int { return strings.Compare(a.Name, b.Name) })
+	slices.SortFunc(out, func(a, b App) int {
+		return cmp.Or(cmp.Compare(slices.Index(kindOrder, a.Kind), slices.Index(kindOrder, b.Kind)), strings.Compare(a.Name, b.Name))
+	})
 	return out
 }
 

@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
@@ -279,24 +280,37 @@ func (a *app) writeConverted(files map[string][]byte, dir string, force bool) er
 	return a.record(paths)
 }
 
-// formatList names every built-in format, one per line, marking those relmu also reads.
+// formatList names every built-in format, one per line, marking those relmu also reads and naming the apps each themes.
 func formatList(a *app) string {
 	reg, err := builtin.Registry(a.log)
 	if err != nil {
 		return ""
 	}
-	lines := []string{i18n.T("Formats (← also read by --from):")}
+	titles := map[string][]string{}
+	for _, app := range format.AppsOf(reg) {
+		titles[app.Format] = append(titles[app.Format], app.Title)
+	}
+	type row struct{ name, apps string }
+	var rows []row
 	for _, name := range reg.ExporterNames() {
 		mark := ""
 		if _, err := reg.Importer(name); err == nil {
 			mark = " ←"
 		}
-		lines = append(lines, "  "+name+mark)
+		rows = append(rows, row{name + mark, strings.Join(titles[name], ", ")})
 	}
 	for _, name := range reg.ImporterNames() {
 		if _, err := reg.Exporter(name); err != nil {
-			lines = append(lines, "  "+name+" ← "+i18n.T("(read only)"))
+			rows = append(rows, row{name + " ←", i18n.T("(read only)")})
 		}
+	}
+	width := 0
+	for _, r := range rows {
+		width = max(width, utf8.RuneCountInString(r.name))
+	}
+	lines := []string{i18n.T("Formats (← also read by --from), with the apps relmu use themes through them:")}
+	for _, r := range rows {
+		lines = append(lines, strings.TrimRight("  "+r.name+strings.Repeat(" ", width-utf8.RuneCountInString(r.name)+2)+r.apps, " "))
 	}
 	return strings.Join(lines, "\n")
 }

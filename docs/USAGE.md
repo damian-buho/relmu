@@ -519,7 +519,9 @@ Notes
               bright-blue and bright-indigo
 …
 Every colour, before and after: relmu build ember.yaml --all
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet. Theme Konsole with it:
+  relmu use ember.yaml --for konsole
+Also found: zed, dircolors.
 $ relmu build ember.yaml --all
 Ember
 
@@ -1216,42 +1218,42 @@ A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --fro
 
 --templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output.
 
-Formats (← also read by --from):
+Formats (← also read by --from), with the apps relmu use themes through them:
   aco ←
-  alacritty ←
+  alacritty ←         Alacritty
   base16 ←
   base24
   css ←
-  dircolors
+  dircolors           dircolors (ls colours)
   dtcg ←
-  foot ←
-  ghostty ←
-  gpl ←
+  foot ←              foot
+  ghostty ←           Ghostty
+  gpl ←               GIMP, Inkscape
   gtk3
   gtk4
-  helix
+  helix               Helix
   hyprland
-  jetbrains ←
+  jetbrains ←         JetBrains IDEs
   kde
-  kitty ←
-  konsole ←
-  neovim
-  opencode ←
+  kitty ←             kitty
+  konsole ←           Konsole
+  neovim              Neovim
+  opencode ←          OpenCode
   preview
   qt
-  sublime
+  sublime             Sublime Text
   term-svg
-  vim
-  vscode ←
+  vim                 Vim
+  vscode ←            VS Code
   wallpaper
-  warp ←
+  warp ←              Warp
   waybar
-  wezterm ←
+  wezterm ←           WezTerm
   windows-terminal ←
-  zed
-  iterm2 ← (read only)
-  pywal ← (read only)
-  terminal-sexy ← (read only)
+  zed                 Zed
+  iterm2 ←            (read only)
+  pywal ←             (read only)
+  terminal-sexy ←     (read only)
 
 Words used here:
   target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.

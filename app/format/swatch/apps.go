@@ -9,8 +9,8 @@ import "kiota.ch/damian-buho/relmu/app/format"
 // apps are the applications each swatch format themes, by format name.
 var apps = map[string][]format.App{
 	"gpl": {
-		{Name: "gimp", Title: "GIMP", Format: "gpl", Binaries: []string{"gimp", "gimp-3.0"}, Config: "$XDG_CONFIG_HOME/GIMP", Themes: "$XDG_CONFIG_HOME/GIMP/3.0/palettes", Switch: "Windows → Dockable Dialogs → Palettes → {name}"},
-		{Name: "inkscape", Title: "Inkscape", Format: "gpl", Binaries: []string{"inkscape"}, Config: "$XDG_CONFIG_HOME/inkscape", Themes: "$XDG_CONFIG_HOME/inkscape/palettes", Switch: "the palette menu at the bottom of the window → {name}"},
+		{Name: "gimp", Title: "GIMP", Kind: format.KindGraphics, Format: "gpl", Binaries: []string{"gimp", "gimp-3.0"}, Config: "$XDG_CONFIG_HOME/GIMP", Themes: "$XDG_CONFIG_HOME/GIMP/3.0/palettes", Switch: "Windows → Dockable Dialogs → Palettes → {name}"},
+		{Name: "inkscape", Title: "Inkscape", Kind: format.KindGraphics, Format: "gpl", Binaries: []string{"inkscape"}, Config: "$XDG_CONFIG_HOME/inkscape", Themes: "$XDG_CONFIG_HOME/inkscape/palettes", Switch: "the palette menu at the bottom of the window → {name}"},
 	},
 }
 

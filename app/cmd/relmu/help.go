@@ -15,6 +15,7 @@ import (
 	"github.com/spf13/pflag"
 
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
+	"kiota.ch/damian-buho/relmu/app/palette/examples"
 )
 
 // helpName is the name of the help command and flag.
@@ -134,7 +135,11 @@ func flagMessage(err error) string {
 // rootRun prints the concise help, or names the unknown command and the nearest ones.
 func (a *app) rootRun(cmd *cobra.Command, args []string) error {
 	if len(args) == 0 {
-		_, err := fmt.Fprint(a.stdout, a.helpText(cmd, true))
+		text := a.helpText(cmd, true)
+		if hint := a.useHint(examples.Scheme+"dusk", i18n.T("relmu found %s here; try it with an example palette:")); hint != nil {
+			text += "\n" + strings.Join(hint, "\n") + "\n"
+		}
+		_, err := fmt.Fprint(a.stdout, text)
 		return err
 	}
 	a.log.Debug("unknown command", "command", args[0])

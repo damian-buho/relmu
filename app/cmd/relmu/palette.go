@@ -128,7 +128,11 @@ func (a *app) buildCmd() *cobra.Command {
 				return err
 			}
 			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.structured() {
-				fmt.Fprintln(a.stderr, i18n.T("Wrote nothing: no app uses this palette yet."))
+				hint := a.useHint(args[0], i18n.T("Wrote nothing: no app uses this palette yet. Theme %s with it:"))
+				if hint == nil {
+					hint = []string{i18n.Tf("Wrote nothing: no app uses this palette yet; relmu use %s --for <app> themes one.", args[0])}
+				}
+				fmt.Fprintln(a.stderr, strings.Join(hint, "\n"))
 			}
 			return nil
 		},

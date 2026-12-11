@@ -61,7 +61,7 @@ func TestAppsOf_EveryAppComplete(t *testing.T) {
 		if _, err := r.Exporter(a.Format); err != nil {
 			t.Errorf("app %s: %v", a.Name, err)
 		}
-		if a.Title == "" || a.Themes == "" || a.Switch == "" || len(a.Binaries) == 0 {
+		if a.Title == "" || a.Kind == "" || a.Themes == "" || a.Switch == "" || len(a.Binaries) == 0 {
 			t.Errorf("app %s incomplete: %+v", a.Name, a)
 		}
 	}

@@ -69,6 +69,9 @@ func (a *app) exampleCmd() *cobra.Command {
 			a.table(rows, labelled)
 			if !a.quiet && !a.tsv() {
 				fmt.Fprintln(a.stdout, "\n"+i18n.T("Print one with relmu example <name>; build one with relmu build example:<name>."))
+				if hint := a.useHint(examples.Scheme+"dusk", i18n.T("Put one to work in %s:")); hint != nil {
+					fmt.Fprintln(a.stdout, strings.Join(hint, "\n"))
+				}
 			}
 			return nil
 		},

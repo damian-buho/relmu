@@ -151,7 +151,7 @@ Adjusted 75 colours so text stays readable.
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet; relmu use ../../testdata/ember.yaml --for <app> themes one.
 -- 256 --help --
 $ relmu --help --color always
 exit 0
@@ -304,7 +304,7 @@ Adjusted 75 colours so text stays readable.
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet; relmu use ../../testdata/ember.yaml --for <app> themes one.
 -- 16 --help --
 $ relmu --help --color always
 exit 0
@@ -457,7 +457,7 @@ Adjusted 75 colours so text stays readable.
 --- stderr
 [2mbuilding ../../testdata/ember.yaml…[m
 [2mEvery colour, before and after: relmu build ../../testdata/ember.yaml --all[m
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet; relmu use ../../testdata/ember.yaml --for <app> themes one.
 -- nocolor --help --
 $ relmu --help --color auto
 exit 0
@@ -610,7 +610,7 @@ Notes
 --- stderr
 building ../../testdata/ember.yaml…
 Every colour, before and after: relmu build ../../testdata/ember.yaml --all
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet; relmu use ../../testdata/ember.yaml --for <app> themes one.
 -- en color 0 args --
 $ relmu color
 exit 2

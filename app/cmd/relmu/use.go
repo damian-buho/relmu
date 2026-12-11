@@ -557,3 +557,25 @@ func shellRC(getenv func(string) string) string {
 
 // shellQuote quotes s for a POSIX shell.
 func shellQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'" }
+
+// useHint is the translated header (one %s, the app) naming the first app found here, the relmu use line theming it with ref and the other apps found; nil when none is found.
+func (a *app) useHint(ref, header string) []string {
+	reg, err := a.registry("")
+	if err != nil {
+		a.log.Debug("use hint skipped", "palette", ref, "error", err)
+		return nil
+	}
+	found := foundApps(format.AppsOf(reg), a.getenv)
+	a.log.Debug("use hint", "palette", ref, "found", appNames(found))
+	if len(found) == 0 {
+		return nil
+	}
+	if strings.ContainsAny(ref, " '\"$\\`*?;&|<>()") {
+		ref = shellQuote(ref)
+	}
+	lines := []string{fmt.Sprintf(header, found[0].Title), "  relmu use " + ref + " --for " + found[0].Name}
+	if len(found) > 1 {
+		lines = append(lines, i18n.Tf("Also found: %s.", strings.Join(appNames(found[1:]), ", ")))
+	}
+	return lines
+}

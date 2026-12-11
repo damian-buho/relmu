@@ -128,3 +128,35 @@ func TestMarkLine(t *testing.T) {
 		}
 	}
 }
+
+// build, bare relmu and relmu example name the first app found, terminals first, then the others.
+func TestUseHint_NamesFoundApps(t *testing.T) {
+	getenv, home := useEnv(t)
+	bin := getenv("PATH")
+	for _, name := range []string{"kitty", "dircolors", "zed"} {
+		if err := os.WriteFile(filepath.Join(bin, name), nil, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := "  relmu use example:dusk --for kitty\nAlso found: zed, dircolors.\n"
+	if code, _, errb := runCLI(t, getenv, "build", "example:dusk", flagRules, t.TempDir()); code != exitOK || !strings.HasSuffix(errb, "Theme kitty with it:\n"+want) {
+		t.Errorf("build: exit %d\n%s", code, errb)
+	}
+	if code, out, _ := runCLI(t, getenv); code != exitOK || !strings.HasSuffix(out, want) {
+		t.Errorf("bare relmu: exit %d\n%s", code, out)
+	}
+	if code, out, _ := runCLI(t, getenv, "example"); code != exitOK || !strings.Contains(out, "relmu use example:dusk --for kitty") {
+		t.Errorf("example: exit %d\n%s", code, out)
+	}
+	pal := filepath.Join(home, "my palette.yaml")
+	data, err := os.ReadFile("../../testdata/ember.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(pal, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, errb := runCLI(t, getenv, "build", pal, flagRules, t.TempDir()); !strings.Contains(errb, "relmu use '"+pal+"' --for kitty") {
+		t.Errorf("build of a path with a space does not quote it:\n%s", errb)
+	}
+}

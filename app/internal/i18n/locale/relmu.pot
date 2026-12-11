@@ -284,6 +284,9 @@ msgstr ""
 msgid "All readable."
 msgstr ""
 
+msgid "Also found: %s."
+msgstr ""
+
 msgid "An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme. relmu convert --help lists every format."
 msgstr ""
 
@@ -449,7 +452,7 @@ msgstr ""
 msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short."
 msgstr ""
 
-msgid "Formats (← also read by --from):"
+msgid "Formats (← also read by --from), with the apps relmu use themes through them:"
 msgstr ""
 
 msgid "Global flags:"
@@ -630,6 +633,9 @@ msgid "Prints a summary with every tag and text on background below its tier, th
 msgstr ""
 
 msgid "Problems"
+msgstr ""
+
+msgid "Put one to work in %s:"
 msgstr ""
 
 msgid "RGB"
@@ -827,7 +833,10 @@ msgstr ""
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr ""
 
-msgid "Wrote nothing: no app uses this palette yet."
+msgid "Wrote nothing: no app uses this palette yet. Theme %s with it:"
+msgstr ""
+
+msgid "Wrote nothing: no app uses this palette yet; relmu use %s --for <app> themes one."
 msgstr ""
 
 msgid "`background` colour the steps must contrast with"
@@ -1398,6 +1407,9 @@ msgid "relmu did not write these files:\n%s"
 msgstr ""
 
 msgid "relmu failed unexpectedly: %v"
+msgstr ""
+
+msgid "relmu found %s here; try it with an example palette:"
 msgstr ""
 
 msgid "relmu glossary <word> says more."

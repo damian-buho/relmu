@@ -77,7 +77,9 @@ Notes
               bright-blue and bright-indigo
 …
 Every colour, before and after: relmu build ember.yaml --all
-Wrote nothing: no app uses this palette yet.
+Wrote nothing: no app uses this palette yet. Theme Konsole with it:
+  relmu use ember.yaml --for konsole
+Also found: zed, dircolors.
 $ relmu build ember.yaml --all
 Ember
 

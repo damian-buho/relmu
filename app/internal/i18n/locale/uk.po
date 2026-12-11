@@ -234,9 +234,6 @@ msgstr "НЕ ПРОХОДИТЬ"
 msgid "Flags:"
 msgstr "Прапорці:"
 
-msgid "Formats (← also read by --from):"
-msgstr "Формати (← також читає --from):"
-
 msgid "Global flags:"
 msgstr "Глобальні прапорці:"
 

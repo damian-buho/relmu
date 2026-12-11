@@ -234,9 +234,6 @@ msgstr "FALLA"
 msgid "Flags:"
 msgstr "Opciones:"
 
-msgid "Formats (← also read by --from):"
-msgstr "Formatos (← también los lee --from):"
-
 msgid "Global flags:"
 msgstr "Opciones globales:"
 

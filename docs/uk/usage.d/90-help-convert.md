@@ -17,42 +17,42 @@ A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --fro
 
 --templates рендерить репозиторій шаблонів Tinted Theming замість --to: кожен шаблон base16 і base24, кожен файл за власним шляхом у --output.
 
-Формати (← також читає --from):
+Formats (← also read by --from), with the apps relmu use themes through them:
   aco ←
-  alacritty ←
+  alacritty ←         Alacritty
   base16 ←
   base24
   css ←
-  dircolors
+  dircolors           dircolors (ls colours)
   dtcg ←
-  foot ←
-  ghostty ←
-  gpl ←
+  foot ←              foot
+  ghostty ←           Ghostty
+  gpl ←               GIMP, Inkscape
   gtk3
   gtk4
-  helix
+  helix               Helix
   hyprland
-  jetbrains ←
+  jetbrains ←         JetBrains IDEs
   kde
-  kitty ←
-  konsole ←
-  neovim
-  opencode ←
+  kitty ←             kitty
+  konsole ←           Konsole
+  neovim              Neovim
+  opencode ←          OpenCode
   preview
   qt
-  sublime
+  sublime             Sublime Text
   term-svg
-  vim
-  vscode ←
+  vim                 Vim
+  vscode ←            VS Code
   wallpaper
-  warp ←
+  warp ←              Warp
   waybar
-  wezterm ←
+  wezterm ←           WezTerm
   windows-terminal ←
-  zed
-  iterm2 ← (лише читання)
-  pywal ← (лише читання)
-  terminal-sexy ← (лише читання)
+  zed                 Zed
+  iterm2 ←            (лише читання)
+  pywal ←             (лише читання)
+  terminal-sexy ←     (лише читання)
 
 Words used here:
   target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
