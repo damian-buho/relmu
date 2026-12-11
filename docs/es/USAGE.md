@@ -60,14 +60,13 @@ Comandos de la herramienta:
   notices        Print the licences and notices of the code and data relmu ships
 
 Opciones:
-      --json                     imprime JSON con sangría en lugar de texto
-      --plain                    un registro por línea, separado por tabuladores, sin color ni alineación
-  -q, --quiet                    imprime solo el resultado esencial
-      --color auto|always|never  cuándo colorear la salida (por defecto auto)
-  -h, --help                     muestra esta ayuda
-      --no-input                 nunca pregunta; falla cuando falta un argumento
-  -v, --verbose                  registra cada decisión y cada archivo leído en stderr
-  -V, --version                  imprime la versión y sale
+      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+  -q, --quiet                                imprime solo el resultado esencial
+      --color auto|always|never              cuándo colorear la salida (por defecto auto)
+  -h, --help                                 muestra esta ayuda
+      --no-input                             nunca pregunta; falla cuando falta un argumento
+  -v, --verbose                              registra cada decisión y cada archivo leído en stderr
+  -V, --version                              imprime la versión y sale
 
 Documentación:
   https://github.com/damian-buho/relmu/blob/main/docs/es/USAGE.md
@@ -522,7 +521,7 @@ Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e i
 
 For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.
 
-Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
 Cuando la configuración del host ($XDG_CONFIG_HOME/relmu/config.yaml) incluye el archivo de paleta, build escribe entonces todos sus destinos, ya sea un archivo completo o la región entre sus marcadores; no se escribe nada mientras algo quede por debajo de su nivel.
 
@@ -553,7 +552,7 @@ Ejemplos:
   # replace app files relmu did not write, without asking
   relmu build ember.yaml --force
   # the report as JSON, for scripts
-  relmu build ember.yaml --json
+  relmu build ember.yaml --format json
   # read the palette from a pipe
   relmu build - < ember.yaml
   # with your own rule packs, targets and vocabulary
@@ -635,9 +634,9 @@ Ejemplos:
   # a wide-gamut red in Material’s HCT
   relmu color 'color(display-p3 1 0 0)' --to hct
   # everything as JSON, for scripts
-  relmu color 'oklch(70% 0.3 150)' --json
+  relmu color 'oklch(70% 0.3 150)' --format json
   # one notation per line, tab-separated
-  relmu color teal --plain
+  relmu color teal --format tsv
 
 Uso:
   relmu color <colour> [flags]
@@ -683,7 +682,7 @@ Ejemplos:
   # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
   # the numbers alone, tab-separated, for scripts
-  relmu contrast white '#3b82f6' --plain
+  relmu contrast white '#3b82f6' --format tsv
 
 Uso:
   relmu contrast <foreground> <background> [flags]
@@ -1030,7 +1029,7 @@ Ejemplos:
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools
-  relmu glossary --json
+  relmu glossary --format json
 
 Uso:
   relmu glossary [term]... [flags]
@@ -1093,7 +1092,7 @@ Informar de un error:
 $ relmu inspect --help
 Describe cada color de una paleta y resume cada variante.
 
-Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
+Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
 
 Words used here:
   gamut                     The range of colours a screen or file format can show.
@@ -1111,7 +1110,7 @@ Ejemplos:
   # an example palette, no file needed
   relmu inspect example:meadow
   # the full passports as JSON
-  relmu inspect ember.yaml --json
+  relmu inspect ember.yaml --format json
   # with your own rule packs and vocabulary
   relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
@@ -1334,7 +1333,7 @@ Ejemplos:
   # every pack with its version, licence and contents
   relmu pack list
   # the same as JSON, for scripts
-  relmu pack list --json
+  relmu pack list --format json
   # pack names only
   relmu pack list --quiet
 
@@ -1474,7 +1473,7 @@ Ejemplos:
   # only the greens, every 5 nm
   relmu spectrum --from 495 --to 570 --step 5
   # every 10 nm as JSON
-  relmu spectrum --json
+  relmu spectrum --format json
 
 Uso:
   relmu spectrum [flags]

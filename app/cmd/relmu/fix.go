@@ -5,7 +5,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/spf13/cobra"
@@ -99,10 +98,8 @@ func (a *app) fixCmd() *cobra.Command {
 			a.log.Debug("fixed", "input", origin, "from", source, "to", to, "files", len(files), "failures", report.Failures)
 			switch {
 			case a.quiet:
-			case a.json:
-				enc := json.NewEncoder(a.stderr)
-				enc.SetIndent("", "  ")
-				if err := enc.Encode(report); err != nil {
+			case a.structured():
+				if err := a.encode(a.stderr, report); err != nil {
 					return err
 				}
 			default:

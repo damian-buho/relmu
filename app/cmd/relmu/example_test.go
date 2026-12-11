@@ -59,11 +59,11 @@ func TestExample_PrintsTheFile(t *testing.T) {
 
 // The example list prints as JSON with refs, and an unknown example: ref is a bad input.
 func TestExample_ListAndRefs(t *testing.T) {
-	if code, out, _ := runCLI(t, env(), "example", "--json"); code != exitOK || !strings.Contains(out, `"ref": "example:dusk"`) {
-		t.Errorf("example --json: exit %d %q", code, out)
+	if code, out, _ := runCLI(t, env(), "example", "--format", "json"); code != exitOK || !strings.Contains(out, `"ref": "example:dusk"`) {
+		t.Errorf("example --format json: exit %d %q", code, out)
 	}
-	if code, out, _ := runCLI(t, env(), "example", "--plain"); code != exitOK || !strings.HasPrefix(out, "beacon\t") || strings.Contains(out, "Print one") {
-		t.Errorf("example --plain: exit %d %q", code, out)
+	if code, out, _ := runCLI(t, env(), "example", "--format", "tsv"); code != exitOK || !strings.HasPrefix(out, "beacon\t") || strings.Contains(out, "Print one") {
+		t.Errorf("example --format tsv: exit %d %q", code, out)
 	}
 	if code, _, errOut := runCLI(t, env(), "build", "example:nope"); code != exitFile || !strings.Contains(errOut, "beacon") {
 		t.Errorf("build example:nope: exit %d %q", code, errOut)

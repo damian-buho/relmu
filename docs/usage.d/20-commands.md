@@ -29,9 +29,11 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 Flags every command takes:
 
-- `--json`: indented JSON instead of text, for scripts; with `--verbose` the log lines are JSON too. Default: text.
-- `--plain`: one record per line, fields separated by a tab, no colour, swatch or alignment: for `grep`, `cut` and
-  screen readers. Default: aligned columns.
+- `--format human|json|yaml|markdown|tsv`: `human` (the default) is for a terminal: aligned columns, bold headings,
+  colour swatches. `json` is indented JSON for scripts (with `--verbose` the log lines are JSON too), `yaml` the same
+  data as YAML. `markdown` is the `build` report for documents and pull requests; other commands refuse it. `tsv` is
+  one record per line, every value in its own tab-separated field, no colour or swatch: for `grep`, `cut` and screen
+  readers. `RELMU_FORMAT` and `defaults: {format: …}` set it too.
 - `--color auto|always|never`: colour on stdout and stderr, each checked on its own. `auto` (the default) colours a
   stream only when it is a terminal, and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR`
   turns it on (`FORCE_COLOR=2` for 256 colours, `3` for truecolour). Labels use the terminal’s own 16 colours; swatches

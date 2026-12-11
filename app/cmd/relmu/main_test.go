@@ -74,7 +74,7 @@ func TestColor_TextAndJSON(t *testing.T) {
 	if strings.Contains(out, "\x1b[") {
 		t.Error("swatch printed to a non-terminal")
 	}
-	code, out, _ = runCLI(t, env(), "color", "oklch(70% 0.3 150)", "--json")
+	code, out, _ = runCLI(t, env(), "color", "oklch(70% 0.3 150)", "--format", "json")
 	var got passport.Passport
 	if err := json.Unmarshal([]byte(out), &got); code != exitOK || err != nil || got.Gamut.Spaces[0].Inside || got.Gamut.Spaces[0].Mapped == "" {
 		t.Fatalf("%d %v %q", code, err, out)
@@ -124,11 +124,11 @@ func TestContrast_TierExitCodes(t *testing.T) {
 
 // #767676 is the lightest grey reaching WCAG 4.5 on white; #777 misses it by 0.02.
 func TestContrast_NearestJSON(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "contrast", "#777", "#fff", "--json")
+	code, out, _ := runCLI(t, env(), "contrast", "#777", "#fff", "--format", "json")
 	if code != exitOK || !strings.Contains(out, `"text": "oklch(56.75% 0 0)"`) || !strings.Contains(out, `"dim": "oklch(56.93% 0 0)"`) {
 		t.Fatalf("%d %q", code, out)
 	}
-	if code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--json"); !strings.Contains(out, `"body": null`) {
+	if code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "json"); !strings.Contains(out, `"body": null`) {
 		t.Fatalf("unreachable: %d %q", code, out)
 	}
 	if hex := color.MustParse("oklch(56.75% 0 0)").Hex(); hex != "#767676" {

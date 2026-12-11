@@ -86,8 +86,8 @@ func (a *app) colorCmd() *cobra.Command {
 			i18n.T("a hex code in every notation"), "relmu color '#eab308'",
 			i18n.T("a CSS name, only its OKLCH notation"), "relmu color gold --to oklch",
 			i18n.T("a wide-gamut red in Material’s HCT"), "relmu color 'color(display-p3 1 0 0)' --to hct",
-			i18n.T("everything as JSON, for scripts"), "relmu color 'oklch(70% 0.3 150)' --json",
-			i18n.T("one notation per line, tab-separated"), "relmu color teal --plain"),
+			i18n.T("everything as JSON, for scripts"), "relmu color 'oklch(70% 0.3 150)' --format json",
+			i18n.T("one notation per line, tab-separated"), "relmu color teal --format tsv"),
 		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			var model color.Model
@@ -113,8 +113,8 @@ func (a *app) colorCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if a.json {
-				return a.printJSON(pp)
+			if a.structured() {
+				return a.printData(pp)
 			}
 			if a.quiet {
 				_, err := fmt.Fprintln(a.stdout, c.String())
@@ -122,7 +122,7 @@ func (a *app) colorCmd() *cobra.Command {
 			}
 			shown := color.MustParse(pp.Perception.Shown)
 			facts := a.passportFacts(pp)
-			if a.plain {
+			if a.tsv() {
 				for _, n := range pp.Notations {
 					fmt.Fprintln(a.stdout, n.Model+"\t"+n.Value)
 				}
@@ -168,7 +168,7 @@ func (a *app) contrastCmd() *cobra.Command {
 		Example: exampleLines(
 			i18n.T("how readable is brown text on cream?"), "relmu contrast '#7a5c21' '#fcf9f0'",
 			i18n.T("exit 4 unless gold on black suits body text"), "relmu contrast gold black --tier body",
-			i18n.T("the numbers alone, tab-separated, for scripts"), "relmu contrast white '#3b82f6' --plain"),
+			i18n.T("the numbers alone, tab-separated, for scripts"), "relmu contrast white '#3b82f6' --format tsv"),
 		Args: cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
 			tiers, err := a.tiers()
@@ -233,14 +233,14 @@ func (a *app) contrastCmd() *cobra.Command {
 			}
 			a.log.Debug("contrast", "wcag", out.WCAG, "apca", out.APCA, "strictest", out.Strictest, "required", out.Required, "pass", pass)
 			switch {
-			case a.json:
-				if err := a.printJSON(out); err != nil {
+			case a.structured():
+				if err := a.printData(out); err != nil {
 					return err
 				}
 			case a.quiet:
 				fmt.Fprintf(a.stdout, "%.2f %.1f\n", out.WCAG, out.APCA)
 			default:
-				if !a.plain {
+				if !a.tsv() {
 					fmt.Fprintln(a.stdout, a.swatch(fg)+styleHeading.Render(out.Foreground)+" "+i18n.T("on")+" "+a.swatch(bg)+styleHeading.Render(out.Background))
 				}
 				verdict := i18n.T("no tier")
@@ -429,13 +429,13 @@ func (a *app) gradientCmd() *cobra.Command {
 }
 
 func (a *app) printColors(names []string, cols []color.Color) error {
-	if a.json {
+	if a.structured() {
 		out := make([]map[string]any, len(cols))
 		for i, c := range cols {
 			out[i] = notate(c)
 			out[i]["name"] = names[i]
 		}
-		return a.printJSON(out)
+		return a.printData(out)
 	}
 	rows := make([][]string, len(cols))
 	for i, c := range cols {
@@ -444,7 +444,7 @@ func (a *app) printColors(names []string, cols []color.Color) error {
 			continue
 		}
 		rows[i] = []string{names[i], a.swatch(c) + c.String(), c.Hex()}
-		if a.plain {
+		if a.tsv() {
 			rows[i][1] = c.String()
 		}
 	}

@@ -54,14 +54,13 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   notices        Print the licences and notices of the code and data relmu ships
 
 Прапорці:
-      --json                     виводити JSON з відступами замість тексту
-      --plain                    один запис на рядок, розділений табуляцією, без кольору й вирівнювання
-  -q, --quiet                    виводити лише основний результат
-      --color auto|always|never  коли розфарбовувати вивід (типово auto)
-  -h, --help                     показати цю довідку
-      --no-input                 ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу
-  -v, --verbose                  записувати в stderr кожне рішення і кожен прочитаний файл
-  -V, --version                  вивести версію й вийти
+      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+  -q, --quiet                                виводити лише основний результат
+      --color auto|always|never              коли розфарбовувати вивід (типово auto)
+  -h, --help                                 показати цю довідку
+      --no-input                             ніколи не питати; натомість завершуватися помилкою, коли бракує аргументу
+  -v, --verbose                              записувати в stderr кожне рішення і кожен прочитаний файл
+  -V, --version                              вивести версію й вийти
 
 Документація:
   https://github.com/damian-buho/relmu/blob/main/docs/uk/USAGE.md

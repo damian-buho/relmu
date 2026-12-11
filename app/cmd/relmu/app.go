@@ -6,11 +6,11 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"log/slog"
 	"os"
+	"strings"
 
 	"github.com/charmbracelet/colorprofile"
 	"github.com/spf13/cobra"
@@ -30,7 +30,7 @@ type app struct {
 	outWhy, errWhy string
 	getenv         func(string) string
 	log            *slog.Logger
-	json, plain    bool
+	format         string
 	noInput        bool
 	colorMode      string
 	quiet, verbose bool
@@ -39,7 +39,7 @@ type app struct {
 
 func newApp(stdin io.Reader, stdout, stderr io.Writer, getenv func(string) string) *app {
 	a := &app{
-		ctx: context.Background(), stdin: stdin, rawOut: stdout, getenv: getenv, colorMode: "auto", terminal: isTTY,
+		ctx: context.Background(), stdin: stdin, rawOut: stdout, getenv: getenv, colorMode: "auto", format: formatHuman, terminal: isTTY,
 		stdout: &colorprofile.Writer{Forward: stdout, Profile: colorprofile.NoTTY},
 		stderr: &colorprofile.Writer{Forward: stderr, Profile: colorprofile.NoTTY},
 	}
@@ -70,7 +70,7 @@ func (a *app) root() *cobra.Command {
 			if quiet && verbose {
 				return usageErr("--quiet and --verbose cancel each other; pass one.")
 			}
-			a.log = newLogger(a.stderr, a.verbose, a.json)
+			a.log = newLogger(a.stderr, a.verbose, a.format == formatJSON)
 			if err := a.applyDefaults(cmd); err != nil {
 				return err
 			}
@@ -82,8 +82,11 @@ func (a *app) root() *cobra.Command {
 			case verbose:
 				a.quiet = false
 			}
-			a.log = newLogger(a.stderr, a.verbose, a.json)
-			a.log.Debug("flags", "command", cmd.Name(), "json", a.json, "plain", a.plain, "color", a.colorMode, "quiet", a.quiet, "noInput", a.noInput)
+			a.log = newLogger(a.stderr, a.verbose, a.format == formatJSON)
+			a.log.Debug("flags", "command", cmd.Name(), "format", a.format, "color", a.colorMode, "quiet", a.quiet, "noInput", a.noInput)
+			if err := checkFormat(cmd, a.format); err != nil {
+				return err
+			}
 			switch a.colorMode {
 			case "auto", "always", "never":
 				a.applyColor()
@@ -100,9 +103,9 @@ func (a *app) root() *cobra.Command {
 	pf := root.PersistentFlags()
 	pf.StringVar(&a.colorMode, "color", "auto", i18n.T("when to colour the output"))
 	argName(pf, "color", "auto|always|never")
-	pf.BoolVar(&a.json, "json", false, i18n.T("print indented JSON instead of text"))
+	pf.StringVar(&a.format, "format", formatHuman, i18n.T("output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line"))
+	argName(pf, "format", strings.Join(outputFormats, "|"))
 	pf.BoolVar(&a.noInput, "no-input", false, i18n.T("never prompt; fail instead when an argument is missing"))
-	pf.BoolVar(&a.plain, "plain", false, i18n.T("one record per line, tab-separated, no colour or alignment"))
 	pf.BoolVarP(&a.quiet, "quiet", "q", false, i18n.T("print only the essential result"))
 	pf.BoolVarP(&a.verbose, "verbose", "v", false, i18n.T("log each decision and every file read to stderr"))
 	root.AddGroup(&cobra.Group{ID: colourGroup, Title: i18n.T("Colour commands:")})
@@ -124,12 +127,6 @@ func (a *app) root() *cobra.Command {
 	root.SetHelpCommand(help)
 	a.ownHelp(root)
 	return root
-}
-
-func (a *app) printJSON(v any) error {
-	enc := json.NewEncoder(a.rawOut)
-	enc.SetIndent("", "  ")
-	return enc.Encode(v)
 }
 
 func (a *app) parse(s string) (color.Color, error) {

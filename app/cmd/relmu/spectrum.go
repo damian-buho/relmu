@@ -23,7 +23,7 @@ func (a *app) spectrumCmd() *cobra.Command {
 		Example: exampleLines(
 			i18n.T("every 50 nm across the visible range"), "relmu spectrum --step 50",
 			i18n.T("only the greens, every 5 nm"), "relmu spectrum --from 495 --to 570 --step 5",
-			i18n.T("every 10 nm as JSON"), "relmu spectrum --json"),
+			i18n.T("every 10 nm as JSON"), "relmu spectrum --format json"),
 		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			lo, hi := float64(spectral.VisibleMinNM), float64(spectral.VisibleMaxNM)
@@ -51,17 +51,17 @@ func (a *app) spectrumCmd() *cobra.Command {
 				a.log.Debug("wavelength", "nm", nm, "colour", c.String())
 				out = append(out, r)
 				switch {
-				case a.json:
+				case a.structured():
 				case a.quiet:
 					fmt.Fprintln(a.stdout, c.String())
-				case a.plain:
+				case a.tsv():
 					rows = append(rows, []string{fmt.Sprintf("%g nm", nm), c.String(), c.Hex(), fmt.Sprintf("%.2f THz", r.THz), fmt.Sprintf("%.3f eV", r.EV)})
 				default:
 					rows = append(rows, []string{fmt.Sprintf("%g nm", nm), a.swatch(c) + c.String(), c.Hex(), fmt.Sprintf("%.2f THz", r.THz), fmt.Sprintf("%.3f eV", r.EV)})
 				}
 			}
-			if a.json {
-				return a.printJSON(out)
+			if a.structured() {
+				return a.printData(out)
 			}
 			if !a.quiet {
 				a.table(rows, labelled)

@@ -129,11 +129,11 @@ func TestGlossary_Formats(t *testing.T) {
 	if code != exitOK || strings.Count(out, "\n\n") != len(glossary())-1 {
 		t.Errorf("glossary: exit %d, %d blocks", code, strings.Count(out, "\n\n")+1)
 	}
-	if code, out, _ := runCLI(t, env(), "glossary", "tag", "--plain"); code != exitOK || !strings.HasPrefix(out, "tag\tA role") {
-		t.Errorf("glossary tag --plain: exit %d %q", code, out)
+	if code, out, _ := runCLI(t, env(), "glossary", "tag", "--format", "tsv"); code != exitOK || !strings.HasPrefix(out, "tag\tA role") {
+		t.Errorf("glossary tag --format tsv: exit %d %q", code, out)
 	}
-	if code, out, _ := runCLI(t, env(), "glossary", "hue", "--json"); code != exitOK || !strings.Contains(out, `"name": "hue"`) {
-		t.Errorf("glossary hue --json: exit %d %q", code, out)
+	if code, out, _ := runCLI(t, env(), "glossary", "hue", "--format", "json"); code != exitOK || !strings.Contains(out, `"name": "hue"`) {
+		t.Errorf("glossary hue --format json: exit %d %q", code, out)
 	}
 	if code, _, errOut := runCLI(t, env(), "glossary", "zzz"); code != exitUsage || !strings.Contains(errOut, "relmu glossary to see") {
 		t.Errorf("glossary zzz: exit %d %q", code, errOut)

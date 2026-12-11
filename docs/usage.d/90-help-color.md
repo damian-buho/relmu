@@ -28,9 +28,9 @@ Examples:
   # a wide-gamut red in Material’s HCT
   relmu color 'color(display-p3 1 0 0)' --to hct
   # everything as JSON, for scripts
-  relmu color 'oklch(70% 0.3 150)' --json
+  relmu color 'oklch(70% 0.3 150)' --format json
   # one notation per line, tab-separated
-  relmu color teal --plain
+  relmu color teal --format tsv
 
 Usage:
   relmu color <colour> [flags]

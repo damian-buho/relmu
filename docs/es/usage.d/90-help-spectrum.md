@@ -21,7 +21,7 @@ Ejemplos:
   # only the greens, every 5 nm
   relmu spectrum --from 495 --to 570 --step 5
   # every 10 nm as JSON
-  relmu spectrum --json
+  relmu spectrum --format json
 
 Uso:
   relmu spectrum [flags]

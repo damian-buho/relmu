@@ -11,7 +11,7 @@ Resolve every tag of a palette, hold each to its contrast tier and report.
 
 For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.
 
-Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
 When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier.
 
@@ -42,7 +42,7 @@ Examples:
   # replace app files relmu did not write, without asking
   relmu build ember.yaml --force
   # the report as JSON, for scripts
-  relmu build ember.yaml --json
+  relmu build ember.yaml --format json
   # read the palette from a pipe
   relmu build - < ember.yaml
   # with your own rule packs, targets and vocabulary

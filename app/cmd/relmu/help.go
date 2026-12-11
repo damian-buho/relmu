@@ -98,7 +98,7 @@ func (a *app) ownHelp(root *cobra.Command) {
 	root.SetFlagErrorFunc(func(c *cobra.Command, err error) error {
 		return usageErr("%s: %s.\nRun %s --help for every flag.", c.CommandPath(), flagMessage(err), c.CommandPath())
 	})
-	common(root, "json", "plain", "quiet")
+	common(root, "format", "quiet")
 	var walk func(*cobra.Command)
 	walk = func(c *cobra.Command) {
 		c.Flags().BoolP(helpName, "h", false, i18n.T("show this help"))

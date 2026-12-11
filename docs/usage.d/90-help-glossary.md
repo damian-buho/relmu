@@ -19,7 +19,7 @@ Examples:
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools
-  relmu glossary --json
+  relmu glossary --format json
 
 Usage:
   relmu glossary [term]... [flags]

@@ -188,7 +188,7 @@ func buildVersion() string {
 	return "(devel)"
 }
 
-// newLogger logs to w: warnings only by default, every decision with --verbose, as JSON lines with --json.
+// newLogger logs to w: warnings only by default, every decision with --verbose, as JSON lines with --format json.
 func newLogger(w io.Writer, verbose, asJSON bool) *slog.Logger {
 	level := slog.LevelWarn
 	if verbose {

@@ -600,9 +600,6 @@ msgstr "на чорному"
 msgid "on white"
 msgstr "на білому"
 
-msgid "one record per line, tab-separated, no colour or alignment"
-msgstr "один запис на рядок, розділений табуляцією, без кольору й вирівнювання"
-
 msgid "only this named `set`; repeat for more"
 msgstr "лише цей іменований набір `set`; повторіть для інших"
 
@@ -626,9 +623,6 @@ msgstr "проходить"
 
 msgid "permission denied"
 msgstr "відмовлено в доступі"
-
-msgid "print indented JSON instead of text"
-msgstr "виводити JSON з відступами замість тексту"
 
 msgid "print only the essential result"
 msgstr "виводити лише основний результат"

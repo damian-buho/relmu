@@ -13,7 +13,7 @@ $ relmu pack list --help
   # every pack with its version, licence and contents
   relmu pack list
   # the same as JSON, for scripts
-  relmu pack list --json
+  relmu pack list --format json
   # pack names only
   relmu pack list --quiet
 

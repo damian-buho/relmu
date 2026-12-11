@@ -35,7 +35,7 @@ homepage: https://example.org/kitty-extras
 
 ### `relmu pack list`
 
-Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--json` all of it.
+Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--format json` all of it.
 With no pack it names the directories it searched.
 
 ```console

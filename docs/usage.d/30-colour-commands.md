@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 ### `relmu color`
 
 ```text
-relmu color <colour> [--to <model>] [--json|--plain]
+relmu color <colour> [--to <model>] [--format FORMAT]
 ```
 
 ```console
@@ -82,7 +82,7 @@ BT.601, BT.709 and BT.2020, YCoCg) and the nearest xterm colour. `--to <model>` 
 
 Models defined on sRGB (hex, `rgb`, the cylindrical and subtractive ones, Okhsl, Okhsv, YIQ, YUV, BT.601 and BT.709
 YCbCr, YCoCg, the ANSI indexes) show a colour outside sRGB as the mapped colour on the `gamut` line, the CSS Color 4
-gamut mapping, which keeps hue and lightness closer than clamping each channel; `--json` marks those notations
+gamut mapping, which keeps hue and lightness closer than clamping each channel; `--format json` marks those notations
 `mapped`. The wide-gamut, CIE and perceptual models keep the colour itself. Contrast is measured on the mapped colour.
 Okhsl and Okhsv saturation can pass 100 % for colours inside sRGB (pure blue reads `okhsl(264.05 102.34% 36.66%)`):
 the OKLab hue line leaves sRGB before the primary, and relmu keeps the raw value as Ottosson’s reference and culori
@@ -96,12 +96,12 @@ dominant wavelength with its frequency and photon energy. A purple, which no sin
 complementary wavelength instead. The line also says when the colour lies outside the spectral locus (no real light
 makes it) or beyond Pointer’s gamut of real surface colours. Colours that read as white light (|Duv| ≤ 0.006, ANSI C78.377) add their correlated colour temperature
 and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
-`--json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
+`--format json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
 
 ### `relmu contrast`
 
 ```text
-relmu contrast <foreground> <background> [--tier TIER] [--json]
+relmu contrast <foreground> <background> [--tier TIER] [--format FORMAT]
 ```
 
 ```console
@@ -123,7 +123,7 @@ oklch(56.93% 0 0) on oklch(62.68% 0 0)
 ```
 
 Each `for` row is the foreground at the nearest lightness reaching a tier the pair misses, hue and chroma kept
-(`nearest` in `--json`, `null` when no lightness reaches it).
+(`nearest` in `--format json`, `null` when no lightness reaches it).
 
 A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor. Tiers are the `floors` rows
 of the loaded rule packs (embedded `tiers`, then user and pack rules, which add or override rows), strictest first:
@@ -158,7 +158,7 @@ round the hue circle, and a grey takes the other colour’s hue, as CSS does.
 ### `relmu name`
 
 ```text
-relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--json]
+relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--format FORMAT]
 ```
 
 ```console
@@ -177,7 +177,7 @@ Distances are CIEDE2000; about 1 is a just-noticeable difference. Without `--set
 Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0), `meodai`
 ([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color`, `material` and
 `iscc-nbs` (the 267 ISCC–NBS centroids of Kelly 1958, as CIE Lab D50).
-Each set’s source and licence ride along in `--json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
+Each set’s source and licence ride along in `--format json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
 a pack’s `names/`: one `name<TAB>colour` per line, any CSS colour (`lab()` for a print set measured under D50), and
 optional `# title:` and `# source:` header lines plus an SPDX licence tag as the built-in sets carry. A set id found twice is an error.
 Licensed libraries (Pantone, RAL, HKS, NCS) are never bundled; a set you own stays on your machine.

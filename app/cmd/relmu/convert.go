@@ -6,7 +6,6 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -232,10 +231,8 @@ func (a *app) convertReport(theme *palette.Theme) error {
 	switch {
 	case a.quiet:
 		return nil
-	case a.json:
-		enc := json.NewEncoder(a.stderr)
-		enc.SetIndent("", "  ")
-		return enc.Encode(report)
+	case a.structured():
+		return a.encode(a.stderr, report)
 	}
 	_, err = fmt.Fprint(a.stderr, report.Markdown())
 	return err

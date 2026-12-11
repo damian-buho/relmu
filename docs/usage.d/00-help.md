@@ -54,14 +54,13 @@ Tool commands:
   notices        Print the licences and notices of the code and data relmu ships
 
 Flags:
-      --json                     print indented JSON instead of text
-      --plain                    one record per line, tab-separated, no colour or alignment
-  -q, --quiet                    print only the essential result
-      --color auto|always|never  when to colour the output (default auto)
-  -h, --help                     show this help
-      --no-input                 never prompt; fail instead when an argument is missing
-  -v, --verbose                  log each decision and every file read to stderr
-  -V, --version                  print the version and exit
+      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
+  -q, --quiet                                print only the essential result
+      --color auto|always|never              when to colour the output (default auto)
+  -h, --help                                 show this help
+      --no-input                             never prompt; fail instead when an argument is missing
+  -v, --verbose                              log each decision and every file read to stderr
+  -V, --version                              print the version and exit
 
 Documentation:
   https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md

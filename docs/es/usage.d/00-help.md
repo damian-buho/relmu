@@ -54,14 +54,13 @@ Comandos de la herramienta:
   notices        Print the licences and notices of the code and data relmu ships
 
 Opciones:
-      --json                     imprime JSON con sangría en lugar de texto
-      --plain                    un registro por línea, separado por tabuladores, sin color ni alineación
-  -q, --quiet                    imprime solo el resultado esencial
-      --color auto|always|never  cuándo colorear la salida (por defecto auto)
-  -h, --help                     muestra esta ayuda
-      --no-input                 nunca pregunta; falla cuando falta un argumento
-  -v, --verbose                  registra cada decisión y cada archivo leído en stderr
-  -V, --version                  imprime la versión y sale
+      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+  -q, --quiet                                imprime solo el resultado esencial
+      --color auto|always|never              cuándo colorear la salida (por defecto auto)
+  -h, --help                                 muestra esta ayuda
+      --no-input                             nunca pregunta; falla cuando falta un argumento
+  -v, --verbose                              registra cada decisión y cada archivo leído en stderr
+  -V, --version                              imprime la versión y sale
 
 Documentación:
   https://github.com/damian-buho/relmu/blob/main/docs/es/USAGE.md

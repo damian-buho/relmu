@@ -68,7 +68,7 @@ func (a *app) packListCmd() *cobra.Command {
 		Short: i18n.T("List the packs relmu finds and where each comes from"),
 		Example: exampleLines(
 			i18n.T("every pack with its version, licence and contents"), "relmu pack list",
-			i18n.T("the same as JSON, for scripts"), "relmu pack list --json",
+			i18n.T("the same as JSON, for scripts"), "relmu pack list --format json",
 			i18n.T("pack names only"), "relmu pack list --quiet"),
 		Args: cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
@@ -114,8 +114,8 @@ func (a *app) listPacks(found []pack.Pack) error {
 		a.log.Debug("pack listed", "pack", p.Name, "dir", p.Dir, "contents", out[len(out)-1].Contents)
 	}
 	switch {
-	case a.json:
-		return a.printJSON(out)
+	case a.structured():
+		return a.printData(out)
 	case len(out) == 0 && !a.quiet:
 		wd, _ := os.Getwd()
 		fmt.Fprintln(a.stdout, i18n.T("No packs found. relmu searches:"))

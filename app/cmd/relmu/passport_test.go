@@ -13,7 +13,7 @@ import (
 // relmu inspect gives each declared colour its passport and each variant its widest gamut, closest hues and vision verdict.
 func TestInspect_Ember(t *testing.T) {
 	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
-	code, out, errb := runCLI(t, env(), "inspect", ember, "--json")
+	code, out, errb := runCLI(t, env(), "inspect", ember, "--format", "json")
 	if code != exitOK {
 		t.Fatalf("%d %s", code, errb)
 	}

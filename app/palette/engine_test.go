@@ -348,7 +348,7 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 	}
 }
 
-// The Markdown report marks a hue pair the distinctness gate fails, as --json does, and leaves a passing one bare.
+// The Markdown report marks a hue pair the distinctness gate fails, as --format json does, and leaves a passing one bare.
 func TestReport_MarkdownFlagsIndistinctHues(t *testing.T) {
 	r := &Report{Name: "t", Variants: []VariantReport{{Name: "dark", Closest: []HuePair{
 		{A: "teal", B: "cyan", DeltaE: 0.0199, Distinct: false},

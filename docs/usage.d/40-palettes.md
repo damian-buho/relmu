@@ -62,7 +62,7 @@ own), and every command that takes a palette file takes `example:<name>` too: `r
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabulary FILE] [--rules DIR] [--json|--plain] [--quiet]
+relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabulary FILE] [--rules DIR] [--format FORMAT] [--quiet]
 ```
 
 ```console
@@ -92,7 +92,7 @@ Lightness nudges:
 By default `build` prints one line per variant and, under `Below tier:`, only the tags and hard pairs that miss their
 tier. `--all` (or `--verbose`) prints the full report, through `$PAGER` (default `less -FIRX`) when stdin and stdout
 are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
-lightness nudge. `--json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
+lightness nudge. `--format json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
@@ -116,7 +116,7 @@ shows every variant once more as each type sees it. In your own rule packs, `cvd
 ### `relmu inspect`
 
 ```text
-relmu inspect <palette.yaml> [--json]
+relmu inspect <palette.yaml> [--format FORMAT]
 ```
 
 ```console
@@ -131,7 +131,7 @@ Variants
   light  needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0060  4 status pairs apart for every colour-vision type
 ```
 
-Each declared colour gets its smallest gamut and nearest name; `--json` gives each its full passport, as `relmu color`
+Each declared colour gets its smallest gamut and nearest name; `--format json` gives each its full passport, as `relmu color`
 prints it. Each variant then shows the widest gamut any of its resolved tags needs, its two closest generated hues
 (OKLab ΔE, 0.02 is just noticeable) and how many of its status pairs stay apart under colour-vision simulation.
 
@@ -159,7 +159,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--format FORMAT] [--quiet]
 ```
 
 ```console
@@ -179,7 +179,7 @@ $ relmu convert ember-dark.colorscheme --to opencode > ember.json
 
 `convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
-`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
+`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON or YAML with `--format`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
 configures the `--to` format, as `options` does a host-config target; a format taking none refuses any. `--vocabulary FILE`
 also reaches the importers that map roles or hues (`vscode`, Tinted8 `syntax`, untagged swatches).
@@ -223,7 +223,7 @@ becomes its colour’s name, slugged, unless it equals a tag), so `relmu convert
 ### `relmu fix`
 
 ```text
-relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
+relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--format FORMAT] [--quiet]
 ```
 
 Makes a stock scheme accessible: imports it as `convert` does, moves every colour below its tier to the nearest

@@ -22,7 +22,7 @@ const defaultPager = "less -FIRX"
 
 // page prints text through $PAGER when stdin and stdout are terminals, else straight to stdout.
 func (a *app) page(text string) error {
-	if a.plain || !isTTY(a.stdin) || !isTTY(a.stdout.Forward) {
+	if a.tsv() || !isTTY(a.stdin) || !isTTY(a.stdout.Forward) {
 		_, err := fmt.Fprint(a.stdout, text)
 		return err
 	}
@@ -77,7 +77,7 @@ func (a *app) buildSummary(r *palette.Report, input string) {
 		a.log.Debug("variant summary", "variant", v.Name, "below", n)
 		variants = append(variants, []string{v.Name, i18n.Tf("%d tags, %d pairs, %d nudges", len(v.Tags), len(v.Pairs), len(v.Nudges)), status})
 	}
-	if a.plain {
+	if a.tsv() {
 		for _, row := range variants {
 			fmt.Fprintln(a.stdout, strings.Join(append([]string{"variant"}, row...), "\t"))
 		}

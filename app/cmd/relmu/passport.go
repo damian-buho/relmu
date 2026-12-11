@@ -109,11 +109,11 @@ func (a *app) inspectCmd() *cobra.Command {
 		Use:   "inspect <palette.yaml>",
 		Short: i18n.T("Describe every colour of a palette and sum up each variant"),
 		Long: i18n.T("Describe every colour of a palette and sum up each variant.") + "\n\n" +
-			i18n.T("Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."),
+			i18n.T("Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."),
 		Example: exampleLines(
 			i18n.T("every colour’s passport and a summary per variant"), "relmu inspect ember.yaml",
 			i18n.T("an example palette, no file needed"), "relmu inspect example:meadow",
-			i18n.T("the full passports as JSON"), "relmu inspect ember.yaml --json",
+			i18n.T("the full passports as JSON"), "relmu inspect ember.yaml --format json",
 			i18n.T("with your own rule packs and vocabulary"), "relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml"),
 		Args: cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
@@ -192,8 +192,8 @@ func (a *app) inspectCmd() *cobra.Command {
 				a.log.Debug("variant inspected", "variant", v.Name, "widest", s.WidestGamut, "visionFailing", s.VisionFailing)
 				out.Variants = append(out.Variants, s)
 			}
-			if a.json {
-				return a.printJSON(out)
+			if a.structured() {
+				return a.printData(out)
 			}
 			var rows [][]string
 			for _, c := range out.Colors {

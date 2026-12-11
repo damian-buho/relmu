@@ -58,14 +58,13 @@ Tool commands:
   notices        Print the licences and notices of the code and data relmu ships
 
 Flags:
-      --json                     print indented JSON instead of text
-      --plain                    one record per line, tab-separated, no colour or alignment
-  -q, --quiet                    print only the essential result
-      --color auto|always|never  when to colour the output (default auto)
-  -h, --help                     show this help
-      --no-input                 never prompt; fail instead when an argument is missing
-  -v, --verbose                  log each decision and every file read to stderr
-  -V, --version                  print the version and exit
+      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
+  -q, --quiet                                print only the essential result
+      --color auto|always|never              when to colour the output (default auto)
+  -h, --help                                 show this help
+      --no-input                             never prompt; fail instead when an argument is missing
+  -v, --verbose                              log each decision and every file read to stderr
+  -V, --version                              print the version and exit
 
 Documentation:
   https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md
@@ -116,9 +115,11 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 
 Flags every command takes:
 
-- `--json`: indented JSON instead of text, for scripts; with `--verbose` the log lines are JSON too. Default: text.
-- `--plain`: one record per line, fields separated by a tab, no colour, swatch or alignment: for `grep`, `cut` and
-  screen readers. Default: aligned columns.
+- `--format human|json|yaml|markdown|tsv`: `human` (the default) is for a terminal: aligned columns, bold headings,
+  colour swatches. `json` is indented JSON for scripts (with `--verbose` the log lines are JSON too), `yaml` the same
+  data as YAML. `markdown` is the `build` report for documents and pull requests; other commands refuse it. `tsv` is
+  one record per line, every value in its own tab-separated field, no colour or swatch: for `grep`, `cut` and screen
+  readers. `RELMU_FORMAT` and `defaults: {format: …}` set it too.
 - `--color auto|always|never`: colour on stdout and stderr, each checked on its own. `auto` (the default) colours a
   stream only when it is a terminal, and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR`
   turns it on (`FORCE_COLOR=2` for 256 colours, `3` for truecolour). Labels use the terminal’s own 16 colours; swatches
@@ -216,7 +217,7 @@ soul
 ### `relmu color`
 
 ```text
-relmu color <colour> [--to <model>] [--json|--plain]
+relmu color <colour> [--to <model>] [--format FORMAT]
 ```
 
 ```console
@@ -290,7 +291,7 @@ BT.601, BT.709 and BT.2020, YCoCg) and the nearest xterm colour. `--to <model>` 
 
 Models defined on sRGB (hex, `rgb`, the cylindrical and subtractive ones, Okhsl, Okhsv, YIQ, YUV, BT.601 and BT.709
 YCbCr, YCoCg, the ANSI indexes) show a colour outside sRGB as the mapped colour on the `gamut` line, the CSS Color 4
-gamut mapping, which keeps hue and lightness closer than clamping each channel; `--json` marks those notations
+gamut mapping, which keeps hue and lightness closer than clamping each channel; `--format json` marks those notations
 `mapped`. The wide-gamut, CIE and perceptual models keep the colour itself. Contrast is measured on the mapped colour.
 Okhsl and Okhsv saturation can pass 100 % for colours inside sRGB (pure blue reads `okhsl(264.05 102.34% 36.66%)`):
 the OKLab hue line leaves sRGB before the primary, and relmu keeps the raw value as Ottosson’s reference and culori
@@ -304,12 +305,12 @@ dominant wavelength with its frequency and photon energy. A purple, which no sin
 complementary wavelength instead. The line also says when the colour lies outside the spectral locus (no real light
 makes it) or beyond Pointer’s gamut of real surface colours. Colours that read as white light (|Duv| ≤ 0.006, ANSI C78.377) add their correlated colour temperature
 and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
-`--json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
+`--format json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
 
 ### `relmu contrast`
 
 ```text
-relmu contrast <foreground> <background> [--tier TIER] [--json]
+relmu contrast <foreground> <background> [--tier TIER] [--format FORMAT]
 ```
 
 ```console
@@ -331,7 +332,7 @@ oklch(56.93% 0 0) on oklch(62.68% 0 0)
 ```
 
 Each `for` row is the foreground at the nearest lightness reaching a tier the pair misses, hue and chroma kept
-(`nearest` in `--json`, `null` when no lightness reaches it).
+(`nearest` in `--format json`, `null` when no lightness reaches it).
 
 A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor. Tiers are the `floors` rows
 of the loaded rule packs (embedded `tiers`, then user and pack rules, which add or override rows), strictest first:
@@ -366,7 +367,7 @@ round the hue circle, and a grey takes the other colour’s hue, as CSS does.
 ### `relmu name`
 
 ```text
-relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--json]
+relmu name <colour> [--set ID]… [--palette FILE [--variant NAME]] [--format FORMAT]
 ```
 
 ```console
@@ -385,7 +386,7 @@ Distances are CIEDE2000; about 1 is a just-noticeable difference. Without `--set
 Built-in sets: `css`, `x11` (X11 `rgb.txt`), `xkcd` (the xkcd colour survey, CC0), `meodai`
 ([meodai/color-names](https://github.com/meodai/color-names), MIT), `tailwind`, `radix`, `open-color`, `material` and
 `iscc-nbs` (the 267 ISCC–NBS centroids of Kelly 1958, as CIE Lab D50).
-Each set’s source and licence ride along in `--json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
+Each set’s source and licence ride along in `--format json`. Add your own as `<id>.tsv` in `$XDG_DATA_HOME/relmu/names/` or
 a pack’s `names/`: one `name<TAB>colour` per line, any CSS colour (`lab()` for a print set measured under D50), and
 optional `# title:` and `# source:` header lines plus an SPDX licence tag as the built-in sets carry. A set id found twice is an error.
 Licensed libraries (Pantone, RAL, HKS, NCS) are never bundled; a set you own stays on your machine.
@@ -502,7 +503,7 @@ own), and every command that takes a palette file takes `example:<name>` too: `r
 ### `relmu build`
 
 ```text
-relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabulary FILE] [--rules DIR] [--json|--plain] [--quiet]
+relmu build <palette.yaml|-> [-n|--dry-run] [-f|--force] [-a|--all] [--vocabulary FILE] [--rules DIR] [--format FORMAT] [--quiet]
 ```
 
 ```console
@@ -532,7 +533,7 @@ Lightness nudges:
 By default `build` prints one line per variant and, under `Below tier:`, only the tags and hard pairs that miss their
 tier. `--all` (or `--verbose`) prints the full report, through `$PAGER` (default `less -FIRX`) when stdin and stdout
 are terminals. `--quiet` prints nothing: the exit code says whether anything stays below its tier. The full report lists every tag with its WCAG ratio and APCA |Lc| on `bg`, each pair, the four closest hue pairs and every
-lightness nudge. `--json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
+lightness nudge. `--format json` adds the hue name and wheel step of each colour and a soft `distinct` verdict per hue pair.
 
 Tiers (WCAG ratio / APCA |Lc|): `body` 7/75, `text` 4.5/60, `dim` 3/45, `legible` 3/30; syntax roles use `critical`
 7/75, `structural` 5.5/65, `semantic` 4.5/60, `contextual` 3.5/50 and `ambient` 3/38, so comments are held lower than
@@ -556,7 +557,7 @@ shows every variant once more as each type sees it. In your own rule packs, `cvd
 ### `relmu inspect`
 
 ```text
-relmu inspect <palette.yaml> [--json]
+relmu inspect <palette.yaml> [--format FORMAT]
 ```
 
 ```console
@@ -571,7 +572,7 @@ Variants
   light  needs srgb  closest hues bright-teal / bright-cyan, ΔE 0.0060  4 status pairs apart for every colour-vision type
 ```
 
-Each declared colour gets its smallest gamut and nearest name; `--json` gives each its full passport, as `relmu color`
+Each declared colour gets its smallest gamut and nearest name; `--format json` gives each its full passport, as `relmu color`
 prints it. Each variant then shows the widest gamut any of its resolved tags needs, its two closest generated hues
 (OKLab ΔE, 0.02 is just noticeable) and how many of its status pairs stay apart under colour-vision simulation.
 
@@ -599,7 +600,7 @@ colors:
 ### `relmu convert`
 
 ```text
-relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
+relmu convert <theme-file|-> (--to <format|relmu> | --templates DIR) [--from FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--format FORMAT] [--quiet]
 ```
 
 ```console
@@ -619,7 +620,7 @@ $ relmu convert ember-dark.colorscheme --to opencode > ember.json
 
 `convert` keeps every colour as the file declares it: nothing is nudged. The input format comes from the file suffix
 (`.colorscheme` is `konsole`) or `--from`, which reading stdin needs. One output file goes to stdout (also with
-`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON with `--json`, none with `--quiet`) and never changes the exit
+`--output -` or `--output none`), several need `--output DIR`. The contrast report goes to stderr (JSON or YAML with `--format`, none with `--quiet`) and never changes the exit
 code; only an exporter that refuses a colour, as `dircolors` does below `text`, exits 4. `--option KEY=VALUE`
 configures the `--to` format, as `options` does a host-config target; a format taking none refuses any. `--vocabulary FILE`
 also reaches the importers that map roles or hues (`vscode`, Tinted8 `syntax`, untagged swatches).
@@ -663,7 +664,7 @@ becomes its colour’s name, slugged, unless it equals a tag), so `relmu convert
 ### `relmu fix`
 
 ```text
-relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--json] [--quiet]
+relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [--output DIR] [-f|--force] [--format FORMAT] [--quiet]
 ```
 
 Makes a stock scheme accessible: imports it as `convert` does, moves every colour below its tier to the nearest
@@ -838,7 +839,7 @@ variants, `<slug>.resolver.json` whose `theme` modifier switches them.
 Every target shows a gamut: `css` and `dtcg` Display P3, every other format sRGB. `build` resolves the palette once per
 gamut its targets show, and maps a colour outside it into it (CSS Color 4 gamut mapping) before the contrast gate, so
 the gate judges the colour the app shows; the report lists each move with its OKLab ΔE under “Mapped into”. The
-report starts with the sRGB theme; each wider gamut a target shows follows as its own report (`wider` in `--json`), and
+report starts with the sRGB theme; each wider gamut a target shows follows as its own report (`wider` in `--format json`), and
 a tag below its tier there fails the build too.
 
 ```yaml
@@ -928,7 +929,7 @@ homepage: https://example.org/kitty-extras
 
 ### `relmu pack list`
 
-Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--json` all of it.
+Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--format json` all of it.
 With no pack it names the directories it searched.
 
 ```console
@@ -970,7 +971,7 @@ Resolve every tag of a palette, hold each to its contrast tier and report.
 
 For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.
 
-Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
 When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier.
 
@@ -1001,7 +1002,7 @@ Examples:
   # replace app files relmu did not write, without asking
   relmu build ember.yaml --force
   # the report as JSON, for scripts
-  relmu build ember.yaml --json
+  relmu build ember.yaml --format json
   # read the palette from a pipe
   relmu build - < ember.yaml
   # with your own rule packs, targets and vocabulary
@@ -1083,9 +1084,9 @@ Examples:
   # a wide-gamut red in Material’s HCT
   relmu color 'color(display-p3 1 0 0)' --to hct
   # everything as JSON, for scripts
-  relmu color 'oklch(70% 0.3 150)' --json
+  relmu color 'oklch(70% 0.3 150)' --format json
   # one notation per line, tab-separated
-  relmu color teal --plain
+  relmu color teal --format tsv
 
 Usage:
   relmu color <colour> [flags]
@@ -1131,7 +1132,7 @@ Examples:
   # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
   # the numbers alone, tab-separated, for scripts
-  relmu contrast white '#3b82f6' --plain
+  relmu contrast white '#3b82f6' --format tsv
 
 Usage:
   relmu contrast <foreground> <background> [flags]
@@ -1478,7 +1479,7 @@ Examples:
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools
-  relmu glossary --json
+  relmu glossary --format json
 
 Usage:
   relmu glossary [term]... [flags]
@@ -1541,7 +1542,7 @@ Report a bug:
 $ relmu inspect --help
 Describe every colour of a palette and sum up each variant.
 
-Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
+Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
 
 Words used here:
   gamut                     The range of colours a screen or file format can show.
@@ -1559,7 +1560,7 @@ Examples:
   # an example palette, no file needed
   relmu inspect example:meadow
   # the full passports as JSON
-  relmu inspect ember.yaml --json
+  relmu inspect ember.yaml --format json
   # with your own rule packs and vocabulary
   relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
@@ -1782,7 +1783,7 @@ Examples:
   # every pack with its version, licence and contents
   relmu pack list
   # the same as JSON, for scripts
-  relmu pack list --json
+  relmu pack list --format json
   # pack names only
   relmu pack list --quiet
 
@@ -1922,7 +1923,7 @@ Examples:
   # only the greens, every 5 nm
   relmu spectrum --from 495 --to 570 --step 5
   # every 10 nm as JSON
-  relmu spectrum --json
+  relmu spectrum --format json
 
 Usage:
   relmu spectrum [flags]

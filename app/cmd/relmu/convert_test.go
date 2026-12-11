@@ -59,7 +59,7 @@ func TestConvert_OutputDir(t *testing.T) {
 // A scheme below every tier still converts: convert is faithful and exits 0.
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
-	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir(), "--json")
+	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir(), "--format", "json")
 	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, `"failures": `) || strings.Contains(errb, `"failures": 0`) {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
@@ -240,7 +240,7 @@ func TestConvert_FromRelmu(t *testing.T) {
 		{cmdConvert, "--from", relmuFormat, "-"},
 	} {
 		dir := t.TempDir()
-		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir(), "--json")...)
+		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir(), "--format", "json")...)
 		var report struct{ Failures int }
 		_, js, found := strings.Cut(errb, "{")
 		if code != exitOK || !found || json.NewDecoder(strings.NewReader("{"+js)).Decode(&report) != nil || report.Failures != 0 {

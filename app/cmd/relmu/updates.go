@@ -56,8 +56,8 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 			cur := buildVersion()
 			order := compareVersions(cur, tag)
 			a.log.Debug("version compared", "current", cur, "latest", tag, "order", order)
-			if a.json {
-				return a.printJSON(map[string]any{"current": cur, "latest": tag, "upToDate": order >= 0})
+			if a.structured() {
+				return a.printData(map[string]any{"current": cur, "latest": tag, "upToDate": order >= 0})
 			}
 			switch {
 			case order == 0:

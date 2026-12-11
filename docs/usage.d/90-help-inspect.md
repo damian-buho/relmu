@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu inspect --help
 Describe every colour of a palette and sum up each variant.
 
-Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
+Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
 
 Words used here:
   gamut                     The range of colours a screen or file format can show.
@@ -27,7 +27,7 @@ Examples:
   # an example palette, no file needed
   relmu inspect example:meadow
   # the full passports as JSON
-  relmu inspect ember.yaml --json
+  relmu inspect ember.yaml --format json
   # with your own rule packs and vocabulary
   relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 

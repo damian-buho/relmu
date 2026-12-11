@@ -80,11 +80,11 @@ func TestColor_ToOneModel(t *testing.T) {
 }
 
 func TestPlain_OneRecordPerLine(t *testing.T) {
-	code, out, _ := runCLI(t, env("FORCE_COLOR", "3"), "color", "#eab308", "--plain")
+	code, out, _ := runCLI(t, env("FORCE_COLOR", "3"), "color", "#eab308", "--format", "tsv")
 	if code != exitOK || !strings.HasPrefix(out, "hex\t#eab308\nrgb\trgb(234 179 8)\n") || !strings.Contains(out, "\noklch\toklch(79.52% 0.1617 86.05)\n") || strings.Contains(out, "\x1b") || strings.Contains(out, "  ") {
 		t.Errorf("color: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "--plain")
+	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "--format", "tsv")
 	if code != exitOK || out != "1\toklch(0% 0 0)\t#000000\n2\toklch(100% 0 0)\t#ffffff\n" {
 		t.Errorf("gradient: %d %q", code, out)
 	}
@@ -225,7 +225,7 @@ func TestVerbose_LogsWithoutTimestamps(t *testing.T) {
 	if code != exitOK || !strings.Contains(errb, "level=DEBUG") || strings.Contains(errb, "time=") {
 		t.Errorf("%d %q", code, errb)
 	}
-	code, _, errb = runCLI(t, env(), "color", "red", "-v", "--json")
+	code, _, errb = runCLI(t, env(), "color", "red", "-v", "--format", "json")
 	if code != exitOK || !strings.HasPrefix(errb, `{"level":"DEBUG"`) {
 		t.Errorf("json: %d %q", code, errb)
 	}
@@ -328,5 +328,25 @@ func TestNotices_PrintsEmbeddedText(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "notices")
 	if code != exitOK || out != notices.Text {
 		t.Errorf("exit %d, %d bytes of %d", code, len(out), len(notices.Text))
+	}
+}
+
+// --format yaml prints the JSON keys in order, quoting only where YAML must; markdown is build’s alone; RELMU_FORMAT sets it.
+func TestFormat_Values(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "color", "teal", "--format", "yaml")
+	if code != exitOK || !strings.HasPrefix(out, "color: oklch(54.31% 0.0927 194.77)\nhex: '#008080'\n") {
+		t.Errorf("yaml: %d %q", code, out[:min(80, len(out))])
+	}
+	if code, _, errb := runCLI(t, env(), "color", "teal", "--format", "markdown"); code != exitUsage || !strings.Contains(errb, "relmu color has no Markdown output") {
+		t.Errorf("markdown on color: %d %q", code, errb)
+	}
+	if code, _, errb := runCLI(t, env(), "color", "teal", "--format", "xml"); code != exitUsage || !strings.Contains(errb, `not "xml"`) {
+		t.Errorf("xml: %d %q", code, errb)
+	}
+	if code, out, _ := runCLI(t, env("RELMU_FORMAT", "json"), "color", "teal"); code != exitOK || !strings.HasPrefix(out, "{\n") {
+		t.Errorf("RELMU_FORMAT=json: %d %q", code, out[:min(40, len(out))])
+	}
+	if code, out, _ := runCLI(t, env(), "build", "example:dusk", "--format", "markdown", flagRules, t.TempDir()); code != exitOK || !strings.HasPrefix(out, "# Dusk palette report") {
+		t.Errorf("build markdown: %d %q", code, out[:min(40, len(out))])
 	}
 }

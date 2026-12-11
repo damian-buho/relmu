@@ -81,11 +81,11 @@ func lookup(word string) (entry, bool) {
 
 // printTerms writes each entry as a heading and its definition.
 func (a *app) printTerms(terms []entry) error {
-	if a.json {
-		return a.printJSON(terms)
+	if a.structured() {
+		return a.printData(terms)
 	}
 	for i, t := range terms {
-		if a.plain {
+		if a.tsv() {
 			fmt.Fprintln(a.stdout, t.Name+"\t"+t.Definition)
 			continue
 		}
@@ -108,7 +108,7 @@ func (a *app) glossaryCmd() *cobra.Command {
 			i18n.T("every entry"), "relmu glossary",
 			i18n.T("what tier and soul mean"), "relmu glossary tier soul",
 			i18n.T("the same through help, by another spelling"), "relmu help lc",
-			i18n.T("every entry as JSON, for other tools"), "relmu glossary --json"),
+			i18n.T("every entry as JSON, for other tools"), "relmu glossary --format json"),
 		Args: cobra.ArbitraryArgs,
 		RunE: func(_ *cobra.Command, args []string) error {
 			if len(args) == 0 {

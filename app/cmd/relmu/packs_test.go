@@ -59,7 +59,7 @@ func TestPacks_List(t *testing.T) {
 	if code, out, _ = runCLI(t, getenv, "pack", "list", "--quiet"); code != exitOK || out != "extras\n" {
 		t.Errorf("quiet: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, getenv, "pack", "list", "--json")
+	code, out, _ = runCLI(t, getenv, "pack", "list", "--format", "json")
 	var got []struct {
 		Name     string         `json:"name"`
 		Dir      string         `json:"dir"`

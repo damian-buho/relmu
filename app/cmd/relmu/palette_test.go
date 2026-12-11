@@ -34,7 +34,7 @@ func TestBuild_Deus(t *testing.T) {
 			t.Errorf("report lacks %q", row)
 		}
 	}
-	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, "--json")
+	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, "--format", "json")
 	var r struct {
 		Name     string `json:"name"`
 		Failures int    `json:"failures"`
@@ -338,7 +338,7 @@ func TestBuild_TargetRendersNoFile(t *testing.T) {
 func TestBuild_VisionPairBelow(t *testing.T) {
 	ember := readFile(t, filepath.Join(repoRoot(t), "testdata", "ember.yaml"))
 	pal := strings.Replace(ember, "      comment: {value: ash}\n", "      comment: {value: ash}\n      error: {value: 'oklch(75% 0.15 30)'}\n      warning: {value: 'oklch(75% 0.15 30)'}\n", 1)
-	code, out, _ := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--plain")
+	code, out, _ := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--format", "tsv")
 	if code != exitBelowTier || !strings.Contains(out, "below\tdark\terror / warning\t\tas ") || !strings.Contains(out, "needs to stay apart") {
 		t.Errorf("%d %q", code, out)
 	}
@@ -387,7 +387,7 @@ func TestBuild_TargetGamut(t *testing.T) {
 	if !beyond {
 		t.Error("css accent never leaves sRGB, so the P3 theme was not used")
 	}
-	_, js, _ := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", pal, "--json", "--dry-run", flagRules, t.TempDir())
+	_, js, _ := runCLI(t, env("XDG_CONFIG_HOME", cfg), "build", pal, "--format", "json", "--dry-run", flagRules, t.TempDir())
 	var r palette.Report
 	if err := json.Unmarshal([]byte(js), &r); err != nil {
 		t.Fatal(err)

@@ -40,7 +40,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Goldens name their source: palette-lab `13f5252` for the colour model, contrast and clip; colorjs.io 0.6.1 for
   `Mix` and `MapCSS` (its matrices differ by ~1e-9, hence looser tolerances); apca-w3 0.1.9 for APCA
 - Colour models are one registry, `color.Models` (`models.go`): each declares family, components (precision, percent
-  reference, hue) and `To`/`From`, so `relmu color`, `--to`, `--json` and `color.Parse` all read it; every printed
+  reference, hue) and `To`/`From`, so `relmu color`, `--to`, `--format json` and `color.Parse` all read it; every printed
   notation parses back (`TestModels_EveryNotationParsesBack`), RYB excepted (Sugita–Takahashi is not reversible).
   `color/testdata/model-refs.tsv` holds pasted outputs of culori 4.0.2, hsluv 1.0.1, material-color-utilities 0.3.0,
   color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6 (sRGB matrix derived from primaries), with
@@ -52,7 +52,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   membership is always tested per space, never inferred from order. CEL `inGamut` takes any of their names
 - `gamut.MapInto(c, space)` is CSS Color 4 gamut mapping into any space (goldens colorjs.io 0.6.1 `toGamut`);
   `MapCSS` is its sRGB case. `passport.For` describes one colour (`schema/passport-v1.json`, test keeps it equal to the
-  Go structs); `relmu color --json` prints it and `relmu inspect` gives one per declared palette colour. Perception
+  Go structs); `relmu color --format json` prints it and `relmu inspect` gives one per declared palette colour. Perception
   is measured on the sRGB-mapped colour; photon units derive from the printed wavelength. Press-profile fit waits for
   M8’s ICC engine
 - Exporters declare the gamut their files show (`format.Gamuted`; `css`, `dtcg` Display P3; declared targets `gamut:`,

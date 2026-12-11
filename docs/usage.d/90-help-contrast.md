@@ -27,7 +27,7 @@ Examples:
   # exit 4 unless gold on black suits body text
   relmu contrast gold black --tier body
   # the numbers alone, tab-separated, for scripts
-  relmu contrast white '#3b82f6' --plain
+  relmu contrast white '#3b82f6' --format tsv
 
 Usage:
   relmu contrast <foreground> <background> [flags]

@@ -600,9 +600,6 @@ msgstr "sobre negro"
 msgid "on white"
 msgstr "sobre blanco"
 
-msgid "one record per line, tab-separated, no colour or alignment"
-msgstr "un registro por línea, separado por tabuladores, sin color ni alineación"
-
 msgid "only this named `set`; repeat for more"
 msgstr "solo este conjunto con nombre `set`; repítelo para más"
 
@@ -626,9 +623,6 @@ msgstr "cumple"
 
 msgid "permission denied"
 msgstr "permiso denegado"
-
-msgid "print indented JSON instead of text"
-msgstr "imprime JSON con sangría en lugar de texto"
 
 msgid "print only the essential result"
 msgstr "imprime solo el resultado esencial"

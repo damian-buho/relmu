@@ -131,6 +131,9 @@ msgstr ""
 msgid "--color takes auto, always or never, not %q."
 msgstr ""
 
+msgid "--format takes %s, not %q."
+msgstr ""
+
 msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
 msgstr ""
 
@@ -347,7 +350,7 @@ msgstr ""
 msgid "Documentation:"
 msgstr ""
 
-msgid "Each declared colour gets its passport, the facts relmu color prints (in full with --json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."
+msgid "Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."
 msgstr ""
 
 msgid "Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
@@ -533,7 +536,7 @@ msgstr ""
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
 msgstr ""
 
-msgid "Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
+msgid "Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
 msgstr ""
 
 msgid "RGB"
@@ -1055,9 +1058,6 @@ msgstr ""
 msgid "one notation per line, tab-separated"
 msgstr ""
 
-msgid "one record per line, tab-separated, no colour or alignment"
-msgstr ""
-
 msgid "only the answer, waiting up to 30 seconds on a slow line"
 msgstr ""
 
@@ -1080,6 +1080,9 @@ msgid "output `format` (default: the input format)"
 msgstr ""
 
 msgid "output `format`, or relmu for a palette"
+msgstr ""
+
+msgid "output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line"
 msgstr ""
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
@@ -1109,9 +1112,6 @@ msgstr ""
 msgid "permission denied"
 msgstr ""
 
-msgid "print indented JSON instead of text"
-msgstr ""
-
 msgid "print only the essential result"
 msgstr ""
 
@@ -1137,6 +1137,9 @@ msgid "red and blue the way old CSS mixed them"
 msgstr ""
 
 msgid "release API to ask"
+msgstr ""
+
+msgid "relmu %s has no Markdown output; use human, json, yaml or tsv."
 msgstr ""
 
 msgid "relmu %s is installed; the latest release is %s."

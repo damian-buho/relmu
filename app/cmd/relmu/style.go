@@ -65,12 +65,12 @@ func (a *app) profile(w io.Writer) (colorprofile.Profile, string) {
 	}
 }
 
-// applyColor sets the profile of stdout and stderr separately; --json and --plain strip stdout.
+// applyColor sets the profile of stdout and stderr separately; --format other than human strips stdout.
 func (a *app) applyColor() {
 	a.stdout.Profile, a.outWhy = a.profile(a.stdout.Forward)
 	a.stderr.Profile, a.errWhy = a.profile(a.stderr.Forward)
-	if a.json || a.plain {
-		a.stdout.Profile, a.outWhy = colorprofile.NoTTY, "--json or --plain"
+	if a.structured() || a.tsv() {
+		a.stdout.Profile, a.outWhy = colorprofile.NoTTY, "--format "+a.format
 	}
 	a.log.Debug("colour profiles", "stdout", a.stdout.Profile, "stdoutReason", a.outWhy, "stderr", a.stderr.Profile, "stderrReason", a.errWhy)
 }
@@ -83,9 +83,9 @@ func (a *app) swatch(c color.Color) string {
 	return lipgloss.NewStyle().Background(lipgloss.Color(c.Hex())).Render("    ") + " "
 }
 
-// table prints rows aligned by display width, wrapped only past the terminal width, or tab-separated with --plain.
+// table prints rows aligned by display width, wrapped only past the terminal width, or tab-separated with --format tsv.
 func (a *app) table(rows [][]string, style func(row, col int) lipgloss.Style) {
-	if a.plain {
+	if a.tsv() {
 		for _, r := range rows {
 			fmt.Fprintln(a.stdout, strings.Join(r, "\t"))
 		}

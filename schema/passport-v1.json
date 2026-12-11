@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kiota.ch/damian-buho/relmu/schema/passport-v1.json",
   "title": "relmu colour passport v1",
-  "description": "What relmu color --json prints: one colour in every model, its fit in each RGB gamut, what it is as light, how it reads on screen and its nearest names.",
+  "description": "What relmu color --format json prints: one colour in every model, its fit in each RGB gamut, what it is as light, how it reads on screen and its nearest names.",
   "type": "object",
   "additionalProperties": false,
   "required": ["color", "hex", "notations", "gamut", "physical", "perception", "names"],

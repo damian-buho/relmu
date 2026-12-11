@@ -26,7 +26,7 @@ type nameOut struct {
 
 func nameJSON(t *testing.T, getenv func(string) string, args ...string) nameOut {
 	t.Helper()
-	code, out, errb := runCLI(t, getenv, append([]string{nameCmd, "--json"}, args...)...)
+	code, out, errb := runCLI(t, getenv, append([]string{nameCmd, "--format", "json"}, args...)...)
 	if code != exitOK {
 		t.Fatalf("%v: %d %s", args, code, errb)
 	}

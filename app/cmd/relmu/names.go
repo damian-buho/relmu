@@ -95,8 +95,8 @@ func (a *app) nameCmd() *cobra.Command {
 				}
 			}
 			switch {
-			case a.json:
-				return a.printJSON(out)
+			case a.structured():
+				return a.printData(out)
 			case a.quiet:
 				name := out.Hue
 				if len(out.Sets) > 0 {
@@ -105,7 +105,7 @@ func (a *app) nameCmd() *cobra.Command {
 				_, err := fmt.Fprintln(a.stdout, name)
 				return err
 			}
-			if !a.plain {
+			if !a.tsv() {
 				fmt.Fprintln(a.stdout, a.swatch(c)+styleHeading.Render(args[0]))
 			}
 			dash := func(s string) string {

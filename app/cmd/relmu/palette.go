@@ -47,7 +47,7 @@ func (a *app) buildCmd() *cobra.Command {
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
 			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.") + "\n\n" +
-			i18n.T("Prints a summary with every tag and pair below its tier, the full Markdown report with --all, or JSON with --json. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
+			i18n.T("Prints a summary with every tag and pair below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette pair stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
 		Example: exampleLines(
 			i18n.T("is every text of this palette readable?"), "relmu build ember.yaml",
@@ -55,7 +55,7 @@ func (a *app) buildCmd() *cobra.Command {
 			i18n.T("the full report: every tag, pair and nudge"), "relmu build ember.yaml --all",
 			i18n.T("say which app files would change, write nothing"), "relmu build ember.yaml --dry-run",
 			i18n.T("replace app files relmu did not write, without asking"), "relmu build ember.yaml --force",
-			i18n.T("the report as JSON, for scripts"), "relmu build ember.yaml --json",
+			i18n.T("the report as JSON, for scripts"), "relmu build ember.yaml --format json",
 			i18n.T("read the palette from a pipe"), "relmu build - < ember.yaml",
 			i18n.T("with your own rule packs, targets and vocabulary"), "relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml"),
 		Args: cobra.ExactArgs(1),
@@ -138,11 +138,15 @@ func (a *app) buildCmd() *cobra.Command {
 				return err
 			}
 			switch {
-			case a.json:
-				if err := a.printJSON(report); err != nil {
+			case a.structured():
+				if err := a.printData(report); err != nil {
 					return err
 				}
 			case a.quiet:
+			case a.format == formatMarkdown:
+				if err := a.page(report.Markdown()); err != nil {
+					return err
+				}
 			case all || a.verbose:
 				if err := a.page(report.Markdown()); err != nil {
 					return err
@@ -158,7 +162,7 @@ func (a *app) buildCmd() *cobra.Command {
 			if err := a.writeTargets(cmd.Context(), outs, force, dryRun); err != nil {
 				return err
 			}
-			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.json {
+			if len(outs) == 0 && args[0] != "-" && !a.quiet && !a.structured() {
 				fmt.Fprintln(a.stderr, i18n.Tf("Next: list %s under palettes in %s, with targets, and build writes each app’s theme.", args[0], hostconfig.DefaultPath(a.getenv)))
 			}
 			return nil
@@ -170,7 +174,7 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(common(cmd, "all", "dry-run"), "tag", "variant", "serves", "fallback", "soul", "tier", "nudge", "pair", "rule pack", "host config", "target", "vocabulary")
+	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "soul", "tier", "nudge", "pair", "rule pack", "host config", "target", "vocabulary")
 }
 
 // engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.

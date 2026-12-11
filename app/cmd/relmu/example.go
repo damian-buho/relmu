@@ -56,8 +56,8 @@ func (a *app) exampleCmd() *cobra.Command {
 				a.log.Debug("example listed", "name", n, "variants", len(p.Variants))
 				out = append(out, listed{Name: n, Ref: examples.Scheme + n, Description: p.Description})
 			}
-			if a.json {
-				return a.printJSON(out)
+			if a.structured() {
+				return a.printData(out)
 			}
 			rows := make([][]string, len(out))
 			for i, e := range out {
@@ -67,7 +67,7 @@ func (a *app) exampleCmd() *cobra.Command {
 				}
 			}
 			a.table(rows, labelled)
-			if !a.quiet && !a.plain {
+			if !a.quiet && !a.tsv() {
 				fmt.Fprintln(a.stdout, "\n"+i18n.T("Print one with relmu example <name>; build one with relmu build example:<name>."))
 			}
 			return nil

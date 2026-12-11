@@ -19,7 +19,7 @@ With no term, every entry. A term matches its name or another spelling (lc finds
   # the same through help, by another spelling
   relmu help lc
   # every entry as JSON, for other tools
-  relmu glossary --json
+  relmu glossary --format json
 
 Використання:
   relmu glossary [term]... [flags]
