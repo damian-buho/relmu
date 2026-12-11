@@ -499,8 +499,8 @@ relmu ships four example palettes, each passing every gate in a dark and a light
 
 | Example | Shows |
 |---|---|
-| `dusk` | the tutorial: cool blue, dark first, every key of the palette format explained in a comment |
-| `paper` | light first: brown ink on cream, a rust accent |
+| `dusk` | the tutorial: cool night blue, every key of the palette format explained in a comment on its line |
+| `paper` | brown ink on cream, a rust accent; its light variant comes first, so it is the default |
 | `meadow` | surfaces mixed from two colours with `mix()` |
 | `beacon` | high contrast: `floors` raised so every text tag reaches WCAG 7:1 |
 
