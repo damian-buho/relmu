@@ -17,6 +17,9 @@ const (
 	MaxDuv = 0.05
 )
 
+// WhiteDuv is the Duv within which a colour reads as white light (ANSI C78.377), so its temperature means something.
+const WhiteDuv = 0.006
+
 // secondRadiation is Planck’s second radiation constant c2 = hc/k in m·K (ITS-90 value CIE 015 uses).
 const secondRadiation = 1.4388e-2
 
@@ -100,4 +103,10 @@ func CCT(c color.Color) (kelvin, duv float64, ok bool) {
 		return kelvin, duv, false
 	}
 	return kelvin, duv, true
+}
+
+// WhiteCCT is CCT for a colour that reads as white light: false beyond WhiteDuv, however near the locus CCT allows.
+func WhiteCCT(c color.Color) (kelvin, duv float64, ok bool) {
+	kelvin, duv, ok = CCT(c)
+	return kelvin, duv, ok && math.Abs(duv) <= WhiteDuv
 }

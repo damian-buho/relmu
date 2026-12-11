@@ -92,6 +92,18 @@ func TestCCT_DuvEdge(t *testing.T) {
 	}
 }
 
+// WhiteCCT answers only within ANSI C78.377’s Duv, on both sides of the locus.
+func TestWhiteCCT_DuvEdge(t *testing.T) {
+	for _, tc := range []struct {
+		duv  float64
+		want bool
+	}{{0.0059, true}, {0.0061, false}, {-0.0059, true}, {-0.0061, false}} {
+		if k, duv, ok := WhiteCCT(offPlanck(6500, tc.duv)); ok != tc.want {
+			t.Errorf("Duv %v: got %v K Duv %v ok %v", tc.duv, k, duv, ok)
+		}
+	}
+}
+
 func TestCCT_RangeEdge(t *testing.T) {
 	for _, tc := range []struct {
 		k    float64

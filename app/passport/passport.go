@@ -133,7 +133,7 @@ func For(c color.Color, opt Options) Passport {
 			THz: round(spectral.Frequency(nm)/1e12, 2), EV: round(spectral.PhotonEnergy(nm), 3),
 		}
 	}
-	if k, duv, ok := spectral.CCT(c); ok {
+	if k, duv, ok := spectral.WhiteCCT(c); ok {
 		p.Physical.CCT = &Temperature{Kelvin: round(k, 0), Duv: round(duv, 4)}
 	}
 	shown := gamut.MapCSS(c)

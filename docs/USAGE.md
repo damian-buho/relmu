@@ -298,7 +298,7 @@ Rec.2020, ProPhoto and ACEScg holding it, and `leaves` lists every one it does n
 mapping moves it there. The spaces do not nest, so a colour can fit A98 and leave Display P3. `light` gives the
 dominant wavelength with its frequency and photon energy. A purple, which no single wavelength makes, gets its
 complementary wavelength instead. The line also says when the colour lies outside the spectral locus (no real light
-makes it) or beyond Pointer’s gamut of real surface colours. Near-white colours add their correlated colour temperature
+makes it) or beyond Pointer’s gamut of real surface colours. Colours that read as white light (|Duv| ≤ 0.006, ANSI C78.377) add their correlated colour temperature
 and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
 `--json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
 
