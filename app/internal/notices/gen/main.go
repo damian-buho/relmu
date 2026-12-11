@@ -38,7 +38,7 @@ var embedded = []string{
 }
 
 // spdxID reads the licence a data header declares.
-var spdxID = regexp.MustCompile(`(?m)^SPDX-License-Identifier: (\S+)$`)
+var spdxID = regexp.MustCompile(`(?m)^SPDX-License-` + `Identifier: (\S+)$`)
 
 // ownCopyright is a dated holder line of a LICENSES/ text, which names relmu’s author, not the data’s.
 var ownCopyright = regexp.MustCompile(`(?m)^Copyright (\(c\) )?[0-9].*\n\n?`)

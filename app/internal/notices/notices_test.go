@@ -49,7 +49,7 @@ func TestNamedSets_QuoteTheirLicences(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		_, id, _ := strings.Cut(string(data), "# SPDX-License-Identifier: ")
+		_, id, _ := strings.Cut(string(data), "# SPDX-License-"+"Identifier: ")
 		id, _, _ = strings.Cut(id, "\n")
 		name := "names/sets/" + filepath.Base(set)
 		if !strings.Contains(Text, "\n== data "+name+" ==\n") {

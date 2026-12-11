@@ -96,7 +96,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 func accentFromANSI(slots []format.Slot, log *slog.Logger) {
 	best := -1
 	for i, sl := range slots {
-		if slices.Contains(ansi[:], sl.Name) && (best < 0 || sl.Color.C > slots[best].Color.C) {
+		if slices.Contains(ansi, sl.Name) && (best < 0 || sl.Color.C > slots[best].Color.C) {
 			best = i
 		}
 	}

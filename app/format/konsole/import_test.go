@@ -145,10 +145,11 @@ func TestImport_AccentFromMostChromaticANSI(t *testing.T) {
 		return []byte("[General]\nDescription=Ink\n[Background]\nColor=0,0,0\n[Foreground]\nColor=255,255,255\n" +
 			"[Color1]\nColor=" + red + "\n[Color1Intense]\nColor=255,128,128\n[Color4]\nColor=" + blue + "\n[Color2Intense]\nColor=" + brightGreen + "\n")
 	}
+	const pureBlue = "0,0,255"
 	for _, tc := range []struct{ red, blue, want string }{
-		{"160,90,90", "0,0,255", "blue"},
+		{"160,90,90", pureBlue, "blue"},
 		{"255,0,0", "100,100,140", "red"},
-		{"0,0,255", "0,0,255", "red"},
+		{pureBlue, pureBlue, "red"},
 	} {
 		p, err := Importer{}.Import(scheme(tc.red, tc.blue, "0,255,0"))
 		if err != nil {

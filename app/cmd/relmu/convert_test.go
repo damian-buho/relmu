@@ -236,13 +236,14 @@ func TestConvert_FromRelmu(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, args := range [][]string{
-		{"convert", "example:dusk"},
-		{"convert", "--from", relmuFormat, "-"},
+		{cmdConvert, "example:dusk"},
+		{cmdConvert, "--from", relmuFormat, "-"},
 	} {
 		dir := t.TempDir()
 		code, _, errb := runStdin(t, env(), string(dusk), append(args, flagTo, "kitty", "--output", dir, flagRules, t.TempDir(), "--json")...)
 		var report struct{ Failures int }
-		if code != exitOK || json.NewDecoder(strings.NewReader(errb[strings.Index(errb, "{"):])).Decode(&report) != nil || report.Failures != 0 {
+		_, js, found := strings.Cut(errb, "{")
+		if code != exitOK || !found || json.NewDecoder(strings.NewReader("{"+js)).Decode(&report) != nil || report.Failures != 0 {
 			t.Fatalf("%v: %d failures %d, not nudged: %q", args, code, report.Failures, errb)
 		}
 		if _, err := os.Stat(filepath.Join(dir, "dusk-light.conf")); err != nil {
