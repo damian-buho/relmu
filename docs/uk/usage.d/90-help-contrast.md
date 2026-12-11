@@ -9,9 +9,9 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu contrast --help
 Вимірює контраст WCAG 2 і APCA кольору на тлі.
 
-Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. The report also gives, per tier, the nearest colour that reaches it.
+Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do.
 
-Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4.
+Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it.
 
 Words used here:
   contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
@@ -33,8 +33,8 @@ relmu glossary <word> says more.
   relmu contrast <foreground> <background> [flags]
 
 Прапорці:
-      --tier рівня  завершити з кодом 4, якщо пара не досягає цього рівня: body, text, dim або legible
-  -h, --help        показати цю довідку
+      --tier tier  exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
+  -h, --help       показати цю довідку
 
 Глобальні прапорці:
   …

@@ -105,25 +105,28 @@ relmu contrast <foreground> <background> [--tier TIER] [--format FORMAT]
 ```
 
 ```console
+$ relmu contrast '#777' '#888'
+#777 on #888
+  WCAG 2 1.26:1, APCA Lc 0
+  Too faint for any use, even just legible.
+
+Closest colours that are readable enough
+  no colour of this hue  for body text, code that must stand out, code structure, code meaning and text
+  #fefefe                for code context
+  #ededed                for faint text
+  #212121                for background detail
+  #3d3d3d                for just legible
 $ relmu contrast '#777' '#888' --tier legible
-oklch(56.93% 0 0) on oklch(62.68% 0 0)
-  WCAG 2 ratio    1.26:1
-  APCA Lc         0.0
-  passes          no tier
-  FAILS           legible (needs WCAG 3 and Lc 30)
-  for body        unreachable
-  for critical    unreachable
-  for structural  unreachable
-  for semantic    unreachable
-  for text        unreachable
-  for contextual  oklch(99.75% 0 0) #fefefe
-  for dim         oklch(94.5% 0 0) #ededed
-  for ambient     oklch(24.75% 0 0) #212121
-  for legible     oklch(36% 0 0) #3d3d3d
+#777 on #888
+  WCAG 2 1.26:1, APCA Lc 0
+  Too faint for just legible (needs 3:1 and Lc 30): use #3d3d3d instead.
 ```
 
-Each `for` row is the foreground at the nearest lightness reaching a tier the pair misses, hue and chroma kept
-(`nearest` in `--format json`, `null` when no lightness reaches it).
+`contrast` shows the two colours as you typed them, with a swatch each and a sample of the text on the background on
+a colour terminal, both measures, and one verdict: what the pair suits, and what it is too faint for. For each use it
+is too faint for, it gives the foreground at the nearest lightness that would do, hue and chroma kept, one row per
+colour (`nearest` in `--format json`, `null` when no lightness reaches it). With `--tier` it checks that tier alone:
+a pass, or exit 4 with one colour that reaches it.
 
 A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor. Tiers are the `floors` rows
 of the loaded rule packs (embedded `tiers`, then user and pack rules, which add or override rows), strictest first:

@@ -110,8 +110,16 @@ func TestContrast_TierExitCodes(t *testing.T) {
 		t.Fatalf("%d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--tier", "legible")
-	if code != exitBelowTier || !strings.Contains(out, "FAILS") {
+	if code != exitBelowTier || !strings.Contains(out, "Too faint for just legible (needs 3:1 and Lc 30): use #3d3d3d instead.") || strings.Count(out, "#") != 3 {
 		t.Fatalf("%d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#999", "white")
+	if code != exitOK || !strings.Contains(out, "Too faint for any use, even just legible.") || !strings.Contains(out, "#767676  for code meaning and text\n") || strings.Contains(out, "#949494  for body") {
+		t.Fatalf("grouped fixes: %d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#7a5c21", "#fcf9f0")
+	if code != exitOK || !strings.Contains(out, "Readable as code structure and anything fainter; too faint for body text and code that must stand out.") || strings.Count(out, "\n  #") != 1 {
+		t.Fatalf("only failing tiers get a fix: %d %q", code, out)
 	}
 	if code, _, errb := runCLI(t, env(), "contrast", "#777", "#888", "--tier", "loud"); code != exitUsage || !strings.Contains(errb, "loud") {
 		t.Fatalf("unknown tier: %d %q", code, errb)

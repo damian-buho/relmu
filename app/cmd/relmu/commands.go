@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/colorprofile"
 	"github.com/spf13/cobra"
 
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
@@ -163,8 +164,8 @@ func (a *app) contrastCmd() *cobra.Command {
 		Use:   "contrast <foreground> <background>",
 		Short: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background"),
 		Long: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" +
-			i18n.T("Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. The report also gives, per tier, the nearest colour that reaches it.") + "\n\n" +
-			i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4."),
+			i18n.T("Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do.") + "\n\n" +
+			i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it."),
 		Example: exampleLines(
 			i18n.T("how readable is brown text on cream?"), "relmu contrast '#7a5c21' '#fcf9f0'",
 			i18n.T("exit 4 unless gold on black suits body text"), "relmu contrast gold black --tier body",
@@ -214,13 +215,13 @@ func (a *app) contrastCmd() *cobra.Command {
 				a.log.Debug("nearest", "tier", t.Name, "reached", reached, "colour", c.String())
 				if !reached {
 					out.Nearest[t.Name] = nil
-					nearRows = append(nearRows, []string{i18n.Tf("for %s", t.Name), i18n.T("unreachable")})
+					nearRows = append(nearRows, []string{t.Name, "unreachable"})
 					continue
 				}
 				s := c.String()
 				out.Nearest[t.Name] = &s
 				if !t.Passes(fg, bg) {
-					nearRows = append(nearRows, []string{i18n.Tf("for %s", t.Name), s + " " + c.Hex()})
+					nearRows = append(nearRows, []string{t.Name, c.Hex()})
 				}
 			}
 			if ok {
@@ -239,31 +240,14 @@ func (a *app) contrastCmd() *cobra.Command {
 				}
 			case a.quiet:
 				fmt.Fprintf(a.stdout, "%.2f %.1f\n", out.WCAG, out.APCA)
+			case a.tsv():
+				rows := [][]string{{"wcag", fmt.Sprintf("%.2f", out.WCAG)}, {"apca", fmt.Sprintf("%.1f", out.APCA)}, {"strictest", out.Strictest}}
+				for _, r := range nearRows {
+					rows = append(rows, append([]string{"nearest"}, r...))
+				}
+				a.table(rows, labelled)
 			default:
-				if !a.tsv() {
-					fmt.Fprintln(a.stdout, a.swatch(fg)+styleHeading.Render(out.Foreground)+" "+i18n.T("on")+" "+a.swatch(bg)+styleHeading.Render(out.Background))
-				}
-				verdict := i18n.T("no tier")
-				if ok {
-					verdict = i18n.Tf("%s and every looser tier", out.Strictest)
-				}
-				rows := [][]string{
-					{i18n.T("WCAG 2 ratio"), fmt.Sprintf("%.2f:1", out.WCAG)},
-					{i18n.T("APCA Lc"), fmt.Sprintf("%.1f", out.APCA)},
-					{i18n.T("passes"), verdict},
-				}
-				failRow := -1
-				if want != nil && !pass {
-					failRow = len(rows)
-					rows = append(rows, []string{i18n.T("FAILS"), i18n.Tf("%s (needs WCAG %v and Lc %v)", want.Name, want.WCAG, want.APCA)})
-				}
-				rows = append(rows, nearRows...)
-				a.table(rows, func(row, col int) lipgloss.Style {
-					if row == failRow && col == 0 {
-						return styleFail
-					}
-					return labelled(row, col)
-				})
+				a.contrastHuman(args, fg, bg, m, tiers, want, pass)
 			}
 			if !pass {
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("below tier %s", want.Name)}
@@ -271,8 +255,75 @@ func (a *app) contrastCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim or legible"))
+	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim, legible, critical, structural, semantic, contextual or ambient"))
 	return explains(common(cmd, "tier"), "contrast ratio", "APCA", "tier", "floor", "rule pack")
+}
+
+// contrastHuman prints the pair as typed with swatches and a sample, both measures, one verdict and the colours that fix it: one for --tier, else one per failing group of tiers.
+func (a *app) contrastHuman(args []string, fg, bg color.Color, m measure, tiers []contrast.Tier, want *contrast.Tier, pass bool) {
+	head := a.swatch(fg) + styleHeading.Render(args[0]) + " " + i18n.T("on") + " " + a.swatch(bg) + styleHeading.Render(args[1])
+	if s := a.chip(i18n.T("Sample text 123"), fg.Hex(), bg.Hex()); a.stdout.Profile > colorprofile.ASCII {
+		head += "   " + s
+	}
+	fmt.Fprintln(a.stdout, head)
+	fmt.Fprintln(a.stdout, "  "+i18n.Tf("WCAG 2 %s, APCA %s", ratio(m.WCAG), lc(m.APCA)))
+	label := func(t contrast.Tier) string { return tierLabel(t.Name) }
+	if want != nil {
+		needs := i18n.Tf("needs %s:1 and Lc %s", num(want.WCAG), num(want.APCA))
+		if pass {
+			fmt.Fprintln(a.stdout, "  "+i18n.Tf("Readable as %s (%s).", label(*want), needs))
+			return
+		}
+		fix := i18n.T("no colour of this hue reaches it on this background")
+		if c, ok := contrast.Nearest(fg, bg, *want); ok {
+			fix = i18n.Tf("use %s instead", a.swatch(c)+c.Hex())
+		}
+		fmt.Fprintln(a.stdout, "  "+styleFail.Render(i18n.Tf("Too faint for %s", label(*want)))+" "+i18n.Tf("(%s): %s.", needs, fix))
+		return
+	}
+	var ok, fail []string
+	for _, t := range tiers {
+		if t.Passes(fg, bg) {
+			ok = append(ok, label(t))
+		} else {
+			fail = append(fail, label(t))
+		}
+	}
+	switch {
+	case len(fail) == 0:
+		fmt.Fprintln(a.stdout, "  "+i18n.T("Readable for every use, body text included."))
+		return
+	case len(ok) == 0:
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("Too faint for any use, even %s.", fail[len(fail)-1]))
+	default:
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("Readable as %s and anything fainter; too faint for %s.", ok[0], joinAnd(fail)))
+	}
+	var groups [][]string
+	var hexes []string
+	for _, t := range tiers {
+		if t.Passes(fg, bg) {
+			continue
+		}
+		hex := "unreachable"
+		if c, reached := contrast.Nearest(fg, bg, t); reached {
+			hex = c.Hex()
+		}
+		if i := slices.Index(hexes, hex); i >= 0 {
+			groups[i] = append(groups[i], label(t))
+			continue
+		}
+		hexes, groups = append(hexes, hex), append(groups, []string{label(t)})
+	}
+	fmt.Fprintln(a.stdout, "\n"+styleHeading.Render(i18n.T("Closest colours that are readable enough")))
+	rows := make([][]string, len(groups))
+	for i, g := range groups {
+		shown := i18n.T("no colour of this hue")
+		if c, err := color.Parse(hexes[i]); err == nil {
+			shown = a.swatch(c) + hexes[i]
+		}
+		rows[i] = []string{shown, i18n.Tf("for %s", joinAnd(g))}
+	}
+	a.table(rows, func(int, int) lipgloss.Style { return lipgloss.NewStyle() })
 }
 
 // tiers are the floors of every loaded rule pack, strictest first: WCAG, then APCA, then name.

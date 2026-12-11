@@ -662,7 +662,7 @@ Usage:
   relmu contrast <foreground> <background> [flags]
 
 Common flags:
-      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim or legible
+      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
   -q, --quiet                                print only the essential result
 
@@ -1031,7 +1031,7 @@ Uso:
   relmu contrast <foreground> <background> [flags]
 
 Opciones comunes:
-      --tier nivel                           sale con 4 salvo que el par alcance este nivel: body, text, dim o legible
+      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
@@ -1400,7 +1400,7 @@ exit 2
   relmu contrast <foreground> <background> [flags]
 
 Спільні прапорці:
-      --tier рівня                           завершити з кодом 4, якщо пара не досягає цього рівня: body, text, dim або legible
+      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
   -q, --quiet                                виводити лише основний результат
 

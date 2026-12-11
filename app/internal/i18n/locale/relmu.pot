@@ -41,16 +41,10 @@ msgstr ""
 msgid "%s (%s), ΔE00 %.2f"
 msgstr ""
 
-msgid "%s (needs WCAG %v and Lc %v)"
-msgstr ""
-
 msgid "%s already lists %s and its apps"
 msgstr ""
 
 msgid "%s and %s"
-msgstr ""
-
-msgid "%s and every looser tier"
 msgstr ""
 
 msgid "%s changed while relmu ran; run the command again."
@@ -147,6 +141,9 @@ msgid "%s: would write %s"
 msgstr ""
 
 msgid "%s: wrote %s"
+msgstr ""
+
+msgid "(%s): %s."
 msgstr ""
 
 msgid "(default %s)"
@@ -281,9 +278,6 @@ msgstr ""
 msgid "A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more. relmu color prints a colour in every model it knows, and reads each back."
 msgstr ""
 
-msgid "APCA Lc"
-msgstr ""
-
 msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 106 (negative for light text on dark): Lc 75 suits body text, 60 other text, 45 large or faint text."
 msgstr ""
 
@@ -314,7 +308,7 @@ msgstr ""
 msgid "Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did."
 msgstr ""
 
-msgid "Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. The report also gives, per tier, the nearest colour that reaches it."
+msgid "Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do."
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
@@ -363,6 +357,9 @@ msgid "Checked %d colours in each of %s (%s) for readability."
 msgstr ""
 
 msgid "Chroma presets, least chroma first: %s."
+msgstr ""
+
+msgid "Closest colours that are readable enough"
 msgstr ""
 
 msgid "Code"
@@ -447,9 +444,6 @@ msgid "Explain the colour and relmu words the help and reports use"
 msgstr ""
 
 msgid "Explain the colour and relmu words the help and reports use."
-msgstr ""
-
-msgid "FAILS"
 msgstr ""
 
 msgid "Flags:"
@@ -650,6 +644,15 @@ msgstr ""
 msgid "RGB"
 msgstr ""
 
+msgid "Readable as %s (%s)."
+msgstr ""
+
+msgid "Readable as %s and anything fainter; too faint for %s."
+msgstr ""
+
+msgid "Readable for every use, body text included."
+msgstr ""
+
 msgid "Reading stdin needs --from <format>."
 msgstr ""
 
@@ -687,6 +690,9 @@ msgid "Run %s <command> --help for a command’s flags."
 msgstr ""
 
 msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the souls every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The palette goes to stdout, or into --output as <name>.yaml. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
+msgstr ""
+
+msgid "Sample text 123"
 msgstr ""
 
 msgid "Seeing fewer colour differences than most people. Protan (red-weak), deutan (green-weak, the most common) and tritan (blue-weak). relmu simulates each (Machado 2009) and keeps status colours apart for all three."
@@ -785,13 +791,19 @@ msgstr ""
 msgid "This is a bug. Please report it: %s"
 msgstr ""
 
-msgid "Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, a pair below it exits 4."
+msgid "Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it."
 msgstr ""
 
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr ""
 
 msgid "To add one, make a directory with a pack.yaml in any of them; see relmu pack --help."
+msgstr ""
+
+msgid "Too faint for %s"
+msgstr ""
+
+msgid "Too faint for any use, even %s."
 msgstr ""
 
 msgid "Tool commands:"
@@ -812,7 +824,7 @@ msgstr ""
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr ""
 
-msgid "WCAG 2 ratio"
+msgid "WCAG 2 %s, APCA %s"
 msgstr ""
 
 msgid "WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white). 4.5 is the usual floor for text (level AA), 7 the stricter one (AAA), 3 for large text and icons."
@@ -1034,7 +1046,7 @@ msgstr ""
 msgid "exit 4 unless gold on black suits body text"
 msgstr ""
 
-msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
+msgid "exit 4 unless the pair reaches this `tier`: body, text, dim, legible, critical, structural, semantic, contextual or ambient"
 msgstr ""
 
 msgid "expected %d values, got %d"
@@ -1241,6 +1253,9 @@ msgstr ""
 msgid "needs %s"
 msgstr ""
 
+msgid "needs %s:1 and Lc %s"
+msgstr ""
+
 msgid "needs %s:1 and Lc %s, %s"
 msgstr ""
 
@@ -1251,6 +1266,12 @@ msgid "nine shades of orange"
 msgstr ""
 
 msgid "no"
+msgstr ""
+
+msgid "no colour of this hue"
+msgstr ""
+
+msgid "no colour of this hue reaches it on this background"
 msgstr ""
 
 msgid "no flag -%s"
@@ -1272,9 +1293,6 @@ msgid "no single wavelength; complementary %.1f nm, purity %.2f"
 msgstr ""
 
 msgid "no such file"
-msgstr ""
-
-msgid "no tier"
 msgstr ""
 
 msgid "none (achromatic)"
@@ -1350,9 +1368,6 @@ msgid "palette `name` (default: the image file name, else Seed and the seed’s 
 msgstr ""
 
 msgid "palette `variant` (default: the first)"
-msgstr ""
-
-msgid "passes"
 msgstr ""
 
 msgid "permission denied"
@@ -1640,7 +1655,7 @@ msgstr ""
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr ""
 
-msgid "unreachable"
+msgid "use %s instead"
 msgstr ""
 
 msgid "use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is."

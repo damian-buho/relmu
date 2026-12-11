@@ -27,12 +27,6 @@ msgstr "%q no admite porcentaje"
 msgid "%s (%s), ΔE00 %.2f"
 msgstr "%s (%s), ΔE00 %.2f"
 
-msgid "%s (needs WCAG %v and Lc %v)"
-msgstr "%s (requiere WCAG %v y Lc %v)"
-
-msgid "%s and every looser tier"
-msgstr "%s y todos los niveles menos exigentes"
-
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
 
@@ -144,9 +138,6 @@ msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr "Una pantalla no puede mostrar luz espectral pura; cada color es el color sRGB más saturado del tono de la luz."
 
-msgid "APCA Lc"
-msgstr "Lc de APCA"
-
 msgid "Aliases:"
 msgstr "Alias:"
 
@@ -227,9 +218,6 @@ msgstr "Toda notación impresa se puede leer de nuevo como entrada. Modelos: %s.
 
 msgid "Examples:"
 msgstr "Ejemplos:"
-
-msgid "FAILS"
-msgstr "FALLA"
 
 msgid "Flags:"
 msgstr "Opciones:"
@@ -381,9 +369,6 @@ msgstr "Vídeo"
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr "WCAG %.2f:1, APCA Lc %.1f"
 
-msgid "WCAG 2 ratio"
-msgstr "Ratio WCAG 2"
-
 msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "`ratio` WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)"
 
@@ -449,9 +434,6 @@ msgstr "dominante %.1f nm (%.2f THz, %.3f eV), pureza %.2f"
 
 msgid "empty input, expected a colour"
 msgstr "entrada vacía, se esperaba un color"
-
-msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
-msgstr "sale con 4 salvo que el par alcance este `nivel`: body, text, dim o legible"
 
 msgid "expected %d values, got %d"
 msgstr "se esperaban %d valores, se obtuvieron %d"
@@ -534,9 +516,6 @@ msgstr "sin longitud de onda única; complementaria %.1f nm, pureza %.2f"
 msgid "no such file"
 msgstr "no existe el archivo"
 
-msgid "no tier"
-msgstr "ningún nivel"
-
 msgid "none (achromatic)"
 msgstr "ninguno (acromático)"
 
@@ -572,9 +551,6 @@ msgstr "fuera del locus espectral, no es luz real"
 
 msgid "palette %s"
 msgstr "paleta %s"
-
-msgid "passes"
-msgstr "cumple"
 
 msgid "permission denied"
 msgstr "permiso denegado"
@@ -662,9 +638,6 @@ msgstr "espacio de color %q desconocido en color()"
 
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr "función %q desconocida, se esperaba un modelo de color como rgb, hsl, oklch o lab"
-
-msgid "unreachable"
-msgstr "inalcanzable"
 
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`archivo` de vocabulario en lugar del integrado"

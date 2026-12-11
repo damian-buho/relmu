@@ -27,12 +27,6 @@ msgstr "%q не приймає відсотків"
 msgid "%s (%s), ΔE00 %.2f"
 msgstr "%s (%s), ΔE00 %.2f"
 
-msgid "%s (needs WCAG %v and Lc %v)"
-msgstr "%s (потрібно WCAG %v і Lc %v)"
-
-msgid "%s and every looser tier"
-msgstr "%s і всі мʼякші рівні"
-
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s змінився, поки працював relmu; запустіть команду ще раз."
 
@@ -144,9 +138,6 @@ msgstr "Пакет — це каталог із pack.yaml; його підкат
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr "Екран не може показати чисте спектральне світло; кожен колір — це найнасиченіший колір sRGB відтінку цього світла."
 
-msgid "APCA Lc"
-msgstr "APCA Lc"
-
 msgid "Aliases:"
 msgstr "Псевдоніми:"
 
@@ -227,9 +218,6 @@ msgstr "Кожен виведений запис можна прочитати �
 
 msgid "Examples:"
 msgstr "Приклади:"
-
-msgid "FAILS"
-msgstr "НЕ ПРОХОДИТЬ"
 
 msgid "Flags:"
 msgstr "Прапорці:"
@@ -381,9 +369,6 @@ msgstr "Відео"
 msgid "WCAG %.2f:1, APCA Lc %.1f"
 msgstr "WCAG %.2f:1, APCA Lc %.1f"
 
-msgid "WCAG 2 ratio"
-msgstr "Коеф. WCAG 2"
-
 msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "`співвідношення` WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)"
 
@@ -449,9 +434,6 @@ msgstr "домінантна %.1f nm (%.2f THz, %.3f eV), чистота %.2f"
 
 msgid "empty input, expected a colour"
 msgstr "порожній ввід, очікувався колір"
-
-msgid "exit 4 unless the pair reaches this `tier`: body, text, dim or legible"
-msgstr "завершити з кодом 4, якщо пара не досягає цього `рівня`: body, text, dim або legible"
 
 msgid "expected %d values, got %d"
 msgstr "очікувалося значень: %d, отримано: %d"
@@ -534,9 +516,6 @@ msgstr "немає єдиної довжини хвилі; комплемент�
 msgid "no such file"
 msgstr "такого файлу немає"
 
-msgid "no tier"
-msgstr "жодного рівня"
-
 msgid "none (achromatic)"
 msgstr "немає (ахроматичний)"
 
@@ -572,9 +551,6 @@ msgstr "поза спектральним локусом, не реальне с
 
 msgid "palette %s"
 msgstr "палітра %s"
-
-msgid "passes"
-msgstr "проходить"
 
 msgid "permission denied"
 msgstr "відмовлено в доступі"
@@ -662,9 +638,6 @@ msgstr "невідомий колірний простір %q у color()"
 
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr "невідома функція %q, очікувалася колірна модель, наприклад rgb, hsl, oklch або lab"
-
-msgid "unreachable"
-msgstr "недосяжно"
 
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`файл` словника замість убудованого"
