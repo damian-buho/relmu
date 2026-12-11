@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -134,6 +135,33 @@ func TestImport_NameSuffix(t *testing.T) {
 		}
 		if p.Name != want {
 			t.Errorf("%q: name %q, want %q", desc, p.Name, want)
+		}
+	}
+}
+
+// The most chromatic normal ANSI colour serves accent, the first in ANSI order on a tie; bright colours never do.
+func TestImport_AccentFromMostChromaticANSI(t *testing.T) {
+	scheme := func(red, blue, brightGreen string) []byte {
+		return []byte("[General]\nDescription=Ink\n[Background]\nColor=0,0,0\n[Foreground]\nColor=255,255,255\n" +
+			"[Color1]\nColor=" + red + "\n[Color1Intense]\nColor=255,128,128\n[Color4]\nColor=" + blue + "\n[Color2Intense]\nColor=" + brightGreen + "\n")
+	}
+	for _, tc := range []struct{ red, blue, want string }{
+		{"160,90,90", "0,0,255", "blue"},
+		{"255,0,0", "100,100,140", "red"},
+		{"0,0,255", "0,0,255", "red"},
+	} {
+		p, err := Importer{}.Import(scheme(tc.red, tc.blue, "0,255,0"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, c := range p.Variants[0].Value.Colors {
+			if slices.Contains(c.Value.Serves, "accent") {
+				got = append(got, c.Key)
+			}
+		}
+		if !slices.Equal(got, []string{tc.want}) {
+			t.Errorf("red %s blue %s: accent served by %v, want %s", tc.red, tc.blue, got, tc.want)
 		}
 	}
 }

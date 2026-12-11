@@ -52,7 +52,7 @@ func slots() [][2]string {
 	return out
 }
 
-// Import parses the scheme; bg, fg, red and bright-red are required, the soul being red and bright-red; a Description ending in the kind (“Deus Dark”) names the palette without it.
+// Import parses the scheme; bg, fg, red and bright-red are required, the soul being red and bright-red, accent the most chromatic ANSI colour; a Description ending in the kind (“Deus Dark”) names the palette without it.
 func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	log := im.Log
 	if log == nil {
@@ -81,6 +81,7 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 			return nil, fmt.Errorf("konsole: scheme %q has no colour for %s", name, tag)
 		}
 	}
+	accentFromANSI(s.Slots, log)
 	p, err := format.NewPalette(name, s)
 	if err != nil {
 		return nil, fmt.Errorf("konsole: %w", err)
@@ -89,6 +90,20 @@ func (im Importer) Import(data []byte) (*palette.Palette, error) {
 	p.Name = format.BaseName(name, kind)
 	log.Debug("konsole scheme read", "name", p.Name, "kind", kind, "colours", len(p.Colors))
 	return p, nil
+}
+
+// accentFromANSI makes the most chromatic of the eight normal ANSI colours serve accent, the first on a tie; Konsole has no accent slot.
+func accentFromANSI(slots []format.Slot, log *slog.Logger) {
+	best := -1
+	for i, sl := range slots {
+		if slices.Contains(ansi[:], sl.Name) && (best < 0 || sl.Color.C > slots[best].Color.C) {
+			best = i
+		}
+	}
+	if best >= 0 {
+		slots[best].Serves = append(slots[best].Serves, "accent")
+		log.Debug("accent from the most chromatic ANSI colour", "tag", slots[best].Name, "chroma", slots[best].Color.C)
+	}
 }
 
 // parseColor reads Konsole’s `r,g,b` (a fourth alpha field is ignored) or any CSS colour.
