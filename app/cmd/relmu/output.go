@@ -10,7 +10,6 @@ import (
 	"os/exec"
 	"strings"
 
-
 	"kiota.ch/damian-buho/relmu/color"
 )
 

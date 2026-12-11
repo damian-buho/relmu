@@ -14,6 +14,7 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
 )
 
@@ -133,4 +134,80 @@ func (a *app) work(ctx context.Context, label string, job func() error) error {
 // interrupted is the message of a run stopped by Ctrl-C.
 func interrupted() error {
 	return &exitError{code: exitInterrupted, err: errors.New(i18n.T("Stopped."))}
+}
+
+// pickModel is a multi-select list: up and down move, space toggles, enter accepts.
+type pickModel struct {
+	items     []format.App
+	chosen    []bool
+	cursor    int
+	cancelled bool
+}
+
+func (m pickModel) Init() tea.Cmd { return nil }
+
+func (m pickModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	k, ok := msg.(tea.KeyPressMsg)
+	if !ok {
+		return m, nil
+	}
+	switch k.String() {
+	case "up", "k":
+		m.cursor = (m.cursor + len(m.items) - 1) % len(m.items)
+	case "down", "j", "tab":
+		m.cursor = (m.cursor + 1) % len(m.items)
+	case "space", " ", "x":
+		m.chosen[m.cursor] = !m.chosen[m.cursor]
+	case "enter":
+		return m, tea.Quit
+	case "ctrl+c", "esc", "q":
+		m.cancelled = true
+		return m, tea.Quit
+	}
+	return m, nil
+}
+
+func (m pickModel) View() tea.View {
+	var b strings.Builder
+	b.WriteString(styleLabel.Render(i18n.T("Theme which apps? space picks, enter accepts")) + "\n")
+	for i, app := range m.items {
+		mark, pointer := "[ ]", "  "
+		if m.chosen[i] {
+			mark = "[x]"
+		}
+		if i == m.cursor {
+			pointer = "> "
+		}
+		fmt.Fprintf(&b, "%s%s %s (%s)\n", pointer, mark, app.Title, app.Name)
+	}
+	return tea.NewView(b.String())
+}
+
+// pickApps asks which of the found apps to theme, all picked to start; none picked or a cancel is the usage exit code.
+func (a *app) pickApps(ctx context.Context, known, found []format.App) ([]format.App, error) {
+	items := found
+	if len(items) == 0 {
+		items = known
+	}
+	chosen := make([]bool, len(items))
+	for i := range chosen {
+		chosen[i] = len(found) > 0
+	}
+	p := tea.NewProgram(pickModel{items: items, chosen: chosen}, tea.WithInput(a.stdin), tea.WithOutput(a.stderr.Forward), tea.WithContext(ctx), tea.WithColorProfile(a.stderr.Profile))
+	m, err := p.Run()
+	if err != nil {
+		return nil, err
+	}
+	pm := m.(pickModel)
+	var out []format.App
+	for i, app := range pm.items {
+		if pm.chosen[i] && !pm.cancelled {
+			out = append(out, app)
+		}
+	}
+	a.log.Debug("apps picked", "offered", len(items), "picked", appNames(out), "cancelled", pm.cancelled)
+	if len(out) == 0 {
+		return nil, usageErr("No app picked; nothing to do.")
+	}
+	return out, nil
 }

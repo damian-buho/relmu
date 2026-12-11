@@ -25,7 +25,7 @@ const verdictYes = "yes"
 // closestShown is how many closest hue pairs the report lists.
 const closestShown = 4
 
-// Report is the machine form of a build: every picked tag, pair, close hue pair and nudge.
+// Report is the machine form of a build: every picked tag, pair, close hue pair and adjustment.
 type Report struct {
 	Name     string          `json:"name"`
 	Gamut    string          `json:"gamut"`
@@ -459,7 +459,7 @@ func (r *Report) Markdown() string {
 				lines = append(lines, fmt.Sprintf("- %s / %s: %s (%s)", vp.A, vp.B, strings.Join(seen, ", "), verdict))
 			}
 		}
-		lines = append(lines, "", "Lightness nudges:", "")
+		lines = append(lines, "", "Adjustments:", "")
 		for _, n := range v.Adjustments {
 			lines = append(lines, "- "+n.String())
 		}

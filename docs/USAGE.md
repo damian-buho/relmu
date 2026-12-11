@@ -49,6 +49,7 @@ Palette commands:
   inspect   Describe every colour of a palette and sum up each variant
   pack      List and check the packs relmu finds
   recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
+  use       Theme your apps with a palette and switch them to it
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
@@ -566,6 +567,44 @@ best effort. The report shows the status colours under each simulation, and the 
 shows every variant once more as each type sees it. In your own rule packs, `cvd(colour, 'deutan')` (or `'protan'`,
 `'tritan'`, with an optional severity 0…1) gives the simulated colour.
 
+### `relmu use`
+
+```text
+relmu use <palette> [--for APP,…] [--variant NAME] [-y|--yes] [-n|--dry-run] [-f|--force] [--vocabulary FILE] [--rules DIR] [--targets DIR] [--quiet]
+```
+
+```console
+$ relmu use ember.yaml --for kitty,zed,helix --yes
+added ember and its apps to ~/.config/relmu/config.yaml
+ember-kitty: wrote ~/.config/kitty/themes/ember-dark.conf
+ember-kitty: wrote ~/.config/kitty/themes/ember-light.conf
+ember-zed: wrote ~/.config/zed/themes/ember.json
+ember-helix: wrote ~/.config/helix/themes/ember-dark.toml
+ember-helix: wrote ~/.config/helix/themes/ember-light.toml
+kitty: switched: added include ~/.config/kitty/themes/ember-dark.conf to ~/.config/kitty/kitty.conf
+zed: switched: "theme": {"dark":"Ember Dark","light":"Ember Light","mode":"system"} in ~/.config/zed/settings.json
+  to switch Helix: set theme = "ember-dark" in Helix’s config.toml
+```
+
+`use` puts a palette to work in one step: it writes every variant as each app’s theme files where the app reads them,
+adds the palette and one target per app (`<palette>-<app>`, `variant: all`) to the host config, creating it, and
+switches the apps to the first variant (`--variant` picks another). An `example:` or `pack:` palette is first copied
+to `$XDG_CONFIG_HOME/relmu/palettes/<name>.yaml` without its licence header, for you to edit; a later `use` keeps your
+copy. Your own file is listed where it is. After you edit the palette, `relmu build` rewrites every app’s files.
+
+Switching edits the app’s own config, so `use` asks once on a terminal; `--yes` switches without asking, and off a
+terminal without it `use` prints each step instead. `--dry-run` prints every file it would write and every switch,
+and changes nothing. relmu switches Konsole (the default profile’s `ColorScheme`, through `kwriteconfig6`), Zed and
+OpenCode (`theme` in their settings, comments kept), dircolors (an `eval "$(dircolors …)"` line in `~/.zshrc` or
+`~/.bashrc`) and kitty and Ghostty (an `include` or `theme` line), each line under a `# relmu use: <app>` marker
+it replaces next time. Ghostty, foot, Zed and OpenCode follow the system’s light or dark setting, so they get the dark
+and the light variant together. For any other app `use` prints the one step to take.
+
+Without `--for`, `use` offers the apps it finds on a terminal (a binary on `PATH` or the app’s config directory) and
+off one names them in a usage error. The apps: `alacritty`, `dircolors`, `foot`, `ghostty`, `gimp`, `helix`,
+`inkscape`, `jetbrains`, `kitty`, `konsole`, `neovim`, `opencode`, `sublime`, `vim`, `vscode`, `warp`, `wezterm` and
+`zed`.
+
 ### `relmu inspect`
 
 ```text
@@ -785,7 +824,7 @@ wrote luts/ember-dark-hald8.png
 
 `$XDG_CONFIG_HOME/relmu/config.yaml` names palettes by path and the targets rendered from them; a missing file means
 none. A target asking for `dark` takes the variant the palette entry marks as `dark`, else the first dark variant; a
-target without `variant` renders the dark and the light variant into one file (OpenCode holds both).
+target without `variant` renders the dark and the light variant into one file (OpenCode holds both), and `variant: all` renders every variant.
 
 `relmu build` on a listed palette writes each of its targets after the report passes: the whole `output` file, or only
 the lines between `markers` inside it. A target rendering several files (JetBrains without `variant`, one `.icls` per
@@ -981,7 +1020,7 @@ relmu collects no telemetry: it sends nothing anywhere except the one request `c
 $ relmu build --help
 Resolve every tag of a palette, hold each to its contrast tier and report.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.
+For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
 
 Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
 
@@ -1952,6 +1991,64 @@ Global flags:
 
 Documentation:
   https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-spectrum
+
+Report a bug:
+  https://github.com/damian-buho/relmu/issues
+```
+
+## relmu use
+
+```console
+$ relmu use --help
+Theme your apps with a palette and switch them to it.
+
+use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.
+
+Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine.
+
+Words used here:
+  palette      A relmu YAML file: named colours, and per variant which colour serves which tag.
+  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
+  pack         A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
+  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
+  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
+  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
+relmu glossary <word> says more.
+
+Examples:
+  # theme kitty and Zed with your palette
+  relmu use ember.yaml --for kitty,zed --yes
+  # start from an example: copied to edit, then used
+  relmu use example:dusk --for ghostty --yes
+  # switch to the light variant
+  relmu use ember.yaml --for kitty --variant light --yes
+  # show what would change, change nothing
+  relmu use ember.yaml --for kitty,zed --dry-run
+  # replace theme files relmu did not write
+  relmu use ember.yaml --for kitty --yes --force
+  # with your own rule packs, targets and vocabulary
+  relmu use ember.yaml --for kitty --yes --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
+
+Usage:
+  relmu use <palette> [flags]
+
+Flags:
+  -n, --dry-run            say what would be written and switched, change nothing
+      --for apps           the apps to theme, comma-separated (default: ask among the apps found)
+  -f, --force              replace theme files relmu did not write, without asking
+  -h, --help               show this help
+      --rules directory    rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
+      --targets directory  declared target directory (default $XDG_CONFIG_HOME/relmu/targets)
+      --variant variant    the variant apps switch to (default: the first)
+      --vocabulary file    vocabulary file instead of the embedded one
+  -y, --yes                switch the apps without asking
+
+Global flags:
+  …
+
+Documentation:
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-use
 
 Report a bug:
   https://github.com/damian-buho/relmu/issues

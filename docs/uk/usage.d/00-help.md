@@ -45,6 +45,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   inspect   Описує кожен колір палітри та підсумовує кожен варіант
   pack      Показує й перевіряє пакети, які знаходить relmu
   recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
+  use       Theme your apps with a palette and switch them to it
 
 Команди інструментів:
   check-updates  Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)

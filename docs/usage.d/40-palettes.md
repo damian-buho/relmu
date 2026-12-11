@@ -125,6 +125,44 @@ best effort. The report shows the status colours under each simulation, and the 
 shows every variant once more as each type sees it. In your own rule packs, `cvd(colour, 'deutan')` (or `'protan'`,
 `'tritan'`, with an optional severity 0…1) gives the simulated colour.
 
+### `relmu use`
+
+```text
+relmu use <palette> [--for APP,…] [--variant NAME] [-y|--yes] [-n|--dry-run] [-f|--force] [--vocabulary FILE] [--rules DIR] [--targets DIR] [--quiet]
+```
+
+```console
+$ relmu use ember.yaml --for kitty,zed,helix --yes
+added ember and its apps to ~/.config/relmu/config.yaml
+ember-kitty: wrote ~/.config/kitty/themes/ember-dark.conf
+ember-kitty: wrote ~/.config/kitty/themes/ember-light.conf
+ember-zed: wrote ~/.config/zed/themes/ember.json
+ember-helix: wrote ~/.config/helix/themes/ember-dark.toml
+ember-helix: wrote ~/.config/helix/themes/ember-light.toml
+kitty: switched: added include ~/.config/kitty/themes/ember-dark.conf to ~/.config/kitty/kitty.conf
+zed: switched: "theme": {"dark":"Ember Dark","light":"Ember Light","mode":"system"} in ~/.config/zed/settings.json
+  to switch Helix: set theme = "ember-dark" in Helix’s config.toml
+```
+
+`use` puts a palette to work in one step: it writes every variant as each app’s theme files where the app reads them,
+adds the palette and one target per app (`<palette>-<app>`, `variant: all`) to the host config, creating it, and
+switches the apps to the first variant (`--variant` picks another). An `example:` or `pack:` palette is first copied
+to `$XDG_CONFIG_HOME/relmu/palettes/<name>.yaml` without its licence header, for you to edit; a later `use` keeps your
+copy. Your own file is listed where it is. After you edit the palette, `relmu build` rewrites every app’s files.
+
+Switching edits the app’s own config, so `use` asks once on a terminal; `--yes` switches without asking, and off a
+terminal without it `use` prints each step instead. `--dry-run` prints every file it would write and every switch,
+and changes nothing. relmu switches Konsole (the default profile’s `ColorScheme`, through `kwriteconfig6`), Zed and
+OpenCode (`theme` in their settings, comments kept), dircolors (an `eval "$(dircolors …)"` line in `~/.zshrc` or
+`~/.bashrc`) and kitty and Ghostty (an `include` or `theme` line), each line under a `# relmu use: <app>` marker
+it replaces next time. Ghostty, foot, Zed and OpenCode follow the system’s light or dark setting, so they get the dark
+and the light variant together. For any other app `use` prints the one step to take.
+
+Without `--for`, `use` offers the apps it finds on a terminal (a binary on `PATH` or the app’s config directory) and
+off one names them in a usage error. The apps: `alacritty`, `dircolors`, `foot`, `ghostty`, `gimp`, `helix`,
+`inkscape`, `jetbrains`, `kitty`, `konsole`, `neovim`, `opencode`, `sublime`, `vim`, `vscode`, `warp`, `wezterm` and
+`zed`.
+
 ### `relmu inspect`
 
 ```text

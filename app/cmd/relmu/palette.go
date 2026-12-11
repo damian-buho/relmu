@@ -46,7 +46,7 @@ func (a *app) buildCmd() *cobra.Command {
 		Use:   "build <palette.yaml>",
 		Short: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report"),
 		Long: i18n.T("Resolve every tag of a palette, hold each to its contrast tier and report.") + "\n\n" +
-			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short.") + "\n\n" +
+			i18n.T("For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.") + "\n\n" +
 			i18n.T("Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.") + "\n\n" +
 			i18n.T("When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."),
 		Example: exampleLines(
@@ -80,59 +80,17 @@ func (a *app) buildCmd() *cobra.Command {
 					return err
 				}
 				a.log.Debug("build", "palette", origin, "vocabulary", vocabPath, "packs", opt.Rules.Names())
-				theme, err := palette.Resolve(p, opt)
+				theme, themes, themeIn, err := a.resolve(p, opt, origin)
 				if err != nil {
-					return badInput(err)
-				}
-				themes := map[*color.RGBSpace]*palette.Theme{theme.Gamut(): theme}
-				themeIn := func(s *color.RGBSpace) (*palette.Theme, error) {
-					if th, ok := themes[s]; ok {
-						return th, nil
-					}
-					o := opt
-					o.Gamut = s
-					th, err := palette.Resolve(p, o)
-					if err != nil {
-						return nil, badInput(err)
-					}
-					a.log.Debug("theme resolved", "palette", origin, "gamut", s.Name)
-					themes[s] = th
-					return th, nil
+					return err
 				}
 				if args[0] != "-" {
 					if outs, err = a.renderTargets(origin, targetsDir, p, themeIn); err != nil {
 						return err
 					}
 				}
-				for _, v := range theme.Variants {
-					if err := v.PickAll(theme.Tags()); err != nil {
-						return badInput(err)
-					}
-					a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "adjustments", len(v.Adjustments))
-				}
-				if report, err = theme.Report(); err != nil {
-					return err
-				}
-				for _, s := range gamut.Spaces {
-					wide, ok := themes[s]
-					if !ok || wide == theme {
-						continue
-					}
-					if err := wide.PickAll(); err != nil {
-						return badInput(err)
-					}
-					r, err := wide.Report()
-					if err != nil {
-						return err
-					}
-					a.log.Debug("gamut report", "gamut", s.Name, "failures", r.Failures)
-					if r.Failures > 0 {
-						fmt.Fprintln(a.stderr, i18n.Tf("%s: %d problems in %s, listed below.", origin, r.Failures, s.Name))
-					}
-					report.Failures += r.Failures
-					report.Wider = append(report.Wider, r)
-				}
-				return nil
+				report, err = a.check(theme, themes, origin)
+				return err
 			})
 			if err != nil {
 				return err
@@ -182,6 +140,64 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "soul", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
+}
+
+// check picks every tag of theme and reports it, each wider gamut in themes appended with its failures counted.
+func (a *app) check(theme *palette.Theme, themes map[*color.RGBSpace]*palette.Theme, origin string) (*palette.Report, error) {
+	for _, v := range theme.Variants {
+		if err := v.PickAll(theme.Tags()); err != nil {
+			return nil, badInput(err)
+		}
+		a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "adjustments", len(v.Adjustments))
+	}
+	report, err := theme.Report()
+	if err != nil {
+		return nil, err
+	}
+	for _, s := range gamut.Spaces {
+		wide, ok := themes[s]
+		if !ok || wide == theme {
+			continue
+		}
+		if err := wide.PickAll(); err != nil {
+			return nil, badInput(err)
+		}
+		r, err := wide.Report()
+		if err != nil {
+			return nil, err
+		}
+		a.log.Debug("gamut report", "gamut", s.Name, "failures", r.Failures)
+		if r.Failures > 0 {
+			fmt.Fprintln(a.stderr, i18n.Tf("%s: %d problems in %s, listed below.", origin, r.Failures, s.Name))
+		}
+		report.Failures += r.Failures
+		report.Wider = append(report.Wider, r)
+	}
+	return report, nil
+}
+
+// resolve resolves p in sRGB and returns a lookup resolving it once more per other gamut asked, every theme kept in themes.
+func (a *app) resolve(p *palette.Palette, opt palette.Options, origin string) (*palette.Theme, map[*color.RGBSpace]*palette.Theme, func(*color.RGBSpace) (*palette.Theme, error), error) {
+	theme, err := palette.Resolve(p, opt)
+	if err != nil {
+		return nil, nil, nil, badInput(err)
+	}
+	themes := map[*color.RGBSpace]*palette.Theme{theme.Gamut(): theme}
+	themeIn := func(s *color.RGBSpace) (*palette.Theme, error) {
+		if th, ok := themes[s]; ok {
+			return th, nil
+		}
+		o := opt
+		o.Gamut = s
+		th, err := palette.Resolve(p, o)
+		if err != nil {
+			return nil, badInput(err)
+		}
+		a.log.Debug("theme resolved", "palette", origin, "gamut", s.Name)
+		themes[s] = th
+		return th, nil
+	}
+	return theme, themes, themeIn, nil
 }
 
 // engine loads the vocabulary and rule packs build and convert resolve with; empty paths mean the embedded vocabulary and the host rules directory.
@@ -266,6 +282,12 @@ func (a *app) renderTargets(origin, targetsDir string, p *palette.Palette, theme
 	if err != nil {
 		return nil, badInput(err)
 	}
+	return a.renderConfig(cfg, cfgPath, origin, targetsDir, p, themeIn)
+}
+
+// renderConfig exports every target cfg lists for the palette at origin.
+func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error)) ([]rendered, error) {
+	var err error
 	for n, ref := range cfg.Palettes {
 		if ref.Path, err = a.palettePath(ref.Path); err != nil {
 			return nil, fmt.Errorf("%s: palette %s: %w", cfgPath, n, err)

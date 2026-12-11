@@ -28,7 +28,7 @@ type Options struct {
 	Vocabulary *vocabulary.Vocabulary
 	Rules      *rules.Set
 	Log        *slog.Logger
-	// Faithful keeps every colour as declared: nothing is nudged, the report still measures.
+	// Faithful keeps every colour as declared: nothing is adjusted, the report still measures.
 	Faithful bool
 	// Gamut is the space every colour is mapped into before the contrast gate; nil is sRGB.
 	Gamut *color.RGBSpace
@@ -69,7 +69,7 @@ type Adjustment struct {
 	Note  string      `json:"note,omitempty"`
 }
 
-// String is the nudge as palette-lab’s report prints it.
+// String is the adjustment as the Markdown report prints it.
 func (n Adjustment) String() string {
 	return fmt.Sprintf("%s: L %.1f%% → %.1f%% for %s%s", n.Tag, n.From.L*100, n.To.L*100, strings.Join(n.Tiers, ", "), n.Note)
 }
@@ -415,7 +415,7 @@ func (v *Variant) fix(label string, col color.Color, hard, soft []rule) (color.C
 		n.Gates = append(n.Gates, g.String())
 	}
 	v.Adjustments = append(v.Adjustments, n)
-	v.theme.log.Info("nudged", "variant", v.Name, "tag", label, "from", col.Hex(), "to", best.c.Hex(), "tiers", strings.Join(n.Tiers, ","), "note", strings.TrimSpace(note))
+	v.theme.log.Info("adjusted", "variant", v.Name, "tag", label, "from", col.Hex(), "to", best.c.Hex(), "tiers", strings.Join(n.Tiers, ","), "note", strings.TrimSpace(note))
 	return best.c, nil
 }
 

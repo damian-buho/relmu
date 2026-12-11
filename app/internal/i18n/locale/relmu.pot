@@ -44,6 +44,9 @@ msgstr ""
 msgid "%s (needs WCAG %v and Lc %v)"
 msgstr ""
 
+msgid "%s already lists %s and its apps"
+msgstr ""
+
 msgid "%s and %s"
 msgstr ""
 
@@ -113,6 +116,9 @@ msgstr ""
 msgid "%s: already canonical"
 msgstr ""
 
+msgid "%s: already switched"
+msgstr ""
+
 msgid "%s: defaults names --%s, which no relmu command has."
 msgstr ""
 
@@ -120,6 +126,9 @@ msgid "%s: rewritten (%d colours)"
 msgstr ""
 
 msgid "%s: too low"
+msgstr ""
+
+msgid "%s: would %s"
 msgstr ""
 
 msgid "%s: would replace %s, which relmu did not write (needs --force)"
@@ -437,7 +446,7 @@ msgstr ""
 msgid "For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background."
 msgstr ""
 
-msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, nudging lightness where it falls short."
+msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the soul. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short."
 msgstr ""
 
 msgid "Formats (← also read by --from):"
@@ -533,6 +542,12 @@ msgstr ""
 msgid "Name exactly one of an image and --hald <level>."
 msgstr ""
 
+msgid "Name the apps to theme with --for. Found here: %s."
+msgstr ""
+
+msgid "Name the apps to theme with --for; relmu found none of %s here."
+msgstr ""
+
 msgid "Name the palette with --palette <palette.yaml>."
 msgstr ""
 
@@ -540,6 +555,9 @@ msgid "New here? relmu example lists palettes to try, relmu glossary explains ev
 msgstr ""
 
 msgid "No %s given; nothing to do."
+msgstr ""
+
+msgid "No app picked; nothing to do."
 msgstr ""
 
 msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format."
@@ -554,10 +572,16 @@ msgstr ""
 msgid "None: every colour was readable as you declared it."
 msgstr ""
 
+msgid "Not switched: run again with --yes, or switch by hand:"
+msgstr ""
+
 msgid "Notes"
 msgstr ""
 
 msgid "Nothing was written: fix the problems above in %s, then run relmu build %s again."
+msgstr ""
+
+msgid "Nothing was written: fix the problems above in %s, then run relmu use again."
 msgstr ""
 
 msgid "Nothing was written: fix the problems above, then build again."
@@ -677,6 +701,9 @@ msgstr ""
 msgid "Subtractive"
 msgstr ""
 
+msgid "Switch %s to %s now? [y/N]"
+msgstr ""
+
 msgid "Tags that carry opposite meanings, such as error, warning and success, or added and removed lines. relmu checks that people with each kind of colour blindness can still tell them apart."
 msgstr ""
 
@@ -707,6 +734,9 @@ msgstr ""
 msgid "The one colour relmu generate builds a whole palette from."
 msgstr ""
 
+msgid "The palette has no variant %q; it has %s."
+msgstr ""
+
 msgid "The palette has no variant %s; it has %s."
 msgstr ""
 
@@ -723,6 +753,18 @@ msgid "The standard colour space of screens and the web. Every hex colour is sRG
 msgstr ""
 
 msgid "The two numbers that make a tier: a WCAG ratio and an APCA Lc. A variant may raise them (floors: in the palette) for higher contrast."
+msgstr ""
+
+msgid "Theme which apps? space picks, enter accepts"
+msgstr ""
+
+msgid "Theme your apps with a palette and switch them to it"
+msgstr ""
+
+msgid "Theme your apps with a palette and switch them to it."
+msgstr ""
+
+msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."
 msgstr ""
 
 msgid "This is a bug. Please report it: %s"
@@ -842,6 +884,12 @@ msgstr ""
 msgid "a wide-gamut red in Material’s HCT"
 msgstr ""
 
+msgid "add %s to %s"
+msgstr ""
+
+msgid "added %s and its apps to %s"
+msgstr ""
+
 msgid "against an example palette"
 msgstr ""
 
@@ -918,6 +966,9 @@ msgid "command"
 msgstr ""
 
 msgid "converting %s…"
+msgstr ""
+
+msgid "copied the palette to %s; edit it there"
 msgstr ""
 
 msgid "copy one to edit as your own palette"
@@ -1373,6 +1424,12 @@ msgstr ""
 msgid "relmu reads no format %q.\nRun relmu convert --help for every format."
 msgstr ""
 
+msgid "relmu themes no app %q. Apps: %s."
+msgstr ""
+
+msgid "relmu use needs a palette file to list in the host config, not stdin."
+msgstr ""
+
 msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
 msgstr ""
 
@@ -1394,6 +1451,12 @@ msgstr ""
 msgid "replace target files relmu did not write, without asking"
 msgstr ""
 
+msgid "replace theme files relmu did not write"
+msgstr ""
+
+msgid "replace theme files relmu did not write, without asking"
+msgstr ""
+
 msgid "report which files would change, write nothing"
 msgstr ""
 
@@ -1410,6 +1473,9 @@ msgid "same as %s"
 msgstr ""
 
 msgid "save every licence and attribution to a file"
+msgstr ""
+
+msgid "say what would be written and switched, change nothing"
 msgstr ""
 
 msgid "say which app files would change, write nothing"
@@ -1433,7 +1499,16 @@ msgstr ""
 msgid "selected text"
 msgstr ""
 
+msgid "set \"theme\": %s in %s"
+msgstr ""
+
+msgid "set %s=%s in %s"
+msgstr ""
+
 msgid "show this help"
+msgstr ""
+
+msgid "show what would change, change nothing"
 msgstr ""
 
 msgid "side panels"
@@ -1442,7 +1517,25 @@ msgstr ""
 msgid "smallest gamut"
 msgstr ""
 
+msgid "start from an example: copied to edit, then used"
+msgstr ""
+
 msgid "start your own palette from an example, then tidy it"
+msgstr ""
+
+msgid "switch the apps without asking"
+msgstr ""
+
+msgid "switch to the light variant"
+msgstr ""
+
+msgid "switched: \"theme\": %s in %s"
+msgstr ""
+
+msgid "switched: %s=%s in %s"
+msgstr ""
+
+msgid "switched: added %s to %s"
 msgstr ""
 
 msgid "temperature"
@@ -1452,6 +1545,12 @@ msgid "terminal black, a common background"
 msgstr ""
 
 msgid "text"
+msgstr ""
+
+msgid "the `apps` to theme, comma-separated (default: ask among the apps found)"
+msgstr ""
+
+msgid "the `variant` apps switch to (default: the first)"
 msgstr ""
 
 msgid "the blues readable on white at 3, 4.5 and 7 to 1"
@@ -1496,6 +1595,12 @@ msgstr ""
 msgid "the same through help, by another spelling"
 msgstr ""
 
+msgid "theme kitty and Zed with your palette"
+msgstr ""
+
+msgid "to switch %s: %s"
+msgstr ""
+
 msgid "too dark"
 msgstr ""
 
@@ -1518,6 +1623,12 @@ msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or l
 msgstr ""
 
 msgid "unreachable"
+msgstr ""
+
+msgid "use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is."
+msgstr ""
+
+msgid "using your copy %s"
 msgstr ""
 
 msgid "vocabulary `file` instead of the embedded one"
@@ -1554,6 +1665,12 @@ msgid "with your own targets, rule packs and vocabulary"
 msgstr ""
 
 msgid "with your own vocabulary of tags"
+msgstr ""
+
+msgid "would add %s and its apps to %s"
+msgstr ""
+
+msgid "would copy the palette to %s"
 msgstr ""
 
 msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"

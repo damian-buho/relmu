@@ -45,6 +45,7 @@ Comandos de paleta:
   inspect   Describe cada color de una paleta y resume cada variante
   pack      Lista y comprueba los paquetes que relmu encuentra
   recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
+  use       Theme your apps with a palette and switch them to it
 
 Comandos de la herramienta:
   check-updates  Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch)

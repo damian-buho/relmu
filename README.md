@@ -93,6 +93,7 @@ Palette commands:
   inspect   Describe every colour of a palette and sum up each variant
   pack      List and check the packs relmu finds
   recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
+  use       Theme your apps with a palette and switch them to it
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
