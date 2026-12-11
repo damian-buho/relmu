@@ -5,7 +5,9 @@
 package notices
 
 import (
+	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -33,5 +35,31 @@ func TestModules_MatchTheBuild(t *testing.T) {
 	}
 	if !strings.Contains(Text, "== module github.com/Nadim147c/material/v3 ") || !strings.Contains(Text, "\n-- NOTICE --\n") || !strings.Contains(Text, "CC-BY-SA-4.0") {
 		t.Error("an Apache-2.0 NOTICE or the CIE attribution is missing")
+	}
+}
+
+// Every embedded named set is listed with its header, and every licence it names but Facts is quoted without relmu’s holder.
+func TestNamedSets_QuoteTheirLicences(t *testing.T) {
+	sets, err := filepath.Glob("../../../names/sets/*.tsv")
+	if err != nil || len(sets) == 0 {
+		t.Fatal(sets, err)
+	}
+	for _, set := range sets {
+		data, err := os.ReadFile(set)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, id, _ := strings.Cut(string(data), "# SPDX-License-Identifier: ")
+		id, _, _ = strings.Cut(id, "\n")
+		name := "names/sets/" + filepath.Base(set)
+		if !strings.Contains(Text, "\n== data "+name+" ==\n") {
+			t.Errorf("%s is not listed", name)
+		}
+		if id != "LicenseRef-Facts" && !strings.Contains(Text, "\n== licence "+id+" ==\n") {
+			t.Errorf("%s: licence %s is not quoted", name, id)
+		}
+	}
+	if strings.Contains(Text, "Damián") {
+		t.Error("a quoted licence names relmu’s author as holder")
 	}
 }

@@ -10,7 +10,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -28,8 +30,18 @@ const library = "kiota.ch/damian-buho/relmu"
 // mainPkg is the binary whose linked modules the notices cover.
 const mainPkg = "kiota.ch/damian-buho/relmu/app/cmd/relmu"
 
-// attributions are embedded data files whose licence asks for attribution beside the binary.
-var attributions = []string{"spectral/cie-xyz-1931-2deg.csv.license"}
+// embedded are the third-party data files: a .license sidecar, or a glob of files whose leading # lines carry their SPDX tags.
+var embedded = []string{
+	"spectral/cie-xyz-1931-2deg.csv.license",
+	"app/format/jetbrains/parents/DefaultColorSchemesManager.xml.license",
+	"names/sets/*.tsv",
+}
+
+// spdxID reads the licence a data header declares.
+var spdxID = regexp.MustCompile(`(?m)^SPDX-License-Identifier: (\S+)$`)
+
+// ownCopyright is a dated holder line of a LICENSES/ text, which names relmu’s author, not the data’s.
+var ownCopyright = regexp.MustCompile(`(?m)^Copyright (\(c\) )?[0-9].*\n\n?`)
 
 func main() {
 	if err := run(".", "../../.."); err != nil {
@@ -96,12 +108,35 @@ func run(outDir, moduleDir string) error {
 		return err
 	}
 	defer src.Close()
-	for _, a := range attributions {
-		text, err := src.ReadFile(a)
+	licences := map[string]bool{}
+	for _, pattern := range embedded {
+		files, err := fs.Glob(src.FS(), pattern)
+		if err != nil || len(files) == 0 {
+			return fmt.Errorf("data %s matches no file: %v", pattern, err)
+		}
+		for _, file := range files {
+			header, err := dataHeader(src, file)
+			if err != nil {
+				return err
+			}
+			id := spdxID.FindStringSubmatch(header)
+			if id == nil {
+				return fmt.Errorf("%s declares no SPDX-License-Identifier", file)
+			}
+			licences[id[1]] = true
+			slog.Info("data", "file", file, "licence", id[1])
+			fmt.Fprintf(&b, "\n== data %s ==\n\n%s\n", strings.TrimSuffix(file, ".license"), header)
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(licences)) {
+		if id == "LicenseRef-Facts" {
+			continue
+		}
+		text, err := src.ReadFile(filepath.Join("LICENSES", id+".txt"))
 		if err != nil {
 			return err
 		}
-		fmt.Fprintf(&b, "\n== data %s ==\n\n%s\n", strings.TrimSuffix(a, ".license"), strings.TrimRight(string(text), "\n"))
+		fmt.Fprintf(&b, "\n== licence %s ==\n\n%s\n", id, strings.TrimRight(ownCopyright.ReplaceAllString(string(text), ""), "\n"))
 	}
 	dst, err := os.OpenRoot(outDir)
 	if err != nil {
@@ -109,4 +144,21 @@ func run(outDir, moduleDir string) error {
 	}
 	defer dst.Close()
 	return dst.WriteFile("third-party-notices.txt", []byte(b.String()), 0o600)
+}
+
+// dataHeader is a sidecar’s whole text, or the leading # lines of a data file without their # prefix.
+func dataHeader(src *os.Root, file string) (string, error) {
+	text, err := src.ReadFile(file)
+	if err != nil || strings.HasSuffix(file, ".license") {
+		return strings.TrimRight(string(text), "\n"), err
+	}
+	var lines []string
+	for line := range strings.Lines(string(text)) {
+		rest, ok := strings.CutPrefix(line, "# ")
+		if !ok {
+			break
+		}
+		lines = append(lines, strings.TrimRight(rest, "\n"))
+	}
+	return strings.Join(lines, "\n"), nil
 }

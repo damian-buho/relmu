@@ -71,7 +71,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   kept lightness), written here from the idea, never from lutgen-rs code; `Hald` lays a CLUT out red fastest, then
   green, then blue, which ImageMagick’s `-hald-clut` reads (checked 2026-12-10: no pixel off by more than 2 %)
 - `relmu notices` prints `internal/notices/third-party-notices.txt`: every linked module’s LICENSE/COPYING/NOTICE
-  files plus embedded-data attributions, written by `go generate ./internal/notices` (`gen` reads and writes through `os.Root`); `TestModules_MatchTheBuild`
+  files, then each embedded third-party data file (`embedded` in `gen`: sidecars and `names/sets/*.tsv` headers) and the
+  `LICENSES/` text of every licence they name but `LicenseRef-Facts`, dated `Copyright` lines dropped (they name relmu’s
+  author), written by `go generate ./internal/notices` (`gen` reads and writes through `os.Root`); `TestModules_MatchTheBuild`
   fails when `go list -deps` differs, so a dependency bump reruns it
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
   `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; new messages ship English only until one i18n
