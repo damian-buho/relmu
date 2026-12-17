@@ -84,8 +84,10 @@ Colour commands:
   spectrum  Print the visible spectrum: each wavelength’s colour, frequency and photon energy
 
 Palette commands:
+  apply     Build every palette of the host config and write all its targets
   build     Resolve every tag of a palette, hold each to its contrast tier and report
   convert   Convert an app’s theme to another format, colour for colour
+  env       Print every tag of a palette variant as shell variables
   example   List the example palettes relmu ships, or print one to start your own from
   fix       Make an app’s theme meet every contrast tier, in its own format
   fmt       Rewrite every colour of a palette as canonical oklch()

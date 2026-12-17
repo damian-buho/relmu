@@ -86,8 +86,10 @@ Comandos de color:
   spectrum  Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda
 
 Comandos de paleta:
+  apply     Build every palette of the host config and write all its targets
   build     Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa
   convert   Convierte el tema de una aplicación a otro formato, color por color
+  env       Print every tag of a palette variant as shell variables
   example   List the example palettes relmu ships, or print one to start your own from
   fix       Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato
   fmt       Reescribe cada color de una paleta como oklch() canónico
