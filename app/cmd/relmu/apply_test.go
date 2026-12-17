@@ -49,8 +49,8 @@ func TestApply_WritesTargetsAndRunsHooks(t *testing.T) {
 // Two targets writing one file, or one marker region, write nothing; two regions of one file are fine.
 func TestApply_SamePath(t *testing.T) {
 	cases := map[string]int{
-		"  - {name: a, palette: deus, format: opencode, output: OUT/x.json}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.json}\n": exitFile,
-		"  - {name: a, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s1, end: e1}}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.txt}\n": exitFile,
+		"  - {name: a, palette: deus, format: opencode, output: OUT/x.json}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.json}\n":                                                             exitFile,
+		"  - {name: a, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s1, end: e1}}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.txt}\n":                                exitFile,
 		"  - {name: a, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s1, end: e1}}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s1, end: e2}}\n": exitFile,
 		"  - {name: a, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s1, end: e1}}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.txt, markers: {start: s2, end: e2}}\n": exitOK,
 	}
