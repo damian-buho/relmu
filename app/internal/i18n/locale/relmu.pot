@@ -104,6 +104,9 @@ msgstr ""
 msgid "%s: %d problems in %s, listed below."
 msgstr ""
 
+msgid "%s: %d tags or texts on their background stay below their tier in the written file: %s."
+msgstr ""
+
 msgid "%s: %d tags or texts on their background stay below their tier."
 msgstr ""
 
@@ -639,6 +642,9 @@ msgid "Nothing was written: fix the problems above, then build again."
 msgstr ""
 
 msgid "Nothing was written: fix the problems above, then run relmu apply again."
+msgstr ""
+
+msgid "Nothing was written; edit the palette or name another format with --to."
 msgstr ""
 
 msgid "Nothing written."

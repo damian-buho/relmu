@@ -26,7 +26,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir())
-	if code != exitOK || out != string(want) || errb != "converting "+deusDark+"…\n8 colours stay below their tier in this theme; relmu fix "+deusDark+" shows which.\n" {
+	if code != exitOK || out != string(want) || errb != "converting "+deusDark+"…\n8 colours stay below their tier in this theme, on tags the file does not write.\n" {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
 }

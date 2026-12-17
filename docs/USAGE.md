@@ -678,7 +678,7 @@ colors:
   fg: '#f7f3ea'
 …
 $ relmu convert ember-dark.colorscheme --to opencode > ember.json
-7 colours stay below their tier in this theme; relmu fix ember-dark.colorscheme shows which.
+7 colours stay below their tier in this theme, on tags the file does not write.
 $ relmu convert example:dusk --to kitty
 kitty writes 2 files (dusk-dark.conf, dusk-light.conf); name a directory with --output.
 ```
@@ -735,9 +735,10 @@ relmu fix <theme-file|-> [--from FORMAT] [--to FORMAT] [--option KEY=VALUE]… [
 
 Makes a stock scheme accessible: imports it as `convert` does, moves every colour below its tier to the nearest
 lightness that passes (chroma and hue stay), lists each move the written file holds on stderr and writes the scheme
-back in its own format, or in `--to`. Nothing is written and the exit code is 4 when a tag or pair cannot reach its
-tier, such as text on a mid-grey background. A format relmu only reads (`iterm2`, `pywal`, `terminal-sexy`) needs
-`--to`.
+back in its own format, or in `--to`. The written file is read back and judged on the tags it holds, so a fallback
+the format never writes neither fails it nor counts as a move. Nothing is written and the exit code is 4 when a tag
+or pair cannot reach its tier, such as text on a mid-grey background, or a held tag still misses its tier in the
+written file. A format relmu only reads (`iterm2`, `pywal`, `terminal-sexy`) needs `--to`.
 
 ```console
 $ relmu fix ember-dark.colorscheme > ember-fixed.colorscheme

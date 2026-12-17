@@ -92,7 +92,7 @@ func (a *app) convertCmd() *cobra.Command {
 			if err := a.writeConverted(files, outDir, force); err != nil {
 				return err
 			}
-			return a.convertFailures(theme, args[0], source == relmuFormat)
+			return a.convertFailures(theme, p, args[0], source == relmuFormat)
 		},
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
@@ -224,7 +224,7 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 }
 
 // convertFailures counts on stderr the colours below their tier and names the command that shows them; it never fails the run.
-func (a *app) convertFailures(theme *palette.Theme, input string, isPalette bool) error {
+func (a *app) convertFailures(theme *palette.Theme, p *palette.Palette, input string, isPalette bool) error {
 	for _, v := range theme.Variants {
 		if err := v.PickAll(theme.Tags()); err != nil {
 			return err
@@ -240,6 +240,12 @@ func (a *app) convertFailures(theme *palette.Theme, input string, isPalette bool
 	}
 	if input == "-" {
 		input = "<file>"
+	}
+	held := map[string]bool{}
+	heldTags(held, p)
+	if !isPalette && len(missed(held, report)) == 0 {
+		fmt.Fprintln(a.stderr, count(report.Failures, "%d colour stays below its tier in this theme, on tags the file does not write.", "%d colours stay below their tier in this theme, on tags the file does not write."))
+		return nil
 	}
 	show := "relmu fix " + input
 	if isPalette {

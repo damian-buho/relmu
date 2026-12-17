@@ -5,8 +5,13 @@
 package main
 
 import (
+	"encoding/json"
+	"io"
+	"os"
 	"strings"
 	"testing"
+
+	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
 // emberWith is the Ember dark Konsole scheme with one line replaced.
@@ -49,6 +54,69 @@ func TestFix_UnreachableTierWritesNothing(t *testing.T) {
 		code, out, errb := runStdin(t, env(), emberWith(t, "Color=27,27,31", tc.bg), "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir())
 		if code != tc.code || (code != exitOK) != (out == "") {
 			t.Errorf("%s: %d %q %q", tc.bg, code, out, errb)
+		}
+	}
+}
+
+// A written file is judged on the tags it holds: a held colour below its tier fails, a fallback the format never writes does not.
+func TestFix_JudgesTheWrittenFile(t *testing.T) {
+	dir := t.TempDir()
+	a := newApp(strings.NewReader(""), io.Discard, io.Discard, env("XDG_CONFIG_HOME", dir, "XDG_DATA_HOME", dir, "XDG_STATE_HOME", dir, "XDG_CACHE_HOME", dir))
+	reg, err := a.registry("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	good := readFile(t, "../../testdata/ember-dark.colorscheme")
+	w, err := a.checkWritten(reg, konsoleFormat, map[string][]byte{"good.colorscheme": []byte(good)}, "", t.TempDir())
+	if err != nil || w == nil || w.failures != 0 || !w.held["red"] || w.held["keyword"] {
+		t.Fatalf("good: %+v %v", w, err)
+	}
+	bad := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=128,128,128\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
+	w, err = a.checkWritten(reg, konsoleFormat, map[string][]byte{"bad.colorscheme": []byte(bad)}, "", t.TempDir())
+	if err != nil || w == nil || w.failures == 0 || len(w.names) == 0 {
+		t.Fatalf("bad: %+v %v", w, err)
+	}
+}
+
+// When the written file still misses a tier on a tag it holds, fix names it and writes nothing.
+func TestFix_WrittenFileStillBelowTier(t *testing.T) {
+	dir := t.TempDir()
+	code, out, errb := runCLI(t, env(), "fix", "../../testdata/ember-dark.colorscheme", flagTo, "base16", "--output", dir, flagRules, t.TempDir())
+	if code != exitBelowTier || out != "" || !strings.Contains(errb, "stay below their tier in the written file") || !strings.Contains(errb, "keyword") {
+		t.Errorf("%d %q %q", code, out, errb)
+	}
+	if entries, err := os.ReadDir(dir); err != nil || len(entries) != 0 {
+		t.Errorf("wrote %v, %v", entries, err)
+	}
+}
+
+// A format relmu cannot read back is not judged: the moves are listed and the file written.
+func TestFix_UnreadableFormatStillWrites(t *testing.T) {
+	src := readFile(t, "../../testdata/ember-dark.colorscheme")
+	code, out, errb := runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, flagTo, "dircolors", flagRules, t.TempDir())
+	if code != exitOK || out == "" || !strings.HasSuffix(errb, "Colours moved to meet their tier: 8.\n") {
+		t.Errorf("%d %q %q", code, out, errb)
+	}
+}
+
+// --format json reports the same moves the human output lists, none for a scheme the file cannot improve.
+func TestFix_JSONReportMatchesTheFile(t *testing.T) {
+	src := readFile(t, "../../testdata/ember-dark.colorscheme")
+	code, out, errb := runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, "--format", "json", flagRules, t.TempDir())
+	if code != exitOK || out != src {
+		t.Fatalf("%d %q", code, out)
+	}
+	_, body, ok := strings.Cut(errb, "{")
+	if !ok {
+		t.Fatalf("no report in %q", errb)
+	}
+	var report palette.Report
+	if err := json.Unmarshal([]byte("{"+body), &report); err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range report.Variants {
+		if len(v.Adjustments) != 0 {
+			t.Errorf("adjustments the file does not hold: %v", v.Adjustments)
 		}
 	}
 }

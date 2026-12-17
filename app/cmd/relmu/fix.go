@@ -6,9 +6,12 @@ package main
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/spf13/cobra"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
 	"kiota.ch/damian-buho/relmu/app/palette"
 )
@@ -64,7 +67,6 @@ func (a *app) fixCmd() *cobra.Command {
 			}
 			var theme *palette.Theme
 			var files map[string][]byte
-			var moved []palette.Adjustment
 			err = a.work(cmd.Context(), i18n.Tf("fixing %s…", origin), func() error {
 				opt, err := a.engine(vocabPath, rulesDir)
 				if err != nil {
@@ -73,23 +75,36 @@ func (a *app) fixCmd() *cobra.Command {
 				if theme, err = palette.Resolve(p, opt); err != nil {
 					return badInput(fmt.Errorf("%s: %w", origin, err))
 				}
-				if files, err = a.convertTo(reg, to, "", options, p, theme); err != nil {
+				if err := theme.PickAll(); err != nil {
 					return err
 				}
-				for _, v := range theme.Variants {
-					seen := map[string]bool{}
-					for _, n := range v.Adjustments {
-						if _, ok := v.Get(n.Tag); ok && !seen[n.Tag] {
-							seen[n.Tag] = true
-							n.Tag = v.Name + ": " + n.Tag
-							moved = append(moved, n)
-						}
-					}
-				}
-				return theme.PickAll()
+				files, err = a.convertTo(reg, to, "", options, p, theme)
+				return err
 			})
 			if err != nil {
 				return err
+			}
+			check, err := a.checkWritten(reg, to, files, vocabPath, rulesDir)
+			if err != nil {
+				return err
+			}
+			for _, v := range theme.Variants {
+				v.Adjustments = slices.DeleteFunc(v.Adjustments, func(n palette.Adjustment) bool {
+					return n.From.Hex() == n.To.Hex() || (check != nil && !check.held[n.Tag])
+				})
+			}
+			var moved []palette.Adjustment
+			seen := map[string]bool{}
+			for _, v := range theme.Variants {
+				for _, n := range v.Adjustments {
+					key := v.Name + "\x00" + n.Tag
+					if seen[key] {
+						continue
+					}
+					seen[key] = true
+					n.Tag = v.Name + ": " + n.Tag
+					moved = append(moved, n)
+				}
 			}
 			report, err := theme.Report()
 			if err != nil {
@@ -112,6 +127,11 @@ func (a *app) fixCmd() *cobra.Command {
 				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or texts on their background stay below their tier.", origin, report.Failures))
 				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", report.Failures)}
 			}
+			if check != nil && check.failures > 0 {
+				fmt.Fprintln(a.stderr, i18n.Tf("%s: %d tags or texts on their background stay below their tier in the written file: %s.", origin, check.failures, joinAnd(check.names)))
+				fmt.Fprintln(a.stderr, i18n.T("Nothing was written; edit the palette or name another format with --to."))
+				return &exitError{code: exitBelowTier, err: fmt.Errorf("%d below tier", check.failures)}
+			}
 			return a.writeConverted(files, outDir, force)
 		},
 	}
@@ -124,4 +144,92 @@ func (a *app) fixCmd() *cobra.Command {
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
 	return explains(common(cmd, "from", "to", "output"), "tier", "tag", "text on background", "lightness", "chroma", "hue", "target", "rule pack", "vocabulary")
+}
+
+// written is what a rendered file set holds and which of its tiers it misses.
+type written struct {
+	held     map[string]bool
+	failures int
+	names    []string
+}
+
+// checkWritten reads rendered files back through their format’s importer and judges only the tags,
+// pairs and status colours the file itself holds: a fallback the format never writes is the theme’s,
+// not the file’s. It returns nil when relmu cannot read the format back.
+func (a *app) checkWritten(reg *format.Registry, to string, files map[string][]byte, vocabPath, rulesDir string) (*written, error) {
+	im, _ := reg.Importer(to)
+	if im == nil {
+		return nil, nil
+	}
+	opt, err := a.engine(vocabPath, rulesDir)
+	if err != nil {
+		return nil, err
+	}
+	opt.Faithful = true
+	w := &written{held: map[string]bool{}}
+	for _, name := range slices.Sorted(maps.Keys(files)) {
+		p, err := im.Import(files[name])
+		if err != nil {
+			return nil, badInput(fmt.Errorf("%s: %w", name, err))
+		}
+		fileHeld := map[string]bool{}
+		heldTags(fileHeld, p)
+		maps.Copy(w.held, fileHeld)
+		th, err := palette.Resolve(p, opt)
+		if err != nil {
+			return nil, badInput(fmt.Errorf("%s: %w", name, err))
+		}
+		if err := th.PickAll(); err != nil {
+			return nil, err
+		}
+		r, err := th.Report()
+		if err != nil {
+			return nil, err
+		}
+		names := missed(fileHeld, r)
+		w.failures += len(names)
+		w.names = append(w.names, names...)
+	}
+	slices.Sort(w.names)
+	w.names = slices.Compact(w.names)
+	return w, nil
+}
+
+// missed lists the failing tags, pairs and status colours that a tag the file holds takes part in.
+func missed(held map[string]bool, r *palette.Report) []string {
+	var names []string
+	for _, vr := range r.Variants {
+		for _, tag := range vr.Tags {
+			if tag.Pass != nil && !*tag.Pass && tag.Tier != "" && held[tag.Tag] {
+				names = append(names, tag.Tag)
+			}
+		}
+		for _, pair := range vr.TextOnBackground {
+			if !pair.Pass && (held[pair.FG] || held[pair.BG]) {
+				names = append(names, pair.FG+" on "+pair.BG)
+			}
+		}
+		for _, vp := range vr.StatusColors {
+			if vp.Hard && !vp.Pass && held[vp.A] && held[vp.B] {
+				names = append(names, vp.A+" and "+vp.B)
+			}
+		}
+	}
+	slices.Sort(names)
+	return slices.Compact(names)
+}
+
+// heldTags adds every tag a palette’s variant colours name or serve, the tags its file actually holds.
+func heldTags(into map[string]bool, p *palette.Palette) {
+	for _, e := range p.Colors {
+		into[e.Key] = true
+	}
+	for _, v := range p.Variants {
+		for _, e := range v.Value.Colors {
+			into[e.Key] = true
+			for _, tag := range e.Value.Serves {
+				into[tag] = true
+			}
+		}
+	}
 }
