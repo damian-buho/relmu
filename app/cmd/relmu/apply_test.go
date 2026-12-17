@@ -113,8 +113,13 @@ func TestEnv_Shells(t *testing.T) {
 	if err := json.Unmarshal([]byte(js), &m); code != exitOK || err != nil {
 		t.Fatalf("%d %v %s", code, err, errb)
 	}
-	if !strings.Contains(sh, "export RELMU_BG_HEX="+m["RELMU_BG_HEX"]+"\n") || !strings.Contains(fish, "set -gx RELMU_BG_HEX "+m["RELMU_BG_HEX"]+"\n") {
+	if !strings.Contains(sh, "export RELMU_BG_HEX="+m["RELMU_BG_HEX"]+"\n") || !strings.Contains(fish, "set -gx RELMU_BG_HEX '"+m["RELMU_BG_HEX"]+"'\n") {
 		t.Errorf("sh %q\nfish %q", sh, fish)
+	}
+	for _, line := range strings.Split(strings.TrimSuffix(fish, "\n"), "\n") {
+		if !strings.Contains(line, " '") || !strings.HasSuffix(line, "'") {
+			t.Errorf("fish line %q is not quoted", line)
+		}
 	}
 	if strings.Count(sh, "\n") != len(m) || len(m)%4 != 0 {
 		t.Errorf("%d lines, %d variables", strings.Count(sh, "\n"), len(m))

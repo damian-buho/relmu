@@ -345,7 +345,7 @@ func (a *app) envCmd() *cobra.Command {
 			var sb strings.Builder
 			for _, k := range slices.Sorted(maps.Keys(vars)) {
 				if shell == shellFish {
-					fmt.Fprintf(&sb, "set -gx %s %s\n", k, vars[k])
+					fmt.Fprintf(&sb, "set -gx %s '%s'\n", k, vars[k])
 				} else {
 					fmt.Fprintf(&sb, "export %s=%s\n", k, vars[k])
 				}
