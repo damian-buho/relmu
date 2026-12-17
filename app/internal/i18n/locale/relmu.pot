@@ -1394,6 +1394,9 @@ msgstr ""
 msgid "no lightness reaches its tier"
 msgstr ""
 
+msgid "no shade of %s reaches %s on %s"
+msgstr ""
+
 msgid "no single wavelength (achromatic)"
 msgstr ""
 

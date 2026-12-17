@@ -6,6 +6,7 @@ package main
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"slices"
 	"strconv"
@@ -421,15 +422,29 @@ func (a *app) scaleCmd() *cobra.Command {
 			if len(ratios) == 0 {
 				ratios = []float64{3, 4.5, 7}
 			}
-			cols, err := scale.ContrastRamp(c, bg, ratios)
-			if err != nil {
-				return &exitError{code: exitBelowTier, err: err}
+			var names []string
+			var cols []color.Color
+			var unreached []string
+			for _, r := range ratios {
+				col, err := scale.ToContrast(c, bg, r)
+				if err != nil {
+					unreached = append(unreached, strconv.FormatFloat(r, 'f', -1, 64)+":1")
+					continue
+				}
+				names = append(names, strconv.FormatFloat(r, 'f', -1, 64)+":1")
+				cols = append(cols, col)
 			}
-			names := make([]string, len(ratios))
-			for i, r := range ratios {
-				names[i] = strconv.FormatFloat(r, 'f', -1, 64) + ":1"
+			if len(cols) > 0 {
+				if err := a.printColors(names, cols); err != nil {
+					return err
+				}
 			}
-			return a.printColors(names, cols)
+			if len(unreached) > 0 {
+				msg := i18n.Tf("no shade of %s reaches %s on %s", args[0], strings.Join(unreached, ", "), on)
+				a.diagnose(labelError(), msg)
+				return &exitError{code: exitBelowTier, err: errors.New(msg)}
+			}
+			return nil
 		},
 	}
 	cmd.Flags().StringVar(&on, "on", "", i18n.T("`background` colour the steps must contrast with"))

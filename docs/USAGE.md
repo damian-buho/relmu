@@ -415,7 +415,8 @@ $ relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Without `--on`, it prints steps 100…900: hue and chroma kept, OKLCH lightness from 95% down to 25% in even steps,
 chroma lowered where a step would leave sRGB. With `--on`, each step is the lightness nearest the colour’s own that
-reaches the ratio (default 3, 4.5 and 7).
+reaches the ratio (default 3, 4.5 and 7). A ratio no shade reaches prints the steps it did reach, then names the
+ratios it could not, and exits 4.
 
 ### `relmu gradient`
 

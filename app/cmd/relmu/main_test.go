@@ -180,8 +180,12 @@ func TestMixScaleGradient(t *testing.T) {
 	if code != exitOK || !strings.HasPrefix(out, "  3:1    oklch(") || !strings.Contains(out, "4.5:1") {
 		t.Errorf("contrast scale: %d %q", code, out)
 	}
-	if code, _, _ := runCLI(t, env(), "scale", "#777", "--on", "#888", "--ratio", "22"); code != exitBelowTier {
-		t.Errorf("unreachable ratio exit %d", code)
+	code, out, errb := runCLI(t, env(), "scale", "#3b82f6", "--on", "white", "--ratio", "3", "--ratio", "30", "--ratio", "4.5")
+	if code != exitBelowTier || !strings.Contains(out, "3:1") || !strings.Contains(out, "4.5:1") || strings.Contains(out, "30:1") || !strings.Contains(errb, "no shade of #3b82f6 reaches 30:1 on white") {
+		t.Errorf("partly reachable ratios: %d %q %q", code, out, errb)
+	}
+	if code, out, errb := runCLI(t, env(), "scale", "#777", "--on", "#888", "--ratio", "22"); code != exitBelowTier || out != "" || !strings.Contains(errb, "no shade of #777 reaches 22:1 on #888") {
+		t.Errorf("unreachable ratio: %d %q %q", code, out, errb)
 	}
 	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "-q")
 	if code != exitOK || out != "oklch(0% 0 0)\noklch(100% 0 0)\n" {
