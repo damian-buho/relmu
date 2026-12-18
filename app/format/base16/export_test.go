@@ -104,7 +104,7 @@ func TestExport_Deus(t *testing.T) {
 		t.Fatalf("files %v", got)
 	}
 	dark := th.Variants[0]
-	for slot, tag := range map[string]string{"base00": "bg", "base05": "fg", "base0F": "brown", "base10": "bg", "base12": "bright-red"} {
+	for slot, tag := range map[string]string{"base00": "bg", "base05": "fg", "base0F": "brown", "base10": "bg-darker", "base11": "bg-darkest", "base12": "bright-red"} {
 		c, err := dark.Pick(tag)
 		if err != nil {
 			t.Fatal(err)
@@ -194,7 +194,7 @@ func TestTemplates_Errors(t *testing.T) {
 	}
 }
 
-// base24’s darker backgrounds serve bg-darker and bg-darkest, so another base24 export keeps them; a palette without them falls back to bg.
+// base24’s darker backgrounds serve bg-darker and bg-darkest, so another base24 export keeps them; a base16 palette derives them darker than bg.
 func TestBase24_DarkerBackgrounds(t *testing.T) {
 	mocha := resolve(t, "base24-catppuccin-mocha.yaml").Variants[0]
 	darker, err := mocha.Pick("bg-darker")
@@ -208,14 +208,22 @@ func TestBase24_DarkerBackgrounds(t *testing.T) {
 	if want := importtest.Fixture(t, "base16", "base24-catppuccin-mocha.yaml"); !bytes.Contains(want, []byte("base10: \""+darker.Hex())) || !bytes.Contains(want, []byte("base11: \""+darkest.Hex())) {
 		t.Errorf("bg-darker %s, bg-darkest %s are not base10 and base11", darker.Hex(), darkest.Hex())
 	}
-	files, err := Exporter{System: systemBase24}.Export(resolve(t, "base16-catppuccin-mocha.yaml"))
+	th := resolve(t, "base16-catppuccin-mocha.yaml")
+	files, err := Exporter{System: systemBase24}.Export(th)
+	if err != nil {
+		t.Fatal(err)
+	}
+	darker, err = th.Variants[0].Pick("bg-darker")
+	if err != nil {
+		t.Fatal(err)
+	}
+	darkest, err = th.Variants[0].Pick("bg-darkest")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for name, data := range files {
-		bg := regexp.MustCompile(`base00: "(#\w+)"`).FindSubmatch(data)[1]
-		if !bytes.Contains(data, []byte("base10: \""+string(bg))) || !bytes.Contains(data, []byte("base11: \""+string(bg))) {
-			t.Errorf("%s: base10 and base11 are not bg %s:\n%s", name, bg, data)
+		if !bytes.Contains(data, []byte("base10: \""+darker.Hex())) || !bytes.Contains(data, []byte("base11: \""+darkest.Hex())) {
+			t.Errorf("%s: base10 and base11 are not bg-darker %s and bg-darkest %s:\n%s", name, darker.Hex(), darkest.Hex(), data)
 		}
 	}
 }

@@ -152,7 +152,7 @@ func TestConvert_Templates(t *testing.T) {
 	if code != exitOK || out != "" || errb != "" {
 		t.Fatalf("%d %q %q", code, out, errb)
 	}
-	for file, want := range map[string]string{"base16-deus.txt": "Deus 0d0d0d \n", "base24-deus.txt": "Deus 0d0d0d 0d0d0d\n"} {
+	for file, want := range map[string]string{"base16-deus.txt": "Deus 0d0d0d \n", "base24-deus.txt": "Deus 0d0d0d 060606\n"} {
 		if got, err := os.ReadFile(filepath.Join(dir, "themes", "a", file)); err != nil || string(got) != want {
 			t.Errorf("%s: %q %v, want %q", file, got, err, want)
 		}

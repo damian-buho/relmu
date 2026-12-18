@@ -61,6 +61,30 @@ func TestEvaluate_Components(t *testing.T) {
 	}
 }
 
+// darken(a, points) lowers a’s lightness by points, keeps chroma, hue and alpha, and never goes below 0.
+func TestEvaluate_Darken(t *testing.T) {
+	a := color.MustParse("oklch(50% 0.05 10)").WithAlpha(0.5)
+	lookup := func(n string) (color.Color, error) { return map[string]color.Color{"a": a}[n], nil }
+	for expr, want := range map[string]float64{
+		"darken(a, 10)":  0.40,
+		"darken(a, 10%)": 0.40,
+		"darken(a, 0)":   0.50,
+		"darken(a, 80)":  0,
+		"darken(a, 0.5)": 0.495,
+	} {
+		got, err := evaluate(expr, lookup, nil)
+		if err != nil {
+			t.Fatalf("%s: %v", expr, err)
+		}
+		if math.Abs(got.L-want) > 1e-12 || math.Abs(got.C-a.C) > 1e-12 || math.Abs(got.H-a.H) > 1e-12 || math.Abs(got.Alpha()-a.Alpha()) > 1e-12 {
+			t.Errorf("%s = L %v C %v H %v alpha %v, want L %v", expr, got.L, got.C, got.H, got.Alpha(), want)
+		}
+	}
+	if _, err := evaluate("darken(a, red)", lookup, nil); err == nil {
+		t.Error("darken accepted a colour for points")
+	}
+}
+
 // Expressions nest: an argument can be another expression, and a CSS literal keeps its own commas.
 func TestEvaluate_Nested(t *testing.T) {
 	a := color.MustParse("oklch(50% 0.05 10)")

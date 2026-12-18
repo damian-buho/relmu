@@ -493,8 +493,8 @@ pairs:
 - `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
 - `variants`: each declares `kind: dark` or `light`, a `tone` and its colours in order. A value is a colour name, a
   CSS colour, `mix(a, b, percent-of-b[, srgb|oklab|oklch])` (`oklab` by default) or one of `hue(a, b)`,
-  `lightness(a, b)`, `chroma(a, b)` (also `saturation`) and `alpha(a, b)`: a’s colour with b’s hue, lightness,
-  chroma or alpha. For `hue`, b is a hue name (`red`, a `bright-` twin, a wheel tag `h030`) or a colour; a hue name
+  `lightness(a, b)`, `chroma(a, b)` (also `saturation`), `alpha(a, b)` and `darken(a, points)`: a’s colour with b’s
+  hue, lightness, chroma or alpha, or its lightness lowered by points (0–100, never below 0). For `hue`, b is a hue name (`red`, a `bright-` twin, a wheel tag `h030`) or a colour; a hue name
   wins over a colour of the same name, and a grey b leaves a’s hue. `hue(warm-amber, red)` is the red version of
   warm-amber; expressions nest, so `lightness(hue(warm-amber, red), bg)` sets both. A colour serves its own name and
   every tag in `serves`; the first colour to claim a tag owns it. A `serves` name is a tag of the vocabulary, another

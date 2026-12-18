@@ -5,8 +5,8 @@
 @define-color ansi-bright-white #eee9d9;
 @define-color ansi-white #e4cda2;
 @define-color bg #0d0d0d;
-@define-color bg-darker #0d0d0d;
-@define-color bg-darkest #0d0d0d;
+@define-color bg-darker #090909;
+@define-color bg-darkest #060606;
 @define-color bg-element #241d10;
 @define-color bg-line #16130e;
 @define-color bg-panel #1a160f;

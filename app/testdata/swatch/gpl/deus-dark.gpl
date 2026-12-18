@@ -2,8 +2,8 @@ GIMP Palette
 Name: Deus Dark
 Columns: 0
 #
- 13  13  13	bg-darker
- 13  13  13	bg-darkest
+  9   9   9	bg-darker
+  6   6   6	bg-darkest
  26  22  15	bg-panel
  36  29  16	bg-element
  22  19  14	bg-line

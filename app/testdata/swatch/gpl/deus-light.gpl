@@ -2,8 +2,8 @@ GIMP Palette
 Name: Deus Light
 Columns: 0
 #
-250 248 244	bg-darker
-250 248 244	bg-darkest
+243 242 237	bg-darker
+237 235 230	bg-darkest
 246 243 234	bg-panel
 240 236 222	bg-element
 247 245 238	bg-line

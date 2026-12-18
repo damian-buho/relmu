@@ -140,6 +140,9 @@ func sourceWords(s palette.Source) string {
 		}
 		return i18n.Tf("your %s (%s)", named(s.Color), named(s.Value))
 	case palette.SourceFallback:
+		if strings.Contains(s.Tag, "(") {
+			return s.Tag
+		}
 		return i18n.Tf("same as %s", named(s.Tag))
 	case palette.SourceGenerated:
 		return i18n.Tf("from %s, hue %s°", named(s.Tone), num(*s.Hue))
@@ -191,14 +194,11 @@ func newShown(vr palette.VariantReport) shown {
 	return s
 }
 
-// root follows a fallback chain to the tag it ends at, bounded against a cycle.
+// root follows a fallback chain to the tag or expression it ends at, bounded against a cycle.
 func (s shown) root(tag string) string {
 	for range s.tags {
 		t, ok := s.tags[tag]
 		if !ok || t.Source.Kind != palette.SourceFallback || t.Source.Tag == "" {
-			return tag
-		}
-		if _, ok := s.tags[t.Source.Tag]; !ok {
 			return tag
 		}
 		tag = t.Source.Tag

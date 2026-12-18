@@ -6,8 +6,8 @@
 
 :root {
   color-scheme: dark;
-  --deus-bg-darker: oklch(15.91% 0 0);
-  --deus-bg-darkest: oklch(15.91% 0 0);
+  --deus-bg-darker: oklch(13.91% 0 0);
+  --deus-bg-darkest: oklch(11.91% 0 0);
   --deus-bg-panel: oklch(20.14% 0.0147 81.5);
   --deus-bg-element: oklch(23.43% 0.0249 81.02);
   --deus-bg-line: oklch(18.97% 0.0109 81.64);
@@ -93,8 +93,8 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --deus-bg-darker: oklch(98.02% 0.0066 91.82);
-    --deus-bg-darkest: oklch(98.02% 0.0066 91.82);
+    --deus-bg-darker: oklch(96.02% 0.0066 91.82);
+    --deus-bg-darkest: oklch(94.02% 0.0066 91.82);
     --deus-bg-panel: oklch(96.37% 0.012 91.87);
     --deus-bg-element: oklch(94.21% 0.0192 91.94);
     --deus-bg-line: oklch(97.03% 0.0098 91.85);
@@ -180,8 +180,8 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --deus-bg-darker: oklch(15.91% 0 0);
-  --deus-bg-darkest: oklch(15.91% 0 0);
+  --deus-bg-darker: oklch(13.91% 0 0);
+  --deus-bg-darkest: oklch(11.91% 0 0);
   --deus-bg-panel: oklch(20.14% 0.0147 81.5);
   --deus-bg-element: oklch(23.43% 0.0249 81.02);
   --deus-bg-line: oklch(18.97% 0.0109 81.64);
@@ -266,8 +266,8 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --deus-bg-darker: oklch(98.02% 0.0066 91.82);
-  --deus-bg-darkest: oklch(98.02% 0.0066 91.82);
+  --deus-bg-darker: oklch(96.02% 0.0066 91.82);
+  --deus-bg-darkest: oklch(94.02% 0.0066 91.82);
   --deus-bg-panel: oklch(96.37% 0.012 91.87);
   --deus-bg-element: oklch(94.21% 0.0192 91.94);
   --deus-bg-line: oklch(97.03% 0.0098 91.85);
@@ -353,8 +353,8 @@
 @supports not (color: oklch(0% 0 0)) {
   :root {
     color-scheme: dark;
-    --deus-bg-darker: #0d0d0d;
-    --deus-bg-darkest: #0d0d0d;
+    --deus-bg-darker: #090909;
+    --deus-bg-darkest: #060606;
     --deus-bg-panel: #1a160f;
     --deus-bg-element: #241d10;
     --deus-bg-line: #16130e;
@@ -440,8 +440,8 @@
   @media (prefers-color-scheme: light) {
     :root {
       color-scheme: light;
-      --deus-bg-darker: #faf8f4;
-      --deus-bg-darkest: #faf8f4;
+      --deus-bg-darker: #f3f2ed;
+      --deus-bg-darkest: #edebe6;
       --deus-bg-panel: #f6f3ea;
       --deus-bg-element: #f0ecde;
       --deus-bg-line: #f7f5ee;
@@ -527,8 +527,8 @@
 
   [data-theme="dark"] {
     color-scheme: dark;
-    --deus-bg-darker: #0d0d0d;
-    --deus-bg-darkest: #0d0d0d;
+    --deus-bg-darker: #090909;
+    --deus-bg-darkest: #060606;
     --deus-bg-panel: #1a160f;
     --deus-bg-element: #241d10;
     --deus-bg-line: #16130e;
@@ -613,8 +613,8 @@
 
   [data-theme="light"] {
     color-scheme: light;
-    --deus-bg-darker: #faf8f4;
-    --deus-bg-darkest: #faf8f4;
+    --deus-bg-darker: #f3f2ed;
+    --deus-bg-darkest: #edebe6;
     --deus-bg-panel: #f6f3ea;
     --deus-bg-element: #f0ecde;
     --deus-bg-line: #f7f5ee;

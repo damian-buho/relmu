@@ -12,11 +12,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.9802,
+        0.9602,
         0.0066,
         91.82
       ],
-      "hex": "#faf8f4"
+      "hex": "#f3f2ed"
     }
   },
   "bg-darkest": {
@@ -24,11 +24,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.9802,
+        0.9402,
         0.0066,
         91.82
       ],
-      "hex": "#faf8f4"
+      "hex": "#edebe6"
     }
   },
   "bg-panel": {

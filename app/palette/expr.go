@@ -16,7 +16,7 @@ import (
 const DefaultMixSpace = color.SpaceOKLab
 
 // expressionNames are the functions a palette value reads instead of a CSS colour.
-var expressionNames = [...]string{"mix", "hue", "lightness", "chroma", "saturation", "alpha"}
+var expressionNames = [...]string{"mix", "hue", "lightness", "chroma", "saturation", "alpha", "darken"}
 
 // isExpressionName reports whether name is one of relmu’s palette expressions.
 func isExpressionName(name string) bool {
@@ -102,6 +102,8 @@ func evaluate(expr string, lookup func(string) (color.Color, error), hueOf func(
 		return evaluateMix(s, args, lookup, hueOf)
 	case "hue":
 		return evaluateHue(s, args, lookup, hueOf)
+	case "darken":
+		return evaluateDarken(s, args, lookup, hueOf)
 	default:
 		return evaluateComponent(name, s, args, lookup, hueOf)
 	}
@@ -165,6 +167,22 @@ func evaluateHue(expr string, args []string, lookup func(string) (color.Color, e
 		}
 	}
 	return color.OKLCH(a.L, a.C, h).WithAlpha(a.Alpha()), nil
+}
+
+// evaluateDarken reads `darken(a, points)`: a’s OKLCH lightness lowered by points (0–100), never below 0, chroma, hue and alpha kept.
+func evaluateDarken(expr string, args []string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
+	if len(args) != 2 {
+		return color.Color{}, fmt.Errorf("can’t read %q: expected darken(a, points)", expr)
+	}
+	a, err := evaluate(args[0], lookup, hueOf)
+	if err != nil {
+		return color.Color{}, err
+	}
+	points, err := strconv.ParseFloat(strings.TrimSuffix(strings.TrimSpace(args[1]), "%"), 64)
+	if err != nil {
+		return color.Color{}, fmt.Errorf("%q: %w", expr, err)
+	}
+	return color.OKLCH(max(a.L-points/100, 0), a.C, a.H).WithAlpha(a.Alpha()), nil
 }
 
 // evaluateComponent reads `lightness(a, b)`, `chroma(a, b)` (`saturation` too) or `alpha(a, b)`: a with that part of b.
