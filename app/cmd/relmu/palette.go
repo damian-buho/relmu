@@ -432,6 +432,7 @@ func (a *app) fmtCmd() *cobra.Command {
 			i18n.T("start your own palette from an example, then tidy it"), "relmu example paper > paper.yaml && relmu fmt paper.yaml"),
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			var errs []error
 			for _, path := range args {
 				if cmd.Context().Err() != nil {
 					return interrupted()
@@ -439,20 +440,23 @@ func (a *app) fmtCmd() *cobra.Command {
 				if path == "-" {
 					data, err := io.ReadAll(a.stdin)
 					if err != nil {
-						return err
+						errs = append(errs, err)
+						continue
 					}
 					out, _, err := palette.Format(data, "stdin")
 					if err != nil {
-						return badInput(paletteError("stdin", err))
+						errs = append(errs, badInput(paletteError("stdin", err)))
+						continue
 					}
 					if _, err := a.rawOut.Write(out); err != nil {
-						return err
+						errs = append(errs, err)
 					}
 					continue
 				}
 				rewritten, colours, err := formatFile(path, dryRun)
 				if err != nil {
-					return err
+					errs = append(errs, err)
+					continue
 				}
 				a.log.Debug("fmt", "file", path, "rewritten", rewritten, "colours", colours, "dryRun", dryRun)
 				switch {
@@ -465,7 +469,7 @@ func (a *app) fmtCmd() *cobra.Command {
 					fmt.Fprintln(a.stdout, i18n.Tf("%s: rewritten (%d colours)", path, colours))
 				}
 			}
-			return nil
+			return errors.Join(errs...)
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("report which files would change, write nothing"))

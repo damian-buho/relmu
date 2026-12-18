@@ -146,6 +146,29 @@ func TestFmt_InPlaceDryRunStdin(t *testing.T) {
 	}
 }
 
+// fmt keeps going after a bad file: the files after it are still formatted, and the error stays.
+func TestFmt_ContinuesAfterABadFile(t *testing.T) {
+	dir := t.TempDir()
+	first, second, bad := filepath.Join(dir, "a.yaml"), filepath.Join(dir, "c.yaml"), filepath.Join(dir, "b.yaml")
+	for _, path := range []string{first, second} {
+		if err := os.WriteFile(path, []byte(loose), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(bad, []byte("version: 2\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errb := runCLI(t, env(), "fmt", first, bad, second)
+	if code != exitFile || !strings.Contains(errb, "version 2") {
+		t.Errorf("%d %q", code, errb)
+	}
+	for _, path := range []string{first, second} {
+		if readFile(t, path) == loose {
+			t.Errorf("%s left unformatted", path)
+		}
+	}
+}
+
 // Concurrent fmt runs on one file all succeed and leave it canonical.
 func TestFmt_Concurrent(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "p.yaml")
