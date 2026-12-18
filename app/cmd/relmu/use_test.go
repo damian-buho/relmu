@@ -91,6 +91,22 @@ func TestUse_UserFileDryRunAndConsent(t *testing.T) {
 	}
 }
 
+// A rerun with --for for another app rewrites the palette’s other targets and says so.
+func TestUse_ForSaysItRewritesOtherTargets(t *testing.T) {
+	getenv, home := useEnv(t)
+	cfg := filepath.Join(home, ".config")
+	if code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, kittyApp, "--yes", flagRules, t.TempDir()); code != exitOK {
+		t.Fatalf("first: %d %s", code, errb)
+	}
+	if err := os.Remove(filepath.Join(cfg, "kitty", "themes", "dusk-dark.conf")); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, "zed", "--yes", flagRules, t.TempDir())
+	if code != exitOK || !strings.Contains(errb, "also rewrote the other targets of dusk: dusk-kitty") {
+		t.Errorf("second: %d %q", code, errb)
+	}
+}
+
 // Usage errors: no --for off a terminal, an unknown app, an unknown variant, stdin.
 func TestUse_UsageErrors(t *testing.T) {
 	getenv, _ := useEnv(t)

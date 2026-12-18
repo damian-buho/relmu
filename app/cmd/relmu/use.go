@@ -50,7 +50,7 @@ func (a *app) useCmd() *cobra.Command {
 		Use:   "use <palette>",
 		Short: i18n.T("Theme your apps with a palette and switch them to it"),
 		Long: i18n.T("Theme your apps with a palette and switch them to it.") + "\n\n" +
-			i18n.T("use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.") + "\n\n" +
+			i18n.T("use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.") + "\n\n" +
 			i18n.T("Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."),
 		Example: exampleLines(
 			i18n.T("theme kitty and Zed with your palette"), "relmu use ember.yaml --for kitty,zed --yes",
@@ -64,7 +64,7 @@ func (a *app) useCmd() *cobra.Command {
 			return a.use(cmd.Context(), args[0], o)
 		},
 	}
-	cmd.Flags().StringSliceVar(&o.apps, "for", nil, i18n.T("the `apps` to theme, comma-separated (default: ask among the apps found)"))
+	cmd.Flags().StringSliceVar(&o.apps, "for", nil, i18n.T("the `apps` to add and switch, comma-separated (default: ask among the apps found)"))
 	cmd.Flags().StringVar(&o.variant, "variant", "", i18n.T("the `variant` apps switch to (default: the first)"))
 	cmd.Flags().BoolVarP(&o.yes, "yes", "y", false, i18n.T("switch the apps without asking"))
 	cmd.Flags().BoolVarP(&o.dryRun, "dry-run", "n", false, i18n.T("say what would be written and switched, change nothing"))
@@ -164,8 +164,24 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 		}
 		fmt.Fprintln(a.stderr, say)
 	}
-	if _, err := a.writeTargets(ctx, outs, o.force, o.dryRun); err != nil {
+	changedTargets, err := a.writeTargets(ctx, outs, o.force, o.dryRun)
+	if err != nil {
 		return err
+	}
+	if !a.quiet {
+		var others []string
+		for _, t := range cfg.ForPalette(name) {
+			if changedTargets[t.Name] && !slices.ContainsFunc(targets, func(x hostconfig.Target) bool { return x.Name == t.Name }) {
+				others = append(others, t.Name)
+			}
+		}
+		if len(others) > 0 {
+			if o.dryRun {
+				fmt.Fprintln(a.stderr, i18n.Tf("would also rewrite the other targets of %s: %s", name, strings.Join(others, ", ")))
+			} else {
+				fmt.Fprintln(a.stderr, i18n.Tf("also rewrote the other targets of %s: %s", name, strings.Join(others, ", ")))
+			}
+		}
 	}
 	return a.switchApps(ctx, apps, plans, active, o)
 }

@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu use --help
 Theme your apps with a palette and switch them to it.
 
-use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.
+use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.
 
 Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine.
 
@@ -42,7 +42,7 @@ relmu glossary <word> says more.
 
 Прапорці:
   -n, --dry-run          say what would be written and switched, change nothing
-      --for apps         the apps to theme, comma-separated (default: ask among the apps found)
+      --for apps         the apps to add and switch, comma-separated (default: ask among the apps found)
   -f, --force            replace theme files relmu did not write, without asking
   -h, --help             показати цю довідку
       --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
