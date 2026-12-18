@@ -145,6 +145,25 @@ func TestWheelHue(t *testing.T) {
 	}
 }
 
+func TestHueCentre(t *testing.T) {
+	v := mustDefault(t)
+	for name, want := range map[string]struct {
+		h  float64
+		ok bool
+	}{
+		"red":        {27, true},
+		"bright-red": {27, true},
+		"brown":      {55, true},
+		"h030":       {30, true},
+		"nope":       {0, false},
+	} {
+		h, ok := v.HueCentre(name)
+		if ok != want.ok || (ok && h != want.h) {
+			t.Errorf("%s = %v %v, want %v %v", name, h, ok, want.h, want.ok)
+		}
+	}
+}
+
 func TestParse_Errors(t *testing.T) {
 	cases := map[string]string{
 		"version: 2\n": "version 2",

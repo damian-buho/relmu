@@ -12,6 +12,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"go.yaml.in/yaml/v3"
 
@@ -186,6 +187,20 @@ func (v *Vocabulary) WheelStep(c color.Color) string {
 
 // WheelTag names a wheel step by its hue in whole degrees.
 func WheelTag(h float64) string { return fmt.Sprintf("h%03d", int(math.Round(h))) }
+
+// HueCentre returns the hue of a hue name (a bright twin too) or a wheel tag.
+func (v *Vocabulary) HueCentre(name string) (float64, bool) {
+	if h, ok := v.WheelHue(name); ok {
+		return h, true
+	}
+	name = strings.TrimPrefix(name, "bright-")
+	for _, h := range v.Hues {
+		if h.Name == name {
+			return h.Centre, true
+		}
+	}
+	return 0, false
+}
 
 // WheelHue parses a wheel tag back to its hue; ok is false for any other tag or a hue off the wheel.
 func (v *Vocabulary) WheelHue(tag string) (float64, bool) {

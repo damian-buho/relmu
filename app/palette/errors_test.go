@@ -70,6 +70,9 @@ func TestEvaluate_Errors(t *testing.T) {
 		"mix(a, b, 150)":     "outside 0…1",
 		"mix(nope, b, 50)":   "unknown nope",
 		"mix(a, nope, 50)":   "unknown nope",
+		"hue(a)":             "expected hue(a, b)",
+		"hue(nope, b)":       "unknown nope",
+		"hue(a, nope)":       "unknown nope",
 		"oklch(1 2":          "",
 	}
 	for expr, want := range cases {
@@ -78,7 +81,7 @@ func TestEvaluate_Errors(t *testing.T) {
 				return color.Color{}, fmt.Errorf("unknown %s", n)
 			}
 			return color.MustParse("gold"), nil
-		})
+		}, nil)
 		if err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: %v, want %q", expr, err, want)
 		}

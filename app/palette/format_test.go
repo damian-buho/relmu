@@ -28,6 +28,7 @@ variants:
       bg: { value: black }
       fg: { value: "#eab308", serves: [accent] }
       mid: { value: "mix(black, white, 50, srgb)" }
+      hue: { value: "hue(black, amber)" }
 `
 
 func TestFormat_Canonical(t *testing.T) {
@@ -38,7 +39,7 @@ func TestFormat_Canonical(t *testing.T) {
 	s := string(out)
 	for _, want := range []string{
 		"# my palette", "# paper", `amber: "oklch(79.52% 0.1617 86.05)"`, `white: "oklch(100% 0 0)"`,
-		`fg: {value: "oklch(79.52% 0.1617 86.05)", serves: [accent]}`, `value: "mix(black, white, 50, srgb)"`, "value: black",
+		`fg: {value: "oklch(79.52% 0.1617 86.05)", serves: [accent]}`, `value: "mix(black, white, 50, srgb)"`, `value: "hue(black, amber)"`, "value: black",
 	} {
 		if !strings.Contains(s, want) {
 			t.Errorf("missing %q in\n%s", want, s)

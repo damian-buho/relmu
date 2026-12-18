@@ -70,6 +70,31 @@ func TestResolve_MixSpace(t *testing.T) {
 	}
 }
 
+// A hue expression takes the vocabulary’s hue by name, not only a CSS colour.
+func TestResolve_HueExpression(t *testing.T) {
+	v := one(t, bare+"hues: [{name: brand, centre: 123}]\n", "      d: {value: 'hue(s, brand)'}\n")
+	c, err := v.Pick("d")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if math.Abs(c.H-123) > 1e-12 {
+		t.Errorf("hue %v, want 123", c.H)
+	}
+}
+
+// A fallback may derive a colour with hue(), and the source names the expression it borrowed.
+func TestResolve_HueFallback(t *testing.T) {
+	v := one(t, bare+"hues: [{name: brand, centre: 123}]\nfallback: {x: ['hue(d, brand)']}\n", "      d: {value: s}\n")
+	c, err := v.Pick("x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, _ := v.Get("x")
+	if math.Abs(c.H-123) > 1e-12 || p.Source.String() != "via hue(d, brand)" {
+		t.Errorf("x = %v from %q, want hue 123 via hue(d, brand)", c.H, p.Source)
+	}
+}
+
 func TestResolve_Errors(t *testing.T) {
 	v := one(t, bare+"fallback: {a: [b], b: [a]}\n", "      fg: {value: '#cccccc'}\n")
 	if _, err := v.Pick("a"); err == nil || !strings.Contains(err.Error(), "tag cycle a → b → a") {

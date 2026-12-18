@@ -200,7 +200,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 				if slices.Contains(seen, ref) {
 					return color.Color{}, fmt.Errorf("variant %s: colours refer to each other: %s", name, strings.Join(append(seen, ref), " → "))
 				}
-				return evaluate(d.Value, func(r string) (color.Color, error) { return lookup(r, ref, append(seen, ref)) })
+				return evaluate(d.Value, func(r string) (color.Color, error) { return lookup(r, ref, append(seen, ref)) }, t.vocab.HueCentre)
 			}
 		}
 		if c, ok := base[ref]; ok {
@@ -212,7 +212,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		return color.Color{}, fmt.Errorf("variant %s: colour %s names unknown %q", name, own, ref)
 	}
 	for _, e := range declared {
-		c, err := evaluate(e.Value.Value, func(r string) (color.Color, error) { return lookup(r, e.Key, []string{e.Key}) })
+		c, err := evaluate(e.Value.Value, func(r string) (color.Color, error) { return lookup(r, e.Key, []string{e.Key}) }, t.vocab.HueCentre)
 		if err != nil {
 			return nil, fmt.Errorf("variant %s, colour %s: %w", name, e.Key, err)
 		}
@@ -621,9 +621,13 @@ func (v *Variant) resolve(tag string, chain []string) (color.Color, Source, erro
 			src Source
 			err error
 		)
-		if isMix(item) {
-			c, err = evaluate(item, func(t string) (color.Color, error) { return v.pick(t, next) })
-			src = Source{Kind: SourceMix, Mix: parseMix(item)}
+		if isExpression(item) {
+			c, err = evaluate(item, func(t string) (color.Color, error) { return v.pick(t, next) }, v.theme.vocab.HueCentre)
+			if isMix(item) {
+				src = Source{Kind: SourceMix, Mix: parseMix(item)}
+			} else {
+				src = Source{Kind: SourceFallback, Tag: item}
+			}
 		} else {
 			c, err = v.pick(item, next)
 			src = Source{Kind: SourceFallback, Tag: item}
