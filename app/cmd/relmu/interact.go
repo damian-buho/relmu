@@ -158,6 +158,14 @@ func (m pickModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.cursor = (m.cursor + 1) % len(m.items)
 	case "space", " ", "x":
 		m.chosen[m.cursor] = !m.chosen[m.cursor]
+	case "a":
+		all := true
+		for _, on := range m.chosen {
+			all = all && on
+		}
+		for i := range m.chosen {
+			m.chosen[i] = !all
+		}
 	case "enter":
 		return m, tea.Quit
 	case "ctrl+c", "esc", "q":
@@ -169,7 +177,7 @@ func (m pickModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m pickModel) View() tea.View {
 	var b strings.Builder
-	b.WriteString(styleLabel.Render(i18n.T("Theme which apps? space picks, enter accepts")) + "\n")
+	b.WriteString(styleLabel.Render(i18n.T("Theme which apps? space picks, a all, enter accepts")) + "\n")
 	for i, app := range m.items {
 		mark, pointer := "[ ]", "  "
 		if m.chosen[i] {
@@ -183,16 +191,13 @@ func (m pickModel) View() tea.View {
 	return tea.NewView(b.String())
 }
 
-// pickApps asks which of the found apps to theme, all picked to start; none picked or a cancel is the usage exit code.
+// pickApps asks which of the found apps to theme, none picked to start; none picked or a cancel is the usage exit code.
 func (a *app) pickApps(ctx context.Context, known, found []format.App) ([]format.App, error) {
 	items := found
 	if len(items) == 0 {
 		items = known
 	}
 	chosen := make([]bool, len(items))
-	for i := range chosen {
-		chosen[i] = len(found) > 0
-	}
 	p := tea.NewProgram(pickModel{items: items, chosen: chosen}, tea.WithInput(a.stdin), tea.WithOutput(a.stderr.Forward), tea.WithContext(ctx), tea.WithColorProfile(a.stderr.Profile))
 	m, err := p.Run()
 	if err != nil {

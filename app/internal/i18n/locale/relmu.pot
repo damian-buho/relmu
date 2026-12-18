@@ -869,7 +869,7 @@ msgstr ""
 msgid "The two numbers that make a tier: a WCAG ratio and an APCA Lc. A variant may raise them (floors: in the palette) for higher contrast."
 msgstr ""
 
-msgid "Theme which apps? space picks, enter accepts"
+msgid "Theme which apps? space picks, a all, enter accepts"
 msgstr ""
 
 msgid "Theme your apps with a palette and switch them to it"

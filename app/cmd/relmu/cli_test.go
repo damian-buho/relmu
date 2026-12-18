@@ -367,6 +367,14 @@ func TestPickModel_Keys(t *testing.T) {
 	if m.(pickModel).cursor != 0 {
 		t.Errorf("cursor %d after down from the last item, want 0", m.(pickModel).cursor)
 	}
+	m, _ = m.Update(tea.KeyPressMsg{Code: 'a', Text: "a"})
+	if got := m.(pickModel).chosen; !got[0] || !got[1] {
+		t.Errorf("a picked %v, want all", got)
+	}
+	m, _ = m.Update(tea.KeyPressMsg{Code: 'a', Text: "a"})
+	if got := m.(pickModel).chosen; got[0] || got[1] {
+		t.Errorf("a again left %v, want none", got)
+	}
 	if _, cmd := m.Update(tea.KeyPressMsg{Code: tea.KeyEnter}); cmd == nil {
 		t.Error("enter does not quit")
 	}
