@@ -168,7 +168,13 @@ func v2(doc map[string]any, log *slog.Logger) ([]format.Scheme, error) {
 				log.Debug("opencode V2 token absent or transparent", "kind", kind, "token", row[0])
 				continue
 			}
-			s.Slots = append(s.Slots, format.Slot{Name: strings.NewReplacer("$", "", ".", "-").Replace(row[0]), Color: c, Serves: row[1:]})
+			s.Slots = append(s.Slots, format.Slot{Name: pathName(row[0]), Color: c, Serves: row[1:]})
+		}
+		if err := dialog(r, &s, log); err != nil {
+			return nil, fmt.Errorf("%s: %w", kind, err)
+		}
+		if err := categorical(r, &s, log); err != nil {
+			return nil, fmt.Errorf("%s: %w", kind, err)
 		}
 		schemes = append(schemes, s)
 		log.Debug("opencode V2 mode read", "kind", kind, "slots", len(s.Slots))
@@ -179,27 +185,128 @@ func v2(doc map[string]any, log *slog.Logger) ([]format.Scheme, error) {
 	return schemes, nil
 }
 
+// pathName is a token path as a slot name: `background.action.primary.$hovered` → `background-action-primary-hovered`.
+func pathName(path string) string {
+	return strings.NewReplacer("$", "", ".", "-").Replace(path)
+}
+
+// dialog adds every colour @dialog overrides under a `dialog-` name; it is a contextual surface, so it serves no tag.
+func dialog(r *resolver, s *format.Scheme, log *slog.Logger) error {
+	seen := map[string]bool{}
+	var paths []string
+	for _, l := range r.layers {
+		m, ok := l["@dialog"].(map[string]any)
+		if !ok {
+			continue
+		}
+		var found []string
+		leaves(m, "", &found)
+		for _, path := range found {
+			if !seen[path] {
+				seen[path] = true
+				paths = append(paths, path)
+			}
+		}
+	}
+	slices.Sort(paths)
+	for _, path := range paths {
+		c, ok, err := r.color("$@dialog."+path, nil)
+		if err != nil {
+			return fmt.Errorf("@dialog.%s: %w", path, err)
+		}
+		if !ok {
+			log.Debug("opencode V2 dialog token absent or transparent", "token", "@dialog."+path)
+			continue
+		}
+		s.Slots = append(s.Slots, format.Slot{Name: "dialog-" + pathName(path), Color: c})
+	}
+	return nil
+}
+
+// categorical adds the ordered hues for repeated items at step 400, the step the table reads.
+func categorical(r *resolver, s *format.Scheme, log *slog.Logger) error {
+	v, ok := r.get("categorical")
+	if !ok {
+		return nil
+	}
+	list, ok := v.([]any)
+	if !ok {
+		return fmt.Errorf("categorical is %T, not a list", v)
+	}
+	for i, e := range list {
+		name, ok := e.(string)
+		if !ok {
+			return fmt.Errorf("categorical[%d] is %T, not a hue name", i, e)
+		}
+		c, ok, err := r.color("$hue."+name+".400", nil)
+		if err != nil {
+			return fmt.Errorf("categorical[%d] %s: %w", i, name, err)
+		}
+		if !ok {
+			log.Debug("opencode V2 categorical hue absent", "hue", name)
+			continue
+		}
+		s.Slots = append(s.Slots, format.Slot{Name: fmt.Sprintf("categorical-%d", i+1), Color: c})
+	}
+	return nil
+}
+
+// leaves collects the string leaf paths of m, dotted, `$` kept.
+func leaves(m map[string]any, prefix string, out *[]string) {
+	for k, v := range m {
+		path := k
+		if prefix != "" {
+			path = prefix + "." + k
+		}
+		switch x := v.(type) {
+		case map[string]any:
+			leaves(x, path, out)
+		case string:
+			*out = append(*out, path)
+		}
+	}
+}
+
 // resolver looks tokens up through the mode layer, then the base layer.
 type resolver struct {
 	layers []map[string]any
 }
 
-// get is the value at a dotted path in the first layer holding it, with OpenCode’s derived text and selection tokens.
+// get is the value at a dotted path in the merged layers: objects merge deeper, a mode scalar replaces the base subtree.
 func (r *resolver) get(path string) (any, bool) {
-	for _, l := range r.layers {
-		var cur any = l
-		for _, k := range strings.Split(path, ".") {
-			m, ok := cur.(map[string]any)
-			if !ok {
-				cur = nil
-				break
+	keys, layers := strings.Split(path, "."), r.layers
+	var cur any
+	for i, k := range keys {
+		var deeper []map[string]any
+		found := false
+		for _, l := range layers {
+			v, ok := l[k]
+			if !ok || v == nil {
+				continue
 			}
-			cur = m[k]
+			if !found {
+				cur, found = v, true
+			}
+			if m, ok := v.(map[string]any); ok {
+				deeper = append(deeper, m)
+			}
 		}
-		if cur != nil {
+		if !found {
+			return r.fallback(path)
+		}
+		if i == len(keys)-1 {
 			return cur, true
 		}
+		if _, ok := cur.(map[string]any); !ok {
+			return r.fallback(path)
+		}
+		layers = deeper
 	}
+	return cur, true
+}
+
+// fallback is OpenCode’s derived text and selection tokens, or an unspecified state’s base.
+func (r *resolver) fallback(path string) (any, bool) {
 	derived := map[string]string{
 		"text.muted": "$text.base", "text.faint": "$text.muted",
 		"text.selection": "$text.action.primary.$focused", "background.selection": "$background.action.primary.$focused",

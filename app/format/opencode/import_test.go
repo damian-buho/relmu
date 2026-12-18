@@ -58,6 +58,46 @@ func TestImport_V2(t *testing.T) {
 	})
 }
 
+// @dialog overrides and the categorical hues land in the palette, not on the floor.
+func TestImport_V2DialogAndCategorical(t *testing.T) {
+	in := `{
+		"base": {
+			"background": {"base": "#101010"},
+			"text": {"base": "#eeeeee"},
+			"@dialog": {"background": {"base": "#303030"}, "text": {"base": "#dddddd"}},
+			"categorical": ["red", "accent"]
+		},
+		"dark": {"hue": {"red": {"400": "#ff0000"}, "accent": "$hue.red"}}
+	}`
+	th := importtest.Resolve(t, importFile(t, []byte(in)))
+	importtest.Expect(t, th, palette.KindDark, map[string]string{
+		"dialog-background-base": "#303030",
+		"dialog-text-base":       "#dddddd",
+		"categorical-1":          "#ff0000",
+		"categorical-2":          "#ff0000",
+	})
+}
+
+// A mode scalar replaces the base subtree; a mode object merges into it.
+func TestResolver_ModeValueHidesBase(t *testing.T) {
+	r := &resolver{layers: []map[string]any{
+		{"background": "#000000"},
+		{"background": map[string]any{"raised": map[string]any{"base": "#ffffff"}}},
+	}}
+	if v, ok := r.get("background.raised.base"); ok {
+		t.Errorf("background.raised.base = %v, want hidden by the mode’s scalar", v)
+	}
+	r = &resolver{layers: []map[string]any{
+		{"background": map[string]any{"raised": map[string]any{"high": "#111111"}}},
+		{"background": map[string]any{"raised": map[string]any{"base": "#ffffff"}}},
+	}}
+	for path, want := range map[string]string{"background.raised.base": "#ffffff", "background.raised.high": "#111111"} {
+		if v, ok := r.get(path); !ok || v != want {
+			t.Errorf("%s = %v, %v; want %s", path, v, ok, want)
+		}
+	}
+}
+
 func TestImport_Errors(t *testing.T) {
 	if (Importer{}).Name() != (Exporter{}).Name() || (Importer{}).Extensions()[0] != ".json" {
 		t.Error("name or suffix")
@@ -76,6 +116,7 @@ func TestImport_Errors(t *testing.T) {
 		{`{"base": {"text": {"base": "$hue.red"}}, "dark": {"hue": {"red": {"100": "#000"}}}}`, "names a whole hue"},
 		{`{"base": {"text": {"base": "$hue.red.400"}}, "dark": {"hue": {"red": {"100": "#000"}}}}`, "has no step 400"},
 		{`{"base": {"background": {"base": "transparent"}, "text": {"base": "#fff"}}, "dark": {}}`, "no colour for bg"},
+		{`{"base": {"background": {"base": "#000"}, "text": {"base": "#fff"}, "categorical": "red"}, "dark": {}}`, "categorical is string, not a list"},
 	} {
 		if _, err := (Importer{}).Import([]byte(tc.in)); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("%s: error %v, want %q", tc.in, err, tc.want)
