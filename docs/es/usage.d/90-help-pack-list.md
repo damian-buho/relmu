@@ -10,11 +10,11 @@ $ relmu pack list --help
 Lista los paquetes que relmu encuentra y de dónde viene cada uno.
 
 Ejemplos:
-  # every pack with its version, licence and contents
+  # cada paquete con su versión, licencia y contenido
   relmu pack list
-  # the same as JSON, for scripts
+  # lo mismo como JSON, para scripts
   relmu pack list --format json
-  # pack names only
+  # solo nombres de paquetes
   relmu pack list --quiet
 
 Uso:

@@ -76,9 +76,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   author), written by `go generate ./internal/notices` (`gen` reads and writes through `os.Root`); `TestModules_MatchTheBuild`
   fails when `go list -deps` differs, so a dependency bump reruns it
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by
-  `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; new messages ship English only until one i18n
-  pass at the end of the relmu epic, so `TestCatalog_EveryLanguageComplete` logs a missing `es.po`/`uk.po` entry
-  and fails only on stale entries or differing placeholders; that pass makes it strict again
+  `go test ./cmd/relmu -run TestCatalog_PotMatchesSource -update`; every message has an `es.po` and `uk.po` entry and
+  `TestCatalog_EveryLanguageComplete` fails on a missing one, a stale one or differing placeholders. A counted message
+  is `count(n, one, many)`, a gettext plural (`msgid_plural`, `msgstr[N]`) whose form `i18n.Tn` picks by `pluralForm`
+  (CLDR: es one/other, uk one/few/many; a new language adds its rule), and the PO header mirrors it for PO tools
 - Exit codes 0 ok, 1 internal (bug URL; a panic writes `$XDG_STATE_HOME/relmu/crash-*.txt`), 2 usage, 3 unreadable
   colour, 4 below tier or unreachable ratio, 5 network, 6 missing or broken file (`badInput`), 7 would replace a file
   relmu did not write, 8 an `apply` hook failed or timed out, 130 Ctrl-C

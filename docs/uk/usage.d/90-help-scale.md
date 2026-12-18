@@ -7,23 +7,23 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu scale --help
-Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background.
+Будує шкалу світлоти 100…900 або кроки, що сягають потрібних відношень контрасту на тлі.
 
-The ramp is nine shades of one colour, 100 the lightest and 900 the darkest, as design systems such as Tailwind name them; the hue stays, and chroma shrinks where a screen cannot show the shade. With --on, relmu finds instead the shade that reaches each contrast ratio on that background, for text that must stay readable.
+Шкала — це дев’ять відтінків одного кольору, 100 найсвітліший і 900 найтемніший, як їх називають системи дизайну на кшталт Tailwind; відтінок зберігається, а насиченість зменшується там, де екран не може показати відтінок. З --on relmu натомість знаходить відтінок, що сягає кожного відношення контрасту на тому тлі, для тексту, який має лишатися читабельним.
 
-Words used here:
-  lightness       How light a colour looks, from 0 % (black) to 100 % (white).
-  hue             Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  chroma          How colourful a colour is: 0 is grey, higher is more vivid.
-  contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  lightness       Наскільки світлим виглядає колір: від 0 % (чорний) до 100 % (білий).
+  hue             До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  chroma          Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  contrast ratio  Міра контрасту WCAG 2: від 1:1 (той самий колір) до 21:1 (чорний на білому).
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # nine shades of orange
+  # дев’ять відтінків оранжевого
   relmu scale orange
-  # the blues readable on white at 3, 4.5 and 7 to 1
+  # сині, читабельні на білому при 3, 4.5 і 7 до 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
-  # the default ratios on a dark background
+  # типові відношення на темному тлі
   relmu scale teal --on '#0c0e12'
 
 Використання:

@@ -978,9 +978,9 @@ exit 2
 Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco.
 
 Ejemplos:
-  # a hex code in every notation
+  # un código hex en cada notación
   relmu color '#eab308'
-  # a CSS name, only its OKLCH notation
+  # un nombre CSS, solo su notación OKLCH
   relmu color gold --to oklch
 
 Uso:
@@ -991,7 +991,7 @@ Alias:
 
 Opciones comunes:
       --to modelo                            imprime solo este modelo de color, p. ej. hct o display-p3
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu color --help para ver todas las opciones.
@@ -1012,17 +1012,17 @@ exit 2
 Mide el contraste WCAG 2 y APCA de un color sobre un fondo.
 
 Ejemplos:
-  # how readable is brown text on cream?
+  # ¿qué tan legible es texto marrón sobre crema?
   relmu contrast '#7a5c21' '#fcf9f0'
-  # exit 4 unless gold on black suits body text
+  # sale con 4 salvo que gold sobre black sirva para texto de cuerpo
   relmu contrast gold black --tier body
 
 Uso:
   relmu contrast <foreground> <background> [flags]
 
 Opciones comunes:
-      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --tier tier                            sale con 4 a menos que el par alcance este tier: body, text, dim, legible, critical, structural, semantic, contextual o ambient
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu contrast --help para ver todas las opciones.
@@ -1051,9 +1051,9 @@ exit 2
 Mezcla dos colores como color-mix() de CSS.
 
 Ejemplos:
-  # 60 % white into gold: a pastel gold
+  # 60 % de blanco en oro: un oro pastel
   relmu mix gold white --amount 60
-  # red and blue the way old CSS mixed them
+  # rojo y azul como los mezclaba el CSS antiguo
   relmu mix red blue --space srgb
 
 Uso:
@@ -1062,7 +1062,7 @@ Uso:
 Opciones comunes:
       --amount porcentaje                    porcentaje del segundo color, de 0 a 100 (por defecto 50)
       --space espacio                        espacio de interpolación: srgb, oklab u oklch (por defecto oklab)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu mix --help para ver todas las opciones.
@@ -1091,9 +1091,9 @@ exit 2
 Imprime puntos equidistantes entre dos colores.
 
 Ejemplos:
-  # five stops from black to gold
+  # cinco puntos de negro a oro
   relmu gradient black gold --steps 5
-  # a straight path, no turn round the hue circle
+  # un camino recto, sin giro por el círculo de tonos
   relmu gradient red cyan --space oklab
 
 Uso:
@@ -1101,7 +1101,7 @@ Uso:
 
 Opciones comunes:
       --steps int                            número de puntos, 2 o más (por defecto 5)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu gradient --help para ver todas las opciones.
@@ -1130,9 +1130,9 @@ exit 2
 Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo.
 
 Ejemplos:
-  # nine shades of orange
+  # nueve matices de naranja
   relmu scale orange
-  # the blues readable on white at 3, 4.5 and 7 to 1
+  # los azules legibles sobre blanco a 3, 4.5 y 7 a 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Uso:
@@ -1141,7 +1141,7 @@ Uso:
 Opciones comunes:
       --on fondo                             color de fondo con el que deben contrastar los pasos
       --ratio ratio                          ratio WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu scale --help para ver todas las opciones.
@@ -1162,18 +1162,18 @@ exit 2
 Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa.
 
 Ejemplos:
-  # is every text of this palette readable?
+  # ¿es legible cada texto de esta paleta?
   relmu build ember.yaml
-  # try an example palette, no file needed
+  # prueba una paleta de ejemplo, sin archivo
   relmu build example:beacon
 
 Uso:
   relmu build <palette.yaml> [flags]
 
 Opciones comunes:
-  -a, --all                                  print the full report: every tag, text on background, look-alike colour and adjustment
+  -a, --all                                  imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste
   -n, --dry-run                              renderiza los destinos e indica qué archivos cambiarían, sin escribir
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu build --help para ver todas las opciones.
@@ -1194,9 +1194,9 @@ exit 2
 Convierte el tema de una aplicación a otro formato, color por color.
 
 Ejemplos:
-  # a Konsole scheme as an OpenCode theme, on stdout
+  # un esquema de Konsole como tema de OpenCode, en stdout
   relmu convert ember-dark.colorscheme --to opencode
-  # any theme as a relmu palette to edit and build
+  # cualquier tema como paleta de relmu para editar y construir
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
 
 Uso:
@@ -1204,9 +1204,9 @@ Uso:
 
 Opciones comunes:
       --from formato                         formato de entrada (por defecto: el que reclama el sufijo del archivo)
-  -o, --output directory                     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
+  -o, --output directory                     directory donde escribir los archivos de salida, o el `file` (una ruta con sufijo) para un formato de un solo archivo; - o nada es stdout
       --to formato                           formato de salida, o relmu para una paleta
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
 Ejecuta relmu convert --help para ver todas las opciones.
@@ -1227,9 +1227,9 @@ exit 2
 Reescribe cada color de una paleta como oklch() canónico.
 
 Ejemplos:
-  # rewrite every colour as oklch(), in place
+  # reescribe cada color como oklch(), en el lugar
   relmu fmt ember.yaml
-  # which files would change, writing nothing
+  # qué archivos cambiarían, sin escribir nada
   relmu fmt --dry-run palettes/*.yaml
 
 Uso:
@@ -1267,12 +1267,12 @@ $ relmu completion
 exit 2
 --- stdout
 --- stderr
-Print the tab-completion script for bash, zsh or fish.
+Imprime el script de autocompletado para bash, zsh o fish.
 
 Ejemplos:
-  # install for bash, loaded in every new shell
+  # instalar para bash, cargado en cada shell nueva
   relmu completion bash > ~/.local/share/bash-completion/completions/relmu
-  # install for zsh, into the first directory of fpath
+  # instalar para zsh, en el primer directorio de fpath
   relmu completion zsh > "${fpath[1]}/_relmu"
 
 Uso:
@@ -1288,7 +1288,7 @@ $ relmu completion elvish
 exit 2
 --- stdout
 --- stderr
-error: relmu completes bash, zsh and fish, not "elvish".
+error: relmu completa bash, zsh y fish, no "elvish".
 -- es colr --
 $ relmu colr
 exit 2
@@ -1345,9 +1345,9 @@ exit 2
 Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому.
 
 Приклади:
-  # a hex code in every notation
+  # hex-код у кожній нотації
   relmu color '#eab308'
-  # a CSS name, only its OKLCH notation
+  # назва CSS, лише її нотація OKLCH
   relmu color gold --to oklch
 
 Використання:
@@ -1358,7 +1358,7 @@ exit 2
 
 Спільні прапорці:
       --to модель                            вивести лише цю модель кольору, напр. hct або display-p3
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu color --help, щоб побачити всі прапорці.
@@ -1368,7 +1368,7 @@ $ relmu color red blue
 exit 2
 --- stdout
 --- stderr
-error: relmu color потребує <colour> (отримано 2).
+помилка: relmu color потребує <colour> (отримано 2).
 Використання: relmu color <colour> [flags]
 Запустіть relmu color --help, щоб побачити всі прапорці.
 -- uk contrast 0 args --
@@ -1379,17 +1379,17 @@ exit 2
 Вимірює контраст WCAG 2 і APCA кольору на тлі.
 
 Приклади:
-  # how readable is brown text on cream?
+  # наскільки читабельний коричневий текст на кремовому?
   relmu contrast '#7a5c21' '#fcf9f0'
-  # exit 4 unless gold on black suits body text
+  # код 4, якщо gold на black не годиться для основного тексту
   relmu contrast gold black --tier body
 
 Використання:
   relmu contrast <foreground> <background> [flags]
 
 Спільні прапорці:
-      --tier tier                            exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --tier tier                            код 4, якщо пара не сягає цього tier: body, text, dim, legible, critical, structural, semantic, contextual або ambient
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu contrast --help, щоб побачити всі прапорці.
@@ -1399,7 +1399,7 @@ $ relmu contrast red
 exit 2
 --- stdout
 --- stderr
-error: relmu contrast потребує <foreground> <background> (отримано 1).
+помилка: relmu contrast потребує <foreground> <background> (отримано 1).
 Використання: relmu contrast <foreground> <background> [flags]
 Запустіть relmu contrast --help, щоб побачити всі прапорці.
 -- uk contrast 3 args --
@@ -1407,7 +1407,7 @@ $ relmu contrast red blue green
 exit 2
 --- stdout
 --- stderr
-error: relmu contrast потребує <foreground> <background> (отримано 3).
+помилка: relmu contrast потребує <foreground> <background> (отримано 3).
 Використання: relmu contrast <foreground> <background> [flags]
 Запустіть relmu contrast --help, щоб побачити всі прапорці.
 -- uk mix 0 args --
@@ -1418,9 +1418,9 @@ exit 2
 Змішує два кольори, як color-mix() у CSS.
 
 Приклади:
-  # 60 % white into gold: a pastel gold
+  # 60 % білого в золото: пастельне золото
   relmu mix gold white --amount 60
-  # red and blue the way old CSS mixed them
+  # червоний і синій, як змішував старий CSS
   relmu mix red blue --space srgb
 
 Використання:
@@ -1429,7 +1429,7 @@ exit 2
 Спільні прапорці:
       --amount відсоток                      відсоток другого кольору, від 0 до 100 (типово 50)
       --space простір                        простір інтерполяції: srgb, oklab або oklch (типово oklab)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu mix --help, щоб побачити всі прапорці.
@@ -1439,7 +1439,7 @@ $ relmu mix red
 exit 2
 --- stdout
 --- stderr
-error: relmu mix потребує <colour> <colour> (отримано 1).
+помилка: relmu mix потребує <colour> <colour> (отримано 1).
 Використання: relmu mix <colour> <colour> [flags]
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk mix 3 args --
@@ -1447,7 +1447,7 @@ $ relmu mix red blue green
 exit 2
 --- stdout
 --- stderr
-error: relmu mix потребує <colour> <colour> (отримано 3).
+помилка: relmu mix потребує <colour> <colour> (отримано 3).
 Використання: relmu mix <colour> <colour> [flags]
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk gradient 0 args --
@@ -1458,9 +1458,9 @@ exit 2
 Виводить рівномірно розташовані точки між двома кольорами.
 
 Приклади:
-  # five stops from black to gold
+  # п’ять точок від чорного до золота
   relmu gradient black gold --steps 5
-  # a straight path, no turn round the hue circle
+  # прямий шлях, без обертання по колу відтінків
   relmu gradient red cyan --space oklab
 
 Використання:
@@ -1468,7 +1468,7 @@ exit 2
 
 Спільні прапорці:
       --steps int                            кількість точок, 2 або більше (типово 5)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu gradient --help, щоб побачити всі прапорці.
@@ -1478,7 +1478,7 @@ $ relmu gradient red
 exit 2
 --- stdout
 --- stderr
-error: relmu gradient потребує <from> <to> (отримано 1).
+помилка: relmu gradient потребує <from> <to> (отримано 1).
 Використання: relmu gradient <from> <to> [flags]
 Запустіть relmu gradient --help, щоб побачити всі прапорці.
 -- uk gradient 3 args --
@@ -1486,7 +1486,7 @@ $ relmu gradient red blue green
 exit 2
 --- stdout
 --- stderr
-error: relmu gradient потребує <from> <to> (отримано 3).
+помилка: relmu gradient потребує <from> <to> (отримано 3).
 Використання: relmu gradient <from> <to> [flags]
 Запустіть relmu gradient --help, щоб побачити всі прапорці.
 -- uk scale 0 args --
@@ -1497,9 +1497,9 @@ exit 2
 Будує рампу світлоти 100…900 або кроки, що досягають співвідношень контрасту на тлі.
 
 Приклади:
-  # nine shades of orange
+  # дев’ять відтінків оранжевого
   relmu scale orange
-  # the blues readable on white at 3, 4.5 and 7 to 1
+  # сині, читабельні на білому при 3, 4.5 і 7 до 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
 
 Використання:
@@ -1508,7 +1508,7 @@ exit 2
 Спільні прапорці:
       --on тла                               колір тла, з яким мають контрастувати кроки
       --ratio співвідношення                 співвідношення WCAG, яке має досягти крок на --on (повторюване; типово 3, 4.5, 7)
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu scale --help, щоб побачити всі прапорці.
@@ -1518,7 +1518,7 @@ $ relmu scale red blue
 exit 2
 --- stdout
 --- stderr
-error: relmu scale потребує <colour> (отримано 2).
+помилка: relmu scale потребує <colour> (отримано 2).
 Використання: relmu scale <colour> [flags]
 Запустіть relmu scale --help, щоб побачити всі прапорці.
 -- uk build 0 args --
@@ -1529,18 +1529,18 @@ exit 2
 Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує.
 
 Приклади:
-  # is every text of this palette readable?
+  # чи кожен текст цієї палітри читабельний?
   relmu build ember.yaml
-  # try an example palette, no file needed
+  # спробуйте приклад палітри, файл не потрібен
   relmu build example:beacon
 
 Використання:
   relmu build <palette.yaml> [flags]
 
 Спільні прапорці:
-  -a, --all                                  print the full report: every tag, text on background, look-alike colour and adjustment
+  -a, --all                                  друкує повний звіт: кожен тег, текст на тлі, схожий колір і коригування
   -n, --dry-run                              сформувати цілі й повідомити, які файли змінилися б, без запису
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu build --help, щоб побачити всі прапорці.
@@ -1550,7 +1550,7 @@ $ relmu build a.yaml b.yaml
 exit 2
 --- stdout
 --- stderr
-error: relmu build потребує <palette.yaml> (отримано 2).
+помилка: relmu build потребує <palette.yaml> (отримано 2).
 Використання: relmu build <palette.yaml> [flags]
 Запустіть relmu build --help, щоб побачити всі прапорці.
 -- uk convert 0 args --
@@ -1561,9 +1561,9 @@ exit 2
 Перетворює тему застосунку в інший формат, колір за кольором.
 
 Приклади:
-  # a Konsole scheme as an OpenCode theme, on stdout
+  # схема Konsole як тема OpenCode, у stdout
   relmu convert ember-dark.colorscheme --to opencode
-  # any theme as a relmu palette to edit and build
+  # будь-яка тема як палітра relmu для редагування й збирання
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
 
 Використання:
@@ -1571,9 +1571,9 @@ exit 2
 
 Спільні прапорці:
       --from формат                          формат вхідних даних (типово: той, що претендує на суфікс файлу)
-  -o, --output directory                     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
+  -o, --output directory                     directory, куди писати вихідні файли, або `file` (шлях із суфіксом) для однофайлового формату; - або нічого — stdout
       --to формат                            формат виводу або relmu для палітри
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
 Запустіть relmu convert --help, щоб побачити всі прапорці.
@@ -1583,7 +1583,7 @@ $ relmu convert a b
 exit 2
 --- stdout
 --- stderr
-error: relmu convert потребує <theme-file> (отримано 2).
+помилка: relmu convert потребує <theme-file> (отримано 2).
 Використання: relmu convert <theme-file> [flags]
 Запустіть relmu convert --help, щоб побачити всі прапорці.
 -- uk fmt 0 args --
@@ -1594,9 +1594,9 @@ exit 2
 Переписує кожен колір палітри як канонічний oklch().
 
 Приклади:
-  # rewrite every colour as oklch(), in place
+  # переписує кожен колір як oklch(), на місці
   relmu fmt ember.yaml
-  # which files would change, writing nothing
+  # які файли змінилися б, нічого не записуючи
   relmu fmt --dry-run palettes/*.yaml
 
 Використання:
@@ -1613,33 +1613,33 @@ $ relmu pack extra
 exit 2
 --- stdout
 --- stderr
-error: relmu pack не має команди "extra".
+помилка: relmu pack не має команди "extra".
 Запустіть relmu pack --help, щоб побачити всі команди.
 -- uk pack 2 args --
 $ relmu pack list extra
 exit 2
 --- stdout
 --- stderr
-error: relmu pack list не приймає аргументів (отримано 1).
+помилка: relmu pack list не приймає аргументів (отримано 1).
 Запустіть relmu pack list --help, щоб побачити всі прапорці.
 -- uk check-updates 1 args --
 $ relmu check-updates extra
 exit 2
 --- stdout
 --- stderr
-error: relmu check-updates не приймає аргументів (отримано 1).
+помилка: relmu check-updates не приймає аргументів (отримано 1).
 Запустіть relmu check-updates --help, щоб побачити всі прапорці.
 -- uk completion 0 args --
 $ relmu completion
 exit 2
 --- stdout
 --- stderr
-Print the tab-completion script for bash, zsh or fish.
+Виводить скрипт автодоповнення для bash, zsh або fish.
 
 Приклади:
-  # install for bash, loaded in every new shell
+  # встановити для bash, завантажиться в кожній новій оболонці
   relmu completion bash > ~/.local/share/bash-completion/completions/relmu
-  # install for zsh, into the first directory of fpath
+  # встановити для zsh, у перший каталог fpath
   relmu completion zsh > "${fpath[1]}/_relmu"
 
 Використання:
@@ -1655,52 +1655,52 @@ $ relmu completion elvish
 exit 2
 --- stdout
 --- stderr
-error: relmu completes bash, zsh and fish, not "elvish".
+помилка: relmu доповнює bash, zsh і fish, а не "elvish".
 -- uk colr --
 $ relmu colr
 exit 2
 --- stdout
 --- stderr
-error: relmu не має команди "colr". Можливо, ви мали на увазі color?
+помилка: relmu не має команди "colr". Можливо, ви мали на увазі color?
 Запустіть relmu --help, щоб побачити всі команди.
 -- uk color red --plian --
 $ relmu color red --plian
 exit 2
 --- stdout
 --- stderr
-error: relmu color: немає прапорця --plian.
+помилка: relmu color: немає прапорця --plian.
 Запустіть relmu color --help, щоб побачити всі прапорці.
 -- uk mix red blue --amount --
 $ relmu mix red blue --amount
 exit 2
 --- stdout
 --- stderr
-error: relmu mix: --amount потребує значення.
+помилка: relmu mix: --amount потребує значення.
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk mix red blue --amount lots --
 $ relmu mix red blue --amount lots
 exit 2
 --- stdout
 --- stderr
-error: relmu mix: --amount не може приймати "lots".
+помилка: relmu mix: --amount не може приймати "lots".
 Запустіть relmu mix --help, щоб побачити всі прапорці.
 -- uk color red -q -v --
 $ relmu color red -q -v
 exit 2
 --- stdout
 --- stderr
-error: --quiet і --verbose виключають одне одного; вкажіть одне.
+помилка: --quiet і --verbose виключають одне одного; вкажіть одне.
 -- uk color nope --
 $ relmu color nope
 exit 3
 --- stdout
 --- stderr
-error: Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
+помилка: Не вдалося прочитати "nope" як колір у позиції 1: невідома назва кольору "nope".
 Запишіть це як hex (#eab308), назву CSS (gold) або функцію CSS (oklch(79.5% 0.16 86)) і запустіть команду ще раз.
 -- uk pack lst --
 $ relmu pack lst
 exit 2
 --- stdout
 --- stderr
-error: relmu pack не має команди "lst". Можливо, ви мали на увазі list?
+помилка: relmu pack не має команди "lst". Можливо, ви мали на увазі list?
 Запустіть relmu pack --help, щоб побачити всі команди.

@@ -9,26 +9,26 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu inspect --help
 Описує кожен колір палітри та підсумовує кожен варіант.
 
-Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
+Кожен оголошений колір отримує свій паспорт — дані, які друкує relmu color (повністю з --format json). Далі кожен варіант показує найширший гамут, потрібний його тегам, два найближчі імена відтінків і те, чи його теги стану (error, warning, success) лишаються розрізненними за симуляції сприйняття кольорів.
 
-Words used here:
-  gamut                     The range of colours a screen or file format can show.
-  hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  colour-vision deficiency  Seeing fewer colour differences than most people.
-  rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary                Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  gamut                     Діапазон кольорів, які може показати екран або формат файлу.
+  hue                       До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  tag                       Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant                   Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  colour-vision deficiency  Бачить менше різниці кольорів, ніж більшість людей.
+  rule pack                 Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary                Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # every colour’s passport and a summary per variant
+  # паспорт кожного кольору й підсумок на варіант
   relmu inspect ember.yaml
-  # an example palette, no file needed
+  # приклад палітри, файл не потрібен
   relmu inspect example:meadow
-  # the full passports as JSON
+  # повні паспорти як JSON
   relmu inspect ember.yaml --format json
-  # with your own rule packs and vocabulary
+  # з вашими пакетами правил і словником
   relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:

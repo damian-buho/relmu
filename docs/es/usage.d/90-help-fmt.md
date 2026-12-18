@@ -11,20 +11,20 @@ Reescribe cada color de una paleta como oklch() canónico.
 
 Reescribe cada archivo en su sitio y conserva los comentarios. Los colores de la paleta se ordenan por nombre; los colores de variante conservan su orden, porque el primer color que reclama una etiqueta se queda con ella. Usa - para leer stdin y escribir en stdout.
 
-Words used here:
-  OKLCH    A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  tag      A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant  One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  OKLCH    Un espacio de color donde pasos numéricos iguales parecen pasos iguales: L luminosidad, C croma, H tono.
+  tag      Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  variant  Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # rewrite every colour as oklch(), in place
+  # reescribe cada color como oklch(), en el lugar
   relmu fmt ember.yaml
-  # which files would change, writing nothing
+  # qué archivos cambiarían, sin escribir nada
   relmu fmt --dry-run palettes/*.yaml
-  # from a pipe to stdout
+  # de una tubería a stdout
   relmu fmt - < ember.yaml
-  # start your own palette from an example, then tidy it
+  # empieza tu propia paleta desde un ejemplo y luego ordénala
   relmu example paper > paper.yaml && relmu fmt paper.yaml
 
 Uso:

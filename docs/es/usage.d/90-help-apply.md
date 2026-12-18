@@ -7,46 +7,46 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu apply --help
-Build every palette of the host config and write all its targets.
+Construye cada paleta de la configuración del host y escribe todos sus destinos.
 
-apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force.
+apply construye cada paleta que la configuración del host ($XDG_CONFIG_HOME/relmu/config.yaml) lista con destinos, renderiza cada destino y luego los escribe todos. No se escribe nada cuando alguna paleta tiene texto por debajo de su nivel, cuando dos destinos escribirían el mismo archivo o la misma región de marcadores, o cuando se reemplazaría sin --force un archivo que relmu no escribió.
 
-After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run.
+Después de escribir, apply ejecuta los hooks de cada destino cuyo archivo cambió, en el orden de la configuración. Un hook ve cada etiqueta de la variante del destino como RELMU_<TAG>_HEX y RELMU_<TAG>_R, _G y _B (0–255), además de RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET y RELMU_OUTPUT. Sale con 8 cuando un hook falla o supera --hook-timeout; los demás hooks se ejecutan igual.
 
-Words used here:
-  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  tier         The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  hook         A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  tag          Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  variant      Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+  tier         El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: qué paleta va a qué archivo de cada aplicación en esta máquina.
+  target       Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  hook         Un comando que la configuración del host ejecuta después de que relmu apply cambie el archivo de un destino, como uno que le dice a la aplicación que recargue su tema.
+  rule pack    Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  vocabulary   Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # theme every app the host config lists
+  # tematiza cada aplicación que lista la configuración del host
   relmu apply
-  # say which files would change and which hooks would run, write nothing
+  # di qué archivos cambiarían y qué hooks se ejecutarían, sin escribir nada
   relmu apply --dry-run
-  # replace app files relmu did not write, without asking
+  # reemplaza archivos de aplicaciones que relmu no escribió, sin preguntar
   relmu apply --force
-  # write the files but run no hook
+  # escribe los archivos pero no ejecutes ningún hook
   relmu apply --no-hooks
-  # give slow hooks a minute each
+  # da un minuto a cada hook lento
   relmu apply --hook-timeout 1m
-  # with your own rule packs, targets and vocabulary
+  # con tus propios paquetes de reglas, destinos y vocabulario
   relmu apply --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Uso:
   relmu apply [flags]
 
 Opciones:
-  -n, --dry-run                render the targets and say which files would change and which hooks would run, without writing
+  -n, --dry-run                renderiza los destinos y dice qué archivos cambiarían y qué hooks se ejecutarían, sin escribir
   -f, --force                  reemplaza los archivos de destino que relmu no escribió, sin preguntar
   -h, --help                   muestra esta ayuda
-      --hook-timeout duration  stop a hook still running after this duration (por defecto 30s)
-      --no-hooks               write the targets but run none of their hooks
+      --hook-timeout duration  detén un hook que siga ejecutándose tras esta duration (por defecto 30s)
+      --no-hooks               escribe los destinos pero no ejecutes ninguno de sus hooks
       --rules directorio       directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)
       --targets directorio     directorio de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/targets)
       --vocabulary archivo     archivo de vocabulario en lugar del integrado

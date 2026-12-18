@@ -10,9 +10,9 @@ $ relmu check-updates --help
 Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch).
 
 Ejemplos:
-  # is a newer relmu out?
+  # ¿hay un relmu más nuevo?
   relmu check-updates
-  # only the answer, waiting up to 30 seconds on a slow line
+  # solo la respuesta, esperando hasta 30 segundos en una línea lenta
   relmu check-updates --quiet --timeout 30s
 
 Uso:

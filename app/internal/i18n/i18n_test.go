@@ -80,12 +80,59 @@ func TestParsePO(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(m) != 1 || m["ab"] != "cd" {
-		t.Errorf("parsePO = %v, want only ab → cd", m)
+	if len(m.Messages) != 1 || m.Messages["ab"] != "cd" {
+		t.Errorf("parsePO = %v, want only ab → cd", m.Messages)
 	}
 	for _, bad := range []string{"\"stray\"\n", "msgid \"a\nmsgstr \"b\"\n"} {
 		if _, err := parsePO(openPO(t, bad)); err == nil {
 			t.Errorf("parsePO(%q) accepted", bad)
 		}
+	}
+}
+
+// A plural entry keeps every msgstr[N] under its singular msgid; empty forms are left out with the entry.
+func TestParsePO_Plural(t *testing.T) {
+	m, err := parsePO(openPO(t, "msgid \"%d theme\"\nmsgid_plural \"%d themes\"\nmsgstr[0] \"%d tema\"\nmsgstr[1] \"%d temas\"\nmsgstr[2] \"%d temas\"\n\nmsgid \"%d note\"\nmsgid_plural \"%d notes\"\nmsgstr[0] \"\"\nmsgstr[1] \"\"\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(m.Plurals["%d theme"], "|"); got != "%d tema|%d temas|%d temas" {
+		t.Errorf("plural forms = %q", got)
+	}
+	if _, ok := m.Plurals["%d note"]; ok {
+		t.Errorf("an untranslated plural was kept: %v", m.Plurals)
+	}
+}
+
+// Ukrainian picks one, few or many (CLDR), Spanish one or other, and English falls back the same way.
+func TestPluralForm(t *testing.T) {
+	uk := map[int]int{1: 0, 21: 0, 2: 1, 4: 1, 22: 1, 0: 2, 5: 2, 11: 2, 12: 2, 25: 2, 111: 2}
+	for n, want := range uk {
+		if got := pluralForm("uk", n); got != want {
+			t.Errorf("uk %d = %d, want %d", n, got, want)
+		}
+	}
+	for n, want := range map[int]int{1: 0, 0: 1, 2: 1, 21: 1} {
+		if got := pluralForm("es", n); got != want {
+			t.Errorf("es %d = %d, want %d", n, got, want)
+		}
+	}
+}
+
+// Tn translates a counted message through the active catalog's plural forms, else picks English one or many.
+func TestTn(t *testing.T) {
+	Init(env(map[string]string{lang: "uk_UA.UTF-8"}))
+	one, many := "%d theme", "%d themes"
+	for n, want := range map[int]string{1: "1 тема", 3: "3 теми", 5: "5 тем"} {
+		if got := Tn(n, one, many); got != want {
+			t.Errorf("uk Tn(%d) = %q, want %q", n, got, want)
+		}
+	}
+	Init(env(map[string]string{}))
+	if got := Tn(1, one, many); got != "1 theme" {
+		t.Errorf("en Tn(1) = %q", got)
+	}
+	if got := Tn(2, one, many); got != "2 themes" {
+		t.Errorf("en Tn(2) = %q", got)
 	}
 }

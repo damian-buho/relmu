@@ -10,9 +10,9 @@ $ relmu check-updates --help
 Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch).
 
 Приклади:
-  # is a newer relmu out?
+  # чи є новіший relmu?
   relmu check-updates
-  # only the answer, waiting up to 30 seconds on a slow line
+  # лише відповідь, чекаючи до 30 секунд на повільній лінії
   relmu check-updates --quiet --timeout 30s
 
 Використання:

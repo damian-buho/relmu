@@ -7,10 +7,10 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu notices --help
-Print the licences and notices of the code and data relmu ships.
+Друкує ліцензії та повідомлення про код і дані, які постачає relmu.
 
 Приклади:
-  # save every licence and attribution to a file
+  # зберігає кожну ліцензію й атрибуцію у файл
   relmu notices > notices.txt
 
 Використання:

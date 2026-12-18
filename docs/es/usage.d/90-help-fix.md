@@ -9,32 +9,32 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu fix --help
 Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato.
 
-For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.
+Para un tema que no hiciste, como uno descargado para tu terminal, cuyo texto cuesta leer sobre su fondo.
 
-Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
+Importa el archivo como convert, mueve cada color por debajo de su nivel a la luminosidad más cercana que pasa (el croma y el tono se conservan), imprime cada movimiento en stderr y escribe el tema de vuelta en su propio formato, o en --to. Un archivo de salida va a stdout; varios necesitan --output. --format json o yaml imprime el informe en su lugar: en stderr junto al tema, o en stdout cuando --output escribe el tema en archivos. Sale con 4 y no escribe nada cuando una etiqueta o un texto sobre su fondo no puede alcanzar su nivel. Usa - con --from para leer stdin.
 
-Words used here:
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  lightness           How light a colour looks, from 0 % (black) to 100 % (white).
-  chroma              How colourful a colour is: 0 is grey, higher is more vivid.
-  hue                 Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  tier                El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
+  tag                 Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  text on background  Una etiqueta de texto y el fondo sobre el que se apoya, que deben alcanzar un nivel juntos, como fg sobre bg-selection: el texto seleccionado sigue siendo legible.
+  lightness           Cuán claro se ve un color, de 0 % (negro) a 100 % (blanco).
+  chroma              Cuán colorido es un color: 0 es gris, más alto es más vivo.
+  hue                 A qué familia de color pertenece un color: red, orange, yellow, green … La H de OKLCH, un ángulo de 0 a 360.
+  target              Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  rule pack           Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  vocabulary          Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # make a Konsole scheme readable, same format
+  # hacer legible un esquema de Konsole, mismo formato
   relmu fix ember-dark.colorscheme > ember-fixed.colorscheme
-  # fix it and write a kitty theme
+  # corrígelo y escribe un tema de kitty
   relmu fix ember-dark.colorscheme --to kitty
-  # from a pipe, naming the input format
+  # de una tubería, nombrando el formato de entrada
   relmu fix --from konsole - < ember-dark.colorscheme
-  # into a directory, replacing files from an earlier run
+  # a un directorio, reemplazando archivos de una ejecución anterior
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
-  # with your own targets, rule packs and vocabulary
+  # con tus propios destinos, paquetes de reglas y vocabulario
   relmu fix ember-dark.colorscheme --targets targets/ --rules rules/ --vocabulary vocabulary.yaml
 
 Uso:

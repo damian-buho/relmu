@@ -9,27 +9,27 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu color --help
 Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco.
 
-A colour is any CSS colour: a hex code (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) or a name (gold). Below the notations come the gamuts that hold it, its nearest names, and how readable it is as text on black and on white.
+Un color es cualquier color CSS: un código hex (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) o un nombre (gold). Debajo de las notaciones vienen los gamuts que lo contienen, sus nombres más cercanos y su legibilidad como texto sobre negro y sobre blanco.
 
 Toda notación impresa se puede leer de nuevo como entrada. Modelos: hex, rgb, srgb, srgb-linear, display-p3, dci-p3, a98-rgb, prophoto-rgb, rec2020, acescg, hsl, hsv, hsi, hwb, hcg, cmy, cmyk, ryb, xyz-d65, xyz-d50, xyy, lab, lch, lab-d65, lch-d65, luv, lchuv, hsluv, hpluv, hunter-lab, oklab, oklch, okhsl, okhsv, cam16-ucs, hct, jzazbz, jzczhz, ictcp, yiq, yuv, ycbcr-601, ycbcr-709, ycbcr-2020, ycocg, ansi256, ansi16.
 
-Words used here:
-  colour model  A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more.
-  gamut         The range of colours a screen or file format can show.
-  OKLCH         A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB          The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  colour model  Una forma de escribir un color como números: hex, rgb(), hsl(), oklch() y muchas más.
+  gamut         El rango de colores que una pantalla o un formato de archivo puede mostrar.
+  OKLCH         Un espacio de color donde pasos numéricos iguales parecen pasos iguales: L luminosidad, C croma, H tono.
+  sRGB          El espacio de color estándar de las pantallas y la web.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # a hex code in every notation
+  # un código hex en cada notación
   relmu color '#eab308'
-  # a CSS name, only its OKLCH notation
+  # un nombre CSS, solo su notación OKLCH
   relmu color gold --to oklch
-  # a wide-gamut red in Material’s HCT
+  # un rojo de gamut amplio en HCT de Material
   relmu color 'color(display-p3 1 0 0)' --to hct
-  # everything as JSON, for scripts
+  # todo como JSON, para scripts
   relmu color 'oklch(70% 0.3 150)' --format json
-  # one notation per line, tab-separated
+  # una notación por línea, separadas por tabulaciones
   relmu color teal --format tsv
 
 Uso:

@@ -10,11 +10,11 @@ $ relmu pack list --help
 Показує пакети, які знаходить relmu, і звідки походить кожен.
 
 Приклади:
-  # every pack with its version, licence and contents
+  # кожен пакет із його версією, ліцензією та вмістом
   relmu pack list
-  # the same as JSON, for scripts
+  # те саме як JSON, для скриптів
   relmu pack list --format json
-  # pack names only
+  # лише назви пакетів
   relmu pack list --quiet
 
 Використання:

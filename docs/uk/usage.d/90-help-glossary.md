@@ -7,18 +7,18 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu glossary --help
-Explain the colour and relmu words the help and reports use.
+Пояснює слова про колір і relmu, які вживають довідка та звіти.
 
-With no term, every entry. A term matches its name or another spelling (lc finds APCA, cvd finds colour-vision deficiency); relmu help <term> does the same.
+Без терміна — кожна стаття. Термін збігається з назвою або іншим написанням (lc знаходить APCA, cvd знаходить colour-vision deficiency); relmu help <term> робить те саме.
 
 Приклади:
-  # every entry
+  # кожна стаття
   relmu glossary
-  # what tier and tone mean
+  # що означають рівень і тон
   relmu glossary tier tone
-  # the same through help, by another spelling
+  # те саме через help, з іншим написанням
   relmu help lc
-  # every entry as JSON, for other tools
+  # кожна стаття як JSON, для інших інструментів
   relmu glossary --format json
 
 Використання:

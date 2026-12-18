@@ -5,9 +5,52 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "$XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine. It stays out of the palette, so palettes can be shared."
+msgstr "$XDG_CONFIG_HOME/relmu/config.yaml: qué paleta va a qué archivo de cada aplicación en esta máquina. Se queda fuera de la paleta, así que las paletas se pueden compartir."
+
+msgid "%d colour stays below its tier in this theme, on tags the file does not write."
+msgid_plural "%d colours stay below their tier in this theme, on tags the file does not write."
+msgstr[0] "%d color queda por debajo de su nivel en este tema, en etiquetas que el archivo no escribe."
+msgstr[1] "%d colores quedan por debajo de su nivel en este tema, en etiquetas que el archivo no escribe."
+
+msgid "%d colour stays below its tier in this theme; "
+msgid_plural "%d colours stay below their tier in this theme; "
+msgstr[0] "%d color queda por debajo de su nivel en este tema; "
+msgstr[1] "%d colores quedan por debajo de su nivel en este tema; "
+
+msgid "%d colours"
+msgstr "%d colores"
+
+msgid "%d note, listed below."
+msgid_plural "%d notes, listed below."
+msgstr[0] "%d nota, listada abajo."
+msgstr[1] "%d notas, listadas abajo."
+
+msgid "%d of %d pairs of status colours look alike in some kind of colour blindness."
+msgstr "%d de %d pares de colores de estado se parecen en algún tipo de daltonismo."
+
+msgid "%d problem, listed below."
+msgid_plural "%d problems, listed below."
+msgstr[0] "%d problema, listado abajo."
+msgstr[1] "%d problemas, listados abajo."
+
+msgid "%d problem; run without --quiet to see it."
+msgid_plural "%d problems; run without --quiet to see them."
+msgstr[0] "%d problema; ejecuta sin --quiet para verlo."
+msgstr[1] "%d problemas; ejecuta sin --quiet para verlos."
 
 msgid "%d request(s) in %s."
 msgstr "%d solicitud(es) en %s."
+
+msgid "%d texts on %s"
+msgstr "%d textos sobre %s"
+
+msgid "%d theme"
+msgid_plural "%d themes"
+msgstr[0] "%d tema"
+msgstr[1] "%d temas"
 
 msgid "%q is not a hex digit"
 msgstr "%q no es un dígito hexadecimal"
@@ -17,6 +60,24 @@ msgstr "%q no es un número"
 
 msgid "%q takes no percentage"
 msgstr "%q no admite porcentaje"
+
+msgid "%s %% of %s in %s"
+msgstr "%s %% de %s en %s"
+
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+msgid "%s (%s), %s"
+msgstr "%s (%s), %s"
+
+msgid "%s already lists %s and its apps"
+msgstr "%s ya lista %s y sus aplicaciones"
+
+msgid "%s and %s"
+msgstr "%s y %s"
+
+msgid "%s and %s are the most alike (ΔE %.4f)."
+msgstr "%s y %s son los más parecidos (ΔE %.4f)."
 
 msgid "%s changed while relmu ran; run the command again."
 msgstr "%s cambió mientras relmu se ejecutaba; vuelve a ejecutar el comando."
@@ -33,6 +94,18 @@ msgstr "%s no tiene el comando %q.\nEjecuta %s --help para ver todos los comando
 msgid "%s has no variant %q."
 msgstr "%s no tiene la variante %q."
 
+msgid "%s in %s"
+msgstr "%s en %s"
+
+msgid "%s is %s for %s; %s, for example %s."
+msgstr "%s es %s para %s; %s, por ejemplo %s."
+
+msgid "%s is not a relmu palette; convert it with relmu convert --to relmu."
+msgstr "%s no es una paleta de relmu; conviértela con relmu convert --to relmu."
+
+msgid "%s lists no targets, so there is nothing to apply; relmu use <palette> --for <app> adds one."
+msgstr "%s no lista destinos, así que no hay nada que aplicar; relmu use <paleta> --for <app> añade uno."
+
 msgid "%s needs %s (got %d).\nUsage: %s\nRun %s --help for every flag."
 msgstr "%s requiere %s (recibidos: %d).\nUso: %s\nEjecuta %s --help para ver todas las opciones."
 
@@ -45,8 +118,38 @@ msgstr "%s sobre %s"
 msgid "%s sets --%s to %q, which it can’t take."
 msgstr "%s fija --%s en %q, que no admite."
 
+msgid "%s shows which."
+msgstr "%s muestra cuáles."
+
 msgid "%s takes no arguments (got %d).\nRun %s --help for every flag."
 msgstr "%s no admite argumentos (recibidos: %d).\nEjecuta %s --help para ver todas las opciones."
+
+msgid "%s theme"
+msgstr "tema %s"
+
+msgid "%s writes %d files (%s); name a directory with --output."
+msgstr "%s escribe %d archivos (%s); indica un directorio con --output."
+
+msgid "%s, to read as %s"
+msgstr "%s, para leerlo como %s"
+
+msgid "%s, to tell it from %s"
+msgstr "%s, para distinguirlo de %s"
+
+msgid "%s: %d problems in %s, listed below."
+msgstr "%s: %d problemas en %s, listados abajo."
+
+msgid "%s: %d tags or texts on their background stay below their tier in the written file: %s."
+msgstr "%s: %d etiquetas o textos sobre su fondo quedan por debajo de su nivel en el archivo escrito: %s."
+
+msgid "%s: %d tags or texts on their background stay below their tier."
+msgstr "%s: %d etiquetas o textos sobre su fondo quedan por debajo de su nivel."
+
+msgid "%s: %s already up to date"
+msgstr "%s: %s ya está al día"
+
+msgid "%s: %s would stay as it is"
+msgstr "%s: %s se quedaría como está"
 
 msgid "%s: %s.\nRun %s --help for every flag."
 msgstr "%s: %s.\nEjecuta %s --help para ver todas las opciones."
@@ -54,11 +157,26 @@ msgstr "%s: %s.\nEjecuta %s --help para ver todas las opciones."
 msgid "%s: already canonical"
 msgstr "%s: ya es canónico"
 
+msgid "%s: already switched"
+msgstr "%s: ya cambiado"
+
 msgid "%s: defaults names --%s, which no relmu command has."
 msgstr "%s: defaults nombra --%s, que ningún comando de relmu tiene."
 
+msgid "%s: hook %s failed: %v"
+msgstr "%s: el hook %s falló: %v"
+
+msgid "%s: ran %s"
+msgstr "%s: ejecutó %s"
+
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: reescrito (colores: %d)"
+
+msgid "%s: too low"
+msgstr "%s: demasiado bajo"
+
+msgid "%s: would %s"
+msgstr "%s: haría %s"
 
 msgid "%s: would replace %s, which relmu did not write (needs --force)"
 msgstr "%s: se reemplazaría %s, que relmu no escribió (requiere --force)"
@@ -66,11 +184,17 @@ msgstr "%s: se reemplazaría %s, que relmu no escribió (requiere --force)"
 msgid "%s: would rewrite (%d colours)"
 msgstr "%s: se reescribiría (colores: %d)"
 
+msgid "%s: would run %s"
+msgstr "%s: ejecutaría %s"
+
 msgid "%s: would write %s"
 msgstr "%s: se escribiría %s"
 
 msgid "%s: wrote %s"
 msgstr "%s: escrito %s"
+
+msgid "(%s)."
+msgstr "(%s)."
 
 msgid "(default %s)"
 msgstr "(por defecto %s)"
@@ -81,8 +205,14 @@ msgstr "(solo lectura)"
 msgid "--%s can’t take %q"
 msgstr "--%s no admite %q"
 
+msgid "--%s is given twice; pass it once"
+msgstr "--%s se da dos veces; pásalo una vez"
+
 msgid "--%s needs a value"
 msgstr "--%s requiere un valor"
+
+msgid "--amount is the share of the second colour. --space picks the path between them: oklab (default) looks even to the eye, oklch keeps the colourfulness by turning round the hue circle, srgb mixes the raw red, green and blue numbers as old CSS did and dulls the middle."
+msgstr "--amount es la proporción del segundo color. --space elige el camino entre ellos: oklab (por defecto) se ve uniforme al ojo, oklch conserva la coloración girando por el círculo de tonos, srgb mezcla los números crudos de rojo, verde y azul como hacía el CSS antiguo y apaga el medio."
 
 msgid "--amount takes 0 to 100, not %v."
 msgstr "--amount admite de 0 a 100, no %v."
@@ -90,8 +220,20 @@ msgstr "--amount admite de 0 a 100, no %v."
 msgid "--color takes auto, always or never, not %q."
 msgstr "--color admite auto, always o never, no %q."
 
+msgid "--format takes %s, not %q."
+msgstr "--format acepta %s, no %q."
+
 msgid "--from and --to take wavelengths from %v to %v nm, --from not above --to."
 msgstr "--from y --to admiten longitudes de onda de %v a %v nm, con --from no mayor que --to."
+
+msgid "--from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply."
+msgstr "--from-colors conserva exactamente cada color dado: el más oscuro y el más claro son bg y fg (intercambiados en la variante clara), los neutros cercanos a bg sirven las etiquetas de superficie y los demás las de texto, cada color cromático su nombre de tono más cercano, y el más cromático es el acento y el tono del que se genera cada tono faltante. La lista son colores CSS separados por comas, espacios o saltos de línea; - la lee de stdin. --style y --chroma no se aplican."
+
+msgid "--from-colors needs at least 2 colours."
+msgstr "--from-colors necesita al menos 2 colores."
+
+msgid "--hook-timeout must be above zero, not %s."
+msgstr "--hook-timeout debe ser mayor que cero, no %s."
 
 msgid "--option applies to --to, not --templates."
 msgstr "--option se aplica a --to, no a --templates."
@@ -102,8 +244,17 @@ msgstr "--quiet y --verbose se anulan entre sí; indica solo una."
 msgid "--ratio needs --on <background>."
 msgstr "--ratio necesita --on <fondo>."
 
+msgid "--ratio takes 1 or more, not %v."
+msgstr "--ratio acepta 1 o más, no %v."
+
 msgid "--set takes a named set (%s), not %q."
 msgstr "--set acepta un conjunto con nombre (%s), no %q."
+
+msgid "--shell takes sh or fish, not %q."
+msgstr "--shell acepta sh o fish, no %q."
+
+msgid "--sigma takes a positive OKLab distance, not %v."
+msgstr "--sigma acepta una distancia OKLab positiva, no %v."
 
 msgid "--space takes srgb, oklab or oklch, not %q."
 msgstr "--space admite srgb, oklab u oklch, no %q."
@@ -114,8 +265,17 @@ msgstr "--step admite un número positivo de nanómetros, no %v."
 msgid "--steps takes 2 or more, not %d."
 msgstr "--steps admite 2 o más, no %d."
 
+msgid "--style and --chroma do not apply to --from-colors."
+msgstr "--style y --chroma no se aplican a --from-colors."
+
 msgid "--templates renders a Tinted Theming template repository instead of --to: every base16 and base24 template, each file at its own path under --output."
 msgstr "--templates renderiza un repositorio de plantillas de Tinted Theming en lugar de --to: cada plantilla base16 y base24, cada archivo en su propia ruta bajo --output."
+
+msgid "--templates writes one file per template; name a directory with --output."
+msgstr "--templates escribe un archivo por plantilla; indica un directorio con --output."
+
+msgid "--tier takes one of %s, not %q."
+msgstr "--tier acepta uno de %s, no %q."
 
 msgid "--to takes a colour model (%s), not %q."
 msgstr "--to acepta un modelo de color (%s), no %q."
@@ -123,26 +283,139 @@ msgstr "--to acepta un modelo de color (%s), no %q."
 msgid "--variant needs --palette."
 msgstr "--variant necesita --palette."
 
+msgid "60 % white into gold: a pastel gold"
+msgstr "60 % de blanco en oro: un oro pastel"
+
+msgid "A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart. The hue stays, so the colour keeps its character."
+msgstr "Un cambio que build hace a un color para que el texto siga siendo legible: más claro u oscuro hasta alcanzar su nivel, o un poco más cromático para que dos tonos se separen. El tono se conserva, así que el color mantiene su carácter."
+
+msgid "A check build runs before it writes anything. A hard gate failing stops the build (exit 4); a soft gate is only reported."
+msgstr "Una comprobación que build hace antes de escribir nada. Si falla una condición dura, build se detiene (salida 4); una condición blanda solo se informa."
+
+msgid "A colour as #rrggbb: red, green and blue from 00 to ff. The most common way apps store colours."
+msgstr "Un color como #rrggbb: rojo, verde y azul de 00 a ff. La forma más común en que las aplicaciones guardan colores."
+
+msgid "A colour is any CSS colour: a hex code (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) or a name (gold). Below the notations come the gamuts that hold it, its nearest names, and how readable it is as text on black and on white."
+msgstr "Un color es cualquier color CSS: un código hex (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) o un nombre (gold). Debajo de las notaciones vienen los gamuts que lo contienen, sus nombres más cercanos y su legibilidad como texto sobre negro y sobre blanco."
+
+msgid "A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue. OKLab is the same space in x/y form. relmu keeps every colour in it."
+msgstr "Un espacio de color donde pasos numéricos iguales parecen pasos iguales: L luminosidad, C croma, H tono. OKLab es el mismo espacio en forma x/y. relmu guarda cada color en él."
+
+msgid "A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme. It sees every tag as RELMU_<TAG>_HEX."
+msgstr "Un comando que la configuración del host ejecuta después de que relmu apply cambie el archivo de un destino, como uno que le dice a la aplicación que recargue su tema. Ve cada etiqueta como RELMU_<TAG>_HEX."
+
+msgid "A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes. A pack.yaml names it; relmu pack list shows what is found."
+msgstr "Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas. Un pack.yaml lo nombra; relmu pack list muestra lo encontrado."
+
+msgid "A file of rules (in CEL, a small expression language) holding the tiers, floors and gates. One of yours replaces the built-in one of the same name."
+msgstr "Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones. Uno tuyo reemplaza al integrado del mismo nombre."
+
+msgid "A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build."
+msgstr "Un formato es el archivo de tema de una aplicación (konsole, kitty, vscode …); la lista de abajo marca los que relmu también lee. --to relmu convierte cualquier tema en una paleta que puedes editar, comprobar y construir."
+
+msgid "A gamut about a quarter wider than sRGB, shown by most phones and recent laptops; its greens and reds go further."
+msgstr "Un gamut una cuarta parte más amplio que sRGB, que muestran la mayoría de los teléfonos y portátiles recientes; sus verdes y rojos llegan más lejos."
+
+msgid "A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …). relmu name finds the nearest entry of each."
+msgstr "Una lista de nombres de colores con sus colores (CSS, X11, xkcd, ISCC–NBS, Tailwind …). relmu name encuentra la entrada más cercana de cada una."
+
+msgid "A pack is a directory of add-ons that relmu finds by itself, like a plugin: app formats, rules, colour names and palettes someone shares."
+msgstr "Un paquete es un directorio de complementos que relmu encuentra por sí mismo, como un plugin: formatos de aplicaciones, reglas, nombres de colores y paletas que alguien comparte."
+
 msgid "A pack is a directory with a pack.yaml; its targets and rules subdirectories join build and convert, its names subdirectory adds named sets (*.tsv) to relmu name, and a palette in its palettes subdirectory builds as pack:<pack>/<palette>. Packs are searched in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and .relmu/packs of the nearest directory up holding .relmu; a name found twice is an error. RELMU_NO_PACKS=1 turns packs off."
 msgstr "Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, su subdirectorio names añade conjuntos con nombre (*.tsv) a relmu name, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes."
+
+msgid "A relmu YAML file: named colours, and per variant which colour serves which tag. Build turns it into every app’s theme. relmu example shows four."
+msgstr "Un archivo YAML de relmu: colores con nombre y, por variante, qué color sirve a qué etiqueta. Build lo convierte en el tema de cada aplicación. relmu example muestra cuatro."
+
+msgid "A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes."
+msgstr "Una paleta de relmu (una paleta .yaml, example:<name>, pack:<pack>/<palette> o --from relmu) se resuelve como lo hace build, ajustes incluidos, así que los archivos igualan lo que escribe build."
+
+msgid "A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app."
+msgstr "Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación."
 
 msgid "A screen cannot show pure spectral light; each colour is the most saturated sRGB colour of the light’s hue."
 msgstr "Una pantalla no puede mostrar luz espectral pura; cada color es el color sRGB más saturado del tono de la luz."
 
+msgid "A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable. The vocabulary declares many; a palette may add its own under pairs."
+msgstr "Una etiqueta de texto y el fondo sobre el que se apoya, que deben alcanzar un nivel juntos, como fg sobre bg-selection: el texto seleccionado sigue siendo legible. El vocabulario declara muchos; una paleta puede añadir los suyos bajo pairs."
+
+msgid "A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight. relmu exports it and renders Tinted Theming template repositories."
+msgstr "Un estándar de temas de 16 colores numerados (base00 … base0F) que leen cientos de plantillas de aplicaciones; base24 añade ocho. relmu lo exporta y renderiza repositorios de plantillas de Tinted Theming."
+
+msgid "A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more. relmu color prints a colour in every model it knows, and reads each back."
+msgstr "Una forma de escribir un color como números: hex, rgb(), hsl(), oklch() y muchas más. relmu color imprime un color en cada modelo que conoce y lee cada uno de vuelta."
+
+msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text."
+msgstr "Accessible Perceptual Contrast Algorithm, una medida de contraste más nueva ajustada a cómo leen las personas. Su puntuación es Lc, de 0 a unos 108; relmu imprime su magnitud, y --format json conserva el signo (negativo para texto claro sobre oscuro). Lc 75 sirve para texto de cuerpo, 60 para otro texto, 45 para texto grande o tenue."
+
+msgid "Adjusted %d colour so text stays readable."
+msgid_plural "Adjusted %d colours so text stays readable."
+msgstr[0] "%d color ajustado para que el texto siga siendo legible."
+msgstr[1] "%d colores ajustados para que el texto siga siendo legible."
+
+msgid "After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run."
+msgstr "Después de escribir, apply ejecuta los hooks de cada destino cuyo archivo cambió, en el orden de la configuración. Un hook ve cada etiqueta de la variante del destino como RELMU_<TAG>_HEX y RELMU_<TAG>_R, _G y _B (0–255), además de RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET y RELMU_OUTPUT. Sale con 8 cuando un hook falla o supera --hook-timeout; los demás hooks se ejecutan igual."
+
 msgid "Aliases:"
 msgstr "Alias:"
+
+msgid "All readable."
+msgstr "Todo legible."
+
+msgid "Also found: %s."
+msgstr "También encontrado: %s."
+
+msgid "An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme. relmu convert --help lists every format."
+msgstr "Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code. relmu convert --help lista cada formato."
+
+msgid "An image that encodes a colour mapping. Photo and video tools (GIMP, darktable, ImageMagick, ffmpeg) apply it to recolour anything the same way."
+msgstr "Una imagen que codifica una transformación de color. Herramientas de foto y vídeo (GIMP, darktable, ImageMagick, ffmpeg) la aplican para recolorear cualquier cosa de la misma manera."
 
 msgid "Asking %s for the latest release…"
 msgstr "Consultando a %s la última versión…"
 
+msgid "Backgrounds and lines"
+msgstr "Fondos y líneas"
+
+msgid "Blending two colours: mix(a, b, 20) is 20 % of b in a. In a palette or with relmu mix; OKLab by default, as CSS color-mix() offers."
+msgstr "Mezclar dos colores: mix(a, b, 20) es 20 % de b en a. En una paleta o con relmu mix; OKLab por defecto, como ofrece color-mix() de CSS."
+
+msgid "Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did."
+msgstr "Ambos extremos se incluyen. --space elige el camino: oklch (por defecto) conserva la coloración girando por el círculo de tonos, oklab va recto y puede pasar cerca del gris, srgb mezcla los números crudos como hacían los degradados CSS antiguos."
+
+msgid "Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair."
+msgstr "Ambas dicen cuán legible es el texto del primer color sobre el segundo: WCAG 2 como ratio de 1:1 a 21:1, APCA como puntuación Lc. contrast dice entonces para qué sirve el par y, para cada uso para el que es demasiado tenue, el color más cercano del mismo tono que serviría con los números que alcanza, el fondo más cercano en su lugar y el par legible más cercano."
+
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
 msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo"
+
+msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background."
+msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo."
+
+msgid "Build every palette of the host config and write all its targets"
+msgstr "Construye cada paleta de la configuración del host y escribe todos sus destinos"
+
+msgid "Build every palette of the host config and write all its targets."
+msgstr "Construye cada paleta de la configuración del host y escribe todos sus destinos."
 
 msgid "CIE"
 msgstr "CIE"
 
+msgid "CSS custom properties with your own prefix"
+msgstr "Propiedades personalizadas de CSS con tu propio prefijo"
+
+msgid "Can people with colour blindness tell %s apart?"
+msgstr "¿Pueden las personas con daltonismo distinguir %s?"
+
+msgid "Can you read text on these backgrounds?"
+msgstr "¿Puedes leer texto sobre estos fondos?"
+
 msgid "Can’t open %s: %s."
 msgstr "No se puede abrir %s: %s."
+
+msgid "Can’t print %s to a terminal: it is binary. Name a directory with --output, or redirect stdout to a file."
+msgstr "No se puede imprimir %s en una terminal: es binario. Indica un directorio con --output, o redirige stdout a un archivo."
 
 msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
 msgstr "No se puede acceder a %s: %v. Revisa la red y ejecuta relmu check-updates de nuevo."
@@ -165,8 +438,32 @@ msgstr "Revisa sus permisos con ls -l %s."
 msgid "Check the path, then run the command again."
 msgstr "Revisa la ruta y vuelve a ejecutar el comando."
 
+msgid "Checked %d colours in each of %s (%s) for readability."
+msgstr "Comprobados %d colores en cada uno de %s (%s) por legibilidad."
+
+msgid "Chroma presets, least chroma first: %s."
+msgstr "Ajustes de croma, del menos cromático al más: %s."
+
+msgid "Closest colours that are readable enough"
+msgstr "Colores más cercanos que son suficientemente legibles"
+
+msgid "Code"
+msgstr "Código"
+
 msgid "Colour commands:"
 msgstr "Comandos de color:"
+
+msgid "Colours moved into %s, the colours this app can show"
+msgstr "Colores movidos a %s, los colores que esta aplicación puede mostrar"
+
+msgid "Colours moved to meet their tier: %d."
+msgstr "Colores movidos para cumplir su nivel: %d."
+
+msgid "Colours relmu adjusted so text stays readable"
+msgstr "Colores que relmu ajustó para que el texto siga siendo legible"
+
+msgid "Colours that look almost the same"
+msgstr "Colores que se ven casi iguales"
 
 msgid "Commands:"
 msgstr "Comandos:"
@@ -198,17 +495,89 @@ msgstr "Detalles: %s"
 msgid "Documentation:"
 msgstr "Documentación:"
 
+msgid "Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation."
+msgstr "Cada color declarado recibe su pasaporte, los datos que imprime relmu color (completos con --format json). Cada variante muestra luego el gamut más amplio que necesitan sus etiquetas, sus dos nombres de tono más cercanos y si sus etiquetas de estado (error, warning, success) se mantienen separadas bajo simulación de visión del color."
+
+msgid "Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to."
+msgstr "Cada nombre dice cuán cerca está, desde igual al ojo (ΔE00 por debajo de 1, CIEDE2000) hasta lejano; --format json da los números. Los conjuntos con nombre son los integrados (CSS, X11, xkcd, ISCC–NBS, Tailwind …), archivos *.tsv en $XDG_DATA_HOME/relmu/names y el directorio names de cada paquete. Con --palette, la etiqueta más cercana de cada variante: a qué papel de tu paleta se parece más el color."
+
+msgid "Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette."
+msgstr "Cada etiqueta se convierte en RELMU_<TAG>_HEX y RELMU_<TAG>_R, _G y _B (0–255), la etiqueta en mayúsculas y cada carácter no alfanumérico como _. --shell elige sh (export NAME=value) o fish (set -gx NAME value); --format json o yaml los imprime como un solo objeto. Como build, env no imprime nada y sale con 4 cuando el texto queda por debajo de su nivel. Usa - para leer la paleta de stdin, example:<name> para una paleta de ejemplo."
+
+msgid "Every colour fits %s."
+msgstr "Cada color cabe en %s."
+
+msgid "Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png."
+msgstr "Cada color de la variante de la paleta es un destino. El método gaussiano da a cada píxel la media OKLab de los destinos ponderada por exp(−(ΔE/sigma)²), una mezcla suave; nearest lo ajusta al destino más cercano, para colores planos duros. --keep-lightness conserva la luminosidad de cada píxel, así sobrevive el sombreado. --hald escribe la misma transformación como PNG de Hald CLUT (nivel n: n² pasos por canal) que aplican GIMP, darktable, ImageMagick y ffmpeg. Las imágenes son PNG, JPEG, GIF, WebP o TIFF; el resultado es un PNG en stdout, o en --output como <image>-<palette>-<variant>.png."
+
+msgid "Every colour, before and after: relmu build %s --all"
+msgstr "Cada color, antes y después: relmu build %s --all"
+
 msgid "Every notation printed reads back as input. Models: %s."
 msgstr "Toda notación impresa se puede leer de nuevo como entrada. Modelos: %s."
+
+msgid "Every palette command takes example:<name> wherever it takes a palette file, so the examples work with no file at hand. Dusk explains every key of the palette format in a comment; Beacon shows a high-contrast variant with raised floors."
+msgstr "Cada comando de paleta acepta example:<name> donde acepte un archivo de paleta, así los ejemplos funcionan sin ningún archivo a mano. Dusk explica cada clave del formato de paleta en un comentario; Beacon muestra una variante de alto contraste con mínimos elevados."
+
+msgid "Every tag relmu knows, with its fallbacks, tier and the names editors use for it. Built in; --vocabulary replaces it."
+msgstr "Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella. Integrada; --vocabulary la reemplaza."
 
 msgid "Examples:"
 msgstr "Ejemplos:"
 
+msgid "Explain the colour and relmu words the help and reports use"
+msgstr "Explica las palabras de color y de relmu que usan la ayuda y los informes"
+
+msgid "Explain the colour and relmu words the help and reports use."
+msgstr "Explica las palabras de color y de relmu que usan la ayuda y los informes."
+
 msgid "Flags:"
 msgstr "Opciones:"
 
+msgid "For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background."
+msgstr "Para un tema que no hiciste, como uno descargado para tu terminal, cuyo texto cuesta leer sobre su fondo."
+
+msgid "For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short."
+msgstr "Para cada variante, build calcula el color de cada etiqueta (bg, fg, accent, red …): el color que la sirve, si no su alternativa, si no uno generado a partir del tono. Luego comprueba que cada etiqueta de texto siga siendo legible sobre cada fondo en el que se apoya, ajustando la luminosidad donde no alcanza."
+
+msgid "Formats (← also read by --from), with the apps relmu use themes through them:"
+msgstr "Formatos (← también leídos por --from), con las aplicaciones que relmu use tematiza a través de ellos:"
+
+msgid "Framework variables"
+msgstr "Variables de frameworks"
+
+msgid "Give a colour, a list of colours or an image: relmu generate '#eab308'."
+msgstr "Da un color, una lista de colores o una imagen: relmu generate '#eab308'."
+
+msgid "Give the colour, colours or image once: as the argument or with a --from flag, not both."
+msgstr "Da el color, los colores o la imagen una vez: como argumento o con un flag --from, no ambos."
+
 msgid "Global flags:"
 msgstr "Opciones globales:"
+
+msgid "Google’s Material Design 3 colour system, which derives a whole scheme from one seed colour. relmu generate runs it."
+msgstr "El sistema de color Material Design 3 de Google, que deriva todo un esquema de un solo color semilla. relmu generate lo ejecuta."
+
+msgid "How colourful a colour is: 0 is grey, higher is more vivid. The C of OKLCH; about 0.37 is the most a screen shows."
+msgstr "Cuán colorido es un color: 0 es gris, más alto es más vivo. La C de OKLCH; unos 0.37 es lo máximo que muestra una pantalla."
+
+msgid "How different two colours look. relmu gives two: OKLab ΔE, where about 0.02 is just noticeable, and ΔE00 (CIEDE2000), where about 1 is just noticeable."
+msgstr "Cuán diferentes se ven dos colores. relmu da dos: ΔE de OKLab, donde unos 0.02 apenas se nota, y ΔE00 (CIEDE2000), donde unos 1 apenas se nota."
+
+msgid "How light a colour looks, from 0 % (black) to 100 % (white). The L of OKLCH; relmu fixes contrast by moving lightness only."
+msgstr "Cuán claro se ve un color, de 0 % (negro) a 100 % (blanco). La L de OKLCH; relmu corrige el contraste moviendo solo la luminosidad."
+
+msgid "Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."
+msgstr "Importa el archivo como convert, mueve cada color por debajo de su nivel a la luminosidad más cercana que pasa (el croma y el tono se conservan), imprime cada movimiento en stderr y escribe el tema de vuelta en su propio formato, o en --to. Un archivo de salida va a stdout; varios necesitan --output. --format json o yaml imprime el informe en su lugar: en stderr junto al tema, o en stdout cuando --output escribe el tema en archivos. Sale con 4 y no escribe nada cuando una etiqueta o un texto sobre su fondo no puede alcanzar su nivel. Usa - con --from para leer stdin."
+
+msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
+msgstr "Importa el archivo en el formato que nombra su sufijo (o --from), conserva cada color tal como se declaró y lo exporta con --to; --to relmu escribe una paleta de relmu. Un archivo de salida va a stdout; un formato que escribe varios necesita --output, si no convert se detiene con un error de uso que los nombra antes de escribir nada. Los colores por debajo de su nivel se cuentan en stderr y nunca cambian el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin."
+
+msgid "In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too. A framework variable is written css--<property>, the CSS custom property --<property>: css--pico-primary is --pico-primary."
+msgstr "En una paleta, las etiquetas que un color cubre además de aquella bajo la que se lista: accent: {value: amber, serves: [yellow]} hace que amber sea también el yellow. Una variable de framework se escribe css--<property>, la propiedad personalizada CSS --<property>: css--pico-primary es --pico-primary."
+
+msgid "Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more."
+msgstr "Guarda tus colores en un archivo de paleta que diga para qué sirve cada color (fondo, texto, acento, error …). build comprueba que cada texto siga siendo legible sobre su fondo; use escribe el tema de cada aplicación desde la paleta y cambia la aplicación a él. Los colores sueltos tienen sus propios comandos: relmu color, contrast, mix, scale y más."
 
 msgid "List and check the packs relmu finds"
 msgstr "Lista y comprueba los paquetes que relmu encuentra"
@@ -216,11 +585,32 @@ msgstr "Lista y comprueba los paquetes que relmu encuentra"
 msgid "List and check the packs relmu finds."
 msgstr "Lista y comprueba los paquetes que relmu encuentra."
 
+msgid "List the example palettes relmu ships, or print one to start your own from"
+msgstr "Lista las paletas de ejemplo que incluye relmu, o imprime una para empezar la tuya"
+
+msgid "List the example palettes relmu ships, or print one to start your own from."
+msgstr "Lista las paletas de ejemplo que incluye relmu, o imprime una para empezar la tuya."
+
 msgid "List the packs relmu finds and where each comes from"
 msgstr "Lista los paquetes que relmu encuentra y de dónde viene cada uno"
 
 msgid "Load every target, rule pack and palette of every pack, failing on the first broken one"
 msgstr "Carga cada destino, paquete de reglas y paleta de cada paquete, y falla en el primero roto"
+
+msgid "Make a dark and light palette from a seed colour, a set of colours or an image"
+msgstr "Crea una paleta oscura y clara a partir de un color semilla, un conjunto de colores o una imagen"
+
+msgid "Make a dark and light palette from a seed colour, a set of colours or an image."
+msgstr "Crea una paleta oscura y clara a partir de un color semilla, un conjunto de colores o una imagen."
+
+msgid "Make an app’s theme meet every contrast tier, in its own format"
+msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato"
+
+msgid "Make an app’s theme meet every contrast tier, in its own format."
+msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato."
+
+msgid "Material scheme `style`"
+msgstr "esquema de Material `style`"
 
 msgid "Measure WCAG 2 and APCA contrast of a colour on a background"
 msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo"
@@ -231,6 +621,9 @@ msgstr "Mide el contraste WCAG 2 y APCA de un color sobre un fondo."
 msgid "Mix two colours like CSS color-mix()"
 msgstr "Mezcla dos colores como color-mix() de CSS"
 
+msgid "Mix two colours like CSS color-mix()."
+msgstr "Mezcla dos colores como color-mix() de CSS."
+
 msgid "Name a colour: hue name, wheel step, nearest entry of each named set and of a palette"
 msgstr "Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta"
 
@@ -240,20 +633,86 @@ msgstr "Nombra un color: nombre del tono, paso de la rueda, entrada más cercana
 msgid "Name a file instead."
 msgstr "Indica un archivo en su lugar."
 
+msgid "Name exactly one of --from-color, --from-colors and --from-image."
+msgstr "Indica exactamente uno de --from-color, --from-colors y --from-image."
+
 msgid "Name exactly one of --to and --templates."
 msgstr "Indica exactamente una de --to y --templates."
+
+msgid "Name exactly one of an image and --hald <level>."
+msgstr "Indica exactamente uno entre una imagen y --hald <level>."
+
+msgid "Name the apps to theme with --for. Found here: %s."
+msgstr "Nombra las aplicaciones a tematizar con --for. Encontradas aquí: %s."
+
+msgid "Name the apps to theme with --for; relmu found none of %s here."
+msgstr "Nombra las aplicaciones a tematizar con --for; relmu no encontró ninguna de %s aquí."
+
+msgid "Name the palette with --palette <palette.yaml>."
+msgstr "Nombra la paleta con --palette <palette.yaml>."
+
+msgid "Nearest names, closest first"
+msgstr "Nombres más cercanos, los más cercanos primero"
+
+msgid "Nearest tags of the palette"
+msgstr "Etiquetas más cercanas de la paleta"
+
+msgid "New here? relmu example lists palettes to try, relmu glossary explains every colour word."
+msgstr "¿Nuevo aquí? relmu example lista paletas para probar, relmu glossary explica cada palabra de color."
 
 msgid "No %s given; nothing to do."
 msgstr "No se indicó %s; no hay nada que hacer."
 
+msgid "No app picked; nothing to do."
+msgstr "Ninguna aplicación elegida; nada que hacer."
+
 msgid "No format claims %s; name it with --from <format>.\nRun relmu convert --help for every format."
 msgstr "Ningún formato reclama %s; indícalo con --from <format>.\nEjecuta relmu convert --help para ver todos los formatos."
+
+msgid "No generated hues."
+msgstr "No se generaron tonos."
 
 msgid "No packs found. relmu searches:"
 msgstr "No se encontró ningún paquete. relmu busca en:"
 
+msgid "None: every colour is easy to tell from the others."
+msgstr "Ninguno: cada color se distingue fácilmente de los demás."
+
+msgid "None: every colour was readable as you declared it."
+msgstr "Ninguno: cada color era legible tal como lo declaraste."
+
+msgid "Not switched: run again with --yes, or switch by hand:"
+msgstr "No cambiado: ejecuta de nuevo con --yes, o cambia a mano:"
+
+msgid "Notes"
+msgstr "Notas"
+
+msgid "Nothing was written: fix the problems above in %s, then run relmu build %s again."
+msgstr "No se escribió nada: corrige los problemas de arriba en %s y ejecuta relmu build %s de nuevo."
+
+msgid "Nothing was written: fix the problems above in %s, then run relmu use again."
+msgstr "No se escribió nada: corrige los problemas de arriba en %s y ejecuta relmu use de nuevo."
+
+msgid "Nothing was written: fix the problems above, then build again."
+msgstr "No se escribió nada: corrige los problemas de arriba y vuelve a construir."
+
+msgid "Nothing was written: fix the problems above, then run relmu apply again."
+msgstr "No se escribió nada: corrige los problemas de arriba y ejecuta relmu apply de nuevo."
+
+msgid "Nothing was written; edit the palette or name another format with --to."
+msgstr "No se escribió nada; edita la paleta o indica otro formato con --to."
+
 msgid "Nothing written."
 msgstr "No se escribió nada."
+
+msgid "One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light."
+msgstr "Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro."
+
+msgid "One palette for every app’s theme, every text readable"
+msgstr "Una paleta para el tema de cada aplicación, cada texto legible"
+
+msgid "One palette for every app’s theme, every text readable."
+msgstr "Una paleta para el tema de cada aplicación, cada texto legible."
 
 msgid "Palette commands:"
 msgstr "Comandos de paleta:"
@@ -267,17 +726,62 @@ msgstr "Infórmalo y adjunta ese archivo: %s"
 msgid "Print evenly spaced stops between two colours"
 msgstr "Imprime puntos equidistantes entre dos colores"
 
+msgid "Print evenly spaced stops between two colours."
+msgstr "Imprime puntos equidistantes entre dos colores."
+
+msgid "Print every tag of a palette variant as shell variables"
+msgstr "Imprime cada etiqueta de una variante de paleta como variables de shell"
+
+msgid "Print every tag of a palette variant as shell variables."
+msgstr "Imprime cada etiqueta de una variante de paleta como variables de shell."
+
+msgid "Print one with relmu example <name>; build one with relmu build example:<name>."
+msgstr "Imprime una con relmu example <name>; construye una con relmu build example:<name>."
+
+msgid "Print the licences and notices of the code and data relmu ships"
+msgstr "Imprime las licencias y avisos del código y los datos que incluye relmu"
+
+msgid "Print the tab-completion script for bash, zsh or fish"
+msgstr "Imprime el script de autocompletado para bash, zsh o fish"
+
+msgid "Print the tab-completion script for bash, zsh or fish."
+msgstr "Imprime el script de autocompletado para bash, zsh o fish."
+
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy"
 msgstr "Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda"
 
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy."
 msgstr "Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda."
 
+msgid "Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette."
+msgstr "Imprime un resumen con cada etiqueta y texto sobre fondo por debajo de su nivel, el informe completo con --all, o --format json, yaml o markdown. Sale con 4 cuando una etiqueta con nivel o un texto de la paleta sobre fondo queda por debajo de su nivel. Los paquetes de reglas del directorio rules reemplazan a los integrados del mismo nombre. Usa - para leer la paleta de stdin, example:<name> para una paleta de ejemplo."
+
+msgid "Problems"
+msgstr "Problemas"
+
+msgid "Put one to work in %s:"
+msgstr "Pon una a trabajar en %s:"
+
 msgid "RGB"
 msgstr "RGB"
 
+msgid "Readable as %s (%s)."
+msgstr "Legible como %s (%s)."
+
+msgid "Readable as %s and anything fainter; too faint for %s."
+msgstr "Legible como %s y cualquier cosa más tenue; demasiado tenue para %s."
+
+msgid "Readable for every use, body text included."
+msgstr "Legible para cada uso, incluido el texto de cuerpo."
+
 msgid "Reading stdin needs --from <format>."
 msgstr "Leer stdin requiere --from <format>."
+
+msgid "Recolour an image to a palette, or write the mapping as a Hald CLUT"
+msgstr "Recolorea una imagen con una paleta, o escribe la transformación como Hald CLUT"
+
+msgid "Recolour an image to a palette, or write the mapping as a Hald CLUT."
+msgstr "Recolorea una imagen con una paleta, o escribe la transformación como Hald CLUT."
 
 msgid "Replace them? (yes/no)"
 msgstr "¿Reemplazarlos? (sí/no)"
@@ -306,11 +810,32 @@ msgstr "Ejecuta %s --help para ver todas las opciones."
 msgid "Run %s <command> --help for a command’s flags."
 msgstr "Ejecuta %s <comando> --help para ver las opciones de un comando."
 
+msgid "Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin."
+msgstr "Ejecuta el esquema de color dinámico de Material sobre la semilla (una imagen da el color que su puntuador elige de ella) y escribe una paleta de relmu: superficies, texto, acento y error del esquema, los tonos de los que se genera cada tono faltante, y warning y success elegidos para que los colores de estado se mantengan separados bajo simulación de visión del color. El argumento es un color, una lista de colores o un archivo de imagen; --from-color, --from-colors y --from-image lo dicen directamente. En una terminal generate muestra los colores de la paleta por variante; por tubería, con --format yaml o hacia --output (como <name>.yaml) escribe la paleta. Sale con 4 y no escribe nada cuando una etiqueta o un texto sobre su fondo queda por debajo de su nivel. Las imágenes son PNG, JPEG, GIF, WebP o TIFF; - lee stdin."
+
+msgid "Sample text 123"
+msgstr "Texto de ejemplo 123"
+
+msgid "Save it: run the same command with > mine.yaml, then relmu use mine.yaml."
+msgstr "Guárdala: ejecuta el mismo comando con > mine.yaml, luego relmu use mine.yaml."
+
+msgid "Seeing fewer colour differences than most people. Protan (red-weak), deutan (green-weak, the most common) and tritan (blue-weak). relmu simulates each (Machado 2009) and keeps status colours apart for all three."
+msgstr "Ver menos diferencias de color que la mayoría. Protan (débil al rojo), deutan (débil al verde, la más común) y tritan (débil al azul). relmu simula cada una (Machado 2009) y mantiene separados los colores de estado para las tres."
+
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white"
 msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco"
 
 msgid "Show a colour in every colour model, its gamut and its contrast on black and white."
 msgstr "Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco."
+
+msgid "Show the help of relmu or of one command, or explain a word"
+msgstr "Muestra la ayuda de relmu o de un comando, o explica una palabra"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status colours stay apart in every kind of colour blindness."
+msgstr "Los colores de estado se mantienen separados en cada tipo de daltonismo."
 
 msgid "Stopped."
 msgstr "Detenido."
@@ -318,14 +843,86 @@ msgstr "Detenido."
 msgid "Stopping after the current file. Press Ctrl-C again to quit at once; a temporary file may stay behind."
 msgstr "Deteniendo tras el archivo actual. Pulsa Ctrl-C otra vez para salir de inmediato; puede quedar un archivo temporal."
 
+msgid "Styles: %s."
+msgstr "Estilos: %s."
+
 msgid "Subtractive"
 msgstr "Sustractivos"
+
+msgid "Switch %s to %s now? [y/N]"
+msgstr "¿Cambiar %s a %s ahora? [y/N]"
+
+msgid "Tags that carry opposite meanings, such as error, warning and success, or added and removed lines. relmu checks that people with each kind of colour blindness can still tell them apart."
+msgstr "Etiquetas con significados opuestos, como error, warning y success, o líneas añadidas y eliminadas. relmu comprueba que las personas con cada tipo de daltonismo aún puedan distinguirlas."
 
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal colours"
+msgstr "Colores de terminal"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "The 16 colours terminals name black, red, green, yellow, blue, magenta, cyan and white, each with a bright twin. Programs like ls and git colour their output with them; ansi256 adds a fixed 240-colour grid."
+msgstr "Los 16 colores que las terminales nombran black, red, green, yellow, blue, magenta, cyan y white, cada uno con su gemelo brillante. Programas como ls y git colorean su salida con ellos; ansi256 añade una rejilla fija de 240 colores."
+
+msgid "The 360° circle of hues cut into 24 steps of 15°, tagged h000, h015 … h345, for apps that ask for a hue by angle."
+msgstr "El círculo de 360° de tonos cortado en 24 pasos de 15°, etiquetados h000, h015 … h345, para aplicaciones que piden un tono por ángulo."
+
+msgid "The glossary has no entry %q. Did you mean %s?"
+msgstr "El glosario no tiene entrada %q. ¿Quisiste decir %s?"
+
+msgid "The glossary has no entry %q.\nRun relmu glossary to see every entry."
+msgstr "El glosario no tiene entrada %q.\nEjecuta relmu glossary para ver cada entrada."
+
+msgid "The glossary has no entry %q; these mention it: %s."
+msgstr "El glosario no tiene entrada %q; estas la mencionan: %s."
+
+msgid "The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score. For text: body 7:1 and Lc 75 (body text), text 4.5:1 and Lc 60, dim 3:1 and Lc 45 (faint text), legible 3:1 and Lc 30 (just legible). For code: critical 7:1 and Lc 75 (code that must stand out), structural 5.5:1 and Lc 65 (code structure), semantic 4.5:1 and Lc 60 (code meaning), contextual 3.5:1 and Lc 50 (code context), ambient 3:1 and Lc 38 (background detail), so comments may be fainter than keywords."
+msgstr "El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA. Para texto: body 7:1 y Lc 75 (texto de cuerpo), text 4.5:1 y Lc 60, dim 3:1 y Lc 45 (texto tenue), legible 3:1 y Lc 30 (apenas legible). Para código: critical 7:1 y Lc 75 (código que debe destacar), structural 5.5:1 y Lc 65 (estructura de código), semantic 4.5:1 y Lc 60 (significado del código), contextual 3.5:1 y Lc 50 (contexto del código), ambient 3:1 y Lc 38 (detalle de fondo), así los comentarios pueden ser más tenues que las palabras clave."
+
+msgid "The one colour relmu generate builds a whole palette from."
+msgstr "El único color del que relmu generate construye toda una paleta."
+
+msgid "The palette has no variant %q; it has %s."
+msgstr "La paleta no tiene la variante %q; tiene %s."
+
+msgid "The palette has no variant %s; it has %s."
+msgstr "La paleta no tiene la variante %s; tiene %s."
+
+msgid "The palette’s signature colour: links, highlights, the cursor. A tag like any other."
+msgstr "El color característico de la paleta: enlaces, resaltados, el cursor. Una etiqueta como cualquier otra."
+
+msgid "The ramp is nine shades of one colour, 100 the lightest and 900 the darkest, as design systems such as Tailwind name them; the hue stays, and chroma shrinks where a screen cannot show the shade. With --on, relmu finds instead the shade that reaches each contrast ratio on that background, for text that must stay readable."
+msgstr "La rampa son nueve matices de un color, 100 el más claro y 900 el más oscuro, como los nombran sistemas de diseño como Tailwind; el tono se conserva y el croma se reduce donde una pantalla no puede mostrar el matiz. Con --on, relmu encuentra en cambio el matiz que alcanza cada ratio de contraste sobre ese fondo, para texto que debe seguir siendo legible."
+
+msgid "The range of colours a screen or file format can show. A colour outside it is out of gamut; gamut mapping moves it to the nearest colour inside that looks alike (CSS Color 4’s method)."
+msgstr "El rango de colores que una pantalla o un formato de archivo puede mostrar. Un color fuera de él está fuera de gamut; el mapeo de gamut lo lleva al color más cercano dentro que se vea parecido (el método de CSS Color 4)."
+
+msgid "The standard colour space of screens and the web. Every hex colour is sRGB; most terminal and editor themes can hold nothing else."
+msgstr "El espacio de color estándar de las pantallas y la web. Cada color hex es sRGB; la mayoría de temas de terminal y editor no admiten otra cosa."
+
+msgid "The two numbers that make a tier: a WCAG ratio and an APCA Lc. A variant may raise them (floors: in the palette) for higher contrast."
+msgstr "Los dos números que forman un nivel: un ratio WCAG y un Lc de APCA. Una variante puede elevarlos (floors: en la paleta) para más contraste."
+
+msgid "Theme which apps? space picks, a all, enter accepts"
+msgstr "¿Qué aplicaciones tematizar? espacio elige, a todas, enter acepta"
+
+msgid "Theme your apps with a palette and switch them to it"
+msgstr "Tematiza tus aplicaciones con una paleta y cámbialas a ella"
+
+msgid "Theme your apps with a palette and switch them to it."
+msgstr "Tematiza tus aplicaciones con una paleta y cámbialas a ella."
+
+msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."
+msgstr "Luego cambia cada aplicación a la primera variante, o a --variant; las aplicaciones que siguen el ajuste claro u oscuro del sistema reciben ambas. Cambiar edita la propia configuración de la aplicación, así que use pregunta una vez en una terminal; --yes cambia sin preguntar, --dry-run muestra cada cambio y no hace ninguno. Sin --for, use ofrece las aplicaciones que encuentra en esta máquina."
+
 msgid "This is a bug. Please report it: %s"
 msgstr "Esto es un error. Infórmalo: %s"
+
+msgid "Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it."
+msgstr "Los niveles son los mínimos de los paquetes de reglas, del más estricto al más laxo (ratio WCAG / Lc APCA): body 7/75, text 4.5/60, dim 3/45, legible 3/30, y los niveles de rol sintáctico critical, structural, semantic, contextual y ambient. Con --tier, contrast comprueba ese único nivel: un par por debajo sale con 4 y muestra los colores que lo alcanzan."
 
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
 msgstr "`directorio` de plantillas de Tinted Theming que se renderiza en lugar de --to (plantillas base16 y base24)"
@@ -333,8 +930,17 @@ msgstr "`directorio` de plantillas de Tinted Theming que se renderiza en lugar d
 msgid "To add one, make a directory with a pack.yaml in any of them; see relmu pack --help."
 msgstr "Para añadir uno, crea un directorio con un pack.yaml en cualquiera de ellos; consulta relmu pack --help."
 
+msgid "Too faint for %s"
+msgstr "Demasiado tenue para %s"
+
+msgid "Too faint for any use, even %s."
+msgstr "Demasiado tenue para cualquier uso, incluso %s."
+
 msgid "Tool commands:"
 msgstr "Comandos de la herramienta:"
+
+msgid "Two palette colours, normal and bright, whose lightness and chroma every generated hue copies. Missing hues then match the palette’s character: a soft accent gives soft reds and greens. Palettes once called it soul; relmu still reads that key, with a warning."
+msgstr "Dos colores de la paleta, normal y brillante, cuya luminosidad y croma copia cada tono generado. Los tonos faltantes así coinciden con el carácter de la paleta: un acento suave da rojos y verdes suaves. Las paletas antes lo llamaban soul; relmu todavía lee esa clave, con una advertencia."
 
 msgid "Usage:"
 msgstr "Uso:"
@@ -345,17 +951,47 @@ msgstr "Variantes"
 msgid "Video"
 msgstr "Vídeo"
 
+msgid "WCAG 2 %s, APCA %s"
+msgstr "WCAG 2 %s, APCA %s"
+
+msgid "WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white). 4.5 is the usual floor for text (level AA), 7 the stricter one (AAA), 3 for large text and icons."
+msgstr "La medida de contraste de WCAG 2, de 1:1 (mismo color) a 21:1 (negro sobre blanco). 4.5 es el mínimo habitual para texto (nivel AA), 7 el más estricto (AAA), 3 para texto grande e iconos."
+
 msgid "WCAG `ratio` a step must reach on --on (repeatable; default 3, 4.5, 7)"
 msgstr "`ratio` WCAG que debe alcanzar un paso sobre --on (repetible; por defecto 3, 4.5, 7)"
 
 msgid "When the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists the palette file, build then writes every target of it, a whole file or the region between its markers; nothing is written while anything stays below its tier."
 msgstr "Cuando la configuración del host ($XDG_CONFIG_HOME/relmu/config.yaml) incluye el archivo de paleta, build escribe entonces todos sus destinos, ya sea un archivo completo o la región entre sus marcadores; no se escribe nada mientras algo quede por debajo de su nivel."
 
+msgid "Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent. The vocabulary holds the chains."
+msgstr "De dónde toma su color una etiqueta que ningún color sirve: info recurre a blue, luego a cyan, luego a accent. El vocabulario guarda las cadenas."
+
+msgid "Whether a variant is dark (light text on a dark background) or light. Apps that switch with the system read it."
+msgstr "Si una variante es oscura (texto claro sobre fondo oscuro) o clara. Las aplicaciones que cambian con el sistema lo leen."
+
+msgid "Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360. relmu names twelve hues."
+msgstr "A qué familia de color pertenece un color: red, orange, yellow, green … La H de OKLCH, un ángulo de 0 a 360. relmu nombra doce tonos."
+
+msgid "With no term, every entry. A term matches its name or another spelling (lc finds APCA, cvd finds colour-vision deficiency); relmu help <term> does the same."
+msgstr "Sin término, cada entrada. Un término coincide con su nombre u otra grafía (lc encuentra APCA, cvd encuentra colour-vision deficiency); relmu help <term> hace lo mismo."
+
+msgid "Words used here:"
+msgstr "Palabras usadas aquí:"
+
 msgid "Write it as hex (#eab308), a CSS name (gold) or a CSS function (oklch(79.5% 0.16 86)), then run the command again."
 msgstr "Escríbelo como hex (#eab308), un nombre CSS (gold) o una función CSS (oklch(79.5% 0.16 86)) y vuelve a ejecutar el comando."
 
+msgid "Wrote nothing: no app uses this palette yet. Theme %s with it:"
+msgstr "No se escribió nada: ninguna aplicación usa esta paleta todavía. Tematiza %s con ella:"
+
+msgid "Wrote nothing: no app uses this palette yet; relmu use %s --for <app> themes one."
+msgstr "No se escribió nada: ninguna aplicación usa esta paleta todavía; relmu use %s --for <app> tematiza una."
+
 msgid "`background` colour the steps must contrast with"
 msgstr "color de `fondo` con el que deben contrastar los pasos"
+
+msgid "`directory` to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout"
+msgstr "`directory` donde escribir los archivos de salida, o el `file` (una ruta con sufijo) para un formato de un solo archivo; - o nada es stdout"
 
 msgid "`directory` to write the output files into; - or none is stdout"
 msgstr "`directorio` donde escribir los archivos de salida; - o none es stdout"
@@ -363,20 +999,95 @@ msgstr "`directorio` donde escribir los archivos de salida; - o none es stdout"
 msgid "`duration` each request may take, such as 10s"
 msgstr "`duración` que puede tardar cada solicitud, como 10s"
 
+msgid "`list` of CSS colours kept as given; - reads stdin"
+msgstr "`list` de colores CSS conservados tal cual; - lee stdin"
+
+msgid "`method`: gaussian or nearest"
+msgstr "`method`: gaussian o nearest"
+
 msgid "`percent` of the second colour, 0 to 100"
 msgstr "`porcentaje` del segundo color, de 0 a 100"
+
+msgid "a CSS name, only its OKLCH notation"
+msgstr "un nombre CSS, solo su notación OKLCH"
+
+msgid "a Konsole scheme as an OpenCode theme, on stdout"
+msgstr "un esquema de Konsole como tema de OpenCode, en stdout"
+
+msgid "a hex code in every notation"
+msgstr "un código hex en cada notación"
 
 msgid "a hue takes degrees or an angle, not %q"
 msgstr "un tono admite grados o un ángulo, no %q"
 
+msgid "a little hard to read (note)"
+msgstr "un poco difícil de leer (nota)"
+
+msgid "a little hard to read: the faintest %s, aims for %s"
+msgstr "un poco difícil de leer: el más tenue %s, apunta a %s"
+
+msgid "a livelier scheme with its own name"
+msgstr "un esquema más vivo con nombre propio"
+
 msgid "a second “/”"
 msgstr "una segunda “/”"
+
+msgid "a softer blend, replacing an earlier result"
+msgstr "una mezcla más suave, que reemplaza un resultado anterior"
+
+msgid "a straight path, no turn round the hue circle"
+msgstr "un camino recto, sin giro por el círculo de tonos"
+
+msgid "a whole palette from one colour: see it, then save it"
+msgstr "una paleta entera desde un color: verla y luego guardarla"
+
+msgid "a wide-gamut red in Material’s HCT"
+msgstr "un rojo de gamut amplio en HCT de Material"
+
+msgid "add %s to %s"
+msgstr "añadir %s a %s"
+
+msgid "added %s and its apps to %s"
+msgstr "se añadió %s y sus aplicaciones a %s"
+
+msgid "against an example palette"
+msgstr "contra una paleta de ejemplo"
+
+msgid "almost the same"
+msgstr "casi lo mismo"
+
+msgid "also rewrote the other targets of %s: %s"
+msgstr "también se reescribieron los otros destinos de %s: %s"
 
 msgid "also the nearest tag of this palette `file`"
 msgstr "también la etiqueta más cercana de esta paleta `file`"
 
+msgid "an example palette as kitty themes, one per variant"
+msgstr "una paleta de ejemplo como temas de kitty, uno por variante"
+
+msgid "an example palette, no file needed"
+msgstr "una paleta de ejemplo, sin necesidad de archivo"
+
+msgid "and %d more"
+msgstr "y %d más"
+
+msgid "any theme as a relmu palette to edit and build"
+msgstr "cualquier tema como paleta de relmu para editar y construir"
+
+msgid "apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force."
+msgstr "apply construye cada paleta que la configuración del host ($XDG_CONFIG_HOME/relmu/config.yaml) lista con destinos, renderiza cada destino y luego los escribe todos. No se escribe nada cuando alguna paleta tiene texto por debajo de su nivel, cuando dos destinos escribirían el mismo archivo o la misma región de marcadores, o cuando se reemplazaría sin --force un archivo que relmu no escribió."
+
+msgid "background detail"
+msgstr "detalle de fondo"
+
 msgid "bash: add the line below to ~/.bashrc (needs the bash-completion package)."
 msgstr "bash: añade la línea de abajo a ~/.bashrc (requiere el paquete bash-completion)."
+
+msgid "blue-weak (tritan)"
+msgstr "débil al azul (tritan)"
+
+msgid "body text"
+msgstr "texto de cuerpo"
 
 msgid "brighter or purer than any real surface (Pointer)"
 msgstr "más brillante o más puro que cualquier superficie real (Pointer)"
@@ -384,17 +1095,56 @@ msgstr "más brillante o más puro que cualquier superficie real (Pointer)"
 msgid "building %s…"
 msgstr "construyendo %s…"
 
+msgid "buttons and fields"
+msgstr "botones y campos"
+
 msgid "can’t read %q as a flag"
 msgstr "no se puede leer %q como opción"
 
+msgid "check an example without saving it"
+msgstr "comprobar un ejemplo sin guardarlo"
+
+msgid "chroma `preset` every generated hue takes from the tones"
+msgstr "`preset` de croma que cada tono generado copia de los tonos"
+
+msgid "close"
+msgstr "cerca"
+
+msgid "closest readable pair: %s on %s, %s, for %s."
+msgstr "par legible más cercano: %s sobre %s, %s, para %s."
+
+msgid "code context"
+msgstr "contexto del código"
+
+msgid "code meaning"
+msgstr "significado del código"
+
+msgid "code structure"
+msgstr "estructura del código"
+
+msgid "code that must stand out"
+msgstr "código que debe destacar"
+
+msgid "colour"
+msgstr "color"
+
 msgid "colour vision"
 msgstr "visión del color"
+
+msgid "comes from"
+msgstr "viene de"
 
 msgid "command"
 msgstr "comando"
 
 msgid "converting %s…"
 msgstr "convirtiendo %s…"
+
+msgid "copied the palette to %s; edit it there"
+msgstr "se copió la paleta a %s; edítala allí"
+
+msgid "copy one to edit as your own palette"
+msgstr "copia una para editarla como tu propia paleta"
 
 msgid "declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"
 msgstr "`directorio` de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/targets)"
@@ -408,14 +1158,83 @@ msgstr "dominante %.1f nm (%.2f THz, %.3f eV), pureza %.2f"
 msgid "empty input, expected a colour"
 msgstr "entrada vacía, se esperaba un color"
 
+msgid "error:"
+msgstr "error:"
+
+msgid "every 10 nm as JSON"
+msgstr "cada 10 nm como JSON"
+
+msgid "every 50 nm across the visible range"
+msgstr "cada 50 nm por el rango visible"
+
+msgid "every base16 template of a Tinted Theming checkout"
+msgstr "cada plantilla base16 de un checkout de Tinted Theming"
+
+msgid "every colour’s passport and a summary per variant"
+msgstr "el pasaporte de cada color y un resumen por variante"
+
+msgid "every entry"
+msgstr "cada entrada"
+
+msgid "every entry as JSON, for other tools"
+msgstr "cada entrada como JSON, para otras herramientas"
+
+msgid "every flag and example of build"
+msgstr "cada flag y ejemplo de build"
+
+msgid "every pack with its version, licence and contents"
+msgstr "cada paquete con su versión, licencia y contenido"
+
+msgid "every variable as JSON"
+msgstr "cada variable como JSON"
+
+msgid "everything as JSON, for scripts"
+msgstr "todo como JSON, para scripts"
+
+msgid "exit 4 unless gold on black suits body text"
+msgstr "sale con 4 salvo que gold sobre black sirva para texto de cuerpo"
+
+msgid "exit 4 unless the pair reaches this `tier`: body, text, dim, legible, critical, structural, semantic, contextual or ambient"
+msgstr "sale con 4 a menos que el par alcance este `tier`: body, text, dim, legible, critical, structural, semantic, contextual o ambient"
+
 msgid "expected %d values, got %d"
 msgstr "se esperaban %d valores, se obtuvieron %d"
+
+msgid "faint text"
+msgstr "texto tenue"
+
+msgid "far off"
+msgstr "lejos"
 
 msgid "first wavelength in `nm`"
 msgstr "primera longitud de onda en `nm`"
 
+msgid "fish: add the line below to ~/.config/fish/config.fish."
+msgstr "fish: añade la línea de abajo a ~/.config/fish/config.fish."
+
+msgid "fits %s"
+msgstr "cabe en %s"
+
+msgid "fits none of the checked gamuts"
+msgstr "no cabe en ninguno de los gamuts comprobados"
+
+msgid "five stops from black to gold"
+msgstr "cinco puntos de negro a oro"
+
+msgid "fix it and write a kitty theme"
+msgstr "corrígelo y escribe un tema de kitty"
+
+msgid "fix writes app formats; relmu build checks a relmu palette."
+msgstr "fix escribe formatos de aplicación; relmu build comprueba una paleta relmu."
+
+msgid "fixing %s…"
+msgstr "corrigiendo %s…"
+
 msgid "flags"
 msgstr "opciones"
+
+msgid "flat colours: each pixel snaps to the nearest one of the light variant"
+msgstr "colores planos: cada píxel se ajusta al más cercano de la variante clara"
 
 msgid "for %s"
 msgstr "para %s"
@@ -423,14 +1242,65 @@ msgstr "para %s"
 msgid "format option as `key=value`, such as prefix=ember for css (repeatable)"
 msgstr "opción del formato como `clave=valor`, por ejemplo prefix=ember para css (repetible)"
 
+msgid "from %s, hue %s°"
+msgstr "de %s, tono %s°"
+
+msgid "from a pipe to stdout"
+msgstr "de una tubería a stdout"
+
+msgid "from a pipe, naming the input format"
+msgstr "de una tubería, nombrando el formato de entrada"
+
+msgid "from your wallpaper"
+msgstr "desde tu fondo de pantalla"
+
+msgid "from your wallpaper, toned down, into a directory"
+msgstr "desde tu fondo de pantalla, atenuado, a un directorio"
+
 msgid "gamut"
 msgstr "gamut"
+
+msgid "gaussian width as an OKLab `distance`"
+msgstr "ancho gaussiano como `distance` en OKLab"
+
+msgid "generating from %s…"
+msgstr "generando desde %s…"
+
+msgid "give slow hooks a minute each"
+msgstr "da un minuto a cada hook lento"
+
+msgid "green-weak (deutan)"
+msgstr "débil al verde (deutan)"
+
+msgid "hard to read"
+msgstr "difícil de leer"
+
+msgid "hard to read on bg: %s, %s"
+msgstr "difícil de leer sobre el fondo: %s, %s"
+
+msgid "hard to read: %s, %s"
+msgstr "difícil de leer: %s, %s"
+
+msgid "hard to tell apart; relmu parted them as far as it could without changing your colours. To fix: move one of them, or ignore this."
+msgstr "difíciles de distinguir; relmu los separó todo lo que pudo sin cambiar tus colores. Para corregirlo: mueve uno de ellos, o ignora esto."
+
+msgid "has %s and %s"
+msgstr "tiene %s y %s"
 
 msgid "hex needs 3, 4, 6 or 8 digits, got %d"
 msgstr "hex requiere 3, 4, 6 u 8 dígitos, hay %d"
 
+msgid "how readable is brown text on cream?"
+msgstr "¿qué tan legible es texto marrón sobre crema?"
+
+msgid "hue %s, wheel step %s"
+msgstr "tono %s, paso de rueda %s"
+
 msgid "hue name"
 msgstr "nombre del tono"
+
+msgid "hue name, wheel step and the nearest name of every set"
+msgstr "nombre de tono, paso de rueda y el nombre más cercano de cada conjunto"
 
 msgid "input `format` (default: the one claiming the file suffix)"
 msgstr "`formato` de entrada (por defecto: el que reclama el sufijo del archivo)"
@@ -438,11 +1308,50 @@ msgstr "`formato` de entrada (por defecto: el que reclama el sufijo del archivo)
 msgid "inside sRGB"
 msgstr "dentro de sRGB"
 
+msgid "install for bash, loaded in every new shell"
+msgstr "instalar para bash, cargado en cada shell nueva"
+
+msgid "install for fish, loaded in every new shell"
+msgstr "instalar para fish, cargado en cada shell nueva"
+
+msgid "install for zsh, into the first directory of fpath"
+msgstr "instalar para zsh, en el primer directorio de fpath"
+
 msgid "interpolation `space`: srgb, oklab or oklch"
 msgstr "`espacio` de interpolación: srgb, oklab u oklch"
 
+msgid "into a directory, replacing files from an earlier run"
+msgstr "a un directorio, reemplazando archivos de una ejecución anterior"
+
+msgid "is a newer relmu out?"
+msgstr "¿hay un relmu más nuevo?"
+
+msgid "is every text of an example palette readable?"
+msgstr "¿es legible cada texto de una paleta de ejemplo?"
+
+msgid "is every text of this palette readable?"
+msgstr "¿es legible cada texto de esta paleta?"
+
+msgid "is this text readable on this background, and if not, what is?"
+msgstr "¿es legible este texto sobre este fondo y, si no, qué lo es?"
+
 msgid "it is a directory"
 msgstr "es un directorio"
+
+msgid "just legible"
+msgstr "apenas legible"
+
+msgid "keep each pixel’s lightness and map only its hue and chroma"
+msgstr "conserva la luminosidad de cada píxel y transforma solo su tono y croma"
+
+msgid "keep exactly the colours you already have"
+msgstr "conserva exactamente los colores que ya tienes"
+
+msgid "keep the colourfulness through the middle"
+msgstr "conserva la coloración por el medio"
+
+msgid "keep the shading, change only the colours"
+msgstr "conserva el sombreado, cambia solo los colores"
 
 msgid "last wavelength in `nm`"
 msgstr "última longitud de onda en `nm`"
@@ -453,8 +1362,59 @@ msgstr "sale de"
 msgid "light"
 msgstr "luz"
 
+msgid "list the examples with their descriptions"
+msgstr "lista los ejemplos con sus descripciones"
+
+msgid "load every pack’s targets, rule packs, named sets and palettes"
+msgstr "carga los destinos, paquetes de reglas, conjuntos con nombre y paletas de cada paquete"
+
+msgid "load everything they hold, failing on the first broken file"
+msgstr "carga todo lo que contienen, fallando en el primer archivo roto"
+
+msgid "load the first variant into this shell"
+msgstr "carga la primera variante en esta shell"
+
 msgid "log each decision and every file read to stderr"
 msgstr "registra cada decisión y cada archivo leído en stderr"
+
+msgid "log each file as it is read"
+msgstr "registra cada archivo a medida que se lee"
+
+msgid "look alike to people who are %s"
+msgstr "se ven iguales para quien es %s"
+
+msgid "look almost the same; relmu parted them as far as it could without changing your colours"
+msgstr "se ven casi iguales; relmu los separó todo lo que pudo sin cambiar tus colores"
+
+msgid "looks like %s (%s)"
+msgstr "se parece a %s (%s)"
+
+msgid "lowest %s"
+msgstr "el más bajo %s"
+
+msgid "made darker"
+msgstr "oscurecido"
+
+msgid "made less colourful"
+msgstr "menos colorido"
+
+msgid "made lighter"
+msgstr "aclarado"
+
+msgid "made more colourful"
+msgstr "más colorido"
+
+msgid "make a Konsole scheme readable, same format"
+msgstr "hacer legible un esquema de Konsole, mismo formato"
+
+msgid "make it darker"
+msgstr "hazlo más oscuro"
+
+msgid "make it lighter"
+msgstr "hazlo más claro"
+
+msgid "make your own palette from one colour"
+msgstr "crea tu propia paleta desde un color"
 
 msgid "missing “)”"
 msgstr "falta “)”"
@@ -462,17 +1422,50 @@ msgstr "falta “)”"
 msgid "more than any checked gamut"
 msgstr "más que cualquier gamut comprobado"
 
+msgid "names only, one per line"
+msgstr "solo nombres, uno por línea"
+
 msgid "nearest name"
 msgstr "nombre más cercano"
 
+msgid "needs"
+msgstr "necesita"
+
+msgid "needs "
+msgstr "necesita "
+
+msgid "needs %s:1 and Lc %s"
+msgstr "necesita %s:1 y Lc %s"
+
+msgid "needs %s:1 and Lc %s, %s"
+msgstr "necesita %s:1 y Lc %s, %s"
+
 msgid "never prompt; fail instead when an argument is missing"
 msgstr "nunca pregunta; falla cuando falta un argumento"
+
+msgid "nine shades of orange"
+msgstr "nueve matices de naranja"
+
+msgid "no"
+msgstr "no"
+
+msgid "no colour of this hue"
+msgstr "ningún color de este tono"
 
 msgid "no flag -%s"
 msgstr "no existe la opción -%s"
 
 msgid "no flag --%s"
 msgstr "no existe la opción --%s"
+
+msgid "no hue: a grey"
+msgstr "sin tono: un gris"
+
+msgid "no lightness reaches its tier"
+msgstr "ninguna luminosidad alcanza su nivel"
+
+msgid "no shade of %s reaches %s on %s"
+msgstr "ningún matiz de %s alcanza %s sobre %s"
 
 msgid "no single wavelength (achromatic)"
 msgstr "sin longitud de onda única (acromático)"
@@ -486,11 +1479,17 @@ msgstr "no existe el archivo"
 msgid "none of the checked gamuts"
 msgstr "ninguno de los gamuts comprobados"
 
+msgid "note"
+msgstr "nota"
+
 msgid "number of stops, 2 or more"
 msgstr "número de puntos, 2 o más"
 
 msgid "on"
 msgstr "sobre"
+
+msgid "on bg"
+msgstr "sobre el fondo"
 
 msgid "on black"
 msgstr "sobre negro"
@@ -498,14 +1497,41 @@ msgstr "sobre negro"
 msgid "on white"
 msgstr "sobre blanco"
 
+msgid "one notation per line, tab-separated"
+msgstr "una notación por línea, separadas por tabulaciones"
+
+msgid "only the answer, waiting up to 30 seconds on a slow line"
+msgstr "solo la respuesta, esperando hasta 30 segundos en una línea lenta"
+
+msgid "only the colours, one per line"
+msgstr "solo los colores, uno por línea"
+
+msgid "only the greens, every 5 nm"
+msgstr "solo los verdes, cada 5 nm"
+
+msgid "only the xkcd and CSS names"
+msgstr "solo los nombres de xkcd y CSS"
+
 msgid "only this named `set`; repeat for more"
 msgstr "solo este conjunto con nombre `set`; repítelo para más"
 
 msgid "only this palette `variant`"
 msgstr "solo esta variante `variant` de la paleta"
 
+msgid "or %s as the background, %s, for %s."
+msgstr "o %s como fondo, %s, para %s."
+
+msgid "output %q leaves %s"
+msgstr "la salida %q se sale de %s"
+
+msgid "output `format` (default: the input format)"
+msgstr "`formato` de salida (por defecto: el formato de entrada)"
+
 msgid "output `format`, or relmu for a palette"
 msgstr "`formato` de salida, o relmu para una paleta"
+
+msgid "output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line"
+msgstr "formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea"
 
 msgid "outside sRGB; CSS gamut mapping gives %s (%s), ΔE %.4f"
 msgstr "fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
@@ -513,8 +1539,23 @@ msgstr "fuera de sRGB; el mapeo de gamut de CSS da %s (%s), ΔE %.4f"
 msgid "outside the spectral locus, no real light"
 msgstr "fuera del locus espectral, no es luz real"
 
+msgid "pack names only"
+msgstr "solo nombres de paquetes"
+
+msgid "palette `file` whose colours the image takes"
+msgstr "`file` de paleta cuyos colores toma la imagen"
+
+msgid "palette `name` (default: the image file name, else the nearest colour name)"
+msgstr "`name` de la paleta (por defecto: el nombre del archivo de imagen, si no el nombre de color más cercano)"
+
+msgid "palette `variant` (default: the first)"
+msgstr "`variant` de la paleta (por defecto: la primera)"
+
 msgid "permission denied"
 msgstr "permiso denegado"
+
+msgid "picked %s from the %s of %s"
+msgstr "se eligió %s de los %s de %s"
 
 msgid "print only the essential result"
 msgstr "imprime solo el resultado esencial"
@@ -522,11 +1563,38 @@ msgstr "imprime solo el resultado esencial"
 msgid "print only this colour `model`, e.g. hct or display-p3"
 msgstr "imprime solo este `modelo` de color, p. ej. hct o display-p3"
 
+msgid "print the full report: every tag, text on background, look-alike colour and adjustment"
+msgstr "imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste"
+
 msgid "print the version and exit"
 msgstr "imprime la versión y sale"
 
+msgid "problem"
+msgstr "problema"
+
+msgid "read the palette from a pipe"
+msgstr "lee la paleta de una tubería"
+
+msgid "readable"
+msgstr "legible"
+
+msgid "recolour a wallpaper to a palette"
+msgstr "recolorea un fondo de pantalla con una paleta"
+
+msgid "recolouring %s…"
+msgstr "recoloreando %s…"
+
+msgid "red and blue the way old CSS mixed them"
+msgstr "rojo y azul como los mezclaba el CSS antiguo"
+
+msgid "red-weak (protan)"
+msgstr "débil al rojo (protan)"
+
 msgid "release API to ask"
 msgstr "API de versiones a consultar"
+
+msgid "relmu %s has no Markdown output; use human, json, yaml or tsv."
+msgstr "relmu %s no tiene salida Markdown; usa human, json, yaml o tsv."
 
 msgid "relmu %s is installed; the latest release is %s."
 msgstr "relmu %s está instalado; la última versión es %s."
@@ -537,6 +1605,9 @@ msgstr "relmu %s es más reciente que la última versión, %s."
 msgid "relmu %s is the latest release."
 msgstr "relmu %s es la última versión."
 
+msgid "relmu completes bash, zsh and fish, not %q."
+msgstr "relmu completa bash, zsh y fish, no %q."
+
 msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."
 msgstr "relmu no escribió estos archivos, así que los deja como están:\n%s\nApártalos o indica --force para reemplazarlos."
 
@@ -546,23 +1617,56 @@ msgstr "relmu no escribió estos archivos:\n%s"
 msgid "relmu failed unexpectedly: %v"
 msgstr "relmu falló de forma inesperada: %v"
 
+msgid "relmu found %s here; try it with an example palette:"
+msgstr "relmu encontró %s aquí; pruébalo con una paleta de ejemplo:"
+
+msgid "relmu glossary <word> says more."
+msgstr "relmu glossary <word> dice más."
+
 msgid "relmu has no command %q. Did you mean %s?\nRun relmu --help to see every command."
 msgstr "relmu no tiene el comando %q. ¿Quisiste decir %s?\nEjecuta relmu --help para ver todos los comandos."
 
 msgid "relmu has no command %q.\nRun relmu --help to see every command."
 msgstr "relmu no tiene el comando %q.\nEjecuta relmu --help para ver todos los comandos."
 
+msgid "relmu has no command or glossary entry %q.\nRun relmu --help to see every command, relmu glossary every word."
+msgstr "relmu no tiene comando ni entrada de glosario %q.\nEjecuta relmu --help para ver cada comando, relmu glossary cada palabra."
+
+msgid "relmu has no example palette %q. Examples: %s."
+msgstr "relmu no tiene la paleta de ejemplo %q. Ejemplos: %s."
+
 msgid "relmu hit a bug and stopped."
 msgstr "relmu encontró un error y se detuvo."
+
+msgid "relmu reads %s but does not write it; name a format with --to."
+msgstr "relmu lee %s pero no lo escribe; indica un formato con --to."
 
 msgid "relmu reads no format %q.\nRun relmu convert --help for every format."
 msgstr "relmu no lee el formato %q.\nEjecuta relmu convert --help para ver todos los formatos."
 
+msgid "relmu themes no app %q. Apps: %s."
+msgstr "relmu no tematiza ninguna aplicación %q. Aplicaciones: %s."
+
+msgid "relmu use needs a palette file to list in the host config, not stdin."
+msgstr "relmu use necesita un archivo de paleta para listar en la configuración del host, no stdin."
+
 msgid "relmu writes no format %q.\nRun relmu convert --help for every format."
 msgstr "relmu no escribe el formato %q.\nEjecuta relmu convert --help para ver todos los formatos."
 
+msgid "render the targets and say which files would change and which hooks would run, without writing"
+msgstr "renderiza los destinos y dice qué archivos cambiarían y qué hooks se ejecutarían, sin escribir"
+
 msgid "render the targets and say which files would change, without writing"
 msgstr "renderiza los destinos e indica qué archivos cambiarían, sin escribir"
+
+msgid "rendering a level %d Hald CLUT…"
+msgstr "renderizando un Hald CLUT de nivel %d…"
+
+msgid "replace an earlier palette, with your own rule packs and vocabulary"
+msgstr "reemplaza una paleta anterior, con tus propios paquetes de reglas y vocabulario"
+
+msgid "replace app files relmu did not write, without asking"
+msgstr "reemplaza archivos de aplicaciones que relmu no escribió, sin preguntar"
 
 msgid "replace output files relmu did not write, without asking"
 msgstr "reemplaza los archivos de salida que relmu no escribió, sin preguntar"
@@ -570,20 +1674,185 @@ msgstr "reemplaza los archivos de salida que relmu no escribió, sin preguntar"
 msgid "replace target files relmu did not write, without asking"
 msgstr "reemplaza los archivos de destino que relmu no escribió, sin preguntar"
 
+msgid "replace theme files relmu did not write"
+msgstr "reemplaza archivos de tema que relmu no escribió"
+
+msgid "replace theme files relmu did not write, without asking"
+msgstr "reemplaza archivos de tema que relmu no escribió, sin preguntar"
+
 msgid "report which files would change, write nothing"
 msgstr "informa de qué archivos cambiarían, sin escribir nada"
+
+msgid "resolving %s…"
+msgstr "resolviendo %s…"
+
+msgid "rewrite every colour as oklch(), in place"
+msgstr "reescribe cada color como oklch(), en el lugar"
 
 msgid "rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"
 msgstr "`directorio` de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)"
 
+msgid "same as %s"
+msgstr "igual que %s"
+
+msgid "save every licence and attribution to a file"
+msgstr "guarda cada licencia y atribución en un archivo"
+
+msgid "say outright that the argument is a colour"
+msgstr "di directamente que el argumento es un color"
+
+msgid "say what would be written and switched, change nothing"
+msgstr "di qué se escribiría y cambiaría, sin cambiar nada"
+
+msgid "say which app files would change, write nothing"
+msgstr "di qué archivos de aplicaciones cambiarían, sin escribir nada"
+
+msgid "say which files would change and which hooks would run, write nothing"
+msgstr "di qué archivos cambiarían y qué hooks se ejecutarían, sin escribir nada"
+
+msgid "search matches"
+msgstr "coincidencias de búsqueda"
+
+msgid "seed `colour`, any CSS colour"
+msgstr "`colour` semilla, cualquier color CSS"
+
+msgid "seed `image` (PNG, JPEG, GIF, WebP or TIFF); - reads stdin"
+msgstr "`image` semilla (PNG, JPEG, GIF, WebP o TIFF); - lee stdin"
+
+msgid "selected text"
+msgstr "texto seleccionado"
+
+msgid "set %s=%s in %s"
+msgstr "poner %s=%s en %s"
+
+msgid "set \"theme\": %s in %s"
+msgstr "poner \"theme\": %s en %s"
+
 msgid "show this help"
 msgstr "muestra esta ayuda"
+
+msgid "show what would change, change nothing"
+msgstr "muestra qué cambiaría, sin cambiar nada"
+
+msgid "side panels"
+msgstr "paneles laterales"
+
+msgid "similar"
+msgstr "similar"
 
 msgid "smallest gamut"
 msgstr "gamut más pequeño"
 
+msgid "start from an example: copied to edit, then used"
+msgstr "empieza desde un ejemplo: copiado para editar y luego usado"
+
+msgid "start your own palette from an example, then tidy it"
+msgstr "empieza tu propia paleta desde un ejemplo y luego ordénala"
+
+msgid "stop a hook still running after this `duration`"
+msgstr "detén un hook que siga ejecutándose tras esta `duration`"
+
+msgid "switch the apps without asking"
+msgstr "cambia las aplicaciones sin preguntar"
+
+msgid "switch to the light variant"
+msgstr "cambia a la variante clara"
+
+msgid "switched: %s=%s in %s"
+msgstr "cambiado: %s=%s en %s"
+
+msgid "switched: \"theme\": %s in %s"
+msgstr "cambiado: \"theme\": %s en %s"
+
+msgid "switched: added %s to %s"
+msgstr "cambiado: se añadió %s a %s"
+
 msgid "temperature"
 msgstr "temperatura"
+
+msgid "terminal black, a common background"
+msgstr "negro de terminal, un fondo común"
+
+msgid "text"
+msgstr "texto"
+
+msgid "the `apps` to add and switch, comma-separated (default: ask among the apps found)"
+msgstr "las `apps` a añadir y cambiar, separadas por comas (por defecto: preguntar entre las aplicaciones encontradas)"
+
+msgid "the `shell` syntax: sh or fish"
+msgstr "la sintaxis de `shell`: sh o fish"
+
+msgid "the `variant` apps switch to (default: the first)"
+msgstr "la `variant` a la que cambian las aplicaciones (por defecto: la primera)"
+
+msgid "the `variant` to print: a name, dark or light (default the palette’s first)"
+msgstr "la `variant` a imprimir: un nombre, dark o light (por defecto la primera de la paleta)"
+
+msgid "the blues readable on white at 3, 4.5 and 7 to 1"
+msgstr "los azules legibles sobre blanco a 3, 4.5 y 7 a 1"
+
+msgid "the colour list from a pipe"
+msgstr "la lista de colores desde una tubería"
+
+msgid "the current line"
+msgstr "la línea actual"
+
+msgid "the default ratios on a dark background"
+msgstr "los ratios por defecto sobre un fondo oscuro"
+
+msgid "the full passports as JSON"
+msgstr "los pasaportes completos como JSON"
+
+msgid "the full report: every tag, text on background and adjustment"
+msgstr "el informe completo: cada etiqueta, texto sobre fondo y ajuste"
+
+msgid "the light variant for fish, saved to source later"
+msgstr "la variante clara para fish, guardada para cargarla después"
+
+msgid "the main background"
+msgstr "el fondo principal"
+
+msgid "the nearest tag of a palette, dark variant only"
+msgstr "la etiqueta más cercana de una paleta, solo la variante oscura"
+
+msgid "the numbers alone, tab-separated, for scripts"
+msgstr "solo los números, separados por tabulaciones, para scripts"
+
+msgid "the report as JSON, for scripts"
+msgstr "el informe como JSON, para scripts"
+
+msgid "the same as JSON, for scripts"
+msgstr "lo mismo como JSON, para scripts"
+
+msgid "the same mapping as a Hald CLUT for GIMP, darktable or ffmpeg"
+msgstr "la misma transformación como Hald CLUT para GIMP, darktable o ffmpeg"
+
+msgid "the same through help, by another spelling"
+msgstr "lo mismo mediante help, con otra grafía"
+
+msgid "the same to the eye"
+msgstr "igual al ojo"
+
+msgid "theme every app the host config lists"
+msgstr "tematiza cada aplicación que lista la configuración del host"
+
+msgid "theme kitty and Zed with your palette"
+msgstr "tematiza kitty y Zed con tu paleta"
+
+msgid "theme kitty with it and switch kitty to it"
+msgstr "tematiza kitty con ella y cambia kitty a ella"
+
+msgid "to switch %s: %s"
+msgstr "para cambiar %s: %s"
+
+msgid "too dark"
+msgstr "demasiado oscuro"
+
+msgid "too light"
+msgstr "demasiado claro"
+
+msgid "try an example palette, no file needed"
+msgstr "prueba una paleta de ejemplo, sin archivo"
 
 msgid "unexpected %q after alpha"
 msgstr "%q inesperado tras el alfa"
@@ -597,14 +1866,71 @@ msgstr "espacio de color %q desconocido en color()"
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr "función %q desconocida, se esperaba un modelo de color como rgb, hsl, oklch o lab"
 
+msgid "unreachable"
+msgstr "inalcanzable"
+
+msgid "use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is."
+msgstr "use escribe cada variante de la paleta como los archivos de tema de cada aplicación, en el lugar donde la aplicación los lee, y añade la paleta y esos destinos a la configuración del host, para que un relmu build posterior los reescriba. Cada destino que la configuración del host ya lista para la paleta también se reescribe, manteniendo todas sus aplicaciones en el mismo tema; --for elige las aplicaciones añadidas y cambiadas. Una paleta de ejemplo o de paquete se copia primero a $XDG_CONFIG_HOME/relmu/palettes/ para que la edites; tu propio archivo se queda donde está."
+
+msgid "using your copy %s"
+msgstr "usando tu copia %s"
+
+msgid "variant %s"
+msgstr "variante %s"
+
 msgid "vocabulary `file` instead of the embedded one"
 msgstr "`archivo` de vocabulario en lugar del integrado"
 
 msgid "waiting for the answer…"
 msgstr "esperando la respuesta…"
 
+msgid "warning:"
+msgstr "advertencia:"
+
+msgid "what a word means, as relmu glossary says"
+msgstr "qué significa una palabra, como dice relmu glossary"
+
+msgid "what tier and tone mean"
+msgstr "qué significan nivel y tono"
+
 msgid "when to colour the output"
 msgstr "cuándo colorear la salida"
+
+msgid "which files would change, writing nothing"
+msgstr "qué archivos cambiarían, sin escribir nada"
+
+msgid "which packs relmu finds, and where"
+msgstr "qué paquetes encuentra relmu y dónde"
+
+msgid "with your own rule packs and vocabulary"
+msgstr "con tus propios paquetes de reglas y vocabulario"
+
+msgid "with your own rule packs, targets and vocabulary"
+msgstr "con tus propios paquetes de reglas, destinos y vocabulario"
+
+msgid "with your own targets, rule packs and vocabulary"
+msgstr "con tus propios destinos, paquetes de reglas y vocabulario"
+
+msgid "with your own vocabulary of tags"
+msgstr "con tu propio vocabulario de etiquetas"
+
+msgid "would add %s and its apps to %s"
+msgstr "añadiría %s y sus aplicaciones a %s"
+
+msgid "would also rewrite the other targets of %s: %s"
+msgstr "también reescribiría los otros destinos de %s: %s"
+
+msgid "would copy the palette to %s"
+msgstr "copiaría la paleta a %s"
+
+msgid "write a Hald CLUT of this `level` (2…16) instead of recolouring an image"
+msgstr "escribe un Hald CLUT de este `level` (2…16) en vez de recolorear una imagen"
+
+msgid "write the files but run no hook"
+msgstr "escribe los archivos pero no ejecutes ningún hook"
+
+msgid "write the targets but run none of their hooks"
+msgstr "escribe los destinos pero no ejecutes ninguno de sus hooks"
 
 msgid "wrote %s"
 msgstr "escrito %s"
@@ -612,26 +1938,14 @@ msgstr "escrito %s"
 msgid "yes"
 msgstr "sí"
 
+msgid "your %s"
+msgstr "tu %s"
+
+msgid "your %s (%s)"
+msgstr "tu %s (%s)"
+
+msgid "your %s, the nearest to its hue"
+msgstr "tu %s, el más cercano a su tono"
+
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: añade la línea de abajo a ~/.zshrc, después de compinit."
-
-msgid "Colours moved to meet their tier: %d."
-msgstr "Colores movidos para cumplir su nivel: %d."
-
-msgid "fixing %s…"
-msgstr "corrigiendo %s…"
-
-msgid "fix writes app formats; relmu build checks a relmu palette."
-msgstr "fix escribe formatos de aplicación; relmu build comprueba una paleta relmu."
-
-msgid "Make an app’s theme meet every contrast tier, in its own format."
-msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato."
-
-msgid "Make an app’s theme meet every contrast tier, in its own format"
-msgstr "Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato"
-
-msgid "output `format` (default: the input format)"
-msgstr "`formato` de salida (por defecto: el formato de entrada)"
-
-msgid "relmu reads %s but does not write it; name a format with --to."
-msgstr "relmu lee %s pero no lo escribe; indica un formato con --to."

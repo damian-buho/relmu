@@ -7,21 +7,21 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu gradient --help
-Print evenly spaced stops between two colours.
+Imprime puntos equidistantes entre dos colores.
 
-Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did.
+Ambos extremos se incluyen. --space elige el camino: oklch (por defecto) conserva la coloración girando por el círculo de tonos, oklab va recto y puede pasar cerca del gris, srgb mezcla los números crudos como hacían los degradados CSS antiguos.
 
-Words used here:
-  OKLCH  A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB   The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  OKLCH  Un espacio de color donde pasos numéricos iguales parecen pasos iguales: L luminosidad, C croma, H tono.
+  sRGB   El espacio de color estándar de las pantallas y la web.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # five stops from black to gold
+  # cinco puntos de negro a oro
   relmu gradient black gold --steps 5
-  # a straight path, no turn round the hue circle
+  # un camino recto, sin giro por el círculo de tonos
   relmu gradient red cyan --space oklab
-  # only the colours, one per line
+  # solo los colores, uno por línea
   relmu gradient '#0c0e12' '#93a3c8' --steps 4 --quiet
 
 Uso:

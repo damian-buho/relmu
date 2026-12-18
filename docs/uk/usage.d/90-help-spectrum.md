@@ -11,16 +11,16 @@ $ relmu spectrum --help
 
 Екран не може показати чисте спектральне світло; кожен колір — це найнасиченіший колір sRGB відтінку цього світла.
 
-Words used here:
-  sRGB  The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  sRGB  Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # every 50 nm across the visible range
+  # кожні 50 нм по видимому діапазону
   relmu spectrum --step 50
-  # only the greens, every 5 nm
+  # лише зелені, кожні 5 нм
   relmu spectrum --from 495 --to 570 --step 5
-  # every 10 nm as JSON
+  # кожні 10 нм як JSON
   relmu spectrum --format json
 
 Використання:

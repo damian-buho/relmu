@@ -9,32 +9,32 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu fix --help
 Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі.
 
-For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.
+Для теми, яку ви не робили, як-от завантаженої для термінала, чий текст важко читати на її тлі.
 
-Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
+Імпортує файл так само, як convert, переносить кожен колір нижче його рівня на найближчу світлоту, що проходить (насиченість і відтінок зберігаються), друкує кожен перенос у stderr і записує тему назад у її власному форматі або у --to. Один вихідний файл іде в stdout, кільком потрібен --output. --format json або yaml натомість друкує звіт: у stderr поряд із темою або в stdout, коли --output пише тему у файли. Завершується з кодом 4 і нічого не пише, коли тег або текст на його тлі не може сягнути свого рівня. Використайте - з --from, щоб читати stdin.
 
-Words used here:
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  lightness           How light a colour looks, from 0 % (black) to 100 % (white).
-  chroma              How colourful a colour is: 0 is grey, higher is more vivid.
-  hue                 Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tier                Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  tag                 Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  text on background  Текстовий тег і тло, на якому він лежить, які разом мають сягнути рівня, як-от fg на bg-selection: виділений текст лишається читабельним.
+  lightness           Наскільки світлим виглядає колір: від 0 % (чорний) до 100 % (білий).
+  chroma              Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  hue                 До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  target              Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  rule pack           Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary          Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # make a Konsole scheme readable, same format
+  # зробити схему Konsole читабельною, той самий формат
   relmu fix ember-dark.colorscheme > ember-fixed.colorscheme
-  # fix it and write a kitty theme
+  # виправте його й запишіть тему kitty
   relmu fix ember-dark.colorscheme --to kitty
-  # from a pipe, naming the input format
+  # з конвеєра, називаючи вхідний формат
   relmu fix --from konsole - < ember-dark.colorscheme
-  # into a directory, replacing files from an earlier run
+  # у каталог, замінюючи файли з попереднього запуску
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
-  # with your own targets, rule packs and vocabulary
+  # з вашими цілями, пакетами правил і словником
   relmu fix ember-dark.colorscheme --targets targets/ --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:

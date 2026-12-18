@@ -9,29 +9,29 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu name --help
 Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta.
 
-Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to.
+Cada nombre dice cuán cerca está, desde igual al ojo (ΔE00 por debajo de 1, CIEDE2000) hasta lejano; --format json da los números. Los conjuntos con nombre son los integrados (CSS, X11, xkcd, ISCC–NBS, Tailwind …), archivos *.tsv en $XDG_DATA_HOME/relmu/names y el directorio names de cada paquete. Con --palette, la etiqueta más cercana de cada variante: a qué papel de tu paleta se parece más el color.
 
-Words used here:
-  hue         Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  hue wheel   The 360° circle of hues cut into 24 steps of 15°, tagged h000, h015 … h345, for apps that ask for a hue by angle.
-  named set   A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
-  ΔE          How different two colours look.
-  pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  hue         A qué familia de color pertenece un color: red, orange, yellow, green … La H de OKLCH, un ángulo de 0 a 360.
+  hue wheel   El círculo de 360° de tonos cortado en 24 pasos de 15°, etiquetados h000, h015 … h345, para aplicaciones que piden un tono por ángulo.
+  named set   Una lista de nombres de colores con sus colores (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  ΔE          Cuán diferentes se ven dos colores.
+  pack        Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas.
+  tag         Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  variant     Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+  vocabulary  Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # hue name, wheel step and the nearest name of every set
+  # nombre de tono, paso de rueda y el nombre más cercano de cada conjunto
   relmu name '#eab308'
-  # only the xkcd and CSS names
+  # solo los nombres de xkcd y CSS
   relmu name gold --set xkcd --set css
-  # the nearest tag of a palette, dark variant only
+  # la etiqueta más cercana de una paleta, solo la variante oscura
   relmu name '#e0a030' --palette ember.yaml --variant dark
-  # against an example palette
+  # contra una paleta de ejemplo
   relmu name '#3b82f6' --palette example:dusk
-  # with your own vocabulary of tags
+  # con tu propio vocabulario de etiquetas
   relmu name teal --palette ember.yaml --vocabulary vocabulary.yaml
 
 Uso:

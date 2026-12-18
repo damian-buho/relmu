@@ -11,16 +11,16 @@ Imprime el espectro visible: el color, la frecuencia y la energía del fotón de
 
 Una pantalla no puede mostrar luz espectral pura; cada color es el color sRGB más saturado del tono de la luz.
 
-Words used here:
-  sRGB  The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  sRGB  El espacio de color estándar de las pantallas y la web.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # every 50 nm across the visible range
+  # cada 50 nm por el rango visible
   relmu spectrum --step 50
-  # only the greens, every 5 nm
+  # solo los verdes, cada 5 nm
   relmu spectrum --from 495 --to 570 --step 5
-  # every 10 nm as JSON
+  # cada 10 nm como JSON
   relmu spectrum --format json
 
 Uso:

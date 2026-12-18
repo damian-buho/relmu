@@ -17,7 +17,13 @@ import (
 //go:embed locale/*.po
 var catalogs embed.FS
 
-var active map[string]string
+// Catalog is one language’s messages: singulars by msgid, plural forms by their singular msgid.
+type Catalog struct {
+	Messages map[string]string
+	Plurals  map[string][]string
+}
+
+var active *Catalog
 
 var current = "en"
 
@@ -51,7 +57,7 @@ func pick(getenv func(string) string) string {
 }
 
 // Load reads one embedded catalog, keyed by msgid; empty translations are left out.
-func Load(lang string) (map[string]string, error) {
+func Load(lang string) (*Catalog, error) {
 	f, err := catalogs.Open("locale/" + lang + ".po")
 	if err != nil {
 		return nil, err
@@ -72,8 +78,10 @@ func Languages() []string {
 
 // T translates msgid into the active language, falling back to the English msgid.
 func T(msgid string) string {
-	if s, ok := active[msgid]; ok {
-		return s
+	if active != nil {
+		if s, ok := active.Messages[msgid]; ok {
+			return s
+		}
 	}
 	return msgid
 }
@@ -81,17 +89,65 @@ func T(msgid string) string {
 // Tf translates format, then formats it with a.
 func Tf(format string, a ...any) string { return fmt.Sprintf(T(format), a...) }
 
-func parsePO(r fs.File) (map[string]string, error) {
-	out := map[string]string{}
-	var id, str strings.Builder
+// Tn translates a message counted by n: the catalog’s plural form of one when it has them, else one or many in English.
+func Tn(n int, one, many string) string {
+	if active != nil {
+		if forms, ok := active.Plurals[one]; ok {
+			if i := pluralForm(current, n); i < len(forms) && forms[i] != "" {
+				return fmt.Sprintf(forms[i], n)
+			}
+		}
+	}
+	if n == 1 {
+		return fmt.Sprintf(T(one), n)
+	}
+	return fmt.Sprintf(T(many), n)
+}
+
+// pluralForm picks the catalog form of n: Spanish is one/other, Ukrainian one/few/many (CLDR). A new language adds its rule.
+func pluralForm(lang string, n int) int {
+	if lang == "uk" {
+		switch {
+		case n%10 == 1 && n%100 != 11:
+			return 0
+		case n%10 >= 2 && n%10 <= 4 && (n%100 < 10 || n%100 >= 20):
+			return 1
+		}
+		return 2
+	}
+	if n == 1 {
+		return 0
+	}
+	return 1
+}
+
+func parsePO(r fs.File) (*Catalog, error) {
+	out := &Catalog{Messages: map[string]string{}, Plurals: map[string][]string{}}
+	var id, plural strings.Builder
+	var str strings.Builder
+	var forms []*strings.Builder
 	var cur *strings.Builder
+	var pluralSeen bool
 	flush := func() {
-		if id.Len() > 0 && str.Len() > 0 {
-			out[id.String()] = str.String()
+		switch {
+		case id.Len() == 0:
+		case pluralSeen:
+			translated := make([]string, len(forms))
+			for i, b := range forms {
+				translated[i] = b.String()
+			}
+			if strings.Join(translated, "") != "" {
+				out.Plurals[id.String()] = translated
+			}
+		case str.Len() > 0:
+			out.Messages[id.String()] = str.String()
 		}
 		id.Reset()
+		plural.Reset()
 		str.Reset()
+		forms = nil
 		cur = nil
+		pluralSeen = false
 	}
 	sc := bufio.NewScanner(r)
 	for n := 1; sc.Scan(); n++ {
@@ -100,9 +156,25 @@ func parsePO(r fs.File) (map[string]string, error) {
 		switch {
 		case line == "" || strings.HasPrefix(line, "#"):
 			continue
+		case strings.HasPrefix(line, "msgid_plural "):
+			pluralSeen = true
+			cur, rest = &plural, strings.TrimPrefix(line, "msgid_plural ")
 		case strings.HasPrefix(line, "msgid "):
 			flush()
 			cur, rest = &id, strings.TrimPrefix(line, "msgid ")
+		case strings.HasPrefix(line, "msgstr["):
+			end := strings.IndexByte(line, ']')
+			if end < 0 {
+				return nil, fmt.Errorf("line %d: %q needs a ]", n, line)
+			}
+			i, err := strconv.Atoi(line[len("msgstr["):end])
+			if err != nil || i < 0 {
+				return nil, fmt.Errorf("line %d: bad plural index in %q", n, line)
+			}
+			for len(forms) <= i {
+				forms = append(forms, &strings.Builder{})
+			}
+			cur, rest = forms[i], strings.TrimSpace(line[end+1:])
 		case strings.HasPrefix(line, "msgstr "):
 			cur, rest = &str, strings.TrimPrefix(line, "msgstr ")
 		case cur == nil:

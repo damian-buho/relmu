@@ -7,64 +7,64 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu generate --help
-Make a dark and light palette from a seed colour, a set of colours or an image.
+Crea una paleta oscura y clara a partir de un color semilla, un conjunto de colores o una imagen.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Ejecuta el esquema de color dinámico de Material sobre la semilla (una imagen da el color que su puntuador elige de ella) y escribe una paleta de relmu: superficies, texto, acento y error del esquema, los tonos de los que se genera cada tono faltante, y warning y success elegidos para que los colores de estado se mantengan separados bajo simulación de visión del color. El argumento es un color, una lista de colores o un archivo de imagen; --from-color, --from-colors y --from-image lo dicen directamente. En una terminal generate muestra los colores de la paleta por variante; por tubería, con --format yaml o hacia --output (como <name>.yaml) escribe la paleta. Sale con 4 y no escribe nada cuando una etiqueta o un texto sobre su fondo queda por debajo de su nivel. Las imágenes son PNG, JPEG, GIF, WebP o TIFF; - lee stdin.
 
---from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
+--from-colors conserva exactamente cada color dado: el más oscuro y el más claro son bg y fg (intercambiados en la variante clara), los neutros cercanos a bg sirven las etiquetas de superficie y los demás las de texto, cada color cromático su nombre de tono más cercano, y el más cromático es el acento y el tono del que se genera cada tono faltante. La lista son colores CSS separados por comas, espacios o saltos de línea; - la lee de stdin. --style y --chroma no se aplican.
 
-Styles: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
-Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
+Estilos: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
+Ajustes de croma, del menos cromático al más: industrial, subtle, muted, normal, vibrant.
 
-Words used here:
-  seed colour               The one colour relmu generate builds a whole palette from.
-  Material                  Google’s Material Design 3 colour system, which derives a whole scheme from one seed colour.
-  tone                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  chroma                    How colourful a colour is: 0 is grey, higher is more vivid.
-  tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  tier                      The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  text on background        A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  status colours            Tags that carry opposite meanings, such as error, warning and success, or added and removed lines.
-  variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  colour-vision deficiency  Seeing fewer colour differences than most people.
-  rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary                Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  seed colour               El único color del que relmu generate construye toda una paleta.
+  Material                  El sistema de color Material Design 3 de Google, que deriva todo un esquema de un solo color semilla.
+  tone                      Dos colores de la paleta, normal y brillante, cuya luminosidad y croma copia cada tono generado.
+  chroma                    Cuán colorido es un color: 0 es gris, más alto es más vivo.
+  tag                       Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  serves                    En una paleta, las etiquetas que un color cubre además de aquella bajo la que se lista: accent: {value: amber, serves: [yellow]} hace que amber sea también el yellow.
+  hue                       A qué familia de color pertenece un color: red, orange, yellow, green … La H de OKLCH, un ángulo de 0 a 360.
+  tier                      El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
+  text on background        Una etiqueta de texto y el fondo sobre el que se apoya, que deben alcanzar un nivel juntos, como fg sobre bg-selection: el texto seleccionado sigue siendo legible.
+  status colours            Etiquetas con significados opuestos, como error, warning y success, o líneas añadidas y eliminadas.
+  variant                   Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+  colour-vision deficiency  Ver menos diferencias de color que la mayoría.
+  rule pack                 Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  vocabulary                Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # a whole palette from one colour: see it, then save it
+  # una paleta entera desde un color: verla y luego guardarla
   relmu generate '#eab308' > mine.yaml
-  # from your wallpaper
+  # desde tu fondo de pantalla
   relmu generate wallpaper.png
-  # say outright that the argument is a colour
+  # di directamente que el argumento es un color
   relmu generate --from-color '#eab308'
-  # a livelier scheme with its own name
+  # un esquema más vivo con nombre propio
   relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml
-  # from your wallpaper, toned down, into a directory
+  # desde tu fondo de pantalla, atenuado, a un directorio
   relmu generate --from-image wallpaper.png --chroma muted --output palettes/
-  # keep exactly the colours you already have
+  # conserva exactamente los colores que ya tienes
   relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember
-  # the colour list from a pipe
+  # la lista de colores desde una tubería
   printf '#1b1b1f\n#f7f3ea\n#e07a3f\n' | relmu generate --from-colors - --name Ember
-  # replace an earlier palette, with your own rule packs and vocabulary
+  # reemplaza una paleta anterior, con tus propios paquetes de reglas y vocabulario
   relmu generate --from-color teal --output palettes/ --force --rules rules/ --vocabulary vocabulary.yaml
 
 Uso:
   relmu generate [<colour> | <colours> | <image>] [flags]
 
 Opciones:
-      --from-color colour   seed colour, any CSS colour
-      --from-colors list    list of CSS colours kept as given; - reads stdin
-      --from-image image    seed image (PNG, JPEG, GIF, WebP or TIFF); - reads stdin
+      --from-color colour   colour semilla, cualquier color CSS
+      --from-colors list    list de colores CSS conservados tal cual; - lee stdin
+      --from-image image    image semilla (PNG, JPEG, GIF, WebP o TIFF); - lee stdin
   -o, --output directorio   directorio donde escribir los archivos de salida; - o none es stdout
-      --chroma preset       chroma preset every generated hue takes from the tones (por defecto normal)
+      --chroma preset       preset de croma que cada tono generado copia de los tonos (por defecto normal)
   -f, --force               reemplaza los archivos de salida que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
-      --name name           palette name (default: the image file name, else the nearest colour name)
+      --name name           name de la paleta (por defecto: el nombre del archivo de imagen, si no el nombre de color más cercano)
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)
-      --style style         Material scheme style (por defecto tonal-spot)
+      --style style         esquema de Material style (por defecto tonal-spot)
       --vocabulary archivo  archivo de vocabulario en lugar del integrado
 
 Opciones globales:

@@ -7,20 +7,20 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu --help
-One palette for every app’s theme, every text readable.
+Одна палітра для теми кожного застосунку, кожен текст читабельний.
 
-Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more.
+Тримайте кольори в одному файлі палітри, що каже, для чого кожен колір (тло, текст, акцент, помилка …). build перевіряє, що кожен текст лишається читабельним на своєму тлі; use пише тему кожного застосунку з палітри й перемикає застосунок на неї. Окремі кольори мають власні команди: relmu color, contrast, mix, scale та інші.
 
-New here? relmu example lists palettes to try, relmu glossary explains every colour word.
+Уперше тут? relmu example перелічує палітри для спроби, relmu glossary пояснює кожне слово про колір.
 
 Приклади:
-  # is every text of an example palette readable?
+  # чи кожен текст прикладу палітри читабельний?
   relmu build example:dusk
-  # theme kitty with it and switch kitty to it
+  # оформи kitty нею й перемкни kitty на неї
   relmu use example:dusk --for kitty --yes
-  # make your own palette from one colour
+  # створіть власну палітру з одного кольору
   relmu generate '#eab308' > mine.yaml
-  # is this text readable on this background, and if not, what is?
+  # чи цей текст читабельний на цьому тлі, а якщо ні — то який?
   relmu contrast '#999' white
 
 Використання:
@@ -36,28 +36,28 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   spectrum  Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі
 
 Команди палітри:
-  apply     Build every palette of the host config and write all its targets
+  apply     Збирає кожну палітру конфігурації хоста й записує всі її цілі
   build     Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує
   convert   Перетворює тему застосунку в інший формат, колір за кольором
-  env       Print every tag of a palette variant as shell variables
-  example   List the example palettes relmu ships, or print one to start your own from
+  env       Друкує кожен тег варіанта палітри як змінні оболонки
+  example   Перелічує приклади палітр, які постачає relmu, або друкує одну, щоб почати свою
   fix       Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі
   fmt       Переписує кожен колір палітри як канонічний oklch()
-  generate  Make a dark and light palette from a seed colour, a set of colours or an image
+  generate  Створює темну й світлу палітру з початкового кольору, набору кольорів або зображення
   inspect   Описує кожен колір палітри та підсумовує кожен варіант
   pack      Показує й перевіряє пакети, які знаходить relmu
-  recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
-  use       Theme your apps with a palette and switch them to it
+  recolor   Перефарбовує зображення в палітру або записує відображення як Hald CLUT
+  use       Оформлює ваші застосунки палітрою й перемикає їх на неї
 
 Команди інструментів:
   check-updates  Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)
-  completion     Print the tab-completion script for bash, zsh or fish
-  glossary       Explain the colour and relmu words the help and reports use
-  help           Show the help of relmu or of one command, or explain a word
-  notices        Print the licences and notices of the code and data relmu ships
+  completion     Виводить скрипт автодоповнення для bash, zsh або fish
+  glossary       Пояснює слова про колір і relmu, які вживають довідка та звіти
+  help           Показує довідку relmu або однієї команди, або пояснює слово
+  notices        Друкує ліцензії та повідомлення про код і дані, які постачає relmu
 
 Прапорці:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
       --color auto|always|never              коли розфарбовувати вивід (типово auto)
   -h, --help                                 показати цю довідку

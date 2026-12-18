@@ -9,22 +9,22 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu pack --help
 Lista y comprueba los paquetes que relmu encuentra.
 
-A pack is a directory of add-ons that relmu finds by itself, like a plugin: app formats, rules, colour names and palettes someone shares.
+Un paquete es un directorio de complementos que relmu encuentra por sí mismo, como un plugin: formatos de aplicaciones, reglas, nombres de colores y paletas que alguien comparte.
 
 Un paquete es un directorio con un pack.yaml; sus subdirectorios targets y rules se suman a build y convert, su subdirectorio names añade conjuntos con nombre (*.tsv) a relmu name, y una paleta en su subdirectorio palettes se construye como pack:<pack>/<palette>. Los paquetes se buscan en $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs y .relmu/packs del directorio superior más cercano que contenga .relmu; un nombre que aparece dos veces es un error. RELMU_NO_PACKS=1 desactiva los paquetes.
 
-Words used here:
-  pack       A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  target     An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack  A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  named set  A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
-  palette    A relmu YAML file: named colours, and per variant which colour serves which tag.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  pack       Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas.
+  target     Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  rule pack  Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  named set  Una lista de nombres de colores con sus colores (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  palette    Un archivo YAML de relmu: colores con nombre y, por variante, qué color sirve a qué etiqueta.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # which packs relmu finds, and where
+  # qué paquetes encuentra relmu y dónde
   relmu pack list
-  # load everything they hold, failing on the first broken file
+  # carga todo lo que contienen, fallando en el primer archivo roto
   relmu pack check
 
 Uso:

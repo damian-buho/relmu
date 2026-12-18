@@ -10,9 +10,9 @@ $ relmu pack check --help
 Завантажує кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному.
 
 Приклади:
-  # load every pack’s targets, rule packs, named sets and palettes
+  # завантажує цілі, пакети правил, іменовані набори й палітри кожного пакета
   relmu pack check
-  # log each file as it is read
+  # записує кожен файл у міру читання
   relmu pack check --verbose
 
 Використання:

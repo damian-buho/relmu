@@ -9,50 +9,50 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu build --help
 Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
+Para cada variante, build calcula el color de cada etiqueta (bg, fg, accent, red …): el color que la sirve, si no su alternativa, si no uno generado a partir del tono. Luego comprueba que cada etiqueta de texto siga siendo legible sobre cada fondo en el que se apoya, ajustando la luminosidad donde no alcanza.
 
-Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Imprime un resumen con cada etiqueta y texto sobre fondo por debajo de su nivel, el informe completo con --all, o --format json, yaml o markdown. Sale con 4 cuando una etiqueta con nivel o un texto de la paleta sobre fondo queda por debajo de su nivel. Los paquetes de reglas del directorio rules reemplazan a los integrados del mismo nombre. Usa - para leer la paleta de stdin, example:<name> para una paleta de ejemplo.
 
 Cuando la configuración del host ($XDG_CONFIG_HOME/relmu/config.yaml) incluye el archivo de paleta, build escribe entonces todos sus destinos, ya sea un archivo completo o la región entre sus marcadores; no se escribe nada mientras algo quede por debajo de su nivel.
 
-Words used here:
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  tone                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  host config         $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  tag                 Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
+  variant             Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+  serves              En una paleta, las etiquetas que un color cubre además de aquella bajo la que se lista: accent: {value: amber, serves: [yellow]} hace que amber sea también el yellow.
+  fallback            De dónde toma su color una etiqueta que ningún color sirve: info recurre a blue, luego a cyan, luego a accent.
+  tone                Dos colores de la paleta, normal y brillante, cuya luminosidad y croma copia cada tono generado.
+  tier                El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
+  adjustment          Un cambio que build hace a un color para que el texto siga siendo legible: más claro u oscuro hasta alcanzar su nivel, o un poco más cromático para que dos tonos se separen.
+  text on background  Una etiqueta de texto y el fondo sobre el que se apoya, que deben alcanzar un nivel juntos, como fg sobre bg-selection: el texto seleccionado sigue siendo legible.
+  rule pack           Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  host config         $XDG_CONFIG_HOME/relmu/config.yaml: qué paleta va a qué archivo de cada aplicación en esta máquina.
+  target              Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  vocabulary          Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # is every text of this palette readable?
+  # ¿es legible cada texto de esta paleta?
   relmu build ember.yaml
-  # try an example palette, no file needed
+  # prueba una paleta de ejemplo, sin archivo
   relmu build example:beacon
-  # the full report: every tag, text on background and adjustment
+  # el informe completo: cada etiqueta, texto sobre fondo y ajuste
   relmu build ember.yaml --all
-  # say which app files would change, write nothing
+  # di qué archivos de aplicaciones cambiarían, sin escribir nada
   relmu build ember.yaml --dry-run
-  # replace app files relmu did not write, without asking
+  # reemplaza archivos de aplicaciones que relmu no escribió, sin preguntar
   relmu build ember.yaml --force
-  # the report as JSON, for scripts
+  # el informe como JSON, para scripts
   relmu build ember.yaml --format json
-  # read the palette from a pipe
+  # lee la paleta de una tubería
   relmu build - < ember.yaml
-  # with your own rule packs, targets and vocabulary
+  # con tus propios paquetes de reglas, destinos y vocabulario
   relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Uso:
   relmu build <palette.yaml> [flags]
 
 Opciones:
-  -a, --all                 print the full report: every tag, text on background, look-alike colour and adjustment
+  -a, --all                 imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste
   -n, --dry-run             renderiza los destinos e indica qué archivos cambiarían, sin escribir
   -f, --force               reemplaza los archivos de destino que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda

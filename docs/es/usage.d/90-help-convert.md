@@ -9,15 +9,15 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu convert --help
 Convierte el tema de una aplicación a otro formato, color por color.
 
-A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.
+Un formato es el archivo de tema de una aplicación (konsole, kitty, vscode …); la lista de abajo marca los que relmu también lee. --to relmu convierte cualquier tema en una paleta que puedes editar, comprobar y construir.
 
-Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.
+Importa el archivo en el formato que nombra su sufijo (o --from), conserva cada color tal como se declaró y lo exporta con --to; --to relmu escribe una paleta de relmu. Un archivo de salida va a stdout; un formato que escribe varios necesita --output, si no convert se detiene con un error de uso que los nombra antes de escribir nada. Los colores por debajo de su nivel se cuentan en stderr y nunca cambian el código de salida; un exportador que rechaza un color sale con 4. Usa - con --from para leer stdin.
 
-A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.
+Una paleta de relmu (una paleta .yaml, example:<name>, pack:<pack>/<palette> o --from relmu) se resuelve como lo hace build, ajustes incluidos, así que los archivos igualan lo que escribe build.
 
 --templates renderiza un repositorio de plantillas de Tinted Theming en lugar de --to: cada plantilla base16 y base24, cada archivo en su propia ruta bajo --output.
 
-Formats (← also read by --from), with the apps relmu use themes through them:
+Formatos (← también leídos por --from), con las aplicaciones que relmu use tematiza a través de ellos:
   aco ←
   alacritty ←         Alacritty
   base16 ←
@@ -54,33 +54,33 @@ Formats (← also read by --from), with the apps relmu use themes through them:
   pywal ←             (solo lectura)
   terminal-sexy ←     (solo lectura)
 
-Words used here:
-  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  base16      A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight.
-  palette     A relmu YAML file: named colours, and per variant which colour serves which tag.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-  pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  adjustment  A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  tier        El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
+  target      Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  base16      Un estándar de temas de 16 colores numerados (base00 … base0F) que leen cientos de plantillas de aplicaciones; base24 añade ocho.
+  palette     Un archivo YAML de relmu: colores con nombre y, por variante, qué color sirve a qué etiqueta.
+  rule pack   Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  vocabulary  Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+  pack        Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas.
+  adjustment  Un cambio que build hace a un color para que el texto siga siendo legible: más claro u oscuro hasta alcanzar su nivel, o un poco más cromático para que dos tonos se separen.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # a Konsole scheme as an OpenCode theme, on stdout
+  # un esquema de Konsole como tema de OpenCode, en stdout
   relmu convert ember-dark.colorscheme --to opencode
-  # any theme as a relmu palette to edit and build
+  # cualquier tema como paleta de relmu para editar y construir
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
-  # an example palette as kitty themes, one per variant
+  # una paleta de ejemplo como temas de kitty, uno por variante
   relmu convert example:dusk --to kitty --output out/
-  # from a pipe, naming the input format
+  # de una tubería, nombrando el formato de entrada
   relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme
-  # CSS custom properties with your own prefix
+  # Propiedades personalizadas de CSS con tu propio prefijo
   relmu convert ember-dark.colorscheme --to css --option prefix=ember
-  # into a directory, replacing files from an earlier run
+  # a un directorio, reemplazando archivos de una ejecución anterior
   relmu convert ember-dark.colorscheme --to kitty --output out/ --force
-  # every base16 template of a Tinted Theming checkout
+  # cada plantilla base16 de un checkout de Tinted Theming
   relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/
-  # with your own targets, rule packs and vocabulary
+  # con tus propios destinos, paquetes de reglas y vocabulario
   relmu convert ember-dark.colorscheme --to kitty --targets targets/ --rules rules/ --vocabulary vocabulary.yaml
 
 Uso:
@@ -88,7 +88,7 @@ Uso:
 
 Opciones:
       --from formato          formato de entrada (por defecto: el que reclama el sufijo del archivo)
-  -o, --output directory      directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
+  -o, --output directory      directory donde escribir los archivos de salida, o el `file` (una ruta con sufijo) para un formato de un solo archivo; - o nada es stdout
       --to formato            formato de salida, o relmu para una paleta
   -f, --force                 reemplaza los archivos de salida que relmu no escribió, sin preguntar
   -h, --help                  muestra esta ayuda

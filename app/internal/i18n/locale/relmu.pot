@@ -8,17 +8,47 @@ msgstr ""
 msgid "$XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine. It stays out of the palette, so palettes can be shared."
 msgstr ""
 
+msgid "%d colour stays below its tier in this theme, on tags the file does not write."
+msgid_plural "%d colours stay below their tier in this theme, on tags the file does not write."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d colour stays below its tier in this theme; "
+msgid_plural "%d colours stay below their tier in this theme; "
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "%d colours"
 msgstr ""
 
+msgid "%d note, listed below."
+msgid_plural "%d notes, listed below."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "%d of %d pairs of status colours look alike in some kind of colour blindness."
 msgstr ""
+
+msgid "%d problem, listed below."
+msgid_plural "%d problems, listed below."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d problem; run without --quiet to see it."
+msgid_plural "%d problems; run without --quiet to see them."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "%d request(s) in %s."
 msgstr ""
 
 msgid "%d texts on %s"
 msgstr ""
+
+msgid "%d theme"
+msgid_plural "%d themes"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "%q is not a hex digit"
 msgstr ""
@@ -316,6 +346,11 @@ msgstr ""
 
 msgid "Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read. Its score is Lc, from 0 to about 108; relmu prints its size, and --format json keeps the sign (negative for light text on dark). Lc 75 suits body text, 60 other text, 45 large or faint text."
 msgstr ""
+
+msgid "Adjusted %d colour so text stays readable."
+msgid_plural "Adjusted %d colours so text stays readable."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run."
 msgstr ""

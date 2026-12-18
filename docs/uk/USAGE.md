@@ -13,20 +13,20 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu --help
-One palette for every app’s theme, every text readable.
+Одна палітра для теми кожного застосунку, кожен текст читабельний.
 
-Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more.
+Тримайте кольори в одному файлі палітри, що каже, для чого кожен колір (тло, текст, акцент, помилка …). build перевіряє, що кожен текст лишається читабельним на своєму тлі; use пише тему кожного застосунку з палітри й перемикає застосунок на неї. Окремі кольори мають власні команди: relmu color, contrast, mix, scale та інші.
 
-New here? relmu example lists palettes to try, relmu glossary explains every colour word.
+Уперше тут? relmu example перелічує палітри для спроби, relmu glossary пояснює кожне слово про колір.
 
 Приклади:
-  # is every text of an example palette readable?
+  # чи кожен текст прикладу палітри читабельний?
   relmu build example:dusk
-  # theme kitty with it and switch kitty to it
+  # оформи kitty нею й перемкни kitty на неї
   relmu use example:dusk --for kitty --yes
-  # make your own palette from one colour
+  # створіть власну палітру з одного кольору
   relmu generate '#eab308' > mine.yaml
-  # is this text readable on this background, and if not, what is?
+  # чи цей текст читабельний на цьому тлі, а якщо ні — то який?
   relmu contrast '#999' white
 
 Використання:
@@ -42,28 +42,28 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
   spectrum  Виводить видимий спектр: колір, частоту та енергію фотона для кожної довжини хвилі
 
 Команди палітри:
-  apply     Build every palette of the host config and write all its targets
+  apply     Збирає кожну палітру конфігурації хоста й записує всі її цілі
   build     Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує
   convert   Перетворює тему застосунку в інший формат, колір за кольором
-  env       Print every tag of a palette variant as shell variables
-  example   List the example palettes relmu ships, or print one to start your own from
+  env       Друкує кожен тег варіанта палітри як змінні оболонки
+  example   Перелічує приклади палітр, які постачає relmu, або друкує одну, щоб почати свою
   fix       Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі
   fmt       Переписує кожен колір палітри як канонічний oklch()
-  generate  Make a dark and light palette from a seed colour, a set of colours or an image
+  generate  Створює темну й світлу палітру з початкового кольору, набору кольорів або зображення
   inspect   Описує кожен колір палітри та підсумовує кожен варіант
   pack      Показує й перевіряє пакети, які знаходить relmu
-  recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
-  use       Theme your apps with a palette and switch them to it
+  recolor   Перефарбовує зображення в палітру або записує відображення як Hald CLUT
+  use       Оформлює ваші застосунки палітрою й перемикає їх на неї
 
 Команди інструментів:
   check-updates  Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)
-  completion     Print the tab-completion script for bash, zsh or fish
-  glossary       Explain the colour and relmu words the help and reports use
-  help           Show the help of relmu or of one command, or explain a word
-  notices        Print the licences and notices of the code and data relmu ships
+  completion     Виводить скрипт автодоповнення для bash, zsh або fish
+  glossary       Пояснює слова про колір і relmu, які вживають довідка та звіти
+  help           Показує довідку relmu або однієї команди, або пояснює слово
+  notices        Друкує ліцензії та повідомлення про код і дані, які постачає relmu
 
 Прапорці:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
+      --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
       --color auto|always|never              коли розфарбовувати вивід (типово auto)
   -h, --help                                 показати цю довідку
@@ -514,46 +514,46 @@ kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
 
 ```console
 $ relmu apply --help
-Build every palette of the host config and write all its targets.
+Збирає кожну палітру конфігурації хоста й записує всі її цілі.
 
-apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force.
+apply збирає кожну палітру, яку конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) перелічує з цілями, рендерить кожну ціль і потім записує їх усі. Нічого не записується, коли якась палітра має текст нижче свого рівня, коли дві цілі писали б той самий файл або ту саму ділянку маркерів, або коли файл, який relmu не писав, був би замінений без --force.
 
-After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run.
+Після запису apply виконує хуки кожної цілі, чий файл змінився, у порядку конфігурації. Хук бачить кожен тег варіанта цілі як RELMU_<TAG>_HEX і RELMU_<TAG>_R, _G та _B (0–255), а також RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET і RELMU_OUTPUT. Завершується з кодом 8, коли хук не вдався або перевищив --hook-timeout; інші хуки все одно виконуються.
 
-Words used here:
-  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  tier         The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  hook         A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag          Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant      Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  tier         Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: яка палітра йде в який файл застосунку на цій машині.
+  target       Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  hook         Команда, яку конфігурація хоста виконує після того, як relmu apply змінить файл цілі, наприклад та, що каже застосунку перезавантажити тему.
+  rule pack    Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary   Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # theme every app the host config lists
+  # оформи кожен застосунок, який перелічує конфігурація хоста
   relmu apply
-  # say which files would change and which hooks would run, write nothing
+  # сказати, які файли змінилися б і які хуки виконалися б, нічого не писати
   relmu apply --dry-run
-  # replace app files relmu did not write, without asking
+  # замінює файли застосунків, які relmu не писав, без питання
   relmu apply --force
-  # write the files but run no hook
+  # записує файли, але не виконує жодного хука
   relmu apply --no-hooks
-  # give slow hooks a minute each
+  # дайте повільним хукам по хвилині
   relmu apply --hook-timeout 1m
-  # with your own rule packs, targets and vocabulary
+  # з вашими пакетами правил, цілями й словником
   relmu apply --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu apply [flags]
 
 Прапорці:
-  -n, --dry-run                render the targets and say which files would change and which hooks would run, without writing
+  -n, --dry-run                рендерить цілі й каже, які файли змінилися б і які хуки виконалися б, нічого не записуючи
   -f, --force                  замінює файли цілей, яких relmu не записував, без запиту
   -h, --help                   показати цю довідку
-      --hook-timeout duration  stop a hook still running after this duration (типово 30s)
-      --no-hooks               write the targets but run none of their hooks
+      --hook-timeout duration  зупинити хук, що досі виконується після цього duration (типово 30s)
+      --no-hooks               записує цілі, але не виконує жодного їхнього хука
       --rules каталог          каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
       --targets каталог        каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)
       --vocabulary файл        файл словника замість убудованого
@@ -574,50 +574,50 @@ relmu glossary <word> says more.
 $ relmu build --help
 Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
+Для кожного варіанта build обчислює колір кожного тега (bg, fg, accent, red …): колір, що його обслуговує, інакше його запасний, інакше згенерований з тону. Далі перевіряє, що кожен текстовий тег лишається читабельним на кожному тлі, на якому лежить, коригуючи світлоту, де не вистачає.
 
-Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Друкує підсумок із кожним тегом і текстом на тлі нижче їхнього рівня, повний звіт із --all або --format json, yaml чи markdown. Завершується з кодом 4, коли тег із рівнем або текст палітри на тлі лишається нижче свого рівня. Пакети правил у каталозі rules замінюють вбудовані з тією ж назвою. Використайте - щоб читати палітру зі stdin, example:<name> для прикладу палітри.
 
 Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) містить файл палітри, build записує кожну його ціль: цілий файл або ділянку між його маркерами; нічого не записується, доки щось залишається нижче свого рівня.
 
-Words used here:
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  tone                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  host config         $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag                 Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant             Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  serves              У палітрі — теги, які колір заповнює понад той, під яким його записано: accent: {value: amber, serves: [yellow]} робить amber також yellow.
+  fallback            Звідки бере колір тег, який жоден колір не обслуговує: info відступає до blue, потім cyan, потім accent.
+  tone                Два кольори палітри, звичайний і яскравий, чию світлоту й насиченість копіює кожен згенерований відтінок.
+  tier                Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  adjustment          Зміна, яку build робить із кольором, щоб текст лишався читабельним: світліше або темніше, доки не сягне свого рівня, або трохи насиченіше, щоб два відтінки розійшлися.
+  text on background  Текстовий тег і тло, на якому він лежить, які разом мають сягнути рівня, як-от fg на bg-selection: виділений текст лишається читабельним.
+  rule pack           Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  host config         $XDG_CONFIG_HOME/relmu/config.yaml: яка палітра йде в який файл застосунку на цій машині.
+  target              Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  vocabulary          Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # is every text of this palette readable?
+  # чи кожен текст цієї палітри читабельний?
   relmu build ember.yaml
-  # try an example palette, no file needed
+  # спробуйте приклад палітри, файл не потрібен
   relmu build example:beacon
-  # the full report: every tag, text on background and adjustment
+  # повний звіт: кожен тег, текст на тлі й коригування
   relmu build ember.yaml --all
-  # say which app files would change, write nothing
+  # сказати, які файли застосунків змінилися б, нічого не писати
   relmu build ember.yaml --dry-run
-  # replace app files relmu did not write, without asking
+  # замінює файли застосунків, які relmu не писав, без питання
   relmu build ember.yaml --force
-  # the report as JSON, for scripts
+  # звіт як JSON, для скриптів
   relmu build ember.yaml --format json
-  # read the palette from a pipe
+  # читає палітру з конвеєра
   relmu build - < ember.yaml
-  # with your own rule packs, targets and vocabulary
+  # з вашими пакетами правил, цілями й словником
   relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu build <palette.yaml> [flags]
 
 Прапорці:
-  -a, --all              print the full report: every tag, text on background, look-alike colour and adjustment
+  -a, --all              друкує повний звіт: кожен тег, текст на тлі, схожий колір і коригування
   -n, --dry-run          сформувати цілі й повідомити, які файли змінилися б, без запису
   -f, --force            замінює файли цілей, яких relmu не записував, без запиту
   -h, --help             показати цю довідку
@@ -642,9 +642,9 @@ $ relmu check-updates --help
 Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch).
 
 Приклади:
-  # is a newer relmu out?
+  # чи є новіший relmu?
   relmu check-updates
-  # only the answer, waiting up to 30 seconds on a slow line
+  # лише відповідь, чекаючи до 30 секунд на повільній лінії
   relmu check-updates --quiet --timeout 30s
 
 Використання:
@@ -670,27 +670,27 @@ $ relmu check-updates --help
 $ relmu color --help
 Показує колір у кожній колірній моделі, його гамут і контраст на чорному та білому.
 
-A colour is any CSS colour: a hex code (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) or a name (gold). Below the notations come the gamuts that hold it, its nearest names, and how readable it is as text on black and on white.
+Колір — це будь-який колір CSS: hex-код (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) або назва (gold). Під нотаціями йдуть гамути, що його містять, найближчі назви та те, наскільки він читабельний як текст на чорному й білому.
 
 Кожен виведений запис можна прочитати назад як вхідні дані. Моделі: hex, rgb, srgb, srgb-linear, display-p3, dci-p3, a98-rgb, prophoto-rgb, rec2020, acescg, hsl, hsv, hsi, hwb, hcg, cmy, cmyk, ryb, xyz-d65, xyz-d50, xyy, lab, lch, lab-d65, lch-d65, luv, lchuv, hsluv, hpluv, hunter-lab, oklab, oklch, okhsl, okhsv, cam16-ucs, hct, jzazbz, jzczhz, ictcp, yiq, yuv, ycbcr-601, ycbcr-709, ycbcr-2020, ycocg, ansi256, ansi16.
 
-Words used here:
-  colour model  A way to write a colour as numbers: hex, rgb(), hsl(), oklch() and many more.
-  gamut         The range of colours a screen or file format can show.
-  OKLCH         A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB          The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  colour model  Спосіб записати колір числами: hex, rgb(), hsl(), oklch() і багато інших.
+  gamut         Діапазон кольорів, які може показати екран або формат файлу.
+  OKLCH         Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  sRGB          Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # a hex code in every notation
+  # hex-код у кожній нотації
   relmu color '#eab308'
-  # a CSS name, only its OKLCH notation
+  # назва CSS, лише її нотація OKLCH
   relmu color gold --to oklch
-  # a wide-gamut red in Material’s HCT
+  # червоний широкого гамуту в HCT Material
   relmu color 'color(display-p3 1 0 0)' --to hct
-  # everything as JSON, for scripts
+  # усе як JSON, для скриптів
   relmu color 'oklch(70% 0.3 150)' --format json
-  # one notation per line, tab-separated
+  # одна нотація на рядок, через табуляцію
   relmu color teal --format tsv
 
 Використання:
@@ -719,31 +719,31 @@ relmu glossary <word> says more.
 $ relmu contrast --help
 Вимірює контраст WCAG 2 і APCA кольору на тлі.
 
-Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair.
+Обидві кажуть, наскільки читабельний текст першого кольору на другому: WCAG 2 як відношення від 1:1 до 21:1, APCA як оцінку Lc. Далі contrast каже, для чого пара годиться, і для кожного застосування, для якого вона занадто тьмяна, — найближчий колір того ж відтінку, що підійшов би, з числами, яких він сягає, найближче тло натомість і найближчу читабельну пару.
 
-Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it.
+Рівні — це пороги пакетів правил, від найсуворішого (відношення WCAG / Lc APCA): body 7/75, text 4.5/60, dim 3/45, legible 3/30, і рівні синтаксичних ролей critical, structural, semantic, contextual та ambient. З --tier contrast перевіряє лише цей рівень: пара нижче нього завершується з кодом 4 і показує кольори, що його сягають.
 
-Words used here:
-  contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
-  APCA            Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read.
-  tier            The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  floor           The two numbers that make a tier: a WCAG ratio and an APCA Lc.
-  rule pack       A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  contrast ratio  Міра контрасту WCAG 2: від 1:1 (той самий колір) до 21:1 (чорний на білому).
+  APCA            Accessible Perceptual Contrast Algorithm, новіша міра контрасту, налаштована на те, як люди читають.
+  tier            Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  floor           Два числа, з яких складається рівень: відношення WCAG і Lc APCA.
+  rule pack       Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # how readable is brown text on cream?
+  # наскільки читабельний коричневий текст на кремовому?
   relmu contrast '#7a5c21' '#fcf9f0'
-  # exit 4 unless gold on black suits body text
+  # код 4, якщо gold на black не годиться для основного тексту
   relmu contrast gold black --tier body
-  # the numbers alone, tab-separated, for scripts
+  # лише числа, через табуляцію, для скриптів
   relmu contrast white '#3b82f6' --format tsv
 
 Використання:
   relmu contrast <foreground> <background> [flags]
 
 Прапорці:
-      --tier tier  exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
+      --tier tier  код 4, якщо пара не сягає цього tier: body, text, dim, legible, critical, structural, semantic, contextual або ambient
   -h, --help       показати цю довідку
 
 Глобальні прапорці:
@@ -762,15 +762,15 @@ relmu glossary <word> says more.
 $ relmu convert --help
 Перетворює тему застосунку в інший формат, колір за кольором.
 
-A format is one app’s theme file (konsole, kitty, vscode …); the list below marks the ones relmu also reads. --to relmu turns any theme into a palette you can edit, check and build.
+Формат — це файл теми одного застосунку (konsole, kitty, vscode …); список нижче позначає ті, які relmu також читає. --to relmu перетворює будь-яку тему на палітру, яку можна редагувати, перевіряти й збирати.
 
-Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin.
+Імпортує файл у форматі, який називає його суфікс (або --from), зберігає кожен колір як оголошено й експортує його через --to; --to relmu пише палітру relmu. Один вихідний файл іде в stdout; формату, що пише кілька, потрібен --output, інакше convert зупиняється з помилкою використання, називаючи їх, ще до запису. Кольори нижче їхнього рівня рахуються в stderr і ніколи не змінюють код виходу; експортер, що відмовляє колір, завершується з кодом 4. Використайте - з --from, щоб читати stdin.
 
-A relmu palette (a .yaml palette, example:<name>, pack:<pack>/<palette> or --from relmu) is resolved as build does, adjustments included, so the files equal what build writes.
+Палітра relmu (палітра .yaml, example:<name>, pack:<pack>/<palette> або --from relmu) розв’язується так само, як у build, разом із коригуваннями, тож файли дорівнюють тому, що пише build.
 
 --templates рендерить репозиторій шаблонів Tinted Theming замість --to: кожен шаблон base16 і base24, кожен файл за власним шляхом у --output.
 
-Formats (← also read by --from), with the apps relmu use themes through them:
+Формати (← також читаються --from), із застосунками, які relmu use оформлює через них:
   aco ←
   alacritty ←         Alacritty
   base16 ←
@@ -807,33 +807,33 @@ Formats (← also read by --from), with the apps relmu use themes through them:
   pywal ←             (лише читання)
   terminal-sexy ←     (лише читання)
 
-Words used here:
-  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  target      An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  base16      A theme standard of 16 numbered colours (base00 … base0F) that hundreds of app templates read; base24 adds eight.
-  palette     A relmu YAML file: named colours, and per variant which colour serves which tag.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-  pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  adjustment  A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tier        Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  target      Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  base16      Стандарт тем із 16 пронумерованих кольорів (base00 … base0F), які читають сотні шаблонів застосунків; base24 додає ще вісім.
+  palette     YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+  rule pack   Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary  Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+  pack        Каталог додатків, які relmu знаходить сам: додаткові формати застосунків (цілі), пакети правил, іменовані набори й палітри.
+  adjustment  Зміна, яку build робить із кольором, щоб текст лишався читабельним: світліше або темніше, доки не сягне свого рівня, або трохи насиченіше, щоб два відтінки розійшлися.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # a Konsole scheme as an OpenCode theme, on stdout
+  # схема Konsole як тема OpenCode, у stdout
   relmu convert ember-dark.colorscheme --to opencode
-  # any theme as a relmu palette to edit and build
+  # будь-яка тема як палітра relmu для редагування й збирання
   relmu convert ember-dark.colorscheme --to relmu > ember-copy.yaml
-  # an example palette as kitty themes, one per variant
+  # приклад палітри як теми kitty, одна на варіант
   relmu convert example:dusk --to kitty --output out/
-  # from a pipe, naming the input format
+  # з конвеєра, називаючи вхідний формат
   relmu convert --from konsole --to jetbrains --output out/ - < ember-dark.colorscheme
-  # CSS custom properties with your own prefix
+  # Власні властивості CSS із вашим префіксом
   relmu convert ember-dark.colorscheme --to css --option prefix=ember
-  # into a directory, replacing files from an earlier run
+  # у каталог, замінюючи файли з попереднього запуску
   relmu convert ember-dark.colorscheme --to kitty --output out/ --force
-  # every base16 template of a Tinted Theming checkout
+  # кожен шаблон base16 з копії Tinted Theming
   relmu convert ember-dark.colorscheme --templates ~/src/tinted-terminal --output out/
-  # with your own targets, rule packs and vocabulary
+  # з вашими цілями, пакетами правил і словником
   relmu convert ember-dark.colorscheme --to kitty --targets targets/ --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
@@ -841,7 +841,7 @@ relmu glossary <word> says more.
 
 Прапорці:
       --from формат           формат вхідних даних (типово: той, що претендує на суфікс файлу)
-  -o, --output directory      directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
+  -o, --output directory      directory, куди писати вихідні файли, або `file` (шлях із суфіксом) для однофайлового формату; - або нічого — stdout
       --to формат             формат виводу або relmu для палітри
   -f, --force                 замінює вихідні файли, яких relmu не записував, без запиту
   -h, --help                  показати цю довідку
@@ -865,26 +865,26 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu env --help
-Print every tag of a palette variant as shell variables.
+Друкує кожен тег варіанта палітри як змінні оболонки.
 
-Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette.
+Кожен тег стає RELMU_<TAG>_HEX і RELMU_<TAG>_R, _G та _B (0–255): тег у верхньому регістрі, кожен неалфанумеричний символ — _. --shell обирає sh (export NAME=value) або fish (set -gx NAME value); --format json або yaml друкує їх одним об’єктом. Як build, env нічого не друкує й завершується з кодом 4, коли текст лишається нижче свого рівня. Використайте - щоб читати палітру зі stdin, example:<name> для прикладу палітри.
 
-Words used here:
-  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag         Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant     Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  tier        Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  rule pack   Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary  Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # load the first variant into this shell
+  # завантажує перший варіант у цю оболонку
   eval "$(relmu env ember.yaml)"
-  # the light variant for fish, saved to source later
+  # світлий варіант для fish, збережений, щоб завантажити пізніше
   relmu env ember.yaml --variant light --shell fish > ember-light.fish
-  # every variable as JSON
+  # кожна змінна як JSON
   relmu env example:beacon --format json
-  # with your own rule packs and vocabulary
+  # з вашими пакетами правил і словником
   relmu env ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
@@ -893,8 +893,8 @@ relmu glossary <word> says more.
 Прапорці:
   -h, --help             показати цю довідку
       --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
-      --shell shell      the shell syntax: sh or fish (типово sh)
-      --variant variant  the variant to print: a name, dark or light (default the palette’s first)
+      --shell shell      синтаксис shell: sh або fish (типово sh)
+      --variant variant  variant для друку: назва, dark або light (типово перший у палітрі)
       --vocabulary файл  файл словника замість убудованого
 
 Глобальні прапорці:
@@ -911,24 +911,24 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu example --help
-List the example palettes relmu ships, or print one to start your own from.
+Перелічує приклади палітр, які постачає relmu, або друкує одну, щоб почати свою.
 
-Every palette command takes example:<name> wherever it takes a palette file, so the examples work with no file at hand. Dusk explains every key of the palette format in a comment; Beacon shows a high-contrast variant with raised floors.
+Кожна команда палітри приймає example:<name> там, де приймає файл палітри, тож приклади працюють без жодного файлу під рукою. Dusk пояснює кожен ключ формату палітри в коментарі; Beacon показує висококонтрастний варіант із піднятими порогами.
 
-Words used here:
-  palette  A relmu YAML file: named colours, and per variant which colour serves which tag.
-  variant  One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  floor    The two numbers that make a tier: a WCAG ratio and an APCA Lc.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  palette  YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+  variant  Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  floor    Два числа, з яких складається рівень: відношення WCAG і Lc APCA.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # list the examples with their descriptions
+  # перелічує приклади з їхніми описами
   relmu example
-  # copy one to edit as your own palette
+  # скопіюйте одну, щоб редагувати як власну палітру
   relmu example dusk > my-palette.yaml
-  # check an example without saving it
+  # перевірити приклад, не зберігаючи його
   relmu build example:beacon
-  # names only, one per line
+  # лише назви, одна на рядок
   relmu example --quiet
 
 Використання:
@@ -953,32 +953,32 @@ relmu glossary <word> says more.
 $ relmu fix --help
 Робить так, щоб тема застосунку відповідала кожному рівню контрасту, у її власному форматі.
 
-For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.
+Для теми, яку ви не робили, як-от завантаженої для термінала, чий текст важко читати на її тлі.
 
-Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
+Імпортує файл так само, як convert, переносить кожен колір нижче його рівня на найближчу світлоту, що проходить (насиченість і відтінок зберігаються), друкує кожен перенос у stderr і записує тему назад у її власному форматі або у --to. Один вихідний файл іде в stdout, кільком потрібен --output. --format json або yaml натомість друкує звіт: у stderr поряд із темою або в stdout, коли --output пише тему у файли. Завершується з кодом 4 і нічого не пише, коли тег або текст на його тлі не може сягнути свого рівня. Використайте - з --from, щоб читати stdin.
 
-Words used here:
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  lightness           How light a colour looks, from 0 % (black) to 100 % (white).
-  chroma              How colourful a colour is: 0 is grey, higher is more vivid.
-  hue                 Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tier                Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  tag                 Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  text on background  Текстовий тег і тло, на якому він лежить, які разом мають сягнути рівня, як-от fg на bg-selection: виділений текст лишається читабельним.
+  lightness           Наскільки світлим виглядає колір: від 0 % (чорний) до 100 % (білий).
+  chroma              Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  hue                 До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  target              Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  rule pack           Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary          Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # make a Konsole scheme readable, same format
+  # зробити схему Konsole читабельною, той самий формат
   relmu fix ember-dark.colorscheme > ember-fixed.colorscheme
-  # fix it and write a kitty theme
+  # виправте його й запишіть тему kitty
   relmu fix ember-dark.colorscheme --to kitty
-  # from a pipe, naming the input format
+  # з конвеєра, називаючи вхідний формат
   relmu fix --from konsole - < ember-dark.colorscheme
-  # into a directory, replacing files from an earlier run
+  # у каталог, замінюючи файли з попереднього запуску
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
-  # with your own targets, rule packs and vocabulary
+  # з вашими цілями, пакетами правил і словником
   relmu fix ember-dark.colorscheme --targets targets/ --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
@@ -1013,20 +1013,20 @@ $ relmu fmt --help
 
 Переписує кожен файл на місці й зберігає коментарі. Кольори палітри сортуються за назвою; кольори варіантів зберігають свій порядок, бо перший колір, що претендує на тег, володіє ним. Використайте -, щоб читати stdin і писати в stdout.
 
-Words used here:
-  OKLCH    A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  tag      A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant  One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  OKLCH    Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  tag      Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant  Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # rewrite every colour as oklch(), in place
+  # переписує кожен колір як oklch(), на місці
   relmu fmt ember.yaml
-  # which files would change, writing nothing
+  # які файли змінилися б, нічого не записуючи
   relmu fmt --dry-run palettes/*.yaml
-  # from a pipe to stdout
+  # з конвеєра в stdout
   relmu fmt - < ember.yaml
-  # start your own palette from an example, then tidy it
+  # почніть власну палітру з прикладу, потім упорядкуйте її
   relmu example paper > paper.yaml && relmu fmt paper.yaml
 
 Використання:
@@ -1050,64 +1050,64 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu generate --help
-Make a dark and light palette from a seed colour, a set of colours or an image.
+Створює темну й світлу палітру з початкового кольору, набору кольорів або зображення.
 
-Runs Material’s dynamic colour scheme on the seed (an image gives the colour Material’s scorer picks from it) and writes a relmu palette: surfaces, text, accent and error from the scheme, the tones every missing hue is generated from, and warning and success picked so the status colours stay apart under colour-vision simulation. The argument is a colour, a list of colours or an image file; --from-color, --from-colors and --from-image say which outright. On a terminal generate shows the palette’s colours per variant; piped, with --format yaml or into --output (as <name>.yaml) it writes the palette. Exits 4 and writes nothing when a tag or a text on its background stays below its tier. Images are PNG, JPEG, GIF, WebP or TIFF; - reads stdin.
+Запускає динамічну схему кольорів Material на початковому кольорі (зображення дає колір, який обирає її оцінювач) і записує палітру relmu: поверхні, текст, акцент і помилку зі схеми, тони, з яких генерується кожен відсутній відтінок, а warning і success обрані так, щоб кольори стану лишалися розрізненними за симуляції сприйняття кольорів. Аргумент — колір, список кольорів або файл зображення; --from-color, --from-colors і --from-image кажуть це прямо. У терміналі generate показує кольори палітри для кожного варіанта; через конвеєр, з --format yaml або в --output (як <name>.yaml) записує палітру. Завершується з кодом 4 і нічого не пише, коли тег або текст на його тлі лишається нижче свого рівня. Зображення — PNG, JPEG, GIF, WebP або TIFF; - читає stdin.
 
---from-colors keeps every given colour exactly instead: the darkest and lightest are bg and fg (swapped in the light variant), neutrals close to bg serve the surface tags and the others the text tags, each chromatic colour its nearest hue name, and the most chromatic one is the accent and the tone every missing hue is generated from. The list is CSS colours split by commas, spaces or newlines; - reads it from stdin. --style and --chroma do not apply.
+--from-colors натомість зберігає кожен заданий колір точно: найтемніший і найсвітліший — це bg і fg (поміняні місцями у світлому варіанті), нейтральні близькі до bg обслуговують теги поверхонь, а решта — теги тексту, кожен хроматичний колір — своє найближче ім’я відтінку, а найбільш хроматичний стає акцентом і тоном, з якого генерується кожен відсутній відтінок. Список — це кольори CSS, розділені комами, пробілами або рядками; - читає його з stdin. --style і --chroma не діють.
 
-Styles: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
-Chroma presets, least chroma first: industrial, subtle, muted, normal, vibrant.
+Стилі: monochrome, neutral, tonal-spot, vibrant, expressive, fidelity, content, rainbow, fruit-salad.
+Набори насиченості, від найменшої: industrial, subtle, muted, normal, vibrant.
 
-Words used here:
-  seed colour               The one colour relmu generate builds a whole palette from.
-  Material                  Google’s Material Design 3 colour system, which derives a whole scheme from one seed colour.
-  tone                      Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  chroma                    How colourful a colour is: 0 is grey, higher is more vivid.
-  tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  serves                    In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  tier                      The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  text on background        A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  status colours            Tags that carry opposite meanings, such as error, warning and success, or added and removed lines.
-  variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  colour-vision deficiency  Seeing fewer colour differences than most people.
-  rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary                Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  seed colour               Єдиний колір, з якого relmu generate будує цілу палітру.
+  Material                  Система кольорів Material Design 3 від Google, яка виводить цілу схему з одного початкового кольору.
+  tone                      Два кольори палітри, звичайний і яскравий, чию світлоту й насиченість копіює кожен згенерований відтінок.
+  chroma                    Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  tag                       Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  serves                    У палітрі — теги, які колір заповнює понад той, під яким його записано: accent: {value: amber, serves: [yellow]} робить amber також yellow.
+  hue                       До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  tier                      Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  text on background        Текстовий тег і тло, на якому він лежить, які разом мають сягнути рівня, як-от fg на bg-selection: виділений текст лишається читабельним.
+  status colours            Теги з протилежними значеннями, як-от error, warning і success або додані й видалені рядки.
+  variant                   Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  colour-vision deficiency  Бачить менше різниці кольорів, ніж більшість людей.
+  rule pack                 Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary                Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # a whole palette from one colour: see it, then save it
+  # ціла палітра з одного кольору: побачити її, потім зберегти
   relmu generate '#eab308' > mine.yaml
-  # from your wallpaper
+  # з вашого шпалерного зображення
   relmu generate wallpaper.png
-  # say outright that the argument is a colour
+  # сказати прямо, що аргумент — це колір
   relmu generate --from-color '#eab308'
-  # a livelier scheme with its own name
+  # жвавіша схема з власною назвою
   relmu generate --from-color '#eab308' --style vibrant --name Amber > amber.yaml
-  # from your wallpaper, toned down, into a directory
+  # з вашого шпалерного зображення, приглушено, у каталог
   relmu generate --from-image wallpaper.png --chroma muted --output palettes/
-  # keep exactly the colours you already have
+  # зберігає точно ті кольори, які вже маєте
   relmu generate --from-colors '#1b1b1f #f7f3ea #8a8178 oklch(68% 0.16 45)' --name Ember
-  # the colour list from a pipe
+  # список кольорів з конвеєра
   printf '#1b1b1f\n#f7f3ea\n#e07a3f\n' | relmu generate --from-colors - --name Ember
-  # replace an earlier palette, with your own rule packs and vocabulary
+  # замінює попередню палітру, з вашими пакетами правил і словником
   relmu generate --from-color teal --output palettes/ --force --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu generate [<colour> | <colours> | <image>] [flags]
 
 Прапорці:
-      --from-color colour  seed colour, any CSS colour
-      --from-colors list   list of CSS colours kept as given; - reads stdin
-      --from-image image   seed image (PNG, JPEG, GIF, WebP or TIFF); - reads stdin
+      --from-color colour  початковий colour, будь-який колір CSS
+      --from-colors list   list кольорів CSS, збережених як є; - читає stdin
+      --from-image image   початкове image (PNG, JPEG, GIF, WebP або TIFF); - читає stdin
   -o, --output каталог     каталог, до якого записати вихідні файли; - або none — stdout
-      --chroma preset      chroma preset every generated hue takes from the tones (типово normal)
+      --chroma preset      preset насиченості, який кожен згенерований відтінок бере з тонів (типово normal)
   -f, --force              замінює вихідні файли, яких relmu не записував, без запиту
   -h, --help               показати цю довідку
-      --name name          palette name (default: the image file name, else the nearest colour name)
+      --name name          name палітри (типово: назва файлу зображення, інакше найближча назва кольору)
       --rules каталог      каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
-      --style style        Material scheme style (типово tonal-spot)
+      --style style        схема Material style (типово tonal-spot)
       --vocabulary файл    файл словника замість убудованого
 
 Глобальні прапорці:
@@ -1124,18 +1124,18 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu glossary --help
-Explain the colour and relmu words the help and reports use.
+Пояснює слова про колір і relmu, які вживають довідка та звіти.
 
-With no term, every entry. A term matches its name or another spelling (lc finds APCA, cvd finds colour-vision deficiency); relmu help <term> does the same.
+Без терміна — кожна стаття. Термін збігається з назвою або іншим написанням (lc знаходить APCA, cvd знаходить colour-vision deficiency); relmu help <term> робить те саме.
 
 Приклади:
-  # every entry
+  # кожна стаття
   relmu glossary
-  # what tier and tone mean
+  # що означають рівень і тон
   relmu glossary tier tone
-  # the same through help, by another spelling
+  # те саме через help, з іншим написанням
   relmu help lc
-  # every entry as JSON, for other tools
+  # кожна стаття як JSON, для інших інструментів
   relmu glossary --format json
 
 Використання:
@@ -1158,21 +1158,21 @@ With no term, every entry. A term matches its name or another spelling (lc finds
 
 ```console
 $ relmu gradient --help
-Print evenly spaced stops between two colours.
+Друкує рівномірно розташовані точки між двома кольорами.
 
-Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did.
+Обидва кінці включено. --space обирає шлях: oklch (типово) зберігає насиченість, обертаючись по колу відтінків, oklab іде прямо й може пройти близько сірого, srgb змішує сирі числа, як старі градієнти CSS.
 
-Words used here:
-  OKLCH  A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB   The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  OKLCH  Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  sRGB   Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # five stops from black to gold
+  # п’ять точок від чорного до золота
   relmu gradient black gold --steps 5
-  # a straight path, no turn round the hue circle
+  # прямий шлях, без обертання по колу відтінків
   relmu gradient red cyan --space oklab
-  # only the colours, one per line
+  # лише кольори, один на рядок
   relmu gradient '#0c0e12' '#93a3c8' --steps 4 --quiet
 
 Використання:
@@ -1199,26 +1199,26 @@ relmu glossary <word> says more.
 $ relmu inspect --help
 Описує кожен колір палітри та підсумовує кожен варіант.
 
-Each declared colour gets its passport, the facts relmu color prints (in full with --format json). Each variant then shows the widest gamut its tags need, its two closest hue names and whether its status tags (error, warning, success) stay apart under colour-vision simulation.
+Кожен оголошений колір отримує свій паспорт — дані, які друкує relmu color (повністю з --format json). Далі кожен варіант показує найширший гамут, потрібний його тегам, два найближчі імена відтінків і те, чи його теги стану (error, warning, success) лишаються розрізненними за симуляції сприйняття кольорів.
 
-Words used here:
-  gamut                     The range of colours a screen or file format can show.
-  hue                       Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  tag                       A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant                   One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  colour-vision deficiency  Seeing fewer colour differences than most people.
-  rule pack                 A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary                Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  gamut                     Діапазон кольорів, які може показати екран або формат файлу.
+  hue                       До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  tag                       Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant                   Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  colour-vision deficiency  Бачить менше різниці кольорів, ніж більшість людей.
+  rule pack                 Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary                Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # every colour’s passport and a summary per variant
+  # паспорт кожного кольору й підсумок на варіант
   relmu inspect ember.yaml
-  # an example palette, no file needed
+  # приклад палітри, файл не потрібен
   relmu inspect example:meadow
-  # the full passports as JSON
+  # повні паспорти як JSON
   relmu inspect ember.yaml --format json
-  # with your own rule packs and vocabulary
+  # з вашими пакетами правил і словником
   relmu inspect ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
@@ -1243,22 +1243,22 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu mix --help
-Mix two colours like CSS color-mix().
+Змішує два кольори як CSS color-mix().
 
---amount is the share of the second colour. --space picks the path between them: oklab (default) looks even to the eye, oklch keeps the colourfulness by turning round the hue circle, srgb mixes the raw red, green and blue numbers as old CSS did and dulls the middle.
+--amount — частка другого кольору. --space обирає шлях між ними: oklab (типово) виглядає рівномірно для ока, oklch зберігає насиченість, обертаючись по колу відтінків, srgb змішує сирі числа червоного, зеленого й синього, як старий CSS, і приглушує середину.
 
-Words used here:
-  mix    Blending two colours: mix(a, b, 20) is 20 % of b in a.
-  OKLCH  A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB   The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  mix    Змішування двох кольорів: mix(a, b, 20) — це 20 % b у a.
+  OKLCH  Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  sRGB   Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # 60 % white into gold: a pastel gold
+  # 60 % білого в золото: пастельне золото
   relmu mix gold white --amount 60
-  # red and blue the way old CSS mixed them
+  # червоний і синій, як змішував старий CSS
   relmu mix red blue --space srgb
-  # keep the colourfulness through the middle
+  # зберігає насиченість через середину
   relmu mix red blue --space oklch
 
 Використання:
@@ -1285,29 +1285,29 @@ relmu glossary <word> says more.
 $ relmu name --help
 Називає колір: назва відтінку, крок кола, найближчий запис кожного іменованого набору та палітри.
 
-Each name says how close it is, from the same to the eye (ΔE00 under 1, CIEDE2000) to far off; --format json gives the numbers. Named sets are the built-in ones (CSS, X11, xkcd, ISCC–NBS, Tailwind …), *.tsv files in $XDG_DATA_HOME/relmu/names and every pack’s names directory. With --palette, the nearest tag of each variant: which role of your palette the colour is closest to.
+Кожна назва каже, наскільки вона близька: від «однаково для ока» (ΔE00 менше 1, CIEDE2000) до «далеко»; --format json дає числа. Іменовані набори — це вбудовані (CSS, X11, xkcd, ISCC–NBS, Tailwind …), файли *.tsv у $XDG_DATA_HOME/relmu/names і каталог names кожного пакета. З --palette — найближчий тег кожного варіанта: до якої ролі вашої палітри колір найближчий.
 
-Words used here:
-  hue         Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  hue wheel   The 360° circle of hues cut into 24 steps of 15°, tagged h000, h015 … h345, for apps that ask for a hue by angle.
-  named set   A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
-  ΔE          How different two colours look.
-  pack        A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  hue         До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  hue wheel   Коло відтінків 360°, розрізане на 24 кроки по 15°, з тегами h000, h015 … h345, для застосунків, що просять відтінок за кутом.
+  named set   Список назв кольорів з їхніми кольорами (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  ΔE          Наскільки різними виглядають два кольори.
+  pack        Каталог додатків, які relmu знаходить сам: додаткові формати застосунків (цілі), пакети правил, іменовані набори й палітри.
+  tag         Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant     Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  vocabulary  Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # hue name, wheel step and the nearest name of every set
+  # назва відтінку, крок колеса й найближча назва кожного набору
   relmu name '#eab308'
-  # only the xkcd and CSS names
+  # лише назви xkcd і CSS
   relmu name gold --set xkcd --set css
-  # the nearest tag of a palette, dark variant only
+  # найближчий тег палітри, лише темний варіант
   relmu name '#e0a030' --palette ember.yaml --variant dark
-  # against an example palette
+  # проти прикладу палітри
   relmu name '#3b82f6' --palette example:dusk
-  # with your own vocabulary of tags
+  # з вашим словником тегів
   relmu name teal --palette ember.yaml --vocabulary vocabulary.yaml
 
 Використання:
@@ -1334,10 +1334,10 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu notices --help
-Print the licences and notices of the code and data relmu ships.
+Друкує ліцензії та повідомлення про код і дані, які постачає relmu.
 
 Приклади:
-  # save every licence and attribution to a file
+  # зберігає кожну ліцензію й атрибуцію у файл
   relmu notices > notices.txt
 
 Використання:
@@ -1362,22 +1362,22 @@ Print the licences and notices of the code and data relmu ships.
 $ relmu pack --help
 Показує й перевіряє пакети, які знаходить relmu.
 
-A pack is a directory of add-ons that relmu finds by itself, like a plugin: app formats, rules, colour names and palettes someone shares.
+Пакет — це каталог додатків, які relmu знаходить сам, немов плагін: формати застосунків, правила, назви кольорів і палітри, якими хтось ділиться.
 
 Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, його підкаталог names додає іменовані набори (*.tsv) до relmu name, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети.
 
-Words used here:
-  pack       A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  target     An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack  A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  named set  A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
-  palette    A relmu YAML file: named colours, and per variant which colour serves which tag.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  pack       Каталог додатків, які relmu знаходить сам: додаткові формати застосунків (цілі), пакети правил, іменовані набори й палітри.
+  target     Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  rule pack  Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  named set  Список назв кольорів з їхніми кольорами (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  palette    YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # which packs relmu finds, and where
+  # які пакети знаходить relmu і де
   relmu pack list
-  # load everything they hold, failing on the first broken file
+  # завантажує все, що вони містять, зупиняючись на першому зламаному файлі
   relmu pack check
 
 Використання:
@@ -1409,9 +1409,9 @@ $ relmu pack check --help
 Завантажує кожну ціль, пакет правил і палітру кожного пакета, зупиняючись на першому зламаному.
 
 Приклади:
-  # load every pack’s targets, rule packs, named sets and palettes
+  # завантажує цілі, пакети правил, іменовані набори й палітри кожного пакета
   relmu pack check
-  # log each file as it is read
+  # записує кожен файл у міру читання
   relmu pack check --verbose
 
 Використання:
@@ -1437,11 +1437,11 @@ $ relmu pack list --help
 Показує пакети, які знаходить relmu, і звідки походить кожен.
 
 Приклади:
-  # every pack with its version, licence and contents
+  # кожен пакет із його версією, ліцензією та вмістом
   relmu pack list
-  # the same as JSON, for scripts
+  # те саме як JSON, для скриптів
   relmu pack list --format json
-  # pack names only
+  # лише назви пакетів
   relmu pack list --quiet
 
 Використання:
@@ -1464,51 +1464,51 @@ $ relmu pack list --help
 
 ```console
 $ relmu recolor --help
-Recolour an image to a palette, or write the mapping as a Hald CLUT.
+Перефарбовує зображення в палітру або записує відображення як Hald CLUT.
 
-Every colour of the palette variant is a destination. The gaussian method gives each pixel the OKLab mean of the destinations weighted by exp(−(ΔE/sigma)²), a soft blend; nearest snaps it to the closest destination, for hard flat colours. --keep-lightness keeps each pixel’s lightness, so shading survives. --hald writes the same mapping as a Hald CLUT PNG (level n: n² steps per channel) that GIMP, darktable, ImageMagick and ffmpeg apply. Images are PNG, JPEG, GIF, WebP or TIFF; the result is a PNG on stdout, or in --output as <image>-<palette>-<variant>.png.
+Кожен колір варіанта палітри є призначенням. Гаусів метод дає кожному пікселю середнє OKLab призначень, зважене на exp(−(ΔE/sigma)²), — м’яке змішування; nearest прив’язує його до найближчого призначення, для різких плоских кольорів. --keep-lightness зберігає світлоту кожного пікселя, тож затінення лишається. --hald записує те саме відображення як Hald CLUT PNG (рівень n: n² кроків на канал), який застосовують GIMP, darktable, ImageMagick і ffmpeg. Зображення — PNG, JPEG, GIF, WebP або TIFF; результат — PNG у stdout або в --output як <image>-<palette>-<variant>.png.
 
-Words used here:
-  palette     A relmu YAML file: named colours, and per variant which colour serves which tag.
-  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  Hald CLUT   An image that encodes a colour mapping.
-  OKLCH       A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  ΔE          How different two colours look.
-  lightness   How light a colour looks, from 0 % (black) to 100 % (white).
-  hue         Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  chroma      How colourful a colour is: 0 is grey, higher is more vivid.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  palette     YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+  variant     Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  Hald CLUT   Зображення, що кодує відображення кольорів.
+  OKLCH       Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  ΔE          Наскільки різними виглядають два кольори.
+  lightness   Наскільки світлим виглядає колір: від 0 % (чорний) до 100 % (білий).
+  hue         До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  chroma      Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  rule pack   Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary  Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # recolour a wallpaper to a palette
+  # перефарбовує шпалери в палітру
   relmu recolor --palette ember.yaml wallpaper.png > ember-wallpaper.png
-  # flat colours: each pixel snaps to the nearest one of the light variant
+  # плоскі кольори: кожен піксель прив’язується до найближчого зі світлого варіанта
   relmu recolor --palette ember.yaml --variant light --method nearest wallpaper.png --output out/
-  # keep the shading, change only the colours
+  # зберігає затінення, змінює лише кольори
   relmu recolor --palette example:dusk --keep-lightness wallpaper.png > dusk-wallpaper.png
-  # a softer blend, replacing an earlier result
+  # м’якше змішування, що замінює попередній результат
   relmu recolor -p ember.yaml --sigma 0.15 wallpaper.png --output out/ --force
-  # the same mapping as a Hald CLUT for GIMP, darktable or ffmpeg
+  # те саме відображення як Hald CLUT для GIMP, darktable або ffmpeg
   relmu recolor --palette ember.yaml --hald 8 --output luts/
-  # with your own rule packs and vocabulary
+  # з вашими пакетами правил і словником
   relmu recolor -p ember.yaml --rules rules/ --vocabulary vocabulary.yaml --hald 4 > lut.png
 
 Використання:
   relmu recolor --palette <palette.yaml> (<image> | --hald <level>) [flags]
 
 Прапорці:
-      --hald level       write a Hald CLUT of this level (2…16) instead of recolouring an image
+      --hald level       записує Hald CLUT цього level (2…16) замість перефарбування зображення
   -o, --output каталог   каталог, до якого записати вихідні файли; - або none — stdout
-  -p, --palette file     palette file whose colours the image takes
+  -p, --palette file     file палітри, чиї кольори бере зображення
   -f, --force            замінює вихідні файли, яких relmu не записував, без запиту
   -h, --help             показати цю довідку
-      --keep-lightness   keep each pixel’s lightness and map only its hue and chroma
-      --method method    method: gaussian or nearest (типово gaussian)
+      --keep-lightness   зберігає світлоту кожного пікселя й відображає лише його відтінок і насиченість
+      --method method    method: gaussian або nearest (типово gaussian)
       --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
-      --sigma distance   gaussian width as an OKLab distance (типово 0.08)
-      --variant variant  palette variant (default: the first)
+      --sigma distance   ширина гауса як distance в OKLab (типово 0.08)
+      --variant variant  variant палітри (типово: перший)
       --vocabulary файл  файл словника замість убудованого
 
 Глобальні прапорці:
@@ -1525,23 +1525,23 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu scale --help
-Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background.
+Будує шкалу світлоти 100…900 або кроки, що сягають потрібних відношень контрасту на тлі.
 
-The ramp is nine shades of one colour, 100 the lightest and 900 the darkest, as design systems such as Tailwind name them; the hue stays, and chroma shrinks where a screen cannot show the shade. With --on, relmu finds instead the shade that reaches each contrast ratio on that background, for text that must stay readable.
+Шкала — це дев’ять відтінків одного кольору, 100 найсвітліший і 900 найтемніший, як їх називають системи дизайну на кшталт Tailwind; відтінок зберігається, а насиченість зменшується там, де екран не може показати відтінок. З --on relmu натомість знаходить відтінок, що сягає кожного відношення контрасту на тому тлі, для тексту, який має лишатися читабельним.
 
-Words used here:
-  lightness       How light a colour looks, from 0 % (black) to 100 % (white).
-  hue             Which colour family a colour is: red, orange, yellow, green … The H of OKLCH, an angle from 0 to 360.
-  chroma          How colourful a colour is: 0 is grey, higher is more vivid.
-  contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  lightness       Наскільки світлим виглядає колір: від 0 % (чорний) до 100 % (білий).
+  hue             До якої родини належить колір: red, orange, yellow, green … H в OKLCH, кут від 0 до 360.
+  chroma          Наскільки колір насичений: 0 — сірий, більше — яскравіше.
+  contrast ratio  Міра контрасту WCAG 2: від 1:1 (той самий колір) до 21:1 (чорний на білому).
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # nine shades of orange
+  # дев’ять відтінків оранжевого
   relmu scale orange
-  # the blues readable on white at 3, 4.5 and 7 to 1
+  # сині, читабельні на білому при 3, 4.5 і 7 до 1
   relmu scale '#3b82f6' --on white --ratio 3 --ratio 4.5 --ratio 7
-  # the default ratios on a dark background
+  # типові відношення на темному тлі
   relmu scale teal --on '#0c0e12'
 
 Використання:
@@ -1570,16 +1570,16 @@ $ relmu spectrum --help
 
 Екран не може показати чисте спектральне світло; кожен колір — це найнасиченіший колір sRGB відтінку цього світла.
 
-Words used here:
-  sRGB  The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  sRGB  Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # every 50 nm across the visible range
+  # кожні 50 нм по видимому діапазону
   relmu spectrum --step 50
-  # only the greens, every 5 nm
+  # лише зелені, кожні 5 нм
   relmu spectrum --from 495 --to 570 --step 5
-  # every 10 nm as JSON
+  # кожні 10 нм як JSON
   relmu spectrum --format json
 
 Використання:
@@ -1605,49 +1605,49 @@ relmu glossary <word> says more.
 
 ```console
 $ relmu use --help
-Theme your apps with a palette and switch them to it.
+Оформлює ваші застосунки палітрою й перемикає їх на неї.
 
-use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.
+use записує кожен варіант палітри як файли тем кожного застосунку там, де застосунок їх читає, і додає палітру та ці цілі до конфігурації хоста, тож пізніший relmu build перезапише їх. Кожна ціль, яку конфігурація хоста вже перелічує для палітри, теж перезаписується, тримаючи всі її застосунки на одній темі; --for обирає додані й переключені застосунки. Приклад палітри або палітру з пакета спершу копіюють у $XDG_CONFIG_HOME/relmu/palettes/, щоб ви її редагували; ваш власний файл лишається на місці.
 
-Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine.
+Далі перемикає кожен застосунок на перший варіант або на --variant; застосунки, що йдуть за світлим чи темним налаштуванням системи, отримують обидва. Перемикання редагує власну конфігурацію застосунку, тож use питає один раз у терміналі; --yes перемикає без питання, --dry-run показує кожну зміну й не робить жодної. Без --for use пропонує застосунки, які знаходить на цій машині.
 
-Words used here:
-  palette      A relmu YAML file: named colours, and per variant which colour serves which tag.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  pack         A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  palette      YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+  variant      Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  pack         Каталог додатків, які relmu знаходить сам: додаткові формати застосунків (цілі), пакети правил, іменовані набори й палітри.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: яка палітра йде в який файл застосунку на цій машині.
+  target       Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  rule pack    Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary   Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # theme kitty and Zed with your palette
+  # оформи kitty і Zed вашою палітрою
   relmu use ember.yaml --for kitty,zed --yes
-  # start from an example: copied to edit, then used
+  # почніть із прикладу: скопійовано для редагування, потім використано
   relmu use example:dusk --for ghostty --yes
-  # switch to the light variant
+  # перемкнути на світлий варіант
   relmu use ember.yaml --for kitty --variant light --yes
-  # show what would change, change nothing
+  # показує, що змінилося б, нічого не змінюючи
   relmu use ember.yaml --for kitty,zed --dry-run
-  # replace theme files relmu did not write
+  # замінює файли тем, які relmu не писав
   relmu use ember.yaml --for kitty --yes --force
-  # with your own rule packs, targets and vocabulary
+  # з вашими пакетами правил, цілями й словником
   relmu use ember.yaml --for kitty --yes --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu use <palette> [flags]
 
 Прапорці:
-  -n, --dry-run          say what would be written and switched, change nothing
-      --for apps         the apps to add and switch, comma-separated (default: ask among the apps found)
-  -f, --force            replace theme files relmu did not write, without asking
+  -n, --dry-run          сказати, що було б записано й переключено, нічого не змінюючи
+      --for apps         apps для додавання й перемикання, через кому (типово: запитати серед знайдених застосунків)
+  -f, --force            замінює файли тем, які relmu не писав, без питання
   -h, --help             показати цю довідку
       --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
       --targets каталог  каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)
-      --variant variant  the variant apps switch to (default: the first)
+      --variant variant  variant, на який перемикаються застосунки (типово: перший)
       --vocabulary файл  файл словника замість убудованого
-  -y, --yes              switch the apps without asking
+  -y, --yes              перемикає застосунки без питання
 
 Глобальні прапорці:
   …

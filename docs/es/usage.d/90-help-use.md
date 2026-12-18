@@ -7,49 +7,49 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu use --help
-Theme your apps with a palette and switch them to it.
+Tematiza tus aplicaciones con una paleta y cámbialas a ella.
 
-use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.
+use escribe cada variante de la paleta como los archivos de tema de cada aplicación, en el lugar donde la aplicación los lee, y añade la paleta y esos destinos a la configuración del host, para que un relmu build posterior los reescriba. Cada destino que la configuración del host ya lista para la paleta también se reescribe, manteniendo todas sus aplicaciones en el mismo tema; --for elige las aplicaciones añadidas y cambiadas. Una paleta de ejemplo o de paquete se copia primero a $XDG_CONFIG_HOME/relmu/palettes/ para que la edites; tu propio archivo se queda donde está.
 
-Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine.
+Luego cambia cada aplicación a la primera variante, o a --variant; las aplicaciones que siguen el ajuste claro u oscuro del sistema reciben ambas. Cambiar edita la propia configuración de la aplicación, así que use pregunta una vez en una terminal; --yes cambia sin preguntar, --dry-run muestra cada cambio y no hace ninguno. Sin --for, use ofrece las aplicaciones que encuentra en esta máquina.
 
-Words used here:
-  palette      A relmu YAML file: named colours, and per variant which colour serves which tag.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  pack         A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Palabras usadas aquí:
+  palette      Un archivo YAML de relmu: colores con nombre y, por variante, qué color sirve a qué etiqueta.
+  variant      Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro.
+  pack         Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: qué paleta va a qué archivo de cada aplicación en esta máquina.
+  target       Un archivo de aplicación que relmu escribe desde una paleta, como un esquema de colores de Konsole o un tema de VS Code.
+  rule pack    Un archivo de reglas (en CEL, un pequeño lenguaje de expresiones) que contiene los niveles, los mínimos y las condiciones.
+  vocabulary   Cada etiqueta que relmu conoce, con sus alternativas, su nivel y los nombres que usan los editores para ella.
+relmu glossary <word> dice más.
 
 Ejemplos:
-  # theme kitty and Zed with your palette
+  # tematiza kitty y Zed con tu paleta
   relmu use ember.yaml --for kitty,zed --yes
-  # start from an example: copied to edit, then used
+  # empieza desde un ejemplo: copiado para editar y luego usado
   relmu use example:dusk --for ghostty --yes
-  # switch to the light variant
+  # cambia a la variante clara
   relmu use ember.yaml --for kitty --variant light --yes
-  # show what would change, change nothing
+  # muestra qué cambiaría, sin cambiar nada
   relmu use ember.yaml --for kitty,zed --dry-run
-  # replace theme files relmu did not write
+  # reemplaza archivos de tema que relmu no escribió
   relmu use ember.yaml --for kitty --yes --force
-  # with your own rule packs, targets and vocabulary
+  # con tus propios paquetes de reglas, destinos y vocabulario
   relmu use ember.yaml --for kitty --yes --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Uso:
   relmu use <palette> [flags]
 
 Opciones:
-  -n, --dry-run             say what would be written and switched, change nothing
-      --for apps            the apps to add and switch, comma-separated (default: ask among the apps found)
-  -f, --force               replace theme files relmu did not write, without asking
+  -n, --dry-run             di qué se escribiría y cambiaría, sin cambiar nada
+      --for apps            las apps a añadir y cambiar, separadas por comas (por defecto: preguntar entre las aplicaciones encontradas)
+  -f, --force               reemplaza archivos de tema que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)
       --targets directorio  directorio de destinos declarados (por defecto $XDG_CONFIG_HOME/relmu/targets)
-      --variant variant     the variant apps switch to (default: the first)
+      --variant variant     la variant a la que cambian las aplicaciones (por defecto: la primera)
       --vocabulary archivo  archivo de vocabulario en lugar del integrado
-  -y, --yes                 switch the apps without asking
+  -y, --yes                 cambia las aplicaciones sin preguntar
 
 Opciones globales:
   …

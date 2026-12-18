@@ -9,31 +9,31 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu contrast --help
 Вимірює контраст WCAG 2 і APCA кольору на тлі.
 
-Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair.
+Обидві кажуть, наскільки читабельний текст першого кольору на другому: WCAG 2 як відношення від 1:1 до 21:1, APCA як оцінку Lc. Далі contrast каже, для чого пара годиться, і для кожного застосування, для якого вона занадто тьмяна, — найближчий колір того ж відтінку, що підійшов би, з числами, яких він сягає, найближче тло натомість і найближчу читабельну пару.
 
-Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it.
+Рівні — це пороги пакетів правил, від найсуворішого (відношення WCAG / Lc APCA): body 7/75, text 4.5/60, dim 3/45, legible 3/30, і рівні синтаксичних ролей critical, structural, semantic, contextual та ambient. З --tier contrast перевіряє лише цей рівень: пара нижче нього завершується з кодом 4 і показує кольори, що його сягають.
 
-Words used here:
-  contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
-  APCA            Accessible Perceptual Contrast Algorithm, a newer contrast measure tuned to how people read.
-  tier            The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  floor           The two numbers that make a tier: a WCAG ratio and an APCA Lc.
-  rule pack       A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  contrast ratio  Міра контрасту WCAG 2: від 1:1 (той самий колір) до 21:1 (чорний на білому).
+  APCA            Accessible Perceptual Contrast Algorithm, новіша міра контрасту, налаштована на те, як люди читають.
+  tier            Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  floor           Два числа, з яких складається рівень: відношення WCAG і Lc APCA.
+  rule pack       Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # how readable is brown text on cream?
+  # наскільки читабельний коричневий текст на кремовому?
   relmu contrast '#7a5c21' '#fcf9f0'
-  # exit 4 unless gold on black suits body text
+  # код 4, якщо gold на black не годиться для основного тексту
   relmu contrast gold black --tier body
-  # the numbers alone, tab-separated, for scripts
+  # лише числа, через табуляцію, для скриптів
   relmu contrast white '#3b82f6' --format tsv
 
 Використання:
   relmu contrast <foreground> <background> [flags]
 
 Прапорці:
-      --tier tier  exit 4 unless the pair reaches this tier: body, text, dim, legible, critical, structural, semantic, contextual or ambient
+      --tier tier  код 4, якщо пара не сягає цього tier: body, text, dim, legible, critical, structural, semantic, contextual або ambient
   -h, --help       показати цю довідку
 
 Глобальні прапорці:

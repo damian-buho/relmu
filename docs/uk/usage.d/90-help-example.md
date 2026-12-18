@@ -7,24 +7,24 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu example --help
-List the example palettes relmu ships, or print one to start your own from.
+Перелічує приклади палітр, які постачає relmu, або друкує одну, щоб почати свою.
 
-Every palette command takes example:<name> wherever it takes a palette file, so the examples work with no file at hand. Dusk explains every key of the palette format in a comment; Beacon shows a high-contrast variant with raised floors.
+Кожна команда палітри приймає example:<name> там, де приймає файл палітри, тож приклади працюють без жодного файлу під рукою. Dusk пояснює кожен ключ формату палітри в коментарі; Beacon показує висококонтрастний варіант із піднятими порогами.
 
-Words used here:
-  palette  A relmu YAML file: named colours, and per variant which colour serves which tag.
-  variant  One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  floor    The two numbers that make a tier: a WCAG ratio and an APCA Lc.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  palette  YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+  variant  Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  floor    Два числа, з яких складається рівень: відношення WCAG і Lc APCA.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # list the examples with their descriptions
+  # перелічує приклади з їхніми описами
   relmu example
-  # copy one to edit as your own palette
+  # скопіюйте одну, щоб редагувати як власну палітру
   relmu example dusk > my-palette.yaml
-  # check an example without saving it
+  # перевірити приклад, не зберігаючи його
   relmu build example:beacon
-  # names only, one per line
+  # лише назви, одна на рядок
   relmu example --quiet
 
 Використання:

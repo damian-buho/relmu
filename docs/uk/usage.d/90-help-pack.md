@@ -9,22 +9,22 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu pack --help
 Показує й перевіряє пакети, які знаходить relmu.
 
-A pack is a directory of add-ons that relmu finds by itself, like a plugin: app formats, rules, colour names and palettes someone shares.
+Пакет — це каталог додатків, які relmu знаходить сам, немов плагін: формати застосунків, правила, назви кольорів і палітри, якими хтось ділиться.
 
 Пакет — це каталог із pack.yaml; його підкаталоги targets і rules додаються до build і convert, його підкаталог names додає іменовані набори (*.tsv) до relmu name, а палітра в його підкаталозі palettes збирається як pack:<pack>/<palette>. Пакети шукають у $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs і .relmu/packs найближчого каталогу вгору, що містить .relmu; назва, що трапляється двічі, є помилкою. RELMU_NO_PACKS=1 вимикає пакети.
 
-Words used here:
-  pack       A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
-  target     An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  rule pack  A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  named set  A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
-  palette    A relmu YAML file: named colours, and per variant which colour serves which tag.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  pack       Каталог додатків, які relmu знаходить сам: додаткові формати застосунків (цілі), пакети правил, іменовані набори й палітри.
+  target     Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  rule pack  Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  named set  Список назв кольорів з їхніми кольорами (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  palette    YAML-файл relmu: іменовані кольори та, для кожного варіанта, який колір обслуговує який тег.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # which packs relmu finds, and where
+  # які пакети знаходить relmu і де
   relmu pack list
-  # load everything they hold, failing on the first broken file
+  # завантажує все, що вони містять, зупиняючись на першому зламаному файлі
   relmu pack check
 
 Використання:

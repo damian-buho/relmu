@@ -32,12 +32,7 @@ func ratio(x float64) string { return fmt.Sprintf("%.2f:1", x) }
 func lc(x float64) string { return fmt.Sprintf("Lc %.0f", max(x, -x)) }
 
 // count picks the one or many form of a counted phrase; both take the count as %d.
-func count(n int, one, many string) string {
-	if n == 1 {
-		return i18n.Tf(one, n)
-	}
-	return i18n.Tf(many, n)
-}
+func count(n int, one, many string) string { return i18n.Tn(n, one, many) }
 
 // tierBody is the strictest text tier.
 const tierBody = "body"

@@ -9,50 +9,50 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 $ relmu build --help
 Визначає кожен тег палітри, вимагає від кожного його рівня контрасту й звітує.
 
-For each variant, build works out the colour of every tag (bg, fg, accent, red …): the colour that serves it, else its fallback, else one generated from the tone. It then checks that every text tag stays readable on each background it sits on, adjusting lightness where it falls short.
+Для кожного варіанта build обчислює колір кожного тега (bg, fg, accent, red …): колір, що його обслуговує, інакше його запасний, інакше згенерований з тону. Далі перевіряє, що кожен текстовий тег лишається читабельним на кожному тлі, на якому лежить, коригуючи світлоту, де не вистачає.
 
-Prints a summary with every tag and text on background below its tier, the full report with --all, or --format json, yaml or markdown. Exits 4 when a tiered tag or a palette’s text on background stays below its tier. Rule packs in the rules directory replace the embedded ones of the same name. Use - to read the palette from stdin, example:<name> for an example palette.
+Друкує підсумок із кожним тегом і текстом на тлі нижче їхнього рівня, повний звіт із --all або --format json, yaml чи markdown. Завершується з кодом 4, коли тег із рівнем або текст палітри на тлі лишається нижче свого рівня. Пакети правил у каталозі rules замінюють вбудовані з тією ж назвою. Використайте - щоб читати палітру зі stdin, example:<name> для прикладу палітри.
 
 Якщо конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) містить файл палітри, build записує кожну його ціль: цілий файл або ділянку між його маркерами; нічого не записується, доки щось залишається нижче свого рівня.
 
-Words used here:
-  tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant             One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  serves              In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
-  fallback            Where a tag no colour serves borrows its colour: info falls back to blue, then cyan, then accent.
-  tone                Two palette colours, normal and bright, whose lightness and chroma every generated hue copies.
-  tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  adjustment          A change build makes to a colour so text stays readable: lighter or darker until it reaches its tier, or a little more colourful so two hues stay apart.
-  text on background  A text tag and the background it sits on, which must reach a tier together, such as fg on bg-selection: selected text stays readable.
-  rule pack           A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  host config         $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target              An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  vocabulary          Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag                 Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant             Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  serves              У палітрі — теги, які колір заповнює понад той, під яким його записано: accent: {value: amber, serves: [yellow]} робить amber також yellow.
+  fallback            Звідки бере колір тег, який жоден колір не обслуговує: info відступає до blue, потім cyan, потім accent.
+  tone                Два кольори палітри, звичайний і яскравий, чию світлоту й насиченість копіює кожен згенерований відтінок.
+  tier                Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  adjustment          Зміна, яку build робить із кольором, щоб текст лишався читабельним: світліше або темніше, доки не сягне свого рівня, або трохи насиченіше, щоб два відтінки розійшлися.
+  text on background  Текстовий тег і тло, на якому він лежить, які разом мають сягнути рівня, як-от fg на bg-selection: виділений текст лишається читабельним.
+  rule pack           Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  host config         $XDG_CONFIG_HOME/relmu/config.yaml: яка палітра йде в який файл застосунку на цій машині.
+  target              Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  vocabulary          Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # is every text of this palette readable?
+  # чи кожен текст цієї палітри читабельний?
   relmu build ember.yaml
-  # try an example palette, no file needed
+  # спробуйте приклад палітри, файл не потрібен
   relmu build example:beacon
-  # the full report: every tag, text on background and adjustment
+  # повний звіт: кожен тег, текст на тлі й коригування
   relmu build ember.yaml --all
-  # say which app files would change, write nothing
+  # сказати, які файли застосунків змінилися б, нічого не писати
   relmu build ember.yaml --dry-run
-  # replace app files relmu did not write, without asking
+  # замінює файли застосунків, які relmu не писав, без питання
   relmu build ember.yaml --force
-  # the report as JSON, for scripts
+  # звіт як JSON, для скриптів
   relmu build ember.yaml --format json
-  # read the palette from a pipe
+  # читає палітру з конвеєра
   relmu build - < ember.yaml
-  # with your own rule packs, targets and vocabulary
+  # з вашими пакетами правил, цілями й словником
   relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu build <palette.yaml> [flags]
 
 Прапорці:
-  -a, --all              print the full report: every tag, text on background, look-alike colour and adjustment
+  -a, --all              друкує повний звіт: кожен тег, текст на тлі, схожий колір і коригування
   -n, --dry-run          сформувати цілі й повідомити, які файли змінилися б, без запису
   -f, --force            замінює файли цілей, яких relmu не записував, без запиту
   -h, --help             показати цю довідку

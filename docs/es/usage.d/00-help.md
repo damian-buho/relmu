@@ -7,20 +7,20 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu --help
-One palette for every app’s theme, every text readable.
+Una paleta para el tema de cada aplicación, cada texto legible.
 
-Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more.
+Guarda tus colores en un archivo de paleta que diga para qué sirve cada color (fondo, texto, acento, error …). build comprueba que cada texto siga siendo legible sobre su fondo; use escribe el tema de cada aplicación desde la paleta y cambia la aplicación a él. Los colores sueltos tienen sus propios comandos: relmu color, contrast, mix, scale y más.
 
-New here? relmu example lists palettes to try, relmu glossary explains every colour word.
+¿Nuevo aquí? relmu example lista paletas para probar, relmu glossary explica cada palabra de color.
 
 Ejemplos:
-  # is every text of an example palette readable?
+  # ¿es legible cada texto de una paleta de ejemplo?
   relmu build example:dusk
-  # theme kitty with it and switch kitty to it
+  # tematiza kitty con ella y cambia kitty a ella
   relmu use example:dusk --for kitty --yes
-  # make your own palette from one colour
+  # crea tu propia paleta desde un color
   relmu generate '#eab308' > mine.yaml
-  # is this text readable on this background, and if not, what is?
+  # ¿es legible este texto sobre este fondo y, si no, qué lo es?
   relmu contrast '#999' white
 
 Uso:
@@ -36,28 +36,28 @@ Comandos de color:
   spectrum  Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda
 
 Comandos de paleta:
-  apply     Build every palette of the host config and write all its targets
+  apply     Construye cada paleta de la configuración del host y escribe todos sus destinos
   build     Resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e informa
   convert   Convierte el tema de una aplicación a otro formato, color por color
-  env       Print every tag of a palette variant as shell variables
-  example   List the example palettes relmu ships, or print one to start your own from
+  env       Imprime cada etiqueta de una variante de paleta como variables de shell
+  example   Lista las paletas de ejemplo que incluye relmu, o imprime una para empezar la tuya
   fix       Hace que el tema de una aplicación cumpla cada nivel de contraste, en su propio formato
   fmt       Reescribe cada color de una paleta como oklch() canónico
-  generate  Make a dark and light palette from a seed colour, a set of colours or an image
+  generate  Crea una paleta oscura y clara a partir de un color semilla, un conjunto de colores o una imagen
   inspect   Describe cada color de una paleta y resume cada variante
   pack      Lista y comprueba los paquetes que relmu encuentra
-  recolor   Recolour an image to a palette, or write the mapping as a Hald CLUT
-  use       Theme your apps with a palette and switch them to it
+  recolor   Recolorea una imagen con una paleta, o escribe la transformación como Hald CLUT
+  use       Tematiza tus aplicaciones con una paleta y cámbialas a ella
 
 Comandos de la herramienta:
   check-updates  Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch)
-  completion     Print the tab-completion script for bash, zsh or fish
-  glossary       Explain the colour and relmu words the help and reports use
-  help           Show the help of relmu or of one command, or explain a word
-  notices        Print the licences and notices of the code and data relmu ships
+  completion     Imprime el script de autocompletado para bash, zsh o fish
+  glossary       Explica las palabras de color y de relmu que usan la ayuda y los informes
+  help           Muestra la ayuda de relmu o de un comando, o explica una palabra
+  notices        Imprime las licencias y avisos del código y los datos que incluye relmu
 
 Opciones:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
+      --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
       --color auto|always|never              cuándo colorear la salida (por defecto auto)
   -h, --help                                 muestra esta ayuda

@@ -7,22 +7,22 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu mix --help
-Mix two colours like CSS color-mix().
+Змішує два кольори як CSS color-mix().
 
---amount is the share of the second colour. --space picks the path between them: oklab (default) looks even to the eye, oklch keeps the colourfulness by turning round the hue circle, srgb mixes the raw red, green and blue numbers as old CSS did and dulls the middle.
+--amount — частка другого кольору. --space обирає шлях між ними: oklab (типово) виглядає рівномірно для ока, oklch зберігає насиченість, обертаючись по колу відтінків, srgb змішує сирі числа червоного, зеленого й синього, як старий CSS, і приглушує середину.
 
-Words used here:
-  mix    Blending two colours: mix(a, b, 20) is 20 % of b in a.
-  OKLCH  A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
-  sRGB   The standard colour space of screens and the web.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  mix    Змішування двох кольорів: mix(a, b, 20) — це 20 % b у a.
+  OKLCH  Простір кольорів, де однакові числові кроки виглядають однаковими: L світлота, C насиченість, H відтінок.
+  sRGB   Стандартний простір кольорів екранів і вебу.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # 60 % white into gold: a pastel gold
+  # 60 % білого в золото: пастельне золото
   relmu mix gold white --amount 60
-  # red and blue the way old CSS mixed them
+  # червоний і синій, як змішував старий CSS
   relmu mix red blue --space srgb
-  # keep the colourfulness through the middle
+  # зберігає насиченість через середину
   relmu mix red blue --space oklch
 
 Використання:

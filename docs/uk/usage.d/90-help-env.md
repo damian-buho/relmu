@@ -7,26 +7,26 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu env --help
-Print every tag of a palette variant as shell variables.
+Друкує кожен тег варіанта палітри як змінні оболонки.
 
-Each tag becomes RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), the tag upper-cased with every other character as _. --shell picks sh (export NAME=value) or fish (set -gx NAME value); --format json or yaml prints them as one object. Like build, env prints nothing and exits 4 when text stays below its tier. Use - to read the palette from stdin, example:<name> for an example palette.
+Кожен тег стає RELMU_<TAG>_HEX і RELMU_<TAG>_R, _G та _B (0–255): тег у верхньому регістрі, кожен неалфанумеричний символ — _. --shell обирає sh (export NAME=value) або fish (set -gx NAME value); --format json або yaml друкує їх одним об’єктом. Як build, env нічого не друкує й завершується з кодом 4, коли текст лишається нижче свого рівня. Використайте - щоб читати палітру зі stdin, example:<name> для прикладу палітри.
 
-Words used here:
-  tag         A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant     One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  tier        The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  rule pack   A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary  Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag         Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant     Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  tier        Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  rule pack   Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary  Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # load the first variant into this shell
+  # завантажує перший варіант у цю оболонку
   eval "$(relmu env ember.yaml)"
-  # the light variant for fish, saved to source later
+  # світлий варіант для fish, збережений, щоб завантажити пізніше
   relmu env ember.yaml --variant light --shell fish > ember-light.fish
-  # every variable as JSON
+  # кожна змінна як JSON
   relmu env example:beacon --format json
-  # with your own rule packs and vocabulary
+  # з вашими пакетами правил і словником
   relmu env ember.yaml --rules rules/ --vocabulary vocabulary.yaml
 
 Використання:
@@ -35,8 +35,8 @@ relmu glossary <word> says more.
 Прапорці:
   -h, --help             показати цю довідку
       --rules каталог    каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
-      --shell shell      the shell syntax: sh or fish (типово sh)
-      --variant variant  the variant to print: a name, dark or light (default the palette’s first)
+      --shell shell      синтаксис shell: sh або fish (типово sh)
+      --variant variant  variant для друку: назва, dark або light (типово перший у палітрі)
       --vocabulary файл  файл словника замість убудованого
 
 Глобальні прапорці:

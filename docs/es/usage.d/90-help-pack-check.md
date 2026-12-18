@@ -10,9 +10,9 @@ $ relmu pack check --help
 Carga cada destino, paquete de reglas y paleta de cada paquete, y falla en el primero roto.
 
 Ejemplos:
-  # load every pack’s targets, rule packs, named sets and palettes
+  # carga los destinos, paquetes de reglas, conjuntos con nombre y paletas de cada paquete
   relmu pack check
-  # log each file as it is read
+  # registra cada archivo a medida que se lee
   relmu pack check --verbose
 
 Uso:

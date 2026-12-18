@@ -7,46 +7,46 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ```console
 $ relmu apply --help
-Build every palette of the host config and write all its targets.
+Збирає кожну палітру конфігурації хоста й записує всі її цілі.
 
-apply builds each palette the host config ($XDG_CONFIG_HOME/relmu/config.yaml) lists with targets, renders every target, then writes them all. Nothing is written when any palette has text below its tier, when two targets would write the same file or the same marker region, or when a file relmu did not write would be replaced without --force.
+apply збирає кожну палітру, яку конфігурація хоста ($XDG_CONFIG_HOME/relmu/config.yaml) перелічує з цілями, рендерить кожну ціль і потім записує їх усі. Нічого не записується, коли якась палітра має текст нижче свого рівня, коли дві цілі писали б той самий файл або ту саму ділянку маркерів, або коли файл, який relmu не писав, був би замінений без --force.
 
-After writing, apply runs the hooks of each target whose file changed, in config order. A hook sees every tag of the target’s variant as RELMU_<TAG>_HEX and RELMU_<TAG>_R, _G and _B (0–255), plus RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET and RELMU_OUTPUT. Exits 8 when a hook fails or runs past --hook-timeout; the other hooks still run.
+Після запису apply виконує хуки кожної цілі, чий файл змінився, у порядку конфігурації. Хук бачить кожен тег варіанта цілі як RELMU_<TAG>_HEX і RELMU_<TAG>_R, _G та _B (0–255), а також RELMU_PALETTE, RELMU_VARIANT, RELMU_TARGET і RELMU_OUTPUT. Завершується з кодом 8, коли хук не вдався або перевищив --hook-timeout; інші хуки все одно виконуються.
 
-Words used here:
-  tag          A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
-  variant      One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light.
-  tier         The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
-  host config  $XDG_CONFIG_HOME/relmu/config.yaml: which palette goes to which app file on this machine.
-  target       An app file relmu writes from a palette, such as a Konsole colour scheme or a VS Code theme.
-  hook         A command the host config runs after relmu apply changed a target’s file, such as one that tells the app to reload its theme.
-  rule pack    A file of rules (in CEL, a small expression language) holding the tiers, floors and gates.
-  vocabulary   Every tag relmu knows, with its fallbacks, tier and the names editors use for it.
-relmu glossary <word> says more.
+Слова, вжиті тут:
+  tag          Роль, яку грає колір: bg (тло), fg (текст), accent, error, comment, red … Застосунки просять теги, а не фіксовані кольори, тож одна палітра оформлює кожен застосунок.
+  variant      Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла.
+  tier         Найменший контраст, який тег має зберігати на кожному тлі, на якому лежить, як відношення WCAG і оцінку APCA.
+  host config  $XDG_CONFIG_HOME/relmu/config.yaml: яка палітра йде в який файл застосунку на цій машині.
+  target       Файл застосунку, який relmu пише з палітри, як-от схема кольорів Konsole чи тема VS Code.
+  hook         Команда, яку конфігурація хоста виконує після того, як relmu apply змінить файл цілі, наприклад та, що каже застосунку перезавантажити тему.
+  rule pack    Файл правил (мова CEL, невелика мова виразів), що містить рівні, пороги й умови.
+  vocabulary   Кожен тег, який знає relmu, з його запасними варіантами, рівнем і назвами, які вживають редактори.
+relmu glossary <word> розповість більше.
 
 Приклади:
-  # theme every app the host config lists
+  # оформи кожен застосунок, який перелічує конфігурація хоста
   relmu apply
-  # say which files would change and which hooks would run, write nothing
+  # сказати, які файли змінилися б і які хуки виконалися б, нічого не писати
   relmu apply --dry-run
-  # replace app files relmu did not write, without asking
+  # замінює файли застосунків, які relmu не писав, без питання
   relmu apply --force
-  # write the files but run no hook
+  # записує файли, але не виконує жодного хука
   relmu apply --no-hooks
-  # give slow hooks a minute each
+  # дайте повільним хукам по хвилині
   relmu apply --hook-timeout 1m
-  # with your own rule packs, targets and vocabulary
+  # з вашими пакетами правил, цілями й словником
   relmu apply --rules rules/ --targets targets/ --vocabulary vocabulary.yaml
 
 Використання:
   relmu apply [flags]
 
 Прапорці:
-  -n, --dry-run                render the targets and say which files would change and which hooks would run, without writing
+  -n, --dry-run                рендерить цілі й каже, які файли змінилися б і які хуки виконалися б, нічого не записуючи
   -f, --force                  замінює файли цілей, яких relmu не записував, без запиту
   -h, --help                   показати цю довідку
-      --hook-timeout duration  stop a hook still running after this duration (типово 30s)
-      --no-hooks               write the targets but run none of their hooks
+      --hook-timeout duration  зупинити хук, що досі виконується після цього duration (типово 30s)
+      --no-hooks               записує цілі, але не виконує жодного їхнього хука
       --rules каталог          каталог пакетів правил (типово $XDG_CONFIG_HOME/relmu/rules)
       --targets каталог        каталог оголошених цілей (типово $XDG_CONFIG_HOME/relmu/targets)
       --vocabulary файл        файл словника замість убудованого
