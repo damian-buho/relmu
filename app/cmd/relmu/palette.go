@@ -419,7 +419,7 @@ func (a *app) fmtCmd() *cobra.Command {
 					}
 					out, _, err := palette.Format(data, "stdin")
 					if err != nil {
-						return badInput(err)
+						return badInput(paletteError("stdin", err))
 					}
 					if _, err := a.rawOut.Write(out); err != nil {
 						return err
@@ -489,7 +489,7 @@ func formatFile(path string, dryRun bool) (rewritten bool, colours int, err erro
 		out, n, err := palette.Format(data, path)
 		colours = n
 		if err != nil {
-			return nil, badInput(err)
+			return nil, badInput(paletteError(path, err))
 		}
 		return out, nil
 	})

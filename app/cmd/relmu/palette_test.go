@@ -67,6 +67,7 @@ func TestBuild_BadInput(t *testing.T) {
 		want  string
 	}{
 		{"version: 2\n", nil, exitFile, "version 2"},
+		{"background #000000\nforeground #ffffff\n", nil, exitFile, "stdin is not a relmu palette; convert it with relmu convert --to relmu."},
 		{"", []string{flagVocab, "/nonexistent/v.yaml"}, exitFile, "Can’t open /nonexistent/v.yaml: no such file."},
 		{"version: 1\nname: x\ncolors: {s: 'oklch(1 2'}\nvariants: {d: {kind: dark, tone: {normal: s, bright: s}, colors: {}}}\n", nil, exitBadColour, "as a colour"},
 	}
@@ -89,6 +90,9 @@ func TestFmt_InPlaceDryRunStdin(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "p.yaml")
 	if err := os.WriteFile(path, []byte(loose), 0o640); err != nil {
 		t.Fatal(err)
+	}
+	if code, _, errb := runStdin(t, env(), "background #000000\n", "fmt", "-"); code != exitFile || !strings.Contains(errb, "stdin is not a relmu palette") {
+		t.Errorf("fmt foreign: %d %q", code, errb)
 	}
 	code, out, _ := runCLI(t, env(), "fmt", "--dry-run", path)
 	if data, _ := os.ReadFile(path); code != exitOK || !strings.Contains(out, "would rewrite (2 colours)") || string(data) != loose {

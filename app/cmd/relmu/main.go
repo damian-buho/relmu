@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
+	"go.yaml.in/yaml/v3"
 
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
 	"kiota.ch/damian-buho/relmu/app/palette"
@@ -226,11 +227,20 @@ func dropTime(groups []string, attr slog.Attr) slog.Attr {
 	return attr
 }
 
+// paletteError words a decode failure: a YAML type mismatch means the file is not a relmu palette.
+func paletteError(origin string, err error) error {
+	var typeErr *yaml.TypeError
+	if errors.As(err, &typeErr) {
+		return errors.New(i18n.Tf("%s is not a relmu palette; convert it with relmu convert --to relmu.", origin))
+	}
+	return err
+}
+
 // parsePalette parses a palette and warns, once per finding, about what a later release will refuse.
 func (a *app) parsePalette(data []byte, origin string) (*palette.Palette, error) {
 	p, err := palette.Parse(data, origin)
 	if err != nil {
-		return nil, err
+		return nil, paletteError(origin, err)
 	}
 	for _, w := range p.Warnings {
 		a.log.Debug("palette warning", "palette", origin, "warning", w)

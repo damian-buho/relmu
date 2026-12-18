@@ -68,6 +68,9 @@ msgstr ""
 msgid "%s is %s for %s; %s, for example %s."
 msgstr ""
 
+msgid "%s is not a relmu palette; convert it with relmu convert --to relmu."
+msgstr ""
+
 msgid "%s lists no targets, so there is nothing to apply; relmu use <palette> --for <app> adds one."
 msgstr ""
 
