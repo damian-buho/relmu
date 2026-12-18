@@ -34,29 +34,42 @@ func lc(x float64) string { return fmt.Sprintf("Lc %.0f", max(x, -x)) }
 // count picks the one or many form of a counted phrase; both take the count as %d.
 func count(n int, one, many string) string { return i18n.Tn(n, one, many) }
 
-// tierBody is the strictest text tier.
-const tierBody = "body"
+// Tier names, as the rule packs spell them.
+const (
+	tierBody       = "body"
+	tierText       = "text"
+	tierDim        = "dim"
+	tierLegible    = "legible"
+	tierCritical   = "critical"
+	tierStructural = "structural"
+	tierSemantic   = "semantic"
+	tierContextual = "contextual"
+	tierAmbient    = "ambient"
+)
+
+// apcaWord names APCA in a column header and the glossary.
+const apcaWord = "APCA"
 
 // tierLabel is what a tier is for, in plain words; a tier relmu does not know keeps its name.
 func tierLabel(tier string) string {
 	switch tier {
 	case tierBody:
 		return i18n.T("body text")
-	case "text":
+	case tierText:
 		return i18n.T("text")
-	case "dim":
+	case tierDim:
 		return i18n.T("faint text")
-	case "legible":
+	case tierLegible:
 		return i18n.T("just legible")
-	case "critical":
+	case tierCritical:
 		return i18n.T("code that must stand out")
-	case "structural":
+	case tierStructural:
 		return i18n.T("code structure")
-	case "semantic":
+	case tierSemantic:
 		return i18n.T("code meaning")
-	case "contextual":
+	case tierContextual:
 		return i18n.T("code context")
-	case "ambient":
+	case tierAmbient:
 		return i18n.T("background detail")
 	}
 	return tier
@@ -511,7 +524,7 @@ func (a *app) heading(text string) {
 }
 
 // tierOrder is the order tiers print in: the rule pack’s, strictest first.
-var tierOrder = []string{"body", "text", "dim", "legible", "critical", "structural", "semantic", "contextual", "ambient"}
+var tierOrder = []string{tierBody, tierText, tierDim, tierLegible, tierCritical, tierStructural, tierSemantic, tierContextual, tierAmbient}
 
 // floorList lists the tiers of floors in print order, unknown ones last, alphabetically.
 func floorList(floors map[string]palette.FloorSpec) []string {
@@ -554,9 +567,9 @@ func (a *app) colourTables(s shown) {
 	for _, g := range palette.Groups {
 		var header []string
 		if g == palette.GroupBackground {
-			header = []string{"", i18n.T("colour"), i18n.T("text"), "APCA", i18n.T("comes from")}
+			header = []string{"", i18n.T("colour"), i18n.T("text"), apcaWord, i18n.T("comes from")}
 		} else {
-			header = []string{"", i18n.T("colour"), i18n.T("on") + " " + bg, "APCA", i18n.T("needs"), i18n.T("comes from")}
+			header = []string{"", i18n.T("colour"), i18n.T("on") + " " + bg, apcaWord, i18n.T("needs"), i18n.T("comes from")}
 		}
 		rows := a.tagRows(s, g)
 		if len(rows) == 0 {

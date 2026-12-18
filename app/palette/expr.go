@@ -16,7 +16,7 @@ import (
 const DefaultMixSpace = color.SpaceOKLab
 
 // expressionNames are the functions a palette value reads instead of a CSS colour.
-var expressionNames = [...]string{"mix", "hue", "lightness", "chroma", "saturation", "alpha", "darken"}
+var expressionNames = [...]string{SourceMix, "hue", "lightness", "chroma", "saturation", "alpha", "darken"}
 
 // isExpressionName reports whether name is one of relmu’s palette expressions.
 func isExpressionName(name string) bool {

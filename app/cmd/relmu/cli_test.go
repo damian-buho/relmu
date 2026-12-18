@@ -50,15 +50,15 @@ func TestDefaults_Precedence(t *testing.T) {
 		want int
 	}{
 		{nil, nil, exitOK},
-		{[]string{"RELMU_TIER", "body"}, nil, exitBelowTier},
-		{[]string{"RELMU_TIER", "body"}, []string{"--tier", "text"}, exitOK},
+		{[]string{"RELMU_TIER", tierBody}, nil, exitBelowTier},
+		{[]string{"RELMU_TIER", tierBody}, []string{"--tier", tierText}, exitOK},
 	} {
 		code, _, errb := runCLI(t, env(append(base, c.env...)...), append(pair, c.args...)...)
 		if code != c.want {
 			t.Errorf("%v %v: exit %d, want %d (%q)", c.env, c.args, code, c.want, errb)
 		}
 	}
-	if code, out, _ := runCLI(t, env(base...), "gradient", "black", "white", "-q"); code != exitOK || strings.Count(out, "\n") != 3 {
+	if code, out, _ := runCLI(t, env(base...), "gradient", "black", whiteName, "-q"); code != exitOK || strings.Count(out, "\n") != 3 {
 		t.Errorf("system default steps: %d %q", code, out)
 	}
 	write(user, "version: 1\ndefaults: {teir: text}\n")
@@ -66,7 +66,7 @@ func TestDefaults_Precedence(t *testing.T) {
 		t.Errorf("typo: %d %q", code, errb)
 	}
 	write(user, "version: 1\n")
-	if code, _, errb := runCLI(t, env(append(base, "RELMU_STEPS", "many")...), "gradient", "black", "white"); code != exitUsage || !strings.Contains(errb, "RELMU_STEPS sets --steps") {
+	if code, _, errb := runCLI(t, env(append(base, "RELMU_STEPS", "many")...), "gradient", "black", whiteName); code != exitUsage || !strings.Contains(errb, "RELMU_STEPS sets --steps") {
 		t.Errorf("bad env value: %d %q", code, errb)
 	}
 }
@@ -93,7 +93,7 @@ func TestPlain_OneRecordPerLine(t *testing.T) {
 	if code != exitOK || !strings.HasPrefix(out, "hex\t#eab308\nrgb\trgb(234 179 8)\n") || !strings.Contains(out, "\noklch\toklch(79.52% 0.1617 86.05)\n") || strings.Contains(out, "\x1b") || strings.Contains(out, "  ") {
 		t.Errorf("color: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "--format", "tsv")
+	code, out, _ = runCLI(t, env(), "gradient", "black", whiteName, "--steps", "2", "--format", "tsv")
 	if code != exitOK || out != "1\toklch(0% 0 0)\t#000000\n2\toklch(100% 0 0)\t#ffffff\n" {
 		t.Errorf("gradient: %d %q", code, out)
 	}
@@ -324,7 +324,7 @@ func TestContrast_TierFromRulePacks(t *testing.T) {
 			t.Errorf("floor %s: exit %d, want %d (%q)", c.floor, code, c.want, errb)
 		}
 	}
-	if code, _, _ := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", "ambient", "-q"); code != exitOK {
+	if code, _, _ := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", tierAmbient, "-q"); code != exitOK {
 		t.Errorf("syntax-role tier ambient: exit %d", code)
 	}
 	if code, _, errb := runCLI(t, env(), "contrast", "#767676", "#ffffff", "--tier", "nope"); code != exitUsage || !strings.Contains(errb, "body, critical, structural") {
@@ -362,7 +362,7 @@ func TestFormat_Values(t *testing.T) {
 
 // The app picker moves, wraps, toggles, accepts and cancels.
 func TestPickModel_Keys(t *testing.T) {
-	var m tea.Model = pickModel{items: []format.App{{Name: kittyApp, Title: "kitty"}, {Name: "zed", Title: "Zed"}}, chosen: []bool{true, true}}
+	var m tea.Model = pickModel{items: []format.App{{Name: kittyApp, Title: kittyApp}, {Name: zedApp, Title: "Zed"}}, chosen: []bool{true, true}}
 	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyUp})
 	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeySpace, Text: " "})
 	if view := m.View().Content; !strings.Contains(view, "> [ ] Zed (zed)") || !strings.Contains(view, "  [x] kitty (kitty)") {
@@ -391,7 +391,7 @@ func TestPickModel_Keys(t *testing.T) {
 
 // A cancelled picker ends quietly, Ctrl-C keeps its code, and accepting nothing is a usage error.
 func TestPickedApps_CancelInterruptAndEmpty(t *testing.T) {
-	items := []format.App{{Name: kittyApp}, {Name: "zed"}}
+	items := []format.App{{Name: kittyApp}, {Name: zedApp}}
 	if apps, err := pickedApps(pickModel{items: items, chosen: []bool{false, false}, cancelled: true}); apps != nil || !errors.Is(err, errCancelled) {
 		t.Errorf("cancel: %v %v", apps, err)
 	}
@@ -402,7 +402,7 @@ func TestPickedApps_CancelInterruptAndEmpty(t *testing.T) {
 	if _, err := pickedApps(pickModel{items: items, chosen: []bool{false, false}}); !errors.As(err, &ee) || ee.code != exitUsage {
 		t.Errorf("empty: %v", err)
 	}
-	if apps, err := pickedApps(pickModel{items: items, chosen: []bool{false, true}}); err != nil || len(apps) != 1 || apps[0].Name != "zed" {
+	if apps, err := pickedApps(pickModel{items: items, chosen: []bool{false, true}}); err != nil || len(apps) != 1 || apps[0].Name != zedApp {
 		t.Errorf("picked: %v %v", apps, err)
 	}
 }

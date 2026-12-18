@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
 // Literals the name tests share.
@@ -65,7 +67,7 @@ func TestName_UserSet(t *testing.T) {
 func TestName_Palette(t *testing.T) {
 	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
 	got := nameJSON(t, env(), "#1b1b1f", "--set", "css", "--palette", ember)
-	if len(got.Palette) != 2 || got.Palette[0].Variant != "dark" || got.Palette[0].DeltaE != 0 || !strings.Contains(got.Palette[0].Name, "bg") {
+	if len(got.Palette) != 2 || got.Palette[0].Variant != palette.KindDark || got.Palette[0].DeltaE != 0 || !strings.Contains(got.Palette[0].Name, "bg") {
 		t.Fatalf("got %+v", got.Palette)
 	}
 	if got := nameJSON(t, env(), "#1b1b1f", "--set", "css", "--palette", ember, "--variant", "light"); len(got.Palette) != 1 || got.Palette[0].Variant != "light" {

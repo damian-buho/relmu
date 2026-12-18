@@ -51,7 +51,7 @@ type MixSource struct {
 // parseMix reads a mix() expression into its inputs, or nil when s is none.
 func parseMix(s string) *MixSource {
 	name, args, ok := call(s)
-	if !ok || name != "mix" || len(args) < 3 || len(args) > 4 {
+	if !ok || name != SourceMix || len(args) < 3 || len(args) > 4 {
 		return nil
 	}
 	p, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(args[2]), "%")), 64)

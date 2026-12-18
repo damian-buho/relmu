@@ -64,8 +64,8 @@ func TestBuild_Variant(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &r); code != exitOK || err != nil || len(r.Variants) != 1 || r.Variants[0].Name != "light" {
 		t.Fatalf("light: %d %v %+v %s", code, err, r, errb)
 	}
-	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, "dark", "--format", "json")
-	if err := json.Unmarshal([]byte(out), &r); code != exitOK || err != nil || len(r.Variants) != 1 || r.Variants[0].Name != "dark" {
+	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, palette.KindDark, "--format", "json")
+	if err := json.Unmarshal([]byte(out), &r); code != exitOK || err != nil || len(r.Variants) != 1 || r.Variants[0].Name != palette.KindDark {
 		t.Fatalf("dark: %d %v %+v", code, err, r)
 	}
 	code, _, errb = runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, "nope")
@@ -79,7 +79,7 @@ func TestBuild_VariantNarrowsTargets(t *testing.T) {
 	getenv, out := hostConfig(t, `  - {name: both, palette: deus, variant: all, format: jetbrains, output: OUT/icls}
   - {name: light, palette: deus, variant: light, format: opencode, output: OUT/opencode.json}
 `)
-	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagVariant, "dark")
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagVariant, palette.KindDark)
 	if code != exitOK {
 		t.Fatalf("%d %s", code, errb)
 	}
@@ -520,11 +520,11 @@ func TestBuild_TargetGamut(t *testing.T) {
 		t.Errorf("wider maps %+v, want only error at ΔE ≤ 0.01", m)
 	}
 	// error borrows accent’s chroma at the red hue, so it maps beside accent itself.
-	if m := r.Variants[0].Mapped; len(m) != 2 || m[0].Tag != "accent" || m[0].ToHex != gamut.MapCSS(wide).Hex() || m[1].Tag != "error" {
+	if m := r.Variants[0].Mapped; len(m) != 2 || m[0].Tag != accentTag || m[0].ToHex != gamut.MapCSS(wide).Hex() || m[1].Tag != "error" {
 		t.Errorf("sRGB mappings %+v, want accent %s then error", m, gamut.MapCSS(wide).Hex())
 	}
 	accent := r.Variants[0].Tags[0]
-	if conf := readFile(t, filepath.Join(dir, "wide.conf")); accent.Tag != "accent" || !strings.Contains(conf, "cursor "+accent.Hex) {
+	if conf := readFile(t, filepath.Join(dir, "wide.conf")); accent.Tag != accentTag || !strings.Contains(conf, "cursor "+accent.Hex) {
 		t.Errorf("kitty cursor is not the sRGB theme’s %s %s:\n%s", accent.Tag, accent.Hex, conf)
 	}
 }
@@ -537,7 +537,7 @@ func TestBuild_SourceIsStructured(t *testing.T) {
 		t.Fatalf("%d %v", code, err)
 	}
 	want := map[string]string{
-		"accent":        `{"kind":"declared","color":"accent","value":"haze"}`,
+		accentTag:       `{"kind":"declared","color":"accent","value":"haze"}`,
 		"accent-strong": `{"kind":"fallback","tag":"accent"}`,
 		blueHue:         `{"kind":"served-by","color":"accent","value":"haze"}`,
 		"bright-blue":   `{"kind":"generated","tone":"frost","hue":250}`,

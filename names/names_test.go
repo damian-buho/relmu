@@ -46,14 +46,20 @@ func TestNearest_TieKeepsPublishedOrder(t *testing.T) {
 }
 
 // A fully transparent colour is transparent, not the black its channels hold; opaque and half black stay black.
+// Named colours the opacity test repeats.
+const (
+	transparentName = "transparent"
+	blackName       = "black"
+)
+
 func TestNearest_OpacityBreaksTheTie(t *testing.T) {
 	css, _ := Find(Builtin(), "css")
 	rows := map[string]string{
-		"transparent":      "transparent",
-		"rgb(255 0 0 / 0)": "transparent",
-		"black":            "black",
-		"rgb(0 0 0 / 50%)": "black",
-		"#00000001":        "black",
+		transparentName:    transparentName,
+		"rgb(255 0 0 / 0)": transparentName,
+		blackName:          blackName,
+		"rgb(0 0 0 / 50%)": blackName,
+		"#00000001":        blackName,
 	}
 	for in, want := range rows {
 		if m := css.Nearest(color.MustParse(in)); m.Name != want {

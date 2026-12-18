@@ -63,22 +63,25 @@ func TestParse_Errors(t *testing.T) {
 	}
 }
 
+// unknownNope is the message an unresolvable name gives.
+const unknownNope = "unknown nope"
+
 func TestEvaluate_Errors(t *testing.T) {
 	cases := map[string]string{
 		"mix(a, b)":                "expected mix(a, b, percent",
 		"mix(a, b, 50, lab)":       "unknown mix space",
 		"mix(a, b, 150)":           "outside 0…1",
-		"mix(nope, b, 50)":         "unknown nope",
-		"mix(a, nope, 50)":         "unknown nope",
+		"mix(nope, b, 50)":         unknownNope,
+		"mix(a, nope, 50)":         unknownNope,
 		"hue(a)":                   "expected hue(a, b)",
 		"hue(a, b, c)":             "expected hue(a, b)",
-		"hue(nope, b)":             "unknown nope",
-		"hue(a, nope)":             "unknown nope",
-		"hue(a, mix(nope, b, 50))": "unknown nope",
+		"hue(nope, b)":             unknownNope,
+		"hue(a, nope)":             unknownNope,
+		"hue(a, mix(nope, b, 50))": unknownNope,
 		"lightness(a)":             "expected lightness(a, b)",
 		"lightness(a, b, c)":       "expected lightness(a, b)",
-		"chroma(nope, b)":          "unknown nope",
-		"alpha(a, nope)":           "unknown nope",
+		"chroma(nope, b)":          unknownNope,
+		"alpha(a, nope)":           unknownNope,
 		"oklch(1 2":                "",
 	}
 	for expr, want := range cases {

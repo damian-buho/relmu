@@ -109,15 +109,15 @@ func TestColor_SwatchSwitches(t *testing.T) {
 }
 
 func TestContrast_TierExitCodes(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "contrast", "#000", "#fff", "--tier", "body")
+	code, out, _ := runCLI(t, env(), "contrast", "#000", "#fff", "--tier", tierBody)
 	if code != exitOK || !strings.Contains(out, "21.00:1") {
 		t.Fatalf("%d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--tier", "legible")
+	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--tier", tierLegible)
 	if code != exitBelowTier || !strings.Contains(out, "Too faint for just legible (needs 3:1 and Lc 30).") || !strings.Contains(out, "#3d3d3d  WCAG 2 3.06:1, APCA Lc 30  for just legible") {
 		t.Fatalf("%d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "contrast", "#999", "white")
+	code, out, _ = runCLI(t, env(), "contrast", "#999", whiteName)
 	if code != exitOK || !strings.Contains(out, "Too faint for any use, even just legible.") || !strings.Contains(out, "#767676  WCAG 2 4.54:1, APCA Lc 72  for code meaning and text\n") || strings.Contains(out, "#949494  WCAG 2 3.03:1, APCA Lc 57  for body") {
 		t.Fatalf("grouped fixes: %d %q", code, out)
 	}
@@ -161,7 +161,7 @@ func TestContrast_Markdown(t *testing.T) {
 	if code != exitOK || !strings.Contains(out, "Readable for every use, body text included.") || strings.Contains(out, "Closest colours") {
 		t.Errorf("passing: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "markdown", "--tier", "body")
+	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "markdown", "--tier", tierBody)
 	if code != exitBelowTier || !strings.Contains(out, "Too faint for body") {
 		t.Errorf("--tier: %d %q", code, out)
 	}
@@ -201,10 +201,10 @@ func TestUsageErrors_Exit2(t *testing.T) {
 		{"color"},
 		{"mix", "red", "navy", "--amount", "101"},
 		{"mix", "crimson", blueHue, "--space", "hsl"},
-		{"scale", "tomato", "--ratio", "3"},
-		{"scale", "tomato", "--on", "white", "--ratio", "0"},
-		{"scale", "tomato", "--on", "white", "--ratio", "-1"},
-		{"scale", "tomato", "--on", "white", "--ratio", "NaN"},
+		{cmdScale, tomatoName, flagRatio, "3"},
+		{cmdScale, tomatoName, flagOn, whiteName, flagRatio, "0"},
+		{cmdScale, tomatoName, flagOn, whiteName, flagRatio, "-1"},
+		{cmdScale, tomatoName, flagOn, whiteName, flagRatio, "NaN"},
 		{"gradient", "coral", "blue", "--steps", "1"},
 		{"nonsense"},
 		{"color", "salmon", "-q", "-v"},
@@ -216,26 +216,26 @@ func TestUsageErrors_Exit2(t *testing.T) {
 }
 
 func TestMixScaleGradient(t *testing.T) {
-	code, out, _ := runCLI(t, env(), "mix", "gold", "white", "--amount", "100", "-q")
+	code, out, _ := runCLI(t, env(), "mix", "gold", whiteName, "--amount", "100", "-q")
 	if code != exitOK || out != "oklch(100% 0 0)\n" {
 		t.Errorf("mix: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "scale", "#3b82f6", "-q")
+	code, out, _ = runCLI(t, env(), cmdScale, "#3b82f6", "-q")
 	if code != exitOK || strings.Count(out, "\n") != 9 {
 		t.Errorf("scale: %d %q", code, out)
 	}
-	code, out, _ = runCLI(t, env(), "scale", "#3b82f6", "--on", "white", "--ratio", "3", "--ratio", "4.5")
+	code, out, _ = runCLI(t, env(), cmdScale, "#3b82f6", flagOn, whiteName, flagRatio, "3", flagRatio, "4.5")
 	if code != exitOK || !strings.HasPrefix(out, "  3:1    oklch(") || !strings.Contains(out, "4.5:1") {
 		t.Errorf("contrast scale: %d %q", code, out)
 	}
-	code, out, errb := runCLI(t, env(), "scale", "#3b82f6", "--on", "white", "--ratio", "3", "--ratio", "30", "--ratio", "4.5")
+	code, out, errb := runCLI(t, env(), cmdScale, "#3b82f6", flagOn, whiteName, flagRatio, "3", flagRatio, "30", flagRatio, "4.5")
 	if code != exitBelowTier || !strings.Contains(out, "3:1") || !strings.Contains(out, "4.5:1") || strings.Contains(out, "30:1") || !strings.Contains(errb, "no shade of #3b82f6 reaches 30:1 on white") {
 		t.Errorf("partly reachable ratios: %d %q %q", code, out, errb)
 	}
-	if code, out, errb := runCLI(t, env(), "scale", "#777", "--on", "#888", "--ratio", "22"); code != exitBelowTier || out != "" || !strings.Contains(errb, "no shade of #777 reaches 22:1 on #888") {
+	if code, out, errb := runCLI(t, env(), cmdScale, "#777", flagOn, "#888", flagRatio, "22"); code != exitBelowTier || out != "" || !strings.Contains(errb, "no shade of #777 reaches 22:1 on #888") {
 		t.Errorf("unreachable ratio: %d %q %q", code, out, errb)
 	}
-	code, out, _ = runCLI(t, env(), "gradient", "black", "white", "--steps", "2", "-q")
+	code, out, _ = runCLI(t, env(), "gradient", "black", whiteName, "--steps", "2", "-q")
 	if code != exitOK || out != "oklch(0% 0 0)\noklch(100% 0 0)\n" {
 		t.Errorf("gradient: %d %q", code, out)
 	}

@@ -299,7 +299,7 @@ func (a *app) contrastCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim, legible, critical, structural, semantic, contextual or ambient"))
-	return explains(withMarkdown(common(cmd, "tier")), "contrast ratio", "APCA", "tier", "floor", "rule pack")
+	return explains(withMarkdown(common(cmd, "tier")), "contrast ratio", apcaWord, "tier", "floor", "rule pack")
 }
 
 // contrastHuman prints the pair as typed with swatches and a sample, both measures, one verdict and the colours that fix it: one for --tier, else one per failing group of tiers.

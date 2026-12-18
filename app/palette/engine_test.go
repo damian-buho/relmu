@@ -15,6 +15,12 @@ import (
 	"kiota.ch/damian-buho/relmu/contrast"
 )
 
+// Names the engine tests repeat.
+const (
+	redName  = "red"
+	tealName = "teal"
+)
+
 func theme(t *testing.T, vocabYAML, paletteYAML string) (*Theme, error) {
 	t.Helper()
 	vocab, err := vocabulary.Parse([]byte(vocabYAML), "test-vocabulary")
@@ -58,7 +64,7 @@ func TestResolve_FallbackChain(t *testing.T) {
 
 func TestResolve_MixSpace(t *testing.T) {
 	v := one(t, bare, "      d: {value: 'mix(red, blue, 50)'}\n      s: {value: 'mix(red, blue, 50, srgb)'}\n")
-	red, blue := color.MustParse("red"), color.MustParse("blue")
+	red, blue := color.MustParse(redName), color.MustParse("blue")
 	for tag, space := range map[string]color.Space{"d": color.SpaceOKLab, "s": color.SpaceSRGB} {
 		want, _ := color.Mix(red, blue, 0.5, space)
 		if got, _ := v.Pick(tag); got.Hex() != want.Hex() {
@@ -117,7 +123,7 @@ func TestResolve_Errors(t *testing.T) {
 func TestGenerator_Suppressed(t *testing.T) {
 	th := deusTheme(t)
 	dark := th.Variants[0]
-	for tag, want := range map[string]string{"yellow": "amber = amber", "red": "generated: amber L/C at 27°", "bright-red": "generated: gold L/C at 27°"} {
+	for tag, want := range map[string]string{"yellow": "amber = amber", redName: "generated: amber L/C at 27°", "bright-red": "generated: gold L/C at 27°"} {
 		if _, err := dark.Pick(tag); err != nil {
 			t.Fatal(err)
 		}
@@ -352,7 +358,7 @@ func TestSpread_RaisesGeneratedChromaToTheEdge(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := th.Variants[0]
-	teal, cyan := v.colors["teal"], v.colors["cyan"]
+	teal, cyan := v.colors[tealName], v.colors["cyan"]
 	if teal.C <= 0.03 || teal.C != cyan.C || !distinct(t, th, teal, cyan) {
 		t.Fatalf("teal %v, cyan %v", teal, cyan)
 	}
@@ -373,12 +379,12 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 	}
 	v := th.Variants[0]
 	for _, n := range v.Adjustments {
-		if n.Tag == "teal" || n.Tag == "cyan" {
+		if n.Tag == tealName || n.Tag == "cyan" {
 			t.Errorf("declared %s nudged: %v", n.Tag, n)
 		}
 	}
-	if v.colors["teal"].C != 0.03 || v.colors["cyan"].C != 0.03 {
-		t.Errorf("declared teal %v, cyan %v", v.colors["teal"], v.colors["cyan"])
+	if v.colors[tealName].C != 0.03 || v.colors["cyan"].C != 0.03 {
+		t.Errorf("declared teal %v, cyan %v", v.colors[tealName], v.colors["cyan"])
 	}
 	vocab, err := vocabulary.Parse([]byte(closeHues), "test-vocabulary")
 	if err != nil {
@@ -392,23 +398,23 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if v := ft.Variants[0]; math.Abs(v.colors["teal"].C-0.03) > 1e-9 || len(v.Adjustments) != 0 {
-		t.Errorf("faithful teal %v, nudges %v", v.colors["teal"], v.Adjustments)
+	if v := ft.Variants[0]; math.Abs(v.colors[tealName].C-0.03) > 1e-9 || len(v.Adjustments) != 0 {
+		t.Errorf("faithful teal %v, nudges %v", v.colors[tealName], v.Adjustments)
 	}
 }
 
 // A spread writes through to the pick cache: a tag picked before the spread answers the new colour.
 func TestSpread_WriteBackKeepsPicks(t *testing.T) {
 	v := &Variant{
-		colors: map[string]color.Color{"teal": color.MustParse("#111111")},
-		served: map[string]string{"teal": "teal"},
-		picked: map[string]Picked{"teal": {Color: color.MustParse("#222222")}},
+		colors: map[string]color.Color{tealName: color.MustParse("#111111")},
+		served: map[string]string{tealName: tealName},
+		picked: map[string]Picked{tealName: {Color: color.MustParse("#222222")}},
 	}
-	if got := v.pickedColor("teal").Hex(); got != "#222222" {
+	if got := v.pickedColor(tealName).Hex(); got != "#222222" {
 		t.Errorf("pickedColor = %s, want the picked #222222", got)
 	}
-	v.setColor("teal", color.MustParse("#333333"))
-	if c, p := v.colors["teal"].Hex(), v.picked["teal"].Color.Hex(); c != "#333333" || p != "#333333" {
+	v.setColor(tealName, color.MustParse("#333333"))
+	if c, p := v.colors[tealName].Hex(), v.picked[tealName].Color.Hex(); c != "#333333" || p != "#333333" {
 		t.Errorf("after setColor: colour %s, pick %s, want #333333", c, p)
 	}
 }
@@ -416,8 +422,8 @@ func TestSpread_WriteBackKeepsPicks(t *testing.T) {
 // The Markdown report marks a hue pair the distinctness gate fails, as --format json does, and leaves a passing one bare.
 func TestReport_MarkdownFlagsIndistinctHues(t *testing.T) {
 	r := &Report{Name: "t", Variants: []VariantReport{{Name: "dark", Closest: []HuePair{
-		{A: "teal", B: "cyan", DeltaE: 0.0199, Distinct: false},
-		{A: "red", B: "orange", DeltaE: 0.02, Distinct: true},
+		{A: tealName, B: "cyan", DeltaE: 0.0199, Distinct: false},
+		{A: redName, B: "orange", DeltaE: 0.02, Distinct: true},
 	}}}}
 	md := r.Markdown()
 	if !strings.Contains(md, "- teal / cyan: 0.020 (too close, best effort)\n") || !strings.Contains(md, "- red / orange: 0.020\n") {

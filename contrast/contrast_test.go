@@ -27,8 +27,8 @@ func TestAPCA_W3Reference(t *testing.T) {
 		{"#223344", hexNavy, 0},
 		{hexBlack, hexWhite, 106.04067321268862},
 		{hexWhite, hexBlack, -107.88473318309848},
-		{"#d5c8a0", "#0d0d0d", -73.26545081089539},
-		{"#7a5c21", "#fcf9f0", 77.26093251237218},
+		{hexGold, "#0d0d0d", -73.26545081089539},
+		{hexBrown, hexCream, 77.26093251237218},
 		{"#0d0d0d", "#0e0e0e", 0},
 	}
 	for _, r := range rows {

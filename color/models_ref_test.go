@@ -51,7 +51,7 @@ var modelTolerance = map[string]float64{
 }
 
 const (
-	pastBlueCusp  = "the OKLab hue line leaves sRGB before reaching the blue primary, so S passes 1"
+	pastBlueCusp = "the OKLab hue line leaves sRGB before reaching the blue primary, so S passes 1"
 )
 
 // skipRefs are references that differ by definition, each with its reason.

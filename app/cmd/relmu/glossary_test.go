@@ -21,7 +21,7 @@ var jargon = []struct {
 	re   *regexp.Regexp
 	term string
 }{
-	{regexp.MustCompile(`(?i)\bAPCA\b|\bLc\b`), "APCA"},
+	{regexp.MustCompile(`(?i)\bAPCA\b|\bLc\b`), apcaWord},
 	{regexp.MustCompile(`ΔE`), "ΔE"},
 	{regexp.MustCompile(`(?i)\bok(lab|lch)\b`), "OKLCH"},
 	{regexp.MustCompile(`(?i)\bgamut\b`), "gamut"},
@@ -97,7 +97,7 @@ func TestHelp_JargonIsExplained(t *testing.T) {
 
 // Lookups find a term by any spelling and the help command falls back to the glossary.
 func TestGlossary_Lookup(t *testing.T) {
-	for word, want := range map[string]string{"lc": "APCA", "SOUL": "tone", "cvd": "colour-vision deficiency", "ΔE00": "ΔE", "host-config": hostConfigWord, "Host_Config": hostConfigWord, "ambient": tierWord} {
+	for word, want := range map[string]string{"lc": apcaWord, "SOUL": "tone", "cvd": "colour-vision deficiency", "ΔE00": "ΔE", "host-config": hostConfigWord, "Host_Config": hostConfigWord, tierAmbient: tierWord} {
 		if got, ok := lookup(word); !ok || got.Name != want {
 			t.Errorf("lookup(%q) = %q, want %q", word, got.Name, want)
 		}
@@ -105,7 +105,7 @@ func TestGlossary_Lookup(t *testing.T) {
 	if code, out, _ := runCLI(t, env(), "help", tierWord); code != exitOK || !strings.Contains(out, "body 7:1") || !strings.Contains(out, "ambient 3:1 and Lc 38") {
 		t.Errorf("help tier: exit %d %q", code, out)
 	}
-	if code, _, errOut := runCLI(t, env(), "glossary", "contrast"); code != exitUsage || !strings.Contains(errOut, "APCA") {
+	if code, _, errOut := runCLI(t, env(), "glossary", "contrast"); code != exitUsage || !strings.Contains(errOut, apcaWord) {
 		t.Errorf("glossary contrast: exit %d %q, want the entries mentioning it", code, errOut)
 	}
 	if code, _, errOut := runCLI(t, env(), "glossary", "palettte"); code != exitUsage || !strings.Contains(errOut, "Did you mean palette?") {

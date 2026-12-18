@@ -124,6 +124,13 @@ const (
 	flagFromColors = "--from-colors"
 	flagHald       = "--hald"
 	flagVariant    = "--variant"
+	flagRatio      = "--ratio"
+	flagOn         = "--on"
+	flagSigma      = "--sigma"
+	accentTag      = "accent"
+	cmdScale       = "scale"
+	whiteName      = "white"
+	tomatoName     = "tomato"
 	wallpaperPNG   = "../../testdata/wallpaper.png"
 )
 

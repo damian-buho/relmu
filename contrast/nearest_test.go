@@ -14,7 +14,7 @@ import (
 
 // The pick passes its tier and the next lightness step toward the input fails it.
 func TestNearest_EdgeStep(t *testing.T) {
-	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
+	pairs := [][2]string{{hexBrown, hexCream}, {hexGold, hexGrey}, {hexMidGrey, hexShortWhite}, {nGold, nWhite}, {nNavy, hexSlate}}
 	for _, p := range pairs {
 		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
 		for _, tier := range Tiers {
@@ -44,7 +44,7 @@ func TestNearest_EdgeStep(t *testing.T) {
 }
 
 func TestNearest_PassingKept(t *testing.T) {
-	fg, bg := color.MustParse("#7a5c21"), color.MustParse("#fcf9f0")
+	fg, bg := color.MustParse(hexBrown), color.MustParse(hexCream)
 	if got, ok := Nearest(fg, bg, Tiers[1]); !ok || got != fg {
 		t.Errorf("Nearest moved a passing colour: %s", got)
 	}
@@ -52,7 +52,7 @@ func TestNearest_PassingKept(t *testing.T) {
 
 // Mid-grey on #888 cannot reach body or text at any lightness.
 func TestNearest_Unreachable(t *testing.T) {
-	fg, bg := color.MustParse("#777"), color.MustParse("#888")
+	fg, bg := color.MustParse(hexMidGrey), color.MustParse("#888")
 	for _, tier := range Tiers[:2] {
 		if got, ok := Nearest(fg, bg, tier); ok {
 			t.Errorf("%s: reached with %s", tier.Name, got)
@@ -62,7 +62,7 @@ func TestNearest_Unreachable(t *testing.T) {
 
 // With the text fixed, the background moves to the closest lightness reaching the tier.
 func TestNearestBg_EdgeStep(t *testing.T) {
-	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
+	pairs := [][2]string{{hexBrown, hexCream}, {hexGold, hexGrey}, {hexMidGrey, hexShortWhite}, {nGold, nWhite}, {nNavy, hexSlate}}
 	for _, p := range pairs {
 		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
 		for _, tier := range Tiers {
@@ -94,7 +94,7 @@ func TestNearestBg_EdgeStep(t *testing.T) {
 // The closest pair reaches the tier and costs no more CIEDE2000 than moving one side alone; it reaches body for
 // mid-grey on grey, which neither side alone reaches.
 func TestNearestPair_Closest(t *testing.T) {
-	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
+	pairs := [][2]string{{hexBrown, hexCream}, {hexGold, hexGrey}, {hexMidGrey, hexShortWhite}, {nGold, nWhite}, {nNavy, hexSlate}}
 	for _, p := range pairs {
 		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
 		for _, tier := range Tiers {
@@ -114,7 +114,7 @@ func TestNearestPair_Closest(t *testing.T) {
 			}
 		}
 	}
-	fg, bg := color.MustParse("#777"), color.MustParse("#888")
+	fg, bg := color.MustParse(hexMidGrey), color.MustParse("#888")
 	if _, ok := Nearest(fg, bg, Tiers[0]); ok {
 		t.Errorf("the foreground alone reached %s", Tiers[0].Name)
 	}

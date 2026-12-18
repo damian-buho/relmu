@@ -17,6 +17,7 @@ const (
 	duskRef  = "example:dusk"
 	dimTier  = "dim"
 	kittyApp = "kitty"
+	zedApp   = "zed"
 )
 
 // useEnv is a scratch home with XDG under it and no binaries on PATH.
@@ -49,7 +50,7 @@ func TestUse_ExampleWritesAndSwitches(t *testing.T) {
 		{conf, "{name: dusk-kitty, palette: dusk, variant: all, format: kitty, output: ~/.config/kitty/themes}"},
 		{conf, "output: ~/.config/zed/themes/dusk.json}"},
 		{read(t, filepath.Join(cfg, "kitty", "kitty.conf")), "# relmu use: kitty\ninclude " + filepath.Join(cfg, "kitty", "themes", "dusk-dark.conf") + "\n"},
-		{read(t, filepath.Join(cfg, "zed", "settings.json")), `"theme": {"dark":"Dusk Dark","light":"Dusk Light","mode":"system"}`},
+		{read(t, filepath.Join(cfg, zedApp, "settings.json")), `"theme": {"dark":"Dusk Dark","light":"Dusk Light","mode":"system"}`},
 		{read(t, filepath.Join(home, ".zshrc")), `eval "$(dircolors '` + filepath.Join(cfg, "dircolors", "dusk.dircolors") + `')"`},
 		{read(t, filepath.Join(cfg, "kitty", "themes", "dusk-light.conf")), "background"},
 		{errb, "to switch Helix: set theme = \"dusk-dark\""},
@@ -101,7 +102,7 @@ func TestUse_ForSaysItRewritesOtherTargets(t *testing.T) {
 	if err := os.Remove(filepath.Join(cfg, "kitty", "themes", "dusk-dark.conf")); err != nil {
 		t.Fatal(err)
 	}
-	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, "zed", "--yes", flagRules, t.TempDir())
+	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, zedApp, "--yes", flagRules, t.TempDir())
 	if code != exitOK || !strings.Contains(errb, "also rewrote the other targets of dusk: dusk-kitty") {
 		t.Errorf("second: %d %q", code, errb)
 	}
@@ -142,7 +143,7 @@ func TestUse_BelowTierWritesNothing(t *testing.T) {
 // --for all themes every app found here and creates nothing for the others; none found is a usage error.
 func TestUse_ForAll(t *testing.T) {
 	getenv, home := useEnv(t)
-	for _, name := range []string{"kitty", "zed"} {
+	for _, name := range []string{kittyApp, zedApp} {
 		if err := os.WriteFile(filepath.Join(getenv("PATH"), name), nil, 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -151,7 +152,7 @@ func TestUse_ForAll(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("exit %d: %s", code, errb)
 	}
-	for _, dir := range []string{"kitty", "zed"} {
+	for _, dir := range []string{kittyApp, zedApp} {
 		if _, err := os.Stat(filepath.Join(home, ".config", dir)); err != nil {
 			t.Errorf("%s not themed: %v", dir, err)
 		}
@@ -184,7 +185,7 @@ func TestMarkLine(t *testing.T) {
 func TestUseHint_NamesFoundApps(t *testing.T) {
 	getenv, home := useEnv(t)
 	bin := getenv("PATH")
-	for _, name := range []string{"kitty", "dircolors", "zed"} {
+	for _, name := range []string{kittyApp, "dircolors", zedApp} {
 		if err := os.WriteFile(filepath.Join(bin, name), nil, 0o755); err != nil {
 			t.Fatal(err)
 		}

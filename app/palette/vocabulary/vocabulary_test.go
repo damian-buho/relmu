@@ -18,6 +18,7 @@ const (
 	stepZero = "h000"
 	stepOne  = "h015"
 	pink     = "pink"
+	red      = "red"
 )
 
 func mustDefault(t *testing.T) *Vocabulary {
@@ -92,7 +93,7 @@ func TestHueName_Midpoints(t *testing.T) {
 		h    float64
 		want string
 	}{
-		{41 - eps, "red"},
+		{41 - eps, red},
 		{41 + eps, orange},
 		{70.5 - eps, orange},
 		{70.5 + eps, "yellow"},
@@ -101,7 +102,7 @@ func TestHueName_Midpoints(t *testing.T) {
 		{342.5 - eps, "magenta"},
 		{342.5 + eps, pink},
 		{11 - eps, pink},
-		{11 + eps, "red"},
+		{11 + eps, red},
 	}
 	for _, c := range cases {
 		if got := v.HueName(color.OKLCH(0.7, 0.1, c.h)); got != c.want {
@@ -151,7 +152,7 @@ func TestHueCentre(t *testing.T) {
 		h  float64
 		ok bool
 	}{
-		"red":        {27, true},
+		red:          {27, true},
 		"bright-red": {27, true},
 		"brown":      {55, true},
 		"h030":       {30, true},

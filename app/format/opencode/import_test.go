@@ -16,6 +16,13 @@ import (
 // accent is the tag V1 primary and V2 hue.accent serve.
 const accent = "accent"
 
+// The mode tests repeat two layer keys and one colour.
+const (
+	background = "background"
+	raisedKey  = "raised"
+	whiteHex   = "#ffffff"
+)
+
 func importFile(t *testing.T, data []byte) *palette.Palette {
 	t.Helper()
 	p, err := Importer{}.Import(data)
@@ -81,17 +88,17 @@ func TestImport_V2DialogAndCategorical(t *testing.T) {
 // A mode scalar replaces the base subtree; a mode object merges into it.
 func TestResolver_ModeValueHidesBase(t *testing.T) {
 	r := &resolver{layers: []map[string]any{
-		{"background": "#000000"},
-		{"background": map[string]any{"raised": map[string]any{"base": "#ffffff"}}},
+		{background: "#000000"},
+		{background: map[string]any{raisedKey: map[string]any{"base": whiteHex}}},
 	}}
 	if v, ok := r.get("background.raised.base"); ok {
 		t.Errorf("background.raised.base = %v, want hidden by the mode’s scalar", v)
 	}
 	r = &resolver{layers: []map[string]any{
-		{"background": map[string]any{"raised": map[string]any{"high": "#111111"}}},
-		{"background": map[string]any{"raised": map[string]any{"base": "#ffffff"}}},
+		{background: map[string]any{raisedKey: map[string]any{"high": "#111111"}}},
+		{background: map[string]any{raisedKey: map[string]any{"base": whiteHex}}},
 	}}
-	for path, want := range map[string]string{"background.raised.base": "#ffffff", "background.raised.high": "#111111"} {
+	for path, want := range map[string]string{"background.raised.base": whiteHex, "background.raised.high": "#111111"} {
 		if v, ok := r.get(path); !ok || v != want {
 			t.Errorf("%s = %v, %v; want %s", path, v, ok, want)
 		}
