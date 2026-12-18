@@ -89,6 +89,22 @@ func TestName_Refuses(t *testing.T) {
 	}
 }
 
+// --quiet prints the closest name, the one the table lists first, not the first set’s.
+func TestName_QuietPicksTheClosest(t *testing.T) {
+	getenv := env("RELMU_NO_PACKS", "1")
+	got := nameJSON(t, getenv, "#eab308")
+	closest := got.Sets[0]
+	for _, m := range got.Sets[1:] {
+		if m.DeltaE < closest.DeltaE {
+			closest = m
+		}
+	}
+	code, out, errb := runCLI(t, getenv, nameCmd, "#eab308", "--quiet")
+	if code != exitOK || out != closest.Name+"\n" {
+		t.Errorf("quiet: %d %q, want %q (%s)", code, out, closest.Name, errb)
+	}
+}
+
 // name lists matches closest first with the closeness in words; inspect says what each variant needs in sentences.
 func TestName_ClosenessInWords(t *testing.T) {
 	for d, want := range map[float64]string{0: "the same to the eye", 0.999: "the same to the eye", 1: "almost the same", 2: "close", 5: "similar", 10: "far off"} {

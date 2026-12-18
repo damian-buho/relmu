@@ -101,7 +101,13 @@ func (a *app) nameCmd() *cobra.Command {
 			case a.quiet:
 				name := out.Hue
 				if len(out.Sets) > 0 {
-					name = out.Sets[0].Name
+					closest := out.Sets[0]
+					for _, m := range out.Sets[1:] {
+						if m.DeltaE < closest.DeltaE {
+							closest = m
+						}
+					}
+					name = closest.Name
 				}
 				_, err := fmt.Fprintln(a.stdout, name)
 				return err
