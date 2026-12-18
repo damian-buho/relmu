@@ -6,6 +6,7 @@
 package importtest
 
 import (
+	"math"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -60,8 +61,9 @@ func Expect(t *testing.T, th *palette.Theme, variant string, want map[string]str
 				t.Errorf("%s %s: %v", variant, tag, err)
 				continue
 			}
-			if d := contrast.DeltaEOK(got, color.MustParse(hex)); d >= 0.001 {
-				t.Errorf("%s %s = %s, want %s (ΔE %.4f)", variant, tag, got.Hex(), hex, d)
+			want := color.MustParse(hex)
+			if d := contrast.DeltaEOK(got, want); d >= 0.001 || math.Abs(got.Alpha()-want.Alpha()) > 0.001 {
+				t.Errorf("%s %s = %s (alpha %.3f), want %s (alpha %.3f, ΔE %.4f)", variant, tag, got.Hex(), got.Alpha(), hex, want.Alpha(), d)
 			}
 		}
 		return

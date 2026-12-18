@@ -15,8 +15,11 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
 )
 
-// ember is the fixture’s accent, keyword and selection colour.
+// ember is the fixture’s accent and keyword colour; the selection is ember at 25 % alpha.
 const ember = "#ff9c6e"
+
+// selection is the translucent selection background.
+const selection = ember + "40"
 
 // Workbench colours, the first rule per role (descendant selectors skipped), then semantic types for unclaimed roles.
 func TestImport_Ember(t *testing.T) {
@@ -32,7 +35,7 @@ func TestImport_Ember(t *testing.T) {
 		t.Errorf("%q %s", p.Name, p.Variants[0].Key)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
-		"bg": "#1b1b1f", "fg": "#f7f3ea", "global-bg": "#000000", "editor-selectionBackground": ember, "red": "#ff6b6b", "bright-red": "#ff9a9a", "accent": ember,
+		"bg": "#1b1b1f", "fg": "#f7f3ea", "global-bg": "#000000", "editor-selectionBackground": selection, "red": "#ff6b6b", "bright-red": "#ff9a9a", "accent": ember,
 		"comment": "#8a8178", "keyword": ember, "string": "#a6e3a1", "function": "#89b4fa", "type": "#94e2d5",
 	})
 }
