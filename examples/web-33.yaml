@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Palette 33 of a set of 50 website colour schemes.
+# The hex values are read from the published swatches.
+
+---
+version: 1
+name: Web 33 Bright citrus shades
+description: Bright citrus shades, from a collected website colour scheme.
+colors:
+  base: '#1F2605'
+  paper: '#D6CE14'
+  vivid: '#53900F'
+  warm: '#A4A61E'
+  cool: '#1F6421'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: vivid, bright: paper}
+    colors:
+      bg: {value: 'mix(base, black, 50)'}
+      fg: {value: 'mix(paper, white, 60)'}
+      accent: {value: vivid}
+      success: {value: 'hue(most-saturated, green)'}
+  light:
+    kind: light
+    tone: {normal: vivid, bright: base}
+    colors:
+      bg: {value: 'mix(paper, white, 75)'}
+      fg: {value: 'mix(base, black, 70)'}
+      accent: {value: vivid}
+      success: {value: 'hue(most-saturated, green)'}

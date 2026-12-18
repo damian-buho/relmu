@@ -40,6 +40,19 @@ func TestExamples_PassEveryGate(t *testing.T) {
 	}
 }
 
+// Every palette in the repository’s examples directory builds with both variants.
+func TestExamplesDir_Builds(t *testing.T) {
+	files, err := filepath.Glob(filepath.Join("..", "..", "..", "examples", "*.yaml"))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("examples: %v, %d files", err, len(files))
+	}
+	for _, f := range files {
+		if code, _, errOut := runCLI(t, env("RELMU_NO_PACKS", "1"), "build", f, "--quiet"); code != exitOK {
+			t.Errorf("build %s: exit %d\n%s", f, code, errOut)
+		}
+	}
+}
+
 // relmu example prints the embedded file without its SPDX header and refuses an unknown name.
 func TestExample_PrintsTheFile(t *testing.T) {
 	want, err := os.ReadFile(filepath.Join("..", "..", "palette", "examples", "dusk.yaml"))

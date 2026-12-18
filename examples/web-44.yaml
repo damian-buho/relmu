@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Palette 44 of a set of 50 website colour schemes.
+# The hex values are read from the published swatches.
+
+---
+version: 1
+name: Web 44 Stylish and traditional
+description: Stylish and traditional, from a collected website colour scheme.
+colors:
+  base: '#5F6366'
+  paper: '#EDB5C0'
+  vivid: '#4D6E9B'
+  warm: '#9AA5C3'
+  cool: '#99CED2'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: vivid, bright: paper}
+    colors:
+      bg: {value: 'mix(base, black, 50)'}
+      fg: {value: 'mix(paper, white, 60)'}
+      accent: {value: vivid}
+      success: {value: 'lightness(hue(most-dark, green), bg)'}
+  light:
+    kind: light
+    tone: {normal: vivid, bright: base}
+    colors:
+      bg: {value: 'mix(paper, white, 75)'}
+      fg: {value: 'mix(base, black, 70)'}
+      accent: {value: vivid}
+      success: {value: 'lightness(hue(most-dark, green), bg)'}

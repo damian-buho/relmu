@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Palette 31 of a set of 50 website colour schemes.
+# The hex values are read from the published swatches.
+
+---
+version: 1
+name: Web 31 Hot pink and pastels
+description: Hot pink and pastels, from a collected website colour scheme.
+colors:
+  base: '#E64298'
+  paper: '#F1EBF5'
+  vivid: '#F171A1'
+  warm: '#B29BC7'
+  cool: '#A1C2D1'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: vivid, bright: paper}
+    colors:
+      bg: {value: 'mix(base, black, 50)'}
+      fg: {value: 'mix(paper, white, 60)'}
+      accent: {value: vivid}
+  light:
+    kind: light
+    tone: {normal: vivid, bright: base}
+    colors:
+      bg: {value: 'mix(paper, white, 75)'}
+      fg: {value: 'mix(base, black, 70)'}
+      accent: {value: vivid}

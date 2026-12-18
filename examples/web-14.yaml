@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Palette 14 of a set of 50 website colour schemes.
+# The hex values are read from the published swatches.
+
+---
+version: 1
+name: Web 14 Ornate and creative
+description: Ornate and creative, from a collected website colour scheme.
+colors:
+  base: '#4056A1'
+  paper: '#EFE1BA'
+  vivid: '#F13C1F'
+  warm: '#D79922'
+  cool: '#C5CBE3'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: vivid, bright: paper}
+    colors:
+      bg: {value: 'mix(base, black, 50)'}
+      fg: {value: 'mix(paper, white, 60)'}
+      accent: {value: vivid}
+  light:
+    kind: light
+    tone: {normal: vivid, bright: base}
+    colors:
+      bg: {value: 'mix(paper, white, 75)'}
+      fg: {value: 'mix(base, black, 70)'}
+      accent: {value: vivid}
