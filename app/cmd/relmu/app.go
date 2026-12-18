@@ -61,7 +61,7 @@ func (a *app) root() *cobra.Command {
 			i18n.T("theme kitty with it and switch kitty to it"), "relmu use example:dusk --for kitty --yes",
 			i18n.T("make your own palette from one colour"), "relmu generate '#eab308' > mine.yaml",
 			i18n.T("is this text readable on this background, and if not, what is?"), "relmu contrast '#999' white"),
-		Version:       buildVersion(),
+		Version:       installedVersion(),
 		Args:          cobra.ArbitraryArgs,
 		SilenceUsage:  true,
 		SilenceErrors: true,

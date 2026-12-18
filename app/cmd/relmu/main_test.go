@@ -57,6 +57,10 @@ func TestVersion(t *testing.T) {
 			t.Errorf("%s: %d %q", flag, code, out)
 		}
 	}
+	version = "app/v9.9.9-3-gabc1234"
+	if code, out, _ := runCLI(t, env(), "--version"); code != exitOK || out != "relmu v9.9.9-3-gabc1234\n" {
+		t.Errorf("module prefix: %d %q", code, out)
+	}
 }
 
 func TestNoArgsShowsHelp(t *testing.T) {
