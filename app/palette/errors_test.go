@@ -65,18 +65,21 @@ func TestParse_Errors(t *testing.T) {
 
 func TestEvaluate_Errors(t *testing.T) {
 	cases := map[string]string{
-		"mix(a, b)":          "expected mix(a, b, percent",
-		"mix(a, b, 50, lab)": "unknown mix space",
-		"mix(a, b, 150)":     "outside 0…1",
-		"mix(nope, b, 50)":   "unknown nope",
-		"mix(a, nope, 50)":   "unknown nope",
-		"hue(a)":             "expected hue(a, b)",
-		"hue(nope, b)":       "unknown nope",
-		"hue(a, nope)":       "unknown nope",
-		"lightness(a)":       "expected lightness(a, b)",
-		"chroma(nope, b)":    "unknown nope",
-		"alpha(a, nope)":     "unknown nope",
-		"oklch(1 2":          "",
+		"mix(a, b)":                "expected mix(a, b, percent",
+		"mix(a, b, 50, lab)":       "unknown mix space",
+		"mix(a, b, 150)":           "outside 0…1",
+		"mix(nope, b, 50)":         "unknown nope",
+		"mix(a, nope, 50)":         "unknown nope",
+		"hue(a)":                   "expected hue(a, b)",
+		"hue(a, b, c)":             "expected hue(a, b)",
+		"hue(nope, b)":             "unknown nope",
+		"hue(a, nope)":             "unknown nope",
+		"hue(a, mix(nope, b, 50))": "unknown nope",
+		"lightness(a)":             "expected lightness(a, b)",
+		"lightness(a, b, c)":       "expected lightness(a, b)",
+		"chroma(nope, b)":          "unknown nope",
+		"alpha(a, nope)":           "unknown nope",
+		"oklch(1 2":                "",
 	}
 	for expr, want := range cases {
 		_, err := evaluate(expr, func(n string) (color.Color, error) {

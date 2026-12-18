@@ -70,15 +70,15 @@ func TestResolve_MixSpace(t *testing.T) {
 	}
 }
 
-// A hue expression takes the vocabulary’s hue by name, not only a CSS colour.
+// A hue expression takes the vocabulary’s hue by name, and expressions nest.
 func TestResolve_HueExpression(t *testing.T) {
-	v := one(t, bare+"hues: [{name: brand, centre: 123}]\n", "      d: {value: 'hue(s, brand)'}\n")
+	v := one(t, bare+"hues: [{name: brand, centre: 123}]\n", "      d: {value: 'lightness(hue(s, brand), #fff)'}\n")
 	c, err := v.Pick("d")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if math.Abs(c.H-123) > 1e-12 {
-		t.Errorf("hue %v, want 123", c.H)
+	if math.Abs(c.L-1) > 1e-12 || math.Abs(c.H-123) > 1e-12 {
+		t.Errorf("L %v hue %v, want 1 and 123", c.L, c.H)
 	}
 }
 

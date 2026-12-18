@@ -60,3 +60,41 @@ func TestEvaluate_Components(t *testing.T) {
 		}
 	}
 }
+
+// Expressions nest: an argument can be another expression, and a CSS literal keeps its own commas.
+func TestEvaluate_Nested(t *testing.T) {
+	a := color.MustParse("oklch(50% 0.05 10)")
+	b := color.MustParse("oklch(70% 0.10 200)")
+	lookup := func(n string) (color.Color, error) {
+		if c, ok := map[string]color.Color{"a": a, "b": b}[n]; ok {
+			return c, nil
+		}
+		return color.Parse(n)
+	}
+	red := func(n string) (float64, bool) {
+		if n == "red" {
+			return 27, true
+		}
+		return 0, false
+	}
+	mix := func(x, y color.Color) color.Color {
+		c, err := color.Mix(x, y, 0.5, color.SpaceOKLab)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	for expr, want := range map[string]color.Color{
+		"lightness(hue(a, red), b)":  color.OKLCH(b.L, a.C, 27),
+		"mix(hue(a, red), b, 50)":    mix(color.OKLCH(a.L, a.C, 27), b),
+		"mix(rgb(255, 0, 0), b, 50)": mix(color.MustParse("rgb(255, 0, 0)"), b),
+	} {
+		got, err := evaluate(expr, lookup, red)
+		if err != nil {
+			t.Fatalf("%s: %v", expr, err)
+		}
+		if math.Abs(got.L-want.L) > 1e-12 || math.Abs(got.C-want.C) > 1e-12 || math.Abs(got.H-want.H) > 1e-12 || math.Abs(got.Alpha()-want.Alpha()) > 1e-12 {
+			t.Errorf("%s = %v, want %v", expr, got, want)
+		}
+	}
+}

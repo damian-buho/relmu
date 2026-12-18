@@ -6,7 +6,6 @@ package palette
 
 import (
 	"fmt"
-	"regexp"
 	"strconv"
 	"strings"
 
@@ -16,74 +15,120 @@ import (
 // DefaultMixSpace is the space `mix()` interpolates in when the expression names none.
 const DefaultMixSpace = color.SpaceOKLab
 
-var (
-	mixRe       = regexp.MustCompile(`^mix\(\s*([^,\s()]+)\s*,\s*([^,\s()]+)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*%?\s*(?:,\s*([a-z]+)\s*)?\)$`)
-	hueRe       = regexp.MustCompile(`^hue\(\s*([^,\s()]+)\s*,\s*([^,\s()]+)\s*\)$`)
-	componentRe = regexp.MustCompile(`^(lightness|chroma|saturation|alpha)\(\s*([^,\s()]+)\s*,\s*([^,\s()]+)\s*\)$`)
-)
+// expressionNames are the functions a palette value reads instead of a CSS colour.
+var expressionNames = [...]string{"mix", "hue", "lightness", "chroma", "saturation", "alpha"}
 
-// isMix reports whether s is a `mix(a, b, p[, space])` expression.
-func isMix(s string) bool { return strings.HasPrefix(strings.TrimSpace(s), "mix(") }
-
-// isHue reports whether s is a `hue(a, b)` expression.
-func isHue(s string) bool { return strings.HasPrefix(strings.TrimSpace(s), "hue(") }
-
-// isComponent reports whether s is a lightness(), chroma(), saturation() or alpha() expression.
-func isComponent(s string) bool {
-	s = strings.TrimSpace(s)
-	for _, name := range [...]string{"lightness", "chroma", "saturation", "alpha"} {
-		if strings.HasPrefix(s, name+"(") {
+// isExpressionName reports whether name is one of relmu’s palette expressions.
+func isExpressionName(name string) bool {
+	for _, n := range expressionNames {
+		if n == name {
 			return true
 		}
 	}
 	return false
 }
 
-// isExpression reports whether s is a mix(), hue() or component expression.
-func isExpression(s string) bool { return isMix(s) || isHue(s) || isComponent(s) }
-
-// isLiteral reports whether s is a CSS colour written as hex or a function other than relmu’s expressions.
-func isLiteral(s string) bool {
+// call splits `name(args)` at its top-level commas; ok is false when s is not one call.
+func call(s string) (name string, args []string, ok bool) {
 	s = strings.TrimSpace(s)
-	return strings.HasPrefix(s, "#") || (strings.Contains(s, "(") && !isExpression(s))
+	open := strings.IndexByte(s, '(')
+	if open <= 0 || !strings.HasSuffix(s, ")") {
+		return "", nil, false
+	}
+	name = strings.TrimSpace(s[:open])
+	if name == "" || strings.ContainsAny(name, " \t\r\n") {
+		return "", nil, false
+	}
+	depth, start := 0, open+1
+	for i := open; i < len(s)-1; i++ {
+		switch s[i] {
+		case '(':
+			depth++
+		case ')':
+			depth--
+			if depth < 0 || (depth == 0 && i != len(s)-1) {
+				return "", nil, false
+			}
+		case ',':
+			if depth == 1 {
+				args = append(args, strings.TrimSpace(s[start:i]))
+				start = i + 1
+			}
+		}
+	}
+	if depth != 1 {
+		return "", nil, false
+	}
+	return name, append(args, strings.TrimSpace(s[start:len(s)-1])), true
 }
 
-// evaluate reads a name, a CSS colour literal or one of relmu’s expressions; hueOf answers hue names.
+// isExpression reports whether s is one of relmu’s palette expressions.
+func isExpression(s string) bool {
+	name, _, ok := call(s)
+	return ok && isExpressionName(name)
+}
+
+// isMix reports whether s is a mix() expression.
+func isMix(s string) bool {
+	name, _, ok := call(s)
+	return ok && name == "mix"
+}
+
+// isLiteral reports whether s is a CSS colour: hex, or a function relmu does not read as an expression.
+func isLiteral(s string) bool {
+	s = strings.TrimSpace(s)
+	if strings.HasPrefix(s, "#") {
+		return true
+	}
+	if !strings.Contains(s, "(") {
+		return false
+	}
+	name, _, ok := call(s)
+	return !ok || !isExpressionName(name)
+}
+
+// evaluate reads a name, a CSS colour literal or a nested palette expression; hueOf answers hue names.
 func evaluate(expr string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
 	s := strings.TrimSpace(expr)
 	if isLiteral(s) {
 		return color.Parse(s)
 	}
-	if isHue(s) {
-		return evaluateHue(s, lookup, hueOf)
-	}
-	if isComponent(s) {
-		return evaluateComponent(s, lookup)
-	}
-	if !isMix(s) {
+	name, args, ok := call(s)
+	if !ok || !isExpressionName(name) {
 		return lookup(s)
 	}
-	m := mixRe.FindStringSubmatch(s)
-	if m == nil {
+	switch name {
+	case "mix":
+		return evaluateMix(s, args, lookup, hueOf)
+	case "hue":
+		return evaluateHue(s, args, lookup, hueOf)
+	default:
+		return evaluateComponent(name, s, args, lookup, hueOf)
+	}
+}
+
+// evaluateMix reads `mix(a, b, p[, space])`: p percent of b in a, spaces srgb, oklab or oklch.
+func evaluateMix(expr string, args []string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
+	if len(args) < 3 || len(args) > 4 {
 		return color.Color{}, fmt.Errorf("can’t read %q: expected mix(a, b, percent[, srgb|oklab|oklch])", expr)
 	}
 	space := DefaultMixSpace
-	if m[4] != "" {
-		sp, err := color.ParseSpace(m[4])
+	if len(args) == 4 {
+		sp, err := color.ParseSpace(args[3])
 		if err != nil {
 			return color.Color{}, fmt.Errorf("%q: %w", expr, err)
 		}
 		space = sp
 	}
-	p, err := strconv.ParseFloat(m[3], 64)
+	p, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(args[2]), "%")), 64)
 	if err != nil {
 		return color.Color{}, fmt.Errorf("%q: %w", expr, err)
 	}
-	a, err := lookup(m[1])
+	a, err := evaluate(args[0], lookup, hueOf)
 	if err != nil {
 		return color.Color{}, err
 	}
-	b, err := lookup(m[2])
+	b, err := evaluate(args[1], lookup, hueOf)
 	if err != nil {
 		return color.Color{}, err
 	}
@@ -95,24 +140,23 @@ func evaluate(expr string, lookup func(string) (color.Color, error), hueOf func(
 }
 
 // evaluateHue reads `hue(a, b)`: a’s lightness, chroma and alpha at b’s hue; a grey b leaves a’s hue.
-func evaluateHue(expr string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
-	m := hueRe.FindStringSubmatch(strings.TrimSpace(expr))
-	if m == nil {
+func evaluateHue(expr string, args []string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
+	if len(args) != 2 {
 		return color.Color{}, fmt.Errorf("can’t read %q: expected hue(a, b)", expr)
 	}
-	a, err := lookup(m[1])
+	a, err := evaluate(args[0], lookup, hueOf)
 	if err != nil {
 		return color.Color{}, err
 	}
 	h := a.H
 	centre, named := 0.0, false
 	if hueOf != nil {
-		centre, named = hueOf(m[2])
+		centre, named = hueOf(args[1])
 	}
 	if named {
 		h = centre
 	} else {
-		b, err := lookup(m[2])
+		b, err := evaluate(args[1], lookup, hueOf)
 		if err != nil {
 			return color.Color{}, err
 		}
@@ -124,20 +168,19 @@ func evaluateHue(expr string, lookup func(string) (color.Color, error), hueOf fu
 }
 
 // evaluateComponent reads `lightness(a, b)`, `chroma(a, b)` (`saturation` too) or `alpha(a, b)`: a with that part of b.
-func evaluateComponent(expr string, lookup func(string) (color.Color, error)) (color.Color, error) {
-	m := componentRe.FindStringSubmatch(strings.TrimSpace(expr))
-	if m == nil {
+func evaluateComponent(name, expr string, args []string, lookup func(string) (color.Color, error), hueOf func(string) (float64, bool)) (color.Color, error) {
+	if len(args) != 2 {
 		return color.Color{}, fmt.Errorf("can’t read %q: expected lightness(a, b), chroma(a, b) or alpha(a, b)", expr)
 	}
-	a, err := lookup(m[2])
+	a, err := evaluate(args[0], lookup, hueOf)
 	if err != nil {
 		return color.Color{}, err
 	}
-	b, err := lookup(m[3])
+	b, err := evaluate(args[1], lookup, hueOf)
 	if err != nil {
 		return color.Color{}, err
 	}
-	switch m[1] {
+	switch name {
 	case "lightness":
 		a.L = b.L
 	case "chroma", "saturation":

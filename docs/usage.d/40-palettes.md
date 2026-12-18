@@ -36,7 +36,7 @@ pairs:
   `lightness(a, b)`, `chroma(a, b)` (also `saturation`) and `alpha(a, b)`: a’s colour with b’s hue, lightness,
   chroma or alpha. For `hue`, b is a hue name (`red`, a `bright-` twin, a wheel tag `h030`) or a colour; a hue name
   wins over a colour of the same name, and a grey b leaves a’s hue. `hue(warm-amber, red)` is the red version of
-  warm-amber. A colour serves its own name and
+  warm-amber; expressions nest, so `lightness(hue(warm-amber, red), bg)` sets both. A colour serves its own name and
   every tag in `serves`; the first colour to claim a tag owns it. A `serves` name is a tag of the vocabulary, another
   colour the variant declares, or a framework variable written `css--<property>`: the CSS custom property
   `--<property>`, so a Pico scheme’s `css--pico-primary` is `--pico-primary`. Any other name is an error.

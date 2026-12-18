@@ -49,16 +49,19 @@ type MixSource struct {
 
 // parseMix reads a mix() expression into its inputs, or nil when s is none.
 func parseMix(s string) *MixSource {
-	m := mixRe.FindStringSubmatch(strings.TrimSpace(s))
-	if m == nil {
+	name, args, ok := call(s)
+	if !ok || name != "mix" || len(args) < 3 || len(args) > 4 {
 		return nil
 	}
-	p, _ := strconv.ParseFloat(m[3], 64)
-	space := m[4]
-	if space == "" {
-		space = string(DefaultMixSpace)
+	p, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(args[2]), "%")), 64)
+	if err != nil {
+		return nil
 	}
-	return &MixSource{A: m[1], B: m[2], Percent: p, Space: space}
+	space := string(DefaultMixSpace)
+	if len(args) == 4 && args[3] != "" {
+		space = args[3]
+	}
+	return &MixSource{A: args[0], B: args[1], Percent: p, Space: space}
 }
 
 func declaredSource(name, value string, tag string) Source {
