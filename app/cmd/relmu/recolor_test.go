@@ -63,6 +63,8 @@ func TestRecolor_Errors(t *testing.T) {
 		{[]string{cmdRecolor, "-p", ember, flagHald, "17"}, exitUsage},
 		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--method", "blur"}, exitUsage},
 		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--sigma", "-1"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--sigma", "0"}, exitUsage},
+		{[]string{cmdRecolor, "-p", ember, flagHald, "2", "--sigma", "NaN"}, exitUsage},
 		{[]string{cmdRecolor, "-p", ember, flagHald, "2", flagVariant, dimTier}, exitUsage},
 		{[]string{cmdRecolor, "-p", ember, ember}, exitFile},
 	} {

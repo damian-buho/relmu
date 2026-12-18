@@ -78,6 +78,9 @@ func TestColor_ToOneModel(t *testing.T) {
 	if code, _, errb := runCLI(t, env(), "color", "#eab308", "--to", "munsell"); code != exitUsage || !strings.Contains(errb, "ansi16") {
 		t.Errorf("--to munsell: %d %q", code, errb)
 	}
+	if code, _, errb := runCLI(t, env(), "color", "#eab308", "--to", "hct", "--to", "oklch"); code != exitUsage || !strings.Contains(errb, "--to is given twice") {
+		t.Errorf("--to twice: %d %q", code, errb)
+	}
 }
 
 func TestPlain_OneRecordPerLine(t *testing.T) {

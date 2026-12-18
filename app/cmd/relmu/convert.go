@@ -97,7 +97,7 @@ func (a *app) convertCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
-	cmd.Flags().StringVar(&to, "to", "", i18n.T("output `format`, or relmu for a palette"))
+	cmd.Flags().Var(&onceString{value: &to}, "to", i18n.T("output `format`, or relmu for a palette"))
 	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as `key=value`, such as prefix=ember for css (repeatable)"))
 	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))

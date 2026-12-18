@@ -136,7 +136,7 @@ func (a *app) fixCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&from, "from", "", i18n.T("input `format` (default: the one claiming the file suffix)"))
-	cmd.Flags().StringVar(&to, "to", "", i18n.T("output `format` (default: the input format)"))
+	cmd.Flags().Var(&onceString{value: &to}, "to", i18n.T("output `format` (default: the input format)"))
 	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as `key=value`, such as prefix=ember for css (repeatable)"))
 	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))

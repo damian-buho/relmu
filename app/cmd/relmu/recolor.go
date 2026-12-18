@@ -45,6 +45,8 @@ func (a *app) recolorCmd() *cobra.Command {
 				return usageErr("Name the palette with --palette <palette.yaml>.")
 			case (len(args) == 1) == (hald != 0):
 				return usageErr("Name exactly one of an image and --hald <level>.")
+			case !(sigma > 0):
+				return usageErr("--sigma takes a positive OKLab distance, not %v.", sigma)
 			}
 			if hald != 0 {
 				if err := recolor.CheckLevel(hald); err != nil {

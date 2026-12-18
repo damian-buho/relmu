@@ -155,7 +155,7 @@ func (a *app) colorCmd() *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().StringVar(&to, "to", "", i18n.T("print only this colour `model`, e.g. hct or display-p3"))
+	cmd.Flags().Var(&onceString{value: &to}, "to", i18n.T("print only this colour `model`, e.g. hct or display-p3"))
 	return explains(common(cmd, "to"), "colour model", "gamut", "OKLCH", "sRGB")
 }
 

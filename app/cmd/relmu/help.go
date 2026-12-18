@@ -124,12 +124,41 @@ func flagMessage(err error) string {
 		return i18n.Tf("no flag --%s", missing.GetSpecifiedName())
 	case errors.As(err, &empty):
 		return i18n.Tf("--%s needs a value", empty.GetFlag().Name)
+	case errors.As(err, &invalid) && errors.Is(err, errFlagTwice):
+		return i18n.Tf("--%s is given twice; pass it once", invalid.GetFlag().Name)
 	case errors.As(err, &invalid):
 		return i18n.Tf("--%s can’t take %q", invalid.GetFlag().Name, invalid.GetValue())
 	case errors.As(err, &syntax):
 		return i18n.Tf("can’t read %q as a flag", syntax.GetSpecifiedFlag())
 	}
 	return err.Error()
+}
+
+// errFlagTwice marks a flag the command line gives more than once.
+var errFlagTwice = errors.New("flag given twice")
+
+// onceString is a string flag that refuses a second value instead of letting the last win.
+type onceString struct {
+	value *string
+	set   bool
+}
+
+func (o *onceString) String() string {
+	if o.value == nil {
+		return ""
+	}
+	return *o.value
+}
+
+func (o *onceString) Type() string { return "string" }
+
+func (o *onceString) Set(s string) error {
+	if o.set {
+		return errFlagTwice
+	}
+	o.set = true
+	*o.value = s
+	return nil
 }
 
 // rootRun prints the concise help, or names the unknown command and the nearest ones.

@@ -170,6 +170,9 @@ msgstr ""
 msgid "--%s can’t take %q"
 msgstr ""
 
+msgid "--%s is given twice; pass it once"
+msgstr ""
+
 msgid "--%s needs a value"
 msgstr ""
 
@@ -213,6 +216,9 @@ msgid "--set takes a named set (%s), not %q."
 msgstr ""
 
 msgid "--shell takes sh or fish, not %q."
+msgstr ""
+
+msgid "--sigma takes a positive OKLab distance, not %v."
 msgstr ""
 
 msgid "--space takes srgb, oklab or oklch, not %q."
