@@ -32,6 +32,8 @@ type Options struct {
 	Faithful bool
 	// Gamut is the space every colour is mapped into before the contrast gate; nil is sRGB.
 	Gamut *color.RGBSpace
+	// Warn receives a sentence about a name that looks like a typo of a vocabulary tag; nil drops it.
+	Warn func(string)
 }
 
 // Theme is a resolved palette: every variant, ready to answer tags.
@@ -49,6 +51,7 @@ type Theme struct {
 	log               *slog.Logger
 	faithful          bool
 	space             *color.RGBSpace
+	warn              func(string)
 }
 
 // RulePair is a contrast pair; vocabulary pairs are soft, palette pairs hard.
@@ -122,7 +125,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	t := &Theme{
 		Name: p.Name, Description: p.Description, Author: p.Author, vocab: opt.Vocabulary, log: log, faithful: opt.Faithful,
 		tiered: opt.Rules.Gates(rules.AppliesTiered), hues: opt.Rules.Gates(rules.AppliesHues),
-		status: opt.Rules.Gates(rules.AppliesStatus), space: opt.Gamut,
+		status: opt.Rules.Gates(rules.AppliesStatus), space: opt.Gamut, warn: opt.Warn,
 	}
 	if t.space == nil {
 		t.space = color.SRGBSpace
@@ -150,6 +153,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	}
 	base := map[string]color.Color{}
 	for _, e := range p.Colors {
+		t.warnTypo("", e.Key)
 		c, err := color.Parse(e.Value)
 		if err != nil {
 			return nil, fmt.Errorf("palette %s: colour %s: %w", p.Name, e.Key, err)
@@ -182,6 +186,7 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 	declared := spec.Colors
 	known := t.knownTags(base, declared)
 	for _, e := range declared {
+		t.warnTypo(name, e.Key)
 		for _, tag := range e.Value.Serves {
 			if !t.knownTag(known, tag) {
 				return nil, fmt.Errorf("variant %s, colour %s: serves %q, which is not a vocabulary tag, a colour this variant declares, or a css-- framework variable", name, e.Key, tag)
@@ -247,6 +252,40 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		return nil, err
 	}
 	return v, nil
+}
+
+// warnTypo reports a colour name one adjacent swap away from a vocabulary tag, likely a typo.
+func (t *Theme) warnTypo(variant, name string) {
+	if t.warn == nil {
+		return
+	}
+	for _, tag := range t.vocab.Order {
+		if !swapped(name, tag) {
+			continue
+		}
+		if variant == "" {
+			t.warn(fmt.Sprintf("palette %s: colour %s looks like the tag %s; is it a typo?", t.Name, name, tag))
+		} else {
+			t.warn(fmt.Sprintf("palette %s: variant %s: colour %s looks like the tag %s; is it a typo?", t.Name, variant, name, tag))
+		}
+		return
+	}
+}
+
+// swapped reports whether a and b differ only by two adjacent letters in the other order.
+func swapped(a, b string) bool {
+	x, y := []rune(a), []rune(b)
+	if len(x) != len(y) || a == b {
+		return false
+	}
+	i := 0
+	for i < len(x) && x[i] == y[i] {
+		i++
+	}
+	if i+1 >= len(x) || x[i] != y[i+1] || x[i+1] != y[i] {
+		return false
+	}
+	return string(x[i+2:]) == string(y[i+2:])
 }
 
 // checkTiers fails on a tag or pair whose tier no rule pack or floors entry defines.

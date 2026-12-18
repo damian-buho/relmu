@@ -202,7 +202,15 @@ func (a *app) engine(vocabPath, rulesDir string) (palette.Options, error) {
 		a.log.Debug("rule pack", "pack", name, "file", rs.From[name])
 	}
 	a.log.Debug("engine", "vocabulary", vocabPath, "rules", dirs)
-	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log}, nil
+	warned := map[string]bool{}
+	warn := func(msg string) {
+		if a.quiet || warned[msg] {
+			return
+		}
+		warned[msg] = true
+		a.diagnose(labelWarning(), msg)
+	}
+	return palette.Options{Vocabulary: vocab, Rules: rs, Log: a.log, Warn: warn}, nil
 }
 
 // registry is every built-in format plus the targets declared in targetsDir (default $XDG_CONFIG_HOME/relmu/targets) and in every pack.

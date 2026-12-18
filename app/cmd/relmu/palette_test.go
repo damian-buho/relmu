@@ -435,6 +435,22 @@ func TestBuild_SourceIsStructured(t *testing.T) {
 	}
 }
 
+// A colour name one adjacent swap from a vocabulary tag builds with a warning; --quiet drops it.
+func TestBuild_TypoWarns(t *testing.T) {
+	data, err := os.ReadFile("../../testdata/ember.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	typo := strings.Replace(string(data), "      comment: {value: ash}\n", "      comment: {value: ash}\n      bg-panle: {value: ash}\n", 1)
+	code, _, errb := runStdin(t, env(), typo, "build", "-", flagRules, t.TempDir())
+	if code != exitOK || !strings.Contains(errb, "warning:") || !strings.Contains(errb, "bg-panle") || !strings.Contains(errb, "bg-panel") {
+		t.Errorf("%d %q", code, errb)
+	}
+	if _, _, errb := runStdin(t, env(), typo, "build", "-", flagRules, t.TempDir(), "--quiet"); strings.Contains(errb, "warning:") {
+		t.Errorf("--quiet still warns: %q", errb)
+	}
+}
+
 // A palette still saying soul builds, with a bold warning: once per variant; --quiet drops it.
 func TestBuild_SoulWarns(t *testing.T) {
 	data, err := os.ReadFile("../../testdata/ember.yaml")

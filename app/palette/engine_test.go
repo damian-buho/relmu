@@ -236,6 +236,30 @@ func TestResolve_Wheel(t *testing.T) {
 	}
 }
 
+// A colour name one adjacent swap from a vocabulary tag warns, naming both; a custom name stays quiet.
+func TestResolve_TypoWarning(t *testing.T) {
+	vocab, err := vocabulary.Parse([]byte(bare+"fallback: {bg-panel: [bg], bg-line: [bg]}\n"), "test-vocabulary")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src := "version: 1\nname: t\ncolors: {bg-panle: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: bg-panle, bright: bg-panle}\n    colors:\n      bg-lien: {value: bg-panle}\n      ink: {value: bg-panle}\n"
+	p, err := Parse([]byte(src), "test-palette")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	if _, err := Resolve(p, Options{Vocabulary: vocab, Rules: rs, Warn: func(msg string) { got = append(got, msg) }}); err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || !strings.Contains(got[0], "bg-panle") || !strings.Contains(got[0], "bg-panel") || !strings.Contains(got[1], "bg-lien") || !strings.Contains(got[1], "bg-line") {
+		t.Errorf("warnings: %q", got)
+	}
+}
+
 // A colour outside the theme’s gamut is mapped and recorded before the gate; one on its edge is kept.
 func TestResolve_GamutMapping(t *testing.T) {
 	src := "version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n" +
