@@ -29,10 +29,13 @@ type Entry[V any] struct {
 	Value V
 }
 
-// UnmarshalYAML decodes a mapping in document order, rejecting duplicate keys.
+// UnmarshalYAML decodes a mapping in document order, rejecting duplicate keys and unknown fields.
 func (o *Ordered[V]) UnmarshalYAML(n *yaml.Node) error {
 	if n.Kind != yaml.MappingNode {
 		return fmt.Errorf("line %d: expected a mapping", n.Line)
+	}
+	if err := o.strictValues(n); err != nil {
+		return err
 	}
 	seen := map[string]bool{}
 	for i := 0; i+1 < len(n.Content); i += 2 {

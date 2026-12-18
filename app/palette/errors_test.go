@@ -46,6 +46,9 @@ func TestParse_Errors(t *testing.T) {
 		strings.Replace(ok, "colors: {}", "colors: [a]", 1):                "expected a mapping",
 		strings.Replace(ok, "{s: '#808080'}", "{s: '#808080', s: red}", 1): "duplicate key",
 		ok + "extra: 1\n": "field extra not found",
+		strings.Replace(ok, "kind: dark,", "kind: dark, foo: 1,", 1):                  "field foo not found in type palette.VariantSpec",
+		strings.Replace(ok, "colors: {}", "colors: {x: {value: s, serve: [red]}}", 1): "field serve not found in type palette.ColorSpec",
+		strings.Replace(ok, "tone: {normal: s", "tone: {normall: s", 1):               "field normall not found in type palette.Tone",
 	}
 	for in, want := range cases {
 		if _, err := Parse([]byte(in), "t"); err == nil || !strings.Contains(err.Error(), want) {
