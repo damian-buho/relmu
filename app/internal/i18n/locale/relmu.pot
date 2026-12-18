@@ -365,6 +365,9 @@ msgstr ""
 msgid "Can’t open %s: %s."
 msgstr ""
 
+msgid "Can’t print %s to a terminal: it is binary. Name a directory with --output, or redirect stdout to a file."
+msgstr ""
+
 msgid "Can’t reach %s: %v. Check the network and run relmu check-updates again."
 msgstr ""
 

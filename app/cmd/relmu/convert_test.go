@@ -313,3 +313,26 @@ func TestConvert_NameOutsideOutputIsUsage(t *testing.T) {
 		t.Errorf("%d %q", code, errb)
 	}
 }
+
+// Binary output refuses a terminal, naming --output and a redirect; text and pipes still get it.
+func TestWriteConverted_BinaryRefusesTerminal(t *testing.T) {
+	var out, errb bytes.Buffer
+	a := newApp(nil, &out, &errb, env())
+	a.terminal = func(any) bool { return true }
+	err := a.writeConverted(map[string][]byte{"x.aco": {0, 1, 0, 0}}, "", false)
+	var ee *exitError
+	if !errors.As(err, &ee) || ee.code != exitUsage || out.Len() != 0 {
+		t.Fatalf("binary: err %v, wrote %d bytes", err, out.Len())
+	}
+	if !strings.Contains(err.Error(), "--output") || !strings.Contains(err.Error(), "redirect") {
+		t.Errorf("fix not named: %v", err)
+	}
+	if err := a.writeConverted(map[string][]byte{"x.txt": []byte("hi\n")}, "", false); err != nil || out.String() != "hi\n" {
+		t.Fatalf("text: %v %q", err, out.String())
+	}
+	a.terminal = func(any) bool { return false }
+	out.Reset()
+	if err := a.writeConverted(map[string][]byte{"x.aco": {0, 1, 0, 0}}, "", false); err != nil || out.Len() != 4 {
+		t.Fatalf("pipe: %v %q", err, out.Bytes())
+	}
+}

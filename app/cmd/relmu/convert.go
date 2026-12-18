@@ -270,10 +270,18 @@ func (a *app) convertFailures(theme *palette.Theme, p *palette.Palette, input st
 // toStdout says whether the --output value means stdout.
 func toStdout(dir string) bool { return dir == "" || dir == "-" || dir == "none" }
 
+// isText says whether data prints safely on a terminal: valid UTF-8 with no NUL.
+func isText(data []byte) bool {
+	return utf8.Valid(data) && !bytes.ContainsRune(data, 0)
+}
+
 // writeConverted prints a single file to stdout, or writes every file into dir at its relative path.
 func (a *app) writeConverted(files map[string][]byte, dir string, force bool) error {
 	if toStdout(dir) {
-		for _, data := range files {
+		for name, data := range files {
+			if a.terminal(a.stdout.Forward) && !isText(data) {
+				return usageErr("Can’t print %s to a terminal: it is binary. Name a directory with --output, or redirect stdout to a file.", name)
+			}
 			_, err := a.rawOut.Write(data)
 			return err
 		}
