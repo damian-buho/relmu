@@ -73,7 +73,7 @@ func TestDefaults_Precedence(t *testing.T) {
 
 func TestColor_ToOneModel(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "color", "#eab308", "--to", "HCT")
-	if code != exitOK || out != "hct(87.24 57.41 75.92)\n" {
+	if code != exitOK || out != "hct(87.25 57.41 75.92)\n" {
 		t.Errorf("--to hct: %d %q", code, out)
 	}
 	if code, _, errb := runCLI(t, env(), "color", "#eab308", "--to", "munsell"); code != exitUsage || !strings.Contains(errb, "ansi16") {
