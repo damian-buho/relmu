@@ -106,7 +106,10 @@ func TestApply_NoHooksAndNoTargets(t *testing.T) {
 // env prints the same variables in sh, fish and JSON, and refuses an unknown shell or variant.
 func TestEnv_Shells(t *testing.T) {
 	ember := "../../testdata/ember.yaml"
-	_, sh, _ := runCLI(t, env(), "env", ember)
+	code, sh, errb := runCLI(t, env(), "env", ember)
+	if code != exitOK || errb != "" {
+		t.Errorf("env says %q", errb)
+	}
 	_, fish, _ := runCLI(t, env(), "env", ember, "--shell", "fish")
 	code, js, errb := runCLI(t, env(), "env", ember, "--format", "json")
 	var m map[string]string

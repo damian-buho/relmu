@@ -312,6 +312,7 @@ func (a *app) envCmd() *cobra.Command {
 			if shell != shellSh && shell != shellFish {
 				return usageErr("--shell takes sh or fish, not %q.", shell)
 			}
+			a.noProgress = true
 			b, err := a.buildPalette(cmd.Context(), args[0], false, d, nil)
 			if err != nil {
 				return err

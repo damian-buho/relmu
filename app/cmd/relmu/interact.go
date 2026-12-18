@@ -123,8 +123,11 @@ func (a *app) spin(ctx context.Context, label string, job func() error) error {
 	return errors.Join(<-done, err)
 }
 
-// work runs a long job under a spinner on a terminal, else after saying once on stderr what it does.
+// work runs a long job under a spinner on a terminal, else after saying once on stderr what it does; noProgress runs it plainly.
 func (a *app) work(ctx context.Context, label string, job func() error) error {
+	if a.noProgress {
+		return job()
+	}
 	if !a.quiet && !a.verbose && !isTTY(a.stderr.Forward) {
 		fmt.Fprintln(a.stderr, styleDim.Render(label))
 	}
