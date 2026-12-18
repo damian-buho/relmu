@@ -25,7 +25,7 @@ func (a *app) fixCmd() *cobra.Command {
 		Short: i18n.T("Make an app’s theme meet every contrast tier, in its own format"),
 		Long: i18n.T("Make an app’s theme meet every contrast tier, in its own format.") + "\n\n" +
 			i18n.T("For a theme you did not make, such as one downloaded for your terminal, whose text is hard to read on its background.") + "\n\n" +
-			i18n.T("Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."),
+			i18n.T("Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin."),
 		Example: exampleLines(
 			i18n.T("make a Konsole scheme readable, same format"), "relmu fix ember-dark.colorscheme > ember-fixed.colorscheme",
 			i18n.T("fix it and write a kitty theme"), "relmu fix ember-dark.colorscheme --to kitty",
@@ -114,7 +114,11 @@ func (a *app) fixCmd() *cobra.Command {
 			switch {
 			case a.quiet:
 			case a.structured():
-				if err := a.encode(a.stderr, report); err != nil {
+				w := a.stderr
+				if !toStdout(outDir) {
+					w = a.stdout
+				}
+				if err := a.encode(w, report); err != nil {
 					return err
 				}
 			default:

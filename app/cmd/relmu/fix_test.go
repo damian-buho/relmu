@@ -119,6 +119,11 @@ func TestFix_JSONReportMatchesTheFile(t *testing.T) {
 			t.Errorf("adjustments the file does not hold: %v", v.Adjustments)
 		}
 	}
+	code, out, errb = runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, "--format", "json", "--output", t.TempDir(), flagRules, t.TempDir())
+	var piped palette.Report
+	if code != exitOK || json.Unmarshal([]byte(out), &piped) != nil || strings.Contains(errb, "{") {
+		t.Errorf("with --output: %d %q %q", code, out, errb)
+	}
 }
 
 func TestFix_UsageErrors(t *testing.T) {
