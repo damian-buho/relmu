@@ -218,6 +218,9 @@ msgstr ""
 msgid "--color takes auto, always or never, not %q."
 msgstr ""
 
+msgid "--dry-run writes nothing and says which colours would move and which tags of the written file would stay below their tier; --check also exits 4 when anything would move, for CI."
+msgstr ""
+
 msgid "--format takes %s, not %q."
 msgstr ""
 
@@ -463,6 +466,9 @@ msgstr ""
 msgid "Colours that look almost the same"
 msgstr ""
 
+msgid "Colours that would move to meet their tier: %d."
+msgstr ""
+
 msgid "Commands:"
 msgstr ""
 
@@ -698,6 +704,9 @@ msgid "Nothing was written: fix the problems above, then run relmu apply again."
 msgstr ""
 
 msgid "Nothing was written; edit the palette or name another format with --to."
+msgstr ""
+
+msgid "Nothing was written; run relmu fix without --check to write the moves."
 msgstr ""
 
 msgid "Nothing written."
@@ -1198,6 +1207,9 @@ msgstr ""
 msgid "expected %d values, got %d"
 msgstr ""
 
+msgid "fail when the theme needs a fix, for CI"
+msgstr ""
+
 msgid "faint text"
 msgstr ""
 
@@ -1358,6 +1370,9 @@ msgid "leaves"
 msgstr ""
 
 msgid "light"
+msgstr ""
+
+msgid "like --dry-run, but exit 4 when any colour would move"
 msgstr ""
 
 msgid "list the examples with their descriptions"
@@ -1706,6 +1721,12 @@ msgid "say what would be written and switched, change nothing"
 msgstr ""
 
 msgid "say which app files would change, write nothing"
+msgstr ""
+
+msgid "say which colours would move and which tags would stay below their tier, without writing"
+msgstr ""
+
+msgid "say which colours would move, write nothing"
 msgstr ""
 
 msgid "say which files would change and which hooks would run, write nothing"

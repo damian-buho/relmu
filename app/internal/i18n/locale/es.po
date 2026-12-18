@@ -1958,3 +1958,24 @@ msgstr "tu %s, el más cercano a su tono"
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: añade la línea de abajo a ~/.zshrc, después de compinit."
+
+msgid "--dry-run writes nothing and says which colours would move and which tags of the written file would stay below their tier; --check also exits 4 when anything would move, for CI."
+msgstr "--dry-run no escribe nada y dice qué colores se moverían y qué etiquetas del archivo escrito seguirían por debajo de su nivel; --check además sale con 4 cuando algo se movería, para CI."
+
+msgid "Colours that would move to meet their tier: %d."
+msgstr "Colores que se moverían para cumplir su nivel: %d."
+
+msgid "Nothing was written; run relmu fix without --check to write the moves."
+msgstr "No se escribió nada; ejecuta relmu fix sin --check para escribir los movimientos."
+
+msgid "fail when the theme needs a fix, for CI"
+msgstr "falla cuando el tema necesita un arreglo, para CI"
+
+msgid "like --dry-run, but exit 4 when any colour would move"
+msgstr "como --dry-run, pero sale con 4 cuando algún color se movería"
+
+msgid "say which colours would move and which tags would stay below their tier, without writing"
+msgstr "decir qué colores se moverían y qué etiquetas seguirían por debajo de su nivel, sin escribir"
+
+msgid "say which colours would move, write nothing"
+msgstr "decir qué colores se moverían, no escribir nada"

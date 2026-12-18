@@ -1965,3 +1965,24 @@ msgstr "ваш %s, найближчий до свого відтінку"
 
 msgid "zsh: add the line below to ~/.zshrc, after compinit."
 msgstr "zsh: додайте рядок нижче до ~/.zshrc після compinit."
+
+msgid "--dry-run writes nothing and says which colours would move and which tags of the written file would stay below their tier; --check also exits 4 when anything would move, for CI."
+msgstr "--dry-run нічого не пише й каже, які кольори пересунулися б і які теґи записаного файлу лишилися б нижче свого рівня; --check ще й виходить із кодом 4, коли щось пересунулося б, для CI."
+
+msgid "Colours that would move to meet their tier: %d."
+msgstr "Кольорів, які пересунулися б до свого рівня: %d."
+
+msgid "Nothing was written; run relmu fix without --check to write the moves."
+msgstr "Нічого не записано; запусти relmu fix без --check, щоб записати пересування."
+
+msgid "fail when the theme needs a fix, for CI"
+msgstr "завершитися помилкою, коли тему треба виправити, для CI"
+
+msgid "like --dry-run, but exit 4 when any colour would move"
+msgstr "як --dry-run, але з кодом 4, коли якийсь колір пересунувся б"
+
+msgid "say which colours would move and which tags would stay below their tier, without writing"
+msgstr "сказати, які кольори пересунулися б і які теґи лишилися б нижче свого рівня, нічого не пишучи"
+
+msgid "say which colours would move, write nothing"
+msgstr "сказати, які кольори пересунулися б, нічого не писати"

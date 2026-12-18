@@ -58,6 +58,24 @@ func TestFix_UnreachableTierWritesNothing(t *testing.T) {
 	}
 }
 
+// --dry-run writes nothing; --check also exits 4 when a colour would move, and 0 for a passing scheme.
+func TestFix_DryRunAndCheck(t *testing.T) {
+	dim := emberWith(t, "[Color1]\nColor=255,154,143", "[Color1]\nColor=90,30,30")
+	code, out, errb := runStdin(t, env(), dim, "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir(), "--dry-run")
+	if code != exitOK || out != "" || !strings.HasSuffix(errb, "Colours that would move to meet their tier: 1.\n") {
+		t.Fatalf("dry run: %d %q %q", code, out, errb)
+	}
+	code, out, errb = runStdin(t, env(), dim, "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir(), "--check")
+	if code != exitBelowTier || out != "" || !strings.Contains(errb, "run relmu fix without --check") {
+		t.Fatalf("check: %d %q %q", code, out, errb)
+	}
+	src := readFile(t, "../../testdata/ember-dark.colorscheme")
+	code, out, errb = runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, flagRules, t.TempDir(), "--check")
+	if code != exitOK || out != "" || !strings.HasSuffix(errb, "Colours that would move to meet their tier: 0.\n") {
+		t.Fatalf("check passing: %d %q %q", code, out, errb)
+	}
+}
+
 // A written file is judged on the tags it holds: a held colour below its tier fails, a fallback the format never writes does not.
 func TestFix_JudgesTheWrittenFile(t *testing.T) {
 	dir := t.TempDir()
