@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"log/slog"
 	"maps"
 	"os"
 	"path/filepath"
@@ -65,6 +66,11 @@ func (a *app) buildCmd() *cobra.Command {
 				return err
 			}
 			origin, outs, report := b.origin, b.outs, b.report
+			if report.Failures == 0 {
+				if err := checkTargets(outs, a.log); err != nil {
+					return err
+				}
+			}
 			switch {
 			case a.structured():
 				if err := a.printData(report); err != nil {
@@ -339,19 +345,29 @@ func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir s
 	return outs, nil
 }
 
-// writeTargets writes each rendered target, whole or into its marker region, and returns the names of the targets whose files changed; a whole file relmu did not write needs approval, and two targets writing one path write nothing.
-func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun bool) (map[string]bool, error) {
-	whole := map[string][]byte{}
+// checkTargets refuses two targets writing one path unless both hold different marker regions.
+func checkTargets(outs []rendered, log *slog.Logger) error {
 	owners := map[string][]hostconfig.Target{}
 	for _, r := range outs {
 		abs := absolute(r.path)
 		for _, other := range owners[abs] {
 			if other.Markers == nil || r.target.Markers == nil || other.Markers.Start == r.target.Markers.Start {
-				a.log.Debug("path collision", "path", abs, "targets", []string{other.Name, r.target.Name})
-				return nil, badInput(fmt.Errorf("targets %s and %s both write %s; nothing was written", other.Name, r.target.Name, r.path))
+				log.Debug("path collision", "path", abs, "targets", []string{other.Name, r.target.Name})
+				return badInput(fmt.Errorf("targets %s and %s both write %s; nothing was written", other.Name, r.target.Name, r.path))
 			}
 		}
 		owners[abs] = append(owners[abs], r.target)
+	}
+	return nil
+}
+
+// writeTargets writes each rendered target, whole or into its marker region, and returns the names of the targets whose files changed; a whole file relmu did not write needs approval, and two targets writing one path write nothing.
+func (a *app) writeTargets(ctx context.Context, outs []rendered, force, dryRun bool) (map[string]bool, error) {
+	if err := checkTargets(outs, a.log); err != nil {
+		return nil, err
+	}
+	whole := map[string][]byte{}
+	for _, r := range outs {
 		if r.target.Markers == nil {
 			whole[r.path] = r.data
 		}

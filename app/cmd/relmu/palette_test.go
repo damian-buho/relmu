@@ -51,6 +51,15 @@ func TestBuild_Deus(t *testing.T) {
 	}
 }
 
+// A target collision is found before the report prints.
+func TestBuild_SaysCollisionBeforeTheReport(t *testing.T) {
+	getenv, _ := hostConfig(t, "  - {name: a, palette: deus, format: opencode, output: OUT/x.json}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.json}\n")
+	code, out, errb := runCLI(t, getenv, "build", deus, flagRules, t.TempDir())
+	if code != exitFile || !strings.Contains(errb, "targets a and b both write") || strings.Contains(out, "Checked") {
+		t.Errorf("%d %q %q", code, out, errb)
+	}
+}
+
 // A long list keeps n items and counts the rest; exactly n is not capped.
 func TestCapped_Edges(t *testing.T) {
 	for _, c := range []struct {
