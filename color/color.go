@@ -28,6 +28,22 @@ func (c Color) WithAlpha(a float64) Color {
 	return c
 }
 
+// Over returns c drawn on top of back: sRGB channels alpha-blended, the result as opaque as the blend.
+func (c Color) Over(back Color) Color {
+	ca, ba := c.Alpha(), back.Alpha()
+	switch {
+	case ca == 1 || ba == 0:
+		return c
+	case ca == 0:
+		return back
+	}
+	cr, cg, cb := c.SRGB()
+	br, bg, bb := back.SRGB()
+	a := ca + ba*(1-ca)
+	blend := func(x, y float64) float64 { return (x*ca + y*ba*(1-ca)) / a }
+	return FromSRGB(blend(cr, br), blend(cg, bg), blend(cb, bb)).WithAlpha(a)
+}
+
 // OKLab returns the colour’s OKLab coordinates.
 func (c Color) OKLab() (l, a, b float64) {
 	s, co := math.Sincos(c.H * math.Pi / 180)

@@ -7,6 +7,7 @@ package color
 // Names and hex values the golden tables share.
 const (
 	hexRed     = "#ff0000"
+	hexRedHalf = "#ff000080"
 	hexBlue    = "#0000ff"
 	hexGold    = "#d5c8a0"
 	hexWarning = "#eab308"

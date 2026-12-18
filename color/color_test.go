@@ -63,8 +63,25 @@ func TestMix_PremultipliedAlpha(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Hex() != "#ff000080" {
+	if got.Hex() != hexRedHalf {
 		t.Fatalf("red half into transparent = %s, want #ff000080", got.Hex())
+	}
+}
+
+// Over blends by alpha: half black on white is grey, transparent shows the back colour, opaque hides it.
+func TestOver_CompositesAlpha(t *testing.T) {
+	white, black := MustParse("white"), MustParse("black")
+	if got := black.WithAlpha(0.5).Over(white); got.Hex() != "#808080" || got.Alpha() != 1 {
+		t.Errorf("half black on white = %s alpha %v", got.Hex(), got.Alpha())
+	}
+	if got := black.WithAlpha(0).Over(white); got != white {
+		t.Errorf("transparent on white = %s", got)
+	}
+	if got := MustParse(hexRed).Over(black.WithAlpha(0.5)); got.Hex() != hexRed || got.Alpha() != 1 {
+		t.Errorf("opaque red = %s alpha %v", got.Hex(), got.Alpha())
+	}
+	if got := MustParse(hexRed).WithAlpha(0.5).Over(MustParse("transparent")); got.Hex() != hexRedHalf {
+		t.Errorf("half red on nothing = %s", got.Hex())
 	}
 }
 
@@ -78,7 +95,7 @@ func TestParse_Forms(t *testing.T) {
 		"rgb(234 179 8)":                hexWarning,
 		"rgb(234, 179, 8)":              hexWarning,
 		"rgba(234, 179, 8, 0.5)":        hexWarnA,
-		"rgb(100% 0% 0% / 50%)":         "#ff000080",
+		"rgb(100% 0% 0% / 50%)":         hexRedHalf,
 		"hsl(120 100% 50%)":             hexGreen,
 		"hsl(0.5turn, 100%, 50%)":       hexCyan,
 		"hsl(none 0% 40%)":              "#666666",

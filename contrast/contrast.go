@@ -18,10 +18,18 @@ func Luminance(c color.Color) float64 {
 	return 0.2126*color.Decode(r) + 0.7152*color.Decode(g) + 0.0722*color.Decode(b)
 }
 
-// WCAG is the WCAG 2 contrast ratio, 1…21, symmetric in its arguments.
+// WCAG is the WCAG 2 contrast ratio, 1…21, symmetric in its arguments: a translucent colour is composited over the other.
 func WCAG(a, b color.Color) float64 {
-	la, lb := Luminance(a), Luminance(b)
+	la, lb := Luminance(over(a, b)), Luminance(over(b, a))
 	return (math.Max(la, lb) + 0.05) / (math.Min(la, lb) + 0.05)
+}
+
+// over returns c, or c drawn on back when it is translucent.
+func over(c, back color.Color) color.Color {
+	if c.Alpha() >= 1 {
+		return c
+	}
+	return c.Over(back)
 }
 
 // APCA constants as published for the 0.0.98G-4g model.
@@ -44,9 +52,9 @@ func ScreenY(c color.Color) float64 {
 	return 0.2126729*math.Pow(r, 2.4) + 0.7151522*math.Pow(g, 2.4) + 0.0721750*math.Pow(b, 2.4)
 }
 
-// APCA is the signed lightness contrast Lc of text on bg: positive for dark text on light, negative for light on dark.
+// APCA is the signed lightness contrast Lc of text on bg: positive for dark text on light, negative for light on dark; a translucent text colour is composited over bg.
 func APCA(text, bg color.Color) float64 {
-	return APCAY(ScreenY(text), ScreenY(bg))
+	return APCAY(ScreenY(text.Over(bg)), ScreenY(bg))
 }
 
 // APCAY is APCA on two ScreenY values.

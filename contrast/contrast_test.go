@@ -38,6 +38,27 @@ func TestAPCA_W3Reference(t *testing.T) {
 	}
 }
 
+// Alpha is composited before measuring: half black on white is grey, fully transparent is the background.
+func TestContrast_CompositesAlpha(t *testing.T) {
+	white, black := color.MustParse("white"), color.MustParse("black")
+	grey := black.WithAlpha(0.5).Over(white)
+	if got, want := WCAG(black.WithAlpha(0.5), white), WCAG(grey, white); got != want || got >= 21 {
+		t.Errorf("half black on white = %v, want %v below 21", got, want)
+	}
+	if got := WCAG(black.WithAlpha(0), white); got != 1 {
+		t.Errorf("transparent on white = %v, want 1", got)
+	}
+	if got, want := WCAG(black.WithAlpha(0.5), white), WCAG(white, black.WithAlpha(0.5)); got != want {
+		t.Errorf("alpha broke symmetry: %v vs %v", got, want)
+	}
+	if got, want := APCA(black.WithAlpha(0.5), white), APCA(grey, white); got != want {
+		t.Errorf("half black APCA = %v, want %v", got, want)
+	}
+	if got := APCA(black.WithAlpha(0), white); got != 0 {
+		t.Errorf("transparent APCA = %v, want 0", got)
+	}
+}
+
 func TestAPCAY_ClipEdges(t *testing.T) {
 	if got := APCAY(0.5, 0.5+apcaDeltaYMin*0.99); got != 0 {
 		t.Errorf("ΔY under the minimum gave %v", got)
