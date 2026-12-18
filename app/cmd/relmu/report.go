@@ -130,16 +130,19 @@ func sourceWords(s palette.Source) string {
 		if s.Mix != nil {
 			return mixWords(*s.Mix)
 		}
-		return i18n.Tf("your %s", s.Value)
+		return i18n.Tf("your %s", named(s.Value))
 	case palette.SourceServedBy:
 		if s.Wheel {
-			return i18n.Tf("your %s, the nearest to its hue", s.Color)
+			return i18n.Tf("your %s, the nearest to its hue", named(s.Color))
 		}
-		return i18n.Tf("your %s (%s)", s.Color, s.Value)
+		if s.Color == s.Value {
+			return i18n.Tf("your %s", named(s.Color))
+		}
+		return i18n.Tf("your %s (%s)", named(s.Color), named(s.Value))
 	case palette.SourceFallback:
-		return i18n.Tf("same as %s", s.Tag)
+		return i18n.Tf("same as %s", named(s.Tag))
 	case palette.SourceGenerated:
-		return i18n.Tf("from %s, hue %s°", s.Tone, num(*s.Hue))
+		return i18n.Tf("from %s, hue %s°", named(s.Tone), num(*s.Hue))
 	case palette.SourceMix:
 		return mixWords(*s.Mix)
 	}
@@ -147,7 +150,15 @@ func sourceWords(s palette.Source) string {
 }
 
 func mixWords(m palette.MixSource) string {
-	return i18n.Tf("%s %% of %s in %s", num(m.Percent), m.B, m.A)
+	return i18n.Tf("%s %% of %s in %s", num(m.Percent), named(m.B), named(m.A))
+}
+
+// named quotes a bare colour or tag name so it reads as a name, not a word; an expression or literal stays as written.
+func named(s string) string {
+	if s == "" || strings.ContainsAny(s, "(),#% ") {
+		return s
+	}
+	return `"` + s + `"`
 }
 
 // joinAnd lists words as English prose does: a, b and c.
@@ -178,6 +189,21 @@ func newShown(vr palette.VariantReport) shown {
 		s.tags[t.Tag] = t
 	}
 	return s
+}
+
+// root follows a fallback chain to the tag it ends at, bounded against a cycle.
+func (s shown) root(tag string) string {
+	for range s.tags {
+		t, ok := s.tags[tag]
+		if !ok || t.Source.Kind != palette.SourceFallback || t.Source.Tag == "" {
+			return tag
+		}
+		if _, ok := s.tags[t.Source.Tag]; !ok {
+			return tag
+		}
+		tag = t.Source.Tag
+	}
+	return tag
 }
 
 // hex is a tag’s colour, black when the variant lacks it.
@@ -428,11 +454,19 @@ func (a *app) buildReport(r *palette.Report) {
 		a.reportTSV(r, true)
 		return
 	}
+	a.report(r, true)
+}
+
+// report prints one report, base colours only for the palette’s own gamut (a wider report repeats them).
+func (a *app) report(r *palette.Report, base bool) {
 	title := r.Name
 	if r.Gamut != color.SRGBSpace.Name {
 		title = i18n.Tf("%s in %s", r.Name, r.Gamut)
 	}
 	fmt.Fprintln(a.stdout, styleHeading.Render(title))
+	if base {
+		a.baseColours(r.Base)
+	}
 	for _, v := range r.Variants {
 		s := newShown(v)
 		fmt.Fprintln(a.stdout)
@@ -446,15 +480,28 @@ func (a *app) buildReport(r *palette.Report) {
 			a.heading(i18n.Tf("Colours moved into %s, the colours this app can show", r.Gamut))
 			rows := make([][]string, len(v.Mapped))
 			for i, m := range v.Mapped {
-				rows[i] = []string{m.Tag, m.FromOKLCH + " → " + a.hexSwatch(m.ToHex) + m.ToHex, fmt.Sprintf("ΔE %.3f", m.DeltaE)}
+				rows[i] = []string{m.Tag, a.hexSwatch(m.FromHex) + m.FromOKLCH + " → " + a.hexSwatch(m.ToHex) + m.ToHex, fmt.Sprintf("ΔE %.3f", m.DeltaE)}
 			}
 			a.table(rows, right(2))
 		}
 	}
 	for _, w := range r.Wider {
 		fmt.Fprintln(a.stdout)
-		a.buildReport(w)
+		a.report(w, false)
 	}
+}
+
+// baseColours lists the palette’s own colours: the named inputs every variant resolves from.
+func (a *app) baseColours(base []palette.BaseColor) {
+	if len(base) == 0 {
+		return
+	}
+	a.heading(i18n.T("Base colours"))
+	rows := make([][]string, len(base))
+	for i, c := range base {
+		rows[i] = []string{c.Name, a.hexSwatch(c.Hex) + c.Hex}
+	}
+	a.table(rows, labelled)
 }
 
 // heading prints a section heading after a blank line.
@@ -463,33 +510,60 @@ func (a *app) heading(text string) {
 	fmt.Fprintln(a.stdout, styleHeading.Render(text))
 }
 
-// colourTables prints every tag by group: swatch and name, hex, contrast on bg, what its tier needs and its source.
-func (a *app) colourTables(s shown) {
-	for _, g := range palette.Groups {
-		rows := [][]string{{"", i18n.T("colour"), i18n.T("on bg"), "APCA", i18n.T("needs"), i18n.T("comes from")}}
-		for _, t := range s.vr.Tags {
-			if t.Group != g {
-				continue
-			}
-			needs := ""
-			if t.Pass != nil {
-				f := s.vr.Floors[t.Tier]
-				needs = num(f.WCAG) + ":1, Lc " + num(f.APCA) + " " + tierLabel(t.Tier)
-				if !*t.Pass {
-					needs = styleFail.Render(i18n.Tf("%s: too low", needs))
-				}
-			}
-			hex := t.Hex
-			if t.Before != "" {
-				hex = a.hexSwatch(t.Before) + t.Before + " → " + t.Hex
-			}
-			rows = append(rows, []string{a.tag(s, t.Tag), hex, ratio(t.WCAG), lc(t.APCA), needs, sourceWords(t.Source)})
+// tierOrder is the order tiers print in: the rule pack’s, strictest first.
+var tierOrder = []string{"body", "text", "dim", "legible", "critical", "structural", "semantic", "contextual", "ambient"}
+
+// floorList lists the tiers of floors in print order, unknown ones last, alphabetically.
+func floorList(floors map[string]palette.FloorSpec) []string {
+	names := make([]string, 0, len(floors))
+	for name := range floors {
+		names = append(names, name)
+	}
+	slices.SortStableFunc(names, func(a, b string) int {
+		ia, ib := slices.Index(tierOrder, a), slices.Index(tierOrder, b)
+		switch {
+		case ia >= 0 && ib >= 0:
+			return ia - ib
+		case ia >= 0:
+			return -1
+		case ib >= 0:
+			return 1
 		}
-		if len(rows) == 1 {
+		return strings.Compare(a, b)
+	})
+	return names
+}
+
+// floorsLegend says once what each tier needs, so a row names its tier instead of repeating its floors.
+func (a *app) floorsLegend(s shown) {
+	if len(s.vr.Floors) == 0 {
+		return
+	}
+	parts := make([]string, 0, len(s.vr.Floors))
+	for _, name := range floorList(s.vr.Floors) {
+		f := s.vr.Floors[name]
+		parts = append(parts, i18n.Tf("%s %s:1, Lc %s", tierLabel(name), num(f.WCAG), num(f.APCA)))
+	}
+	fmt.Fprintln(a.stdout, styleLabel.Render(i18n.T("needs"))+": "+strings.Join(parts, " · "))
+}
+
+// colourTables prints every tag by group: swatch and name, hex, contrast, tier and source.
+func (a *app) colourTables(s shown) {
+	a.floorsLegend(s)
+	bg := s.hex("bg")
+	for _, g := range palette.Groups {
+		var header []string
+		if g == palette.GroupBackground {
+			header = []string{"", i18n.T("colour"), i18n.T("text"), "APCA", i18n.T("comes from")}
+		} else {
+			header = []string{"", i18n.T("colour"), i18n.T("on") + " " + bg, "APCA", i18n.T("needs"), i18n.T("comes from")}
+		}
+		rows := a.tagRows(s, g)
+		if len(rows) == 0 {
 			continue
 		}
 		a.heading(groupLabel(g))
-		a.table(rows, func(row, col int) lipgloss.Style {
+		a.table(append([][]string{header}, rows...), func(row, col int) lipgloss.Style {
 			st := lipgloss.NewStyle()
 			if row == 0 {
 				st = styleDim
@@ -500,6 +574,34 @@ func (a *app) colourTables(s shown) {
 			return st
 		})
 	}
+}
+
+// tagRows prints one tag per row: its colour (before and after when adjusted), contrast on bg, tier and source.
+func (a *app) tagRows(s shown, g string) [][]string {
+	var rows [][]string
+	for _, t := range s.vr.Tags {
+		if t.Group != g {
+			continue
+		}
+		hex := t.Hex
+		if t.Before != "" {
+			hex = a.hexSwatch(t.Before) + t.Before + " → " + a.hexSwatch(t.Hex) + t.Hex
+		}
+		needs := ""
+		if t.Pass != nil {
+			if *t.Pass {
+				needs = tierLabel(t.Tier) + " " + stylePass.Render("✓")
+			} else {
+				needs = styleFail.Render(tierLabel(t.Tier) + " ✗")
+			}
+		}
+		src := t.Source
+		if src.Kind == palette.SourceFallback {
+			src.Tag = s.root(t.Tag)
+		}
+		rows = append(rows, []string{a.tag(s, t.Tag), hex, ratio(t.WCAG), lc(t.APCA), needs, sourceWords(src)})
+	}
+	return rows
 }
 
 // textOnBackground answers whether each text reads on its background; texts sharing one that all pass share a line.

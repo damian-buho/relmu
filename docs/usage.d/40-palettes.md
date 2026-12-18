@@ -93,12 +93,19 @@ Also found: zed, dircolors.
 $ relmu build ember.yaml --all
 Ember
 
+Base colours
+  ink    #1b1b1f
+  paper  #f7f3ea
+  ember  #e67339
+  ash    #8a8178
+
 dark theme
+needs: body text 7:1, Lc 75 · text 4.5:1, Lc 60 · faint text 3:1, Lc 45 · just legible 3:1, Lc 30 · …
 …
 Text
-                            colour    on bg   APCA  needs                  comes from
-  accent         #e67339 → #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      your ember
-  accent-strong            #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      same as accent
+                            colour  on #1b1b1f   APCA  needs         comes from
+  accent         #e67339 → #ff9c6e      8.36:1  Lc 61  text ✓        your "ember"
+  accent-strong            #ff9c6e      8.36:1  Lc 61  text ✓        same as "accent"
 …
 Colours relmu adjusted so text stays readable
   accent          #e67339 → #ff9c6e  made lighter, to read as text
@@ -110,11 +117,12 @@ By default `build` says in sentences what it checked and adjusted, then lists on
 (a tag or a text on its background below its tier, status colours that look alike; exit 4, nothing written), then
 notes (soft checks: they pass, the exit code stays 0). On a terminal every colour shows as a swatch, every tag in its
 own colour on the background, and every text on a background as a sample. `--all` (or `--verbose`) prints the full
-report, through `$PAGER` (default `less -FIRX`) when stdin and stdout are terminals: each variant’s colours grouped as
-backgrounds, text, status, code and terminal colours, with their contrast on `bg`, what their tier needs and where
-they come from (an adjusted colour shows before → after); then one section per question: can you read text on these
-backgrounds, which colours relmu adjusted, which look almost the same, and whether people with colour blindness can
-tell the status colours apart. `--quiet` prints nothing: the exit code says whether anything stays below its tier.
+report, through `$PAGER` (default `less -FIRX`) when stdin and stdout are terminals: the palette’s base colours, then
+each variant’s colours grouped as backgrounds, text, status, code and terminal colours, with their contrast, the tier
+each must reach (its floors once per variant, a ✓ or ✗ per tag) and where they come from (an adjusted colour shows
+before → after); a background shows the text contrast on it. Then one section per question: can you read text on
+these backgrounds, which colours relmu adjusted, which look almost the same, and whether people with colour blindness
+can tell the status colours apart. `--quiet` prints nothing: the exit code says whether anything stays below its tier.
 `--format json` or `yaml` gives every value, each tag’s source as an object (`kind`: declared, served-by, fallback,
 generated or mix); `markdown` the report for documents; `tsv` one record per line.
 

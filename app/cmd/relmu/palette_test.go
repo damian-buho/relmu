@@ -26,7 +26,7 @@ func TestBuild_Deus(t *testing.T) {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
 	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")
-	if code != exitOK || !strings.HasPrefix(out, "Deus\n\ndark theme\n\nBackgrounds and lines\n") || !strings.Contains(out, "\nlight theme\n") {
+	if code != exitOK || !strings.HasPrefix(out, "Deus\n\nBase colours\n") || !strings.Contains(out, "\ndark theme\nneeds: ") || !strings.Contains(out, "\n\nBackgrounds and lines\n") || !strings.Contains(out, "\nlight theme\n") {
 		t.Fatalf("%d %q %s", code, out[:min(len(out), 200)], errb)
 	}
 	for _, row := range []string{"\n  keyword ", "\n  comment ", "\n  bright-pink ", "\nColours relmu adjusted so text stays readable\n", "\nCan you read text on these backgrounds?\n", "\nCan people with colour blindness tell error, warning and success apart?\n"} {
@@ -235,7 +235,7 @@ func TestFmt_Concurrent(t *testing.T) {
 func TestDocs_EmberExamples(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "build", "../../testdata/ember.yaml", flagRules, t.TempDir(), "--all")
 	for _, want := range []string{
-		"  accent         #e67339 → #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      your ember\n  accent-strong            #ff9c6e   8.36:1  Lc 61  4.5:1, Lc 60 text      same as accent\n",
+		"  accent         #e67339 → #ff9c6e      8.36:1  Lc 61  text ✓        your \"ember\"\n  accent-strong            #ff9c6e      8.36:1  Lc 61  text ✓        same as \"accent\"\n",
 		"Colours relmu adjusted so text stays readable\n  accent          #e67339 → #ff9c6e  made lighter, to read as text\n  comment         #8a8178 → #948b82  made lighter, to read as background detail\n",
 	} {
 		if code != exitOK || !strings.Contains(out, want) {

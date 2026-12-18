@@ -29,10 +29,17 @@ const closestShown = 4
 type Report struct {
 	Name     string          `json:"name"`
 	Gamut    string          `json:"gamut"`
+	Base     []BaseColor     `json:"base,omitempty"`
 	Variants []VariantReport `json:"variants"`
 	Failures int             `json:"failures"`
 	Notes    int             `json:"notes"`
 	Wider    []*Report       `json:"wider,omitempty"`
+}
+
+// BaseColor is one of the palette’s own colours: a named input every variant resolves from.
+type BaseColor struct {
+	Name string `json:"name"`
+	Hex  string `json:"hex"`
 }
 
 // VariantReport is one variant of a Report.
@@ -52,11 +59,12 @@ type VariantReport struct {
 type MappingReport struct {
 	Mapping
 	FromOKLCH string `json:"fromOKLCH"`
+	FromHex   string `json:"fromHex"`
 	ToOKLCH   string `json:"toOKLCH"`
 	ToHex     string `json:"toHex"`
 }
 
-// TagReport is one picked tag measured on the variant background.
+// TagReport is one picked tag measured on the variant background; a background tag measures the main text on it instead.
 type TagReport struct {
 	Tag    string  `json:"tag"`
 	Group  string  `json:"group"`
@@ -151,6 +159,11 @@ type AdjustmentReport struct {
 // Report measures every picked tag and pair; a failure is a tiered tag or hard pair below its tier.
 func (t *Theme) Report() (*Report, error) {
 	r := &Report{Name: t.Name, Gamut: t.space.Name}
+	if len(t.Variants) > 0 {
+		for _, e := range t.Variants[0].palette {
+			r.Base = append(r.Base, BaseColor{Name: e.Key, Hex: e.Value.Hex()})
+		}
+	}
 	for _, v := range t.Variants {
 		vr := VariantReport{Name: v.Name, Kind: v.Kind}
 		vr.Floors = map[string]FloorSpec{}
@@ -158,11 +171,18 @@ func (t *Theme) Report() (*Report, error) {
 			vr.Floors[name] = FloorSpec{WCAG: f["wcag"], APCA: f["apca"]}
 		}
 		bg, _ := v.Background()
+		fg, _ := v.Pick("fg")
 		for _, tag := range v.Picked() {
 			p := v.picked[tag]
+			// a background is a surface, so it is measured with the main text on it, not against itself.
+			fgc, bgc := p.Color, bg
+			g := t.group(v, tag)
+			if g == GroupBackground {
+				fgc, bgc = fg, p.Color
+			}
 			tr := TagReport{
-				Tag: tag, Group: t.group(v, tag), Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
-				WCAG: contrast.WCAG(p.Color, bg), APCA: math.Abs(contrast.APCA(p.Color, bg)),
+				Tag: tag, Group: g, Hex: p.Color.Hex(), OKLCH: p.Color.String(), Source: p.Source,
+				WCAG: contrast.WCAG(fgc, bgc), APCA: math.Abs(contrast.APCA(fgc, bgc)),
 				Hue: t.vocab.HueName(p.Color), Wheel: t.vocab.WheelStep(p.Color),
 			}
 			if b := p.Before.Hex(); b != tr.Hex {
@@ -234,7 +254,7 @@ func (t *Theme) Report() (*Report, error) {
 			vr.Adjustments = append(vr.Adjustments, AdjustmentReport{n, change(n.From, n.To), n.From.L, n.To.L, n.From.Hex(), n.To.Hex()})
 		}
 		for _, m := range v.Mappings {
-			vr.Mapped = append(vr.Mapped, MappingReport{m, m.From.String(), m.To.String(), m.To.Hex()})
+			vr.Mapped = append(vr.Mapped, MappingReport{m, m.From.String(), m.From.Hex(), m.To.String(), m.To.Hex()})
 		}
 		r.Variants = append(r.Variants, vr)
 	}
@@ -421,6 +441,13 @@ func (r *Report) Markdown() string {
 		title += " in " + r.Gamut
 	}
 	lines := []string{title, ""}
+	if len(r.Base) > 0 {
+		parts := make([]string, len(r.Base))
+		for i, c := range r.Base {
+			parts[i] = fmt.Sprintf("`%s` %s", c.Name, c.Hex)
+		}
+		lines = append(lines, "Base colours: "+strings.Join(parts, ", "), "")
+	}
 	for _, v := range r.Variants {
 		lines = append(lines, "## "+v.Name, "", "| tag | colour | source | WCAG | APCA Lc | tier | ok |", "|---|---|---|---|---|---|---|")
 		for _, tr := range v.Tags {

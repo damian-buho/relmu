@@ -64,6 +64,9 @@ msgstr "%q no admite porcentaje"
 msgid "%s %% of %s in %s"
 msgstr "%s %% de %s en %s"
 
+msgid "%s %s:1, Lc %s"
+msgstr "%s %s:1, Lc %s"
+
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
@@ -171,9 +174,6 @@ msgstr "%s: ejecutó %s"
 
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: reescrito (colores: %d)"
-
-msgid "%s: too low"
-msgstr "%s: demasiado bajo"
 
 msgid "%s: would %s"
 msgstr "%s: haría %s"
@@ -377,6 +377,9 @@ msgstr "Consultando a %s la última versión…"
 
 msgid "Backgrounds and lines"
 msgstr "Fondos y líneas"
+
+msgid "Base colours"
+msgstr "Colores base"
 
 msgid "Blending two colours: mix(a, b, 20) is 20 % of b in a. In a palette or with relmu mix; OKLab by default, as CSS color-mix() offers."
 msgstr "Mezclar dos colores: mix(a, b, 20) es 20 % de b en a. En una paleta o con relmu mix; OKLab por defecto, como ofrece color-mix() de CSS."
@@ -1481,9 +1484,6 @@ msgstr "número de puntos, 2 o más"
 
 msgid "on"
 msgstr "sobre"
-
-msgid "on bg"
-msgstr "sobre el fondo"
 
 msgid "on black"
 msgstr "sobre negro"

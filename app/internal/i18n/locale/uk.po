@@ -70,6 +70,9 @@ msgstr "%q не приймає відсотків"
 msgid "%s %% of %s in %s"
 msgstr "%s %% від %s у %s"
 
+msgid "%s %s:1, Lc %s"
+msgstr "%s %s:1, Lc %s"
+
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
@@ -177,9 +180,6 @@ msgstr "%s: виконано %s"
 
 msgid "%s: rewritten (%d colours)"
 msgstr "%s: переписано (кольорів: %d)"
-
-msgid "%s: too low"
-msgstr "%s: занадто низько"
 
 msgid "%s: would %s"
 msgstr "%s: зробив би %s"
@@ -384,6 +384,9 @@ msgstr "Запитую в %s останній випуск…"
 
 msgid "Backgrounds and lines"
 msgstr "Тла та лінії"
+
+msgid "Base colours"
+msgstr "Базові кольори"
 
 msgid "Blending two colours: mix(a, b, 20) is 20 % of b in a. In a palette or with relmu mix; OKLab by default, as CSS color-mix() offers."
 msgstr "Змішування двох кольорів: mix(a, b, 20) — це 20 % b у a. У палітрі або через relmu mix; OKLab типово, як пропонує CSS color-mix()."
@@ -1488,9 +1491,6 @@ msgstr "кількість точок, 2 або більше"
 
 msgid "on"
 msgstr "на"
-
-msgid "on bg"
-msgstr "на тлі"
 
 msgid "on black"
 msgstr "на чорному"
