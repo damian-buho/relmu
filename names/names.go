@@ -89,13 +89,22 @@ func Parse(id string, r io.Reader) (*Set, error) {
 	return s, nil
 }
 
-// Nearest returns the entry closest to c by CIEDE2000; on a tie the first in published order wins.
+// Nearest returns the entry closest to c by CIEDE2000; a fully transparent colour matches a transparent entry,
+// and on a tie the entry with the same opacity wins, then the first in published order.
 func (s *Set) Nearest(c color.Color) Match {
 	best := Match{DeltaE: math.Inf(1)}
 	for _, e := range s.Entries {
-		if d := contrast.DeltaE00(c, e.Color); d < best.DeltaE {
-			best = Match{Entry: e, DeltaE: d}
+		d := contrast.DeltaE00(c, e.Color)
+		if c.Alpha() == 0 && e.Color.Alpha() == 0 {
+			d = 0 // nothing shows at full transparency, whatever the channels hold
 		}
+		switch {
+		case d < best.DeltaE:
+		case d == best.DeltaE && e.Color.Alpha() == c.Alpha() && best.Color.Alpha() != c.Alpha():
+		default:
+			continue
+		}
+		best = Match{Entry: e, DeltaE: d}
 	}
 	return best
 }
@@ -114,6 +123,8 @@ func loadBuiltin() ([]*Set, error) {
 	for _, n := range slices.Sorted(maps.Keys(color.Named)) {
 		css.Entries = append(css.Entries, Entry{Name: n, Color: color.MustParse(n)})
 	}
+	css.Entries = append(css.Entries, Entry{Name: "transparent", Color: color.MustParse("transparent")})
+	sort.Slice(css.Entries, func(i, j int) bool { return css.Entries[i].Name < css.Entries[j].Name })
 	return sortSets(append(sets, css)), nil
 }
 

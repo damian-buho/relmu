@@ -15,7 +15,7 @@ import (
 
 func TestBuiltin_EverySetIsPermissiveAndSourced(t *testing.T) {
 	permissive := map[string]bool{"CC0-1.0": true, "MIT": true, "MIT-open-group": true, "ISC": true, "LicenseRef-Facts": true}
-	want := map[string]int{"css": 148, "iscc-nbs": 267, "material": 256, "meodai": 32004, "open-color": 132, "radix": 744, "tailwind": 288, "x11": 782, "xkcd": 949}
+	want := map[string]int{"css": 149, "iscc-nbs": 267, "material": 256, "meodai": 32004, "open-color": 132, "radix": 744, "tailwind": 288, "x11": 782, "xkcd": 949}
 	sets := Builtin()
 	if len(sets) != len(want) {
 		t.Fatalf("got %d sets, want %d", len(sets), len(want))
@@ -42,6 +42,23 @@ func TestNearest_TieKeepsPublishedOrder(t *testing.T) {
 	x11, _ := Find(Builtin(), "x11")
 	if m := x11.Nearest(color.MustParse("#f8f8ff")); m.Name != "ghost white" {
 		t.Fatalf("got %q, want the first spelling", m.Name)
+	}
+}
+
+// A fully transparent colour is transparent, not the black its channels hold; opaque and half black stay black.
+func TestNearest_OpacityBreaksTheTie(t *testing.T) {
+	css, _ := Find(Builtin(), "css")
+	rows := map[string]string{
+		"transparent":      "transparent",
+		"rgb(255 0 0 / 0)": "transparent",
+		"black":            "black",
+		"rgb(0 0 0 / 50%)": "black",
+		"#00000001":        "black",
+	}
+	for in, want := range rows {
+		if m := css.Nearest(color.MustParse(in)); m.Name != want {
+			t.Errorf("%s named %q, want %q", in, m.Name, want)
+		}
 	}
 }
 
