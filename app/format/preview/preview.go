@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"kiota.ch/damian-buho/relmu/app/format"
+	"kiota.ch/damian-buho/relmu/app/format/dircolors"
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/contrast"
@@ -19,11 +20,11 @@ import (
 //go:embed table.json
 var tableJSON []byte
 
-// table holds the terminal slots, UI tags, default ls styles (sample, SGR, fg, bg) and the code sample (tag, text per token).
+// table holds the terminal slots, UI tags, stock ls styles (sample, SGR) and the code sample (tag, text per token).
 var table = format.MustTable[struct {
 	ANSI []string
 	UI   []string
-	LS   [][4]string
+	LS   [][2]string
 	Code [][][2]string
 }](tableJSON)
 
@@ -87,11 +88,10 @@ func section(b *strings.Builder, title string, p *format.Picker) {
 	}
 	term.WriteString("<br>")
 	for _, s := range table.LS {
-		bg := "transparent"
-		if s[3] != "" {
-			bg = p.Hex(s[3])
-		}
-		fmt.Fprintf(&term, `<div><span style="color:%s;background:%s;font-weight:bold">%s</span> <small>%s</small></div>`, p.Hex(s[2]), bg, escape(s[0]), s[1])
+		// the dircolors target rewrites a stock style before it writes it, so the sample shows the generated one.
+		codes := dircolors.Rewrite(strings.Split(s[1], ";"))
+		fg, bg := dircolors.Cell(codes)
+		fmt.Fprintf(&term, `<div><span style="color:%s;background:%s;font-weight:bold">%s</span> <small>%s</small></div>`, p.Hex(fg), p.Hex(bg), escape(s[0]), strings.Join(codes, ";"))
 	}
 	lines := make([]string, len(table.Code))
 	for i, line := range table.Code {

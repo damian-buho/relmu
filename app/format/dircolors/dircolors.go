@@ -77,7 +77,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			continue
 		}
 		codes := strings.Split(parts[1], ";")
-		next := rewrite(codes)
+		next := Rewrite(codes)
 		if !slices.Equal(next, codes) {
 			changed++
 		}
@@ -148,8 +148,8 @@ func first(nums []int, lo, hi int) (int, bool) {
 	return nums[i], true
 }
 
-// rewrite swaps `fg;4x` for reverse video of one hue, so the theme background becomes the text colour.
-func rewrite(codes []string) []string {
+// Rewrite swaps `fg;4x` for reverse video of one hue, so the theme background becomes the text colour.
+func Rewrite(codes []string) []string {
 	nums := numbers(codes)
 	bg, ok := first(nums, 40, 47)
 	if !ok {
@@ -181,8 +181,8 @@ func rewrite(codes []string) []string {
 	return out
 }
 
-// cell is Konsole’s rendering of an SGR list as tags: bold takes the intense slot, 07 swaps foreground and background.
-func cell(codes []string) (fg, bg string) {
+// Cell is Konsole’s rendering of an SGR list as tags: bold takes the intense slot, 07 swaps foreground and background.
+func Cell(codes []string) (fg, bg string) {
 	nums := numbers(codes)
 	bold := slices.Contains(nums, 1)
 	fg, bg = "fg", "bg"
@@ -216,7 +216,7 @@ func cell(codes []string) (fg, bg string) {
 
 // check returns why a style misses the tier in v, or "" when it passes.
 func check(v *palette.Variant, codes []string) (string, error) {
-	fgTag, bgTag := cell(codes)
+	fgTag, bgTag := Cell(codes)
 	p := &format.Picker{V: v}
 	a, b := p.Pick(fgTag), p.Pick(bgTag)
 	if p.Err != nil {

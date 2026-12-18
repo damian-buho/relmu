@@ -28,16 +28,16 @@
     "info"
   ],
   "ls": [
-    ["src/", "01;34", "bright-blue", ""],
-    ["run.sh", "01;32", "bright-green", ""],
-    ["link -> target", "01;36", "bright-cyan", ""],
-    [".steampath -> missing", "40;31;01", "bright-red", "ansi-black"],
-    ["pipe|", "40;33", "yellow", "ansi-black"],
-    ["/dev/sda", "40;33;01", "bright-yellow", "ansi-black"],
-    ["setuid", "37;41", "ansi-white", "red"],
-    ["tmp/ (sticky, o+w)", "30;42", "ansi-black", "green"],
-    ["shared/ (o+w)", "34;42", "blue", "green"],
-    ["sticky/", "37;44", "ansi-white", "blue"]
+    ["src/", "01;34"],
+    ["run.sh", "01;32"],
+    ["link -> target", "01;36"],
+    [".steampath -> missing", "40;31;01"],
+    ["pipe|", "40;33"],
+    ["/dev/sda", "40;33;01"],
+    ["setuid", "37;41"],
+    ["tmp/ (sticky, o+w)", "30;42"],
+    ["shared/ (o+w)", "34;42"],
+    ["sticky/", "37;44"]
   ],
   "code": [
     [["decorator", "@dataclass"]],

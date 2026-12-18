@@ -53,8 +53,8 @@ func TestRewrite_Styles(t *testing.T) {
 		"01;05;37;41":     "01;07;31",
 		"38;5;208;48;5;0": "38;5;208;48;5;0",
 	} {
-		if got := strings.Join(rewrite(strings.Split(in, ";")), ";"); got != want {
-			t.Errorf("rewrite(%s) = %s, want %s", in, got, want)
+		if got := strings.Join(Rewrite(strings.Split(in, ";")), ";"); got != want {
+			t.Errorf("Rewrite(%s) = %s, want %s", in, got, want)
 		}
 	}
 }
@@ -70,7 +70,7 @@ func TestRewrite_DatabaseHasNoDuplicateCodes(t *testing.T) {
 		if len(parts) != 2 || strings.HasPrefix(strings.TrimSpace(line), "#") || !strings.ContainsAny(parts[1], "0123456789") {
 			continue
 		}
-		next := rewrite(strings.Split(parts[1], ";"))
+		next := Rewrite(strings.Split(parts[1], ";"))
 		seen := map[string]bool{}
 		for _, c := range next {
 			if seen[c] {
@@ -91,9 +91,9 @@ func TestCell(t *testing.T) {
 		"01;07;33": "bg on bright-yellow",
 		"30;47":    "ansi-black on ansi-white",
 	} {
-		fg, bg := cell(strings.Split(in, ";"))
+		fg, bg := Cell(strings.Split(in, ";"))
 		if got := fg + " on " + bg; got != want {
-			t.Errorf("cell(%s) = %s, want %s", in, got, want)
+			t.Errorf("Cell(%s) = %s, want %s", in, got, want)
 		}
 	}
 }
