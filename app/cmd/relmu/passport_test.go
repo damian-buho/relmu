@@ -7,6 +7,7 @@ package main
 import (
 	"encoding/json"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -51,5 +52,9 @@ func TestInspect_Ember(t *testing.T) {
 	}
 	if code, _, _ := runCLI(t, env(), "inspect", filepath.Join(t.TempDir(), "missing.yaml")); code != exitFile {
 		t.Errorf("missing palette: %d", code)
+	}
+	code, out, _ = runCLI(t, env(), "inspect", ember, "--format", "markdown")
+	if code != exitOK || !strings.HasPrefix(out, "# Ember colours\n\n- **ink** `#1b1b1f`: fits sRGB") || !strings.Contains(out, "\n## Variants\n") || !strings.Contains(out, "- **dark**: Every colour fits sRGB.") {
+		t.Errorf("markdown: %d %q", code, out)
 	}
 }

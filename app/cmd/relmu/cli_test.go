@@ -340,7 +340,7 @@ func TestNotices_PrintsEmbeddedText(t *testing.T) {
 	}
 }
 
-// --format yaml prints the JSON keys in order, quoting only where YAML must; markdown is build’s alone; RELMU_FORMAT sets it.
+// --format yaml prints the JSON keys in order, quoting only where YAML must; markdown belongs to a few commands; RELMU_FORMAT sets it.
 func TestFormat_Values(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "color", "teal", "--format", "yaml")
 	if code != exitOK || !strings.HasPrefix(out, "color: oklch(54.31% 0.0927 194.77)\nhex: '#008080'\n") {

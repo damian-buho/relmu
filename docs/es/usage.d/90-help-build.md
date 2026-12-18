@@ -35,6 +35,8 @@ Ejemplos:
   relmu build ember.yaml
   # prueba una paleta de ejemplo, sin archivo
   relmu build example:beacon
+  # una sola variante, oscura o clara
+  relmu build ember.yaml --variant dark
   # el informe completo: cada etiqueta, texto sobre fondo y ajuste
   relmu build ember.yaml --all
   # di qué archivos de aplicaciones cambiarían, sin escribir nada
@@ -54,6 +56,7 @@ Uso:
 Opciones:
   -a, --all                 imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste
   -n, --dry-run             renderiza los destinos e indica qué archivos cambiarían, sin escribir
+      --variant variant     la variant a construir: un nombre, dark o light (por defecto, todas las variantes)
   -f, --force               reemplaza los archivos de destino que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)

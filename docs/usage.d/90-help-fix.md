@@ -13,6 +13,8 @@ For a theme you did not make, such as one downloaded for your terminal, whose te
 
 Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
 
+--dry-run writes nothing and says which colours would move and which tags of the written file would stay below their tier; --check also exits 4 when anything would move, for CI.
+
 Words used here:
   tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
@@ -32,6 +34,10 @@ Examples:
   relmu fix ember-dark.colorscheme --to kitty
   # from a pipe, naming the input format
   relmu fix --from konsole - < ember-dark.colorscheme
+  # say which colours would move, write nothing
+  relmu fix ember-dark.colorscheme --dry-run
+  # fail when the theme needs a fix, for CI
+  relmu fix ember-dark.colorscheme --check
   # into a directory, replacing files from an earlier run
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
   # with your own targets, rule packs and vocabulary
@@ -41,6 +47,8 @@ Usage:
   relmu fix <theme-file> [flags]
 
 Flags:
+      --check              like --dry-run, but exit 4 when any colour would move
+  -n, --dry-run            say which colours would move and which tags would stay below their tier, without writing
       --from format        input format (default: the one claiming the file suffix)
   -o, --output directory   directory to write the output files into; - or none is stdout
       --to format          output format (default: the input format)

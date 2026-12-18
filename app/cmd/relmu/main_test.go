@@ -151,6 +151,22 @@ func TestContrast_NearestJSON(t *testing.T) {
 	}
 }
 
+// --format markdown renders the measures, the verdict and the fixing colours as a document.
+func TestContrast_Markdown(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "contrast", "#7a5c21", "#fcf9f0", "--format", "markdown")
+	if code != exitOK || !strings.HasPrefix(out, "# `#7a5c21` on `#fcf9f0`\n\nWCAG 2 ") || !strings.Contains(out, "\n## Closest colours that are readable enough\n") {
+		t.Fatalf("%d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#000", "#fff", "--format", "markdown")
+	if code != exitOK || !strings.Contains(out, "Readable for every use, body text included.") || strings.Contains(out, "Closest colours") {
+		t.Errorf("passing: %d %q", code, out)
+	}
+	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "markdown", "--tier", "body")
+	if code != exitBelowTier || !strings.Contains(out, "Too faint for body") {
+		t.Errorf("--tier: %d %q", code, out)
+	}
+}
+
 // Equal floors and equal colours give one TSV row per colour, not one per tier.
 func TestContrast_TSVGroupsTiers(t *testing.T) {
 	code, out, _ := runCLI(t, env(), "contrast", "#888", "#999", "--format", "tsv")

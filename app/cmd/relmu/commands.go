@@ -270,6 +270,8 @@ func (a *app) contrastCmd() *cobra.Command {
 				}
 			case a.quiet:
 				fmt.Fprintf(a.stdout, "%.2f %.1f\n", out.WCAG, out.APCA)
+			case a.format == formatMarkdown:
+				a.contrastMarkdown(args, fg, bg, m, tiers, want, pass)
 			case a.tsv():
 				rows := [][]string{{"wcag", fmt.Sprintf("%.2f", out.WCAG)}, {"apca", fmt.Sprintf("%.1f", out.APCA)}, {"strictest", out.Strictest}}
 				var nearest, background [][2]string
@@ -297,7 +299,7 @@ func (a *app) contrastCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&tierName, "tier", "", i18n.T("exit 4 unless the pair reaches this `tier`: body, text, dim, legible, critical, structural, semantic, contextual or ambient"))
-	return explains(common(cmd, "tier"), "contrast ratio", "APCA", "tier", "floor", "rule pack")
+	return explains(withMarkdown(common(cmd, "tier")), "contrast ratio", "APCA", "tier", "floor", "rule pack")
 }
 
 // contrastHuman prints the pair as typed with swatches and a sample, both measures, one verdict and the colours that fix it: one for --tier, else one per failing group of tiers.
@@ -341,17 +343,50 @@ func (a *app) contrastHuman(args []string, fg, bg color.Color, m measure, tiers 
 	a.contrastFixes(fg, bg, failing)
 }
 
-// contrastFixes prints the nearest foreground per group of failing tiers with its measures, then the background and the closest pair for the strictest one.
-func (a *app) contrastFixes(fg, bg color.Color, failing []contrast.Tier) {
-	if len(failing) == 0 {
+// contrastMarkdown is the Markdown form of contrastHuman: a heading, the measures, one verdict and the fixing colours.
+func (a *app) contrastMarkdown(args []string, fg, bg color.Color, m measure, tiers []contrast.Tier, want *contrast.Tier, pass bool) {
+	fmt.Fprintf(a.stdout, "# `%s` %s `%s`\n\n%s\n", args[0], i18n.T("on"), args[1], i18n.Tf("WCAG 2 %s, APCA %s", ratio(m.WCAG), lc(m.APCA)))
+	label := func(t contrast.Tier) string { return tierLabel(t.Name) }
+	if want != nil {
+		needs := i18n.Tf("needs %s:1 and Lc %s", num(want.WCAG), num(want.APCA))
+		if pass {
+			fmt.Fprintf(a.stdout, "\n%s\n", i18n.Tf("Readable as %s (%s).", label(*want), needs))
+			return
+		}
+		fmt.Fprintf(a.stdout, "\n%s %s\n", i18n.Tf("Too faint for %s", label(*want)), i18n.Tf("(%s).", needs))
+		a.contrastFixesMarkdown(fg, bg, []contrast.Tier{*want})
 		return
 	}
-	measures := func(f, b color.Color) string {
-		m := measured(f, b)
-		return i18n.Tf("WCAG 2 %s, APCA %s", ratio(m.WCAG), lc(m.APCA))
+	var ok, fail []string
+	var failing []contrast.Tier
+	for _, t := range tiers {
+		if t.Passes(fg, bg) {
+			ok = append(ok, label(t))
+		} else {
+			fail = append(fail, label(t))
+			failing = append(failing, t)
+		}
 	}
-	var groups [][]string
-	var hexes []string
+	switch {
+	case len(fail) == 0:
+		fmt.Fprintf(a.stdout, "\n%s\n", i18n.T("Readable for every use, body text included."))
+		return
+	case len(ok) == 0:
+		fmt.Fprintf(a.stdout, "\n%s\n", i18n.Tf("Too faint for any use, even %s.", fail[len(fail)-1]))
+	default:
+		fmt.Fprintf(a.stdout, "\n%s\n", i18n.Tf("Readable as %s and anything fainter; too faint for %s.", ok[0], joinAnd(fail)))
+	}
+	a.contrastFixesMarkdown(fg, bg, failing)
+}
+
+// pairMeasures is a pair’s two measures in words.
+func pairMeasures(f, b color.Color) string {
+	m := measured(f, b)
+	return i18n.Tf("WCAG 2 %s, APCA %s", ratio(m.WCAG), lc(m.APCA))
+}
+
+// fixGroups groups failing tiers by the nearest foreground that serves them, strictest first.
+func fixGroups(failing []contrast.Tier, fg, bg color.Color) (hexes []string, groups [][]string) {
 	for _, t := range failing {
 		hex := "unreachable"
 		if c, reached := contrast.Nearest(fg, bg, t); reached {
@@ -363,22 +398,55 @@ func (a *app) contrastFixes(fg, bg color.Color, failing []contrast.Tier) {
 		}
 		hexes, groups = append(hexes, hex), append(groups, []string{tierLabel(t.Name)})
 	}
+	return hexes, groups
+}
+
+// contrastFixesMarkdown lists the nearest readable colours as Markdown, then the background and pair for the strictest tier.
+func (a *app) contrastFixesMarkdown(fg, bg color.Color, failing []contrast.Tier) {
+	if len(failing) == 0 {
+		return
+	}
+	hexes, groups := fixGroups(failing, fg, bg)
+	fmt.Fprintln(a.stdout, "\n## "+i18n.T("Closest colours that are readable enough"))
+	for i, g := range groups {
+		shown, nums := i18n.T("no colour of this hue"), i18n.T("unreachable")
+		if c, err := color.Parse(hexes[i]); err == nil {
+			shown, nums = "`"+hexes[i]+"`", pairMeasures(c, bg)
+		}
+		fmt.Fprintf(a.stdout, "\n- %s: %s, %s", shown, nums, i18n.Tf("for %s", joinAnd(g)))
+	}
+	strictest := failing[0]
+	if b, reached := contrast.NearestBg(fg, bg, strictest); reached {
+		fmt.Fprintln(a.stdout, "\n- "+i18n.Tf("or %s as the background, %s, for %s.", "`"+b.Hex()+"`", pairMeasures(fg, b), tierLabel(strictest.Name)))
+	}
+	if f, b, reached := contrast.NearestPair(fg, bg, strictest); reached && f.Hex() != fg.Hex() && b.Hex() != bg.Hex() {
+		fmt.Fprintln(a.stdout, "\n- "+i18n.Tf("closest readable pair: %s on %s, %s, for %s.", "`"+f.Hex()+"`", "`"+b.Hex()+"`", pairMeasures(f, b), tierLabel(strictest.Name)))
+	}
+	fmt.Fprintln(a.stdout)
+}
+
+// contrastFixes prints the nearest foreground per group of failing tiers with its measures, then the background and the closest pair for the strictest one.
+func (a *app) contrastFixes(fg, bg color.Color, failing []contrast.Tier) {
+	if len(failing) == 0 {
+		return
+	}
+	hexes, groups := fixGroups(failing, fg, bg)
 	fmt.Fprintln(a.stdout, "\n"+styleHeading.Render(i18n.T("Closest colours that are readable enough")))
 	rows := make([][]string, len(groups))
 	for i, g := range groups {
 		shown, nums := i18n.T("no colour of this hue"), i18n.T("unreachable")
 		if c, err := color.Parse(hexes[i]); err == nil {
-			shown, nums = a.swatch(c)+hexes[i], measures(c, bg)
+			shown, nums = a.swatch(c)+hexes[i], pairMeasures(c, bg)
 		}
 		rows[i] = []string{shown, nums, i18n.Tf("for %s", joinAnd(g))}
 	}
 	a.table(rows, func(int, int) lipgloss.Style { return lipgloss.NewStyle() })
 	strictest := failing[0]
 	if b, reached := contrast.NearestBg(fg, bg, strictest); reached {
-		fmt.Fprintln(a.stdout, "  "+i18n.Tf("or %s as the background, %s, for %s.", a.swatch(b)+b.Hex(), measures(fg, b), tierLabel(strictest.Name)))
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("or %s as the background, %s, for %s.", a.swatch(b)+b.Hex(), pairMeasures(fg, b), tierLabel(strictest.Name)))
 	}
 	if f, b, reached := contrast.NearestPair(fg, bg, strictest); reached && f.Hex() != fg.Hex() && b.Hex() != bg.Hex() {
-		fmt.Fprintln(a.stdout, "  "+i18n.Tf("closest readable pair: %s on %s, %s, for %s.", a.swatch(f)+f.Hex(), a.swatch(b)+b.Hex(), measures(f, b), tierLabel(strictest.Name)))
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("closest readable pair: %s on %s, %s, for %s.", a.swatch(f)+f.Hex(), a.swatch(b)+b.Hex(), pairMeasures(f, b), tierLabel(strictest.Name)))
 	}
 }
 

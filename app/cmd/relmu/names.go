@@ -111,6 +111,30 @@ func (a *app) nameCmd() *cobra.Command {
 				}
 				_, err := fmt.Fprintln(a.stdout, name)
 				return err
+			case a.format == formatMarkdown:
+				hue := i18n.T("no hue: a grey")
+				if out.Hue != "" {
+					hue = i18n.Tf("hue %s, wheel step %s", out.Hue, out.Wheel)
+				}
+				titles := map[string]string{}
+				for _, s := range sets {
+					titles[s.ID] = s.Title
+				}
+				fmt.Fprintf(a.stdout, "# `%s`\n\n%s\n", args[0], hue)
+				byCloseness := slices.Clone(out.Sets)
+				slices.SortStableFunc(byCloseness, func(x, y nameMatch) int { return cmp.Compare(x.DeltaE, y.DeltaE) })
+				fmt.Fprintln(a.stdout, "\n## "+i18n.T("Nearest names, closest first"))
+				for _, m := range byCloseness {
+					fmt.Fprintf(a.stdout, "\n- **%s** `%s`: %s, %s: %s", m.Name, m.Hex, closeness(m.DeltaE), m.Set, titles[m.Set])
+				}
+				if len(out.Palette) > 0 {
+					fmt.Fprintln(a.stdout, "\n\n## "+i18n.T("Nearest tags of the palette"))
+					for _, m := range out.Palette {
+						fmt.Fprintf(a.stdout, "\n- **%s** `%s`: %s, %s", m.Name, m.Hex, closeness(m.DeltaE), i18n.Tf("variant %s", m.Variant))
+					}
+				}
+				fmt.Fprintln(a.stdout)
+				return nil
 			}
 			if a.tsv() {
 				rows := [][]string{{"hue", out.Hue}, {"wheel", out.Wheel}}
@@ -155,7 +179,7 @@ func (a *app) nameCmd() *cobra.Command {
 	cmd.Flags().StringVar(&palettePath, "palette", "", i18n.T("also the nearest tag of this palette `file`"))
 	cmd.Flags().StringVar(&variantName, "variant", "", i18n.T("only this palette `variant`"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
-	return explains(common(cmd, "set", "palette"), "hue", "hue wheel", "named set", "ΔE", "pack", "tag", "variant", "vocabulary")
+	return explains(withMarkdown(common(cmd, "set", "palette")), "hue", "hue wheel", "named set", "ΔE", "pack", "tag", "variant", "vocabulary")
 }
 
 // closeness says in words how far a ΔE00 distance is.

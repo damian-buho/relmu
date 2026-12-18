@@ -606,6 +606,8 @@ Ejemplos:
   relmu build ember.yaml
   # prueba una paleta de ejemplo, sin archivo
   relmu build example:beacon
+  # una sola variante, oscura o clara
+  relmu build ember.yaml --variant dark
   # el informe completo: cada etiqueta, texto sobre fondo y ajuste
   relmu build ember.yaml --all
   # di qué archivos de aplicaciones cambiarían, sin escribir nada
@@ -625,6 +627,7 @@ Uso:
 Opciones:
   -a, --all                 imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste
   -n, --dry-run             renderiza los destinos e indica qué archivos cambiarían, sin escribir
+      --variant variant     la variant a construir: un nombre, dark o light (por defecto, todas las variantes)
   -f, --force               reemplaza los archivos de destino que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)
@@ -963,6 +966,8 @@ Para un tema que no hiciste, como uno descargado para tu terminal, cuyo texto cu
 
 Importa el archivo como convert, mueve cada color por debajo de su nivel a la luminosidad más cercana que pasa (el croma y el tono se conservan), imprime cada movimiento en stderr y escribe el tema de vuelta en su propio formato, o en --to. Un archivo de salida va a stdout; varios necesitan --output. --format json o yaml imprime el informe en su lugar: en stderr junto al tema, o en stdout cuando --output escribe el tema en archivos. Sale con 4 y no escribe nada cuando una etiqueta o un texto sobre su fondo no puede alcanzar su nivel. Usa - con --from para leer stdin.
 
+--dry-run no escribe nada y dice qué colores se moverían y qué etiquetas del archivo escrito seguirían por debajo de su nivel; --check además sale con 4 cuando algo se movería, para CI.
+
 Palabras usadas aquí:
   tier                El contraste mínimo que una etiqueta debe mantener en cada fondo en el que se apoya, como ratio WCAG y puntuación APCA.
   tag                 Un papel que juega un color: bg (fondo), fg (texto), accent, error, comment, red … Las aplicaciones piden etiquetas, nunca colores fijos, así que una paleta tematiza cada aplicación.
@@ -982,6 +987,10 @@ Ejemplos:
   relmu fix ember-dark.colorscheme --to kitty
   # de una tubería, nombrando el formato de entrada
   relmu fix --from konsole - < ember-dark.colorscheme
+  # decir qué colores se moverían, no escribir nada
+  relmu fix ember-dark.colorscheme --dry-run
+  # falla cuando el tema necesita un arreglo, para CI
+  relmu fix ember-dark.colorscheme --check
   # a un directorio, reemplazando archivos de una ejecución anterior
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
   # con tus propios destinos, paquetes de reglas y vocabulario
@@ -991,6 +1000,8 @@ Uso:
   relmu fix <theme-file> [flags]
 
 Opciones:
+      --check               como --dry-run, pero sale con 4 cuando algún color se movería
+  -n, --dry-run             decir qué colores se moverían y qué etiquetas seguirían por debajo de su nivel, sin escribir
       --from formato        formato de entrada (por defecto: el que reclama el sufijo del archivo)
   -o, --output directorio   directorio donde escribir los archivos de salida; - o none es stdout
       --to formato          formato de salida (por defecto: el formato de entrada)

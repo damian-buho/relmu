@@ -35,6 +35,8 @@ Examples:
   relmu build ember.yaml
   # try an example palette, no file needed
   relmu build example:beacon
+  # one variant only, dark or light
+  relmu build ember.yaml --variant dark
   # the full report: every tag, text on background and adjustment
   relmu build ember.yaml --all
   # say which app files would change, write nothing
@@ -54,6 +56,7 @@ Usage:
 Flags:
   -a, --all                print the full report: every tag, text on background, look-alike colour and adjustment
   -n, --dry-run            render the targets and say which files would change, without writing
+      --variant variant    the variant to build: a name, dark or light (default every variant)
   -f, --force              replace target files relmu did not write, without asking
   -h, --help               show this help
       --rules directory    rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)

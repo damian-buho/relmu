@@ -195,7 +195,8 @@ func (a *app) inspectCmd() *cobra.Command {
 			if a.structured() {
 				return a.printData(out)
 			}
-			var rows [][]string
+			type colourRow struct{ name, hex, shown, smallest, best string }
+			var colours []colourRow
 			for _, c := range out.Colors {
 				best := ""
 				if len(c.Names.Nearest) > 0 {
@@ -211,13 +212,10 @@ func (a *app) inspectCmd() *cobra.Command {
 				if c.Gamut.Smallest == "" {
 					smallest = i18n.T("fits none of the checked gamuts")
 				}
-				rows = append(rows, []string{c.Name, a.hexSwatch(c.Perception.Shown) + c.Hex, smallest, best})
+				colours = append(colours, colourRow{c.Name, c.Hex, c.Perception.Shown, smallest, best})
 			}
-			if !a.quiet {
-				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.Tf("%s colours", theme.Name)))
-			}
-			a.table(rows, labelled)
-			rows = nil
+			type variantRow struct{ name, widest, hues, vision string }
+			var variants []variantRow
 			for _, s := range out.Variants {
 				hues := i18n.T("No generated hues.")
 				if s.ClosestHues != nil {
@@ -227,7 +225,34 @@ func (a *app) inspectCmd() *cobra.Command {
 				if s.VisionFailing > 0 {
 					vision = i18n.Tf("%d of %d pairs of status colours look alike in some kind of colour blindness.", s.VisionFailing, s.VisionPairs)
 				}
-				rows = append(rows, []string{s.Name, i18n.Tf("Every colour fits %s.", gamutTitle(s.WidestGamut)) + " " + hues + " " + vision})
+				variants = append(variants, variantRow{s.Name, i18n.Tf("Every colour fits %s.", gamutTitle(s.WidestGamut)), hues, vision})
+			}
+			if a.format == formatMarkdown {
+				fmt.Fprintf(a.stdout, "# %s\n\n", i18n.Tf("%s colours", theme.Name))
+				for _, c := range colours {
+					line := fmt.Sprintf("- **%s** `%s`: %s", c.name, c.hex, c.smallest)
+					if c.best != "" {
+						line += ", " + c.best
+					}
+					fmt.Fprintln(a.stdout, line)
+				}
+				fmt.Fprintln(a.stdout, "\n## "+i18n.T("Variants"))
+				for _, s := range variants {
+					fmt.Fprintf(a.stdout, "\n- **%s**: %s %s %s\n", s.name, s.widest, s.hues, s.vision)
+				}
+				return nil
+			}
+			if !a.quiet {
+				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.Tf("%s colours", theme.Name)))
+			}
+			var rows [][]string
+			for _, c := range colours {
+				rows = append(rows, []string{c.name, a.hexSwatch(c.shown) + c.hex, c.smallest, c.best})
+			}
+			a.table(rows, labelled)
+			rows = nil
+			for _, s := range variants {
+				rows = append(rows, []string{s.name, s.widest + " " + s.hues + " " + s.vision})
 			}
 			if !a.quiet {
 				fmt.Fprintln(a.stdout, styleHeading.Render(i18n.T("Variants")))
@@ -238,7 +263,7 @@ func (a *app) inspectCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
-	return explains(cmd, "gamut", "hue", "tag", "variant", "colour-vision deficiency", "rule pack", "vocabulary")
+	return explains(withMarkdown(cmd), "gamut", "hue", "tag", "variant", "colour-vision deficiency", "rule pack", "vocabulary")
 }
 
 // gamutTitle is a gamut’s usual name: sRGB, Display P3 …

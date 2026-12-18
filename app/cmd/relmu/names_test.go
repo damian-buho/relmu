@@ -73,6 +73,19 @@ func TestName_Palette(t *testing.T) {
 	}
 }
 
+// --format markdown lists the hue, the nearest names and, with --palette, the nearest tags as a document.
+func TestName_Markdown(t *testing.T) {
+	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
+	code, out, errb := runCLI(t, env(), nameCmd, "#eab308", "--set", "css", "--format", "markdown")
+	if code != exitOK || !strings.HasPrefix(out, "# `#eab308`\n\nhue yellow, wheel step h090\n") || !strings.Contains(out, "\n## Nearest names, closest first\n") || !strings.Contains(out, "\n- **") {
+		t.Fatalf("%d %q %s", code, out, errb)
+	}
+	code, out, _ = runCLI(t, env(), nameCmd, "#1b1b1f", "--set", "css", "--palette", ember, "--format", "markdown")
+	if code != exitOK || !strings.Contains(out, "\n## Nearest tags of the palette\n") || !strings.Contains(out, "variant dark") {
+		t.Errorf("palette: %d %q", code, out)
+	}
+}
+
 func TestName_Refuses(t *testing.T) {
 	ember := filepath.Join(repoRoot(t), "testdata", "ember.yaml")
 	for want, args := range map[string][]string{

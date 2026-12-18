@@ -121,9 +121,9 @@ Flags every command takes:
 
 - `--format human|json|yaml|markdown|tsv`: `human` (the default) is for a terminal: aligned columns, bold headings,
   colour swatches. `json` is indented JSON for scripts (with `--verbose` the log lines are JSON too), `yaml` the same
-  data as YAML. `markdown` is the `build` report for documents and pull requests; other commands refuse it. `tsv` is
-  one record per line, every value in its own tab-separated field, no colour or swatch: for `grep`, `cut` and screen
-  readers. `RELMU_FORMAT` and `defaults: {format: …}` set it too.
+  data as YAML. `markdown` is a document form for `build`, `inspect`, `contrast` and `name`; other commands refuse it.
+  `tsv` is one record per line, every value in its own tab-separated field, no colour or swatch: for `grep`, `cut` and
+  screen readers. `RELMU_FORMAT` and `defaults: {format: …}` set it too.
 - `--color auto|always|never`: colour on stdout and stderr, each checked on its own. `auto` (the default) colours a
   stream only when it is a terminal, and never when `NO_COLOR`, `RELMU_NO_COLOR` or `TERM=dumb` is set; `FORCE_COLOR`
   turns it on (`FORCE_COLOR=2` for 256 colours, `3` for truecolour). Labels use the terminal’s own 16 colours; swatches
@@ -1163,6 +1163,8 @@ Examples:
   relmu build ember.yaml
   # try an example palette, no file needed
   relmu build example:beacon
+  # one variant only, dark or light
+  relmu build ember.yaml --variant dark
   # the full report: every tag, text on background and adjustment
   relmu build ember.yaml --all
   # say which app files would change, write nothing
@@ -1182,6 +1184,7 @@ Usage:
 Flags:
   -a, --all                print the full report: every tag, text on background, look-alike colour and adjustment
   -n, --dry-run            render the targets and say which files would change, without writing
+      --variant variant    the variant to build: a name, dark or light (default every variant)
   -f, --force              replace target files relmu did not write, without asking
   -h, --help               show this help
       --rules directory    rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
@@ -1520,6 +1523,8 @@ For a theme you did not make, such as one downloaded for your terminal, whose te
 
 Imports the file as convert does, moves each colour below its tier to the nearest lightness that passes (chroma and hue stay), prints every move to stderr and writes the theme back in its own format, or in --to. One output file goes to stdout, several need --output. --format json or yaml prints the report instead: on stderr beside the theme, or on stdout when --output writes the theme to files. Exits 4 and writes nothing when a tag or a text on its background cannot reach its tier. Use - with --from to read stdin.
 
+--dry-run writes nothing and says which colours would move and which tags of the written file would stay below their tier; --check also exits 4 when anything would move, for CI.
+
 Words used here:
   tier                The least contrast a tag must keep on every background it sits on, as a WCAG ratio and an APCA score.
   tag                 A role a colour plays: bg (background), fg (text), accent, error, comment, red … Apps ask for tags, never for fixed colours, so one palette themes every app.
@@ -1539,6 +1544,10 @@ Examples:
   relmu fix ember-dark.colorscheme --to kitty
   # from a pipe, naming the input format
   relmu fix --from konsole - < ember-dark.colorscheme
+  # say which colours would move, write nothing
+  relmu fix ember-dark.colorscheme --dry-run
+  # fail when the theme needs a fix, for CI
+  relmu fix ember-dark.colorscheme --check
   # into a directory, replacing files from an earlier run
   relmu fix ember-dark.colorscheme --to css --option prefix=ember --output out/ --force
   # with your own targets, rule packs and vocabulary
@@ -1548,6 +1557,8 @@ Usage:
   relmu fix <theme-file> [flags]
 
 Flags:
+      --check              like --dry-run, but exit 4 when any colour would move
+  -n, --dry-run            say which colours would move and which tags would stay below their tier, without writing
       --from format        input format (default: the one claiming the file suffix)
   -o, --output directory   directory to write the output files into; - or none is stdout
       --to format          output format (default: the input format)
