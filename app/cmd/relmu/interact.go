@@ -136,12 +136,13 @@ func interrupted() error {
 	return &exitError{code: exitInterrupted, err: errors.New(i18n.T("Stopped."))}
 }
 
-// pickModel is a multi-select list: up and down move, space toggles, enter accepts.
+// pickModel is a multi-select list: up and down move, space and a toggle, enter accepts.
 type pickModel struct {
-	items     []format.App
-	chosen    []bool
-	cursor    int
-	cancelled bool
+	items       []format.App
+	chosen      []bool
+	cursor      int
+	cancelled   bool
+	interrupted bool
 }
 
 func (m pickModel) Init() tea.Cmd { return nil }
@@ -168,7 +169,10 @@ func (m pickModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 	case "enter":
 		return m, tea.Quit
-	case "ctrl+c", "esc", "q":
+	case "ctrl+c":
+		m.interrupted = true
+		return m, tea.Quit
+	case "esc", "q":
 		m.cancelled = true
 		return m, tea.Quit
 	}
@@ -191,7 +195,10 @@ func (m pickModel) View() tea.View {
 	return tea.NewView(b.String())
 }
 
-// pickApps asks which of the found apps to theme, none picked to start; none picked or a cancel is the usage exit code.
+// errCancelled ends a picker cancelled on purpose; the command stops quietly.
+var errCancelled = errors.New("cancelled")
+
+// pickApps asks which of the found apps to theme, none picked to start; a cancel ends quietly, none picked on accept is the usage exit code.
 func (a *app) pickApps(ctx context.Context, known, found []format.App) ([]format.App, error) {
 	items := found
 	if len(items) == 0 {
@@ -203,14 +210,25 @@ func (a *app) pickApps(ctx context.Context, known, found []format.App) ([]format
 	if err != nil {
 		return nil, err
 	}
-	pm := m.(pickModel)
+	out, err := pickedApps(m.(pickModel))
+	a.log.Debug("apps picked", "offered", len(items), "picked", appNames(out), "error", err)
+	return out, err
+}
+
+// pickedApps is the picker’s result: a cancel is quiet, an interrupt keeps Ctrl-C’s code, and accepting nothing is a usage error.
+func pickedApps(m pickModel) ([]format.App, error) {
+	switch {
+	case m.interrupted:
+		return nil, interrupted()
+	case m.cancelled:
+		return nil, errCancelled
+	}
 	var out []format.App
-	for i, app := range pm.items {
-		if pm.chosen[i] && !pm.cancelled {
+	for i, app := range m.items {
+		if m.chosen[i] {
 			out = append(out, app)
 		}
 	}
-	a.log.Debug("apps picked", "offered", len(items), "picked", appNames(out), "cancelled", pm.cancelled)
 	if len(out) == 0 {
 		return nil, usageErr("No app picked; nothing to do.")
 	}

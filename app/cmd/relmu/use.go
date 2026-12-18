@@ -82,6 +82,9 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 		return err
 	}
 	apps, err := a.chooseApps(ctx, format.AppsOf(reg), o.apps)
+	if errors.Is(err, errCancelled) {
+		return nil
+	}
 	if err != nil {
 		return err
 	}

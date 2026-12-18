@@ -7,6 +7,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"errors"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -381,5 +382,23 @@ func TestPickModel_Keys(t *testing.T) {
 	m, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyEscape})
 	if !m.(pickModel).cancelled {
 		t.Error("escape does not cancel")
+	}
+}
+
+// A cancelled picker ends quietly, Ctrl-C keeps its code, and accepting nothing is a usage error.
+func TestPickedApps_CancelInterruptAndEmpty(t *testing.T) {
+	items := []format.App{{Name: kittyApp}, {Name: "zed"}}
+	if apps, err := pickedApps(pickModel{items: items, chosen: []bool{false, false}, cancelled: true}); apps != nil || !errors.Is(err, errCancelled) {
+		t.Errorf("cancel: %v %v", apps, err)
+	}
+	if _, err := pickedApps(pickModel{items: items, chosen: []bool{false, false}, interrupted: true}); errors.Is(err, errCancelled) || !strings.Contains(err.Error(), "Stopped.") {
+		t.Errorf("interrupt: %v", err)
+	}
+	var ee *exitError
+	if _, err := pickedApps(pickModel{items: items, chosen: []bool{false, false}}); !errors.As(err, &ee) || ee.code != exitUsage {
+		t.Errorf("empty: %v", err)
+	}
+	if apps, err := pickedApps(pickModel{items: items, chosen: []bool{false, true}}); err != nil || len(apps) != 1 || apps[0].Name != "zed" {
+		t.Errorf("picked: %v %v", apps, err)
 	}
 }
