@@ -236,15 +236,46 @@ type finding struct {
 	variant, what, verdict string
 }
 
+// How many names of a long list the summary keeps before counting the rest.
+const (
+	shownTags  = 3
+	shownAlike = 4
+)
+
+// capped joins items with sep, at most n of them, then says how many are left.
+func capped(items []string, n int, sep string) string {
+	if len(items) <= n {
+		return strings.Join(items, sep)
+	}
+	return strings.Join(items[:n], sep) + sep + i18n.Tf("and %d more", len(items)-n)
+}
+
+// tagFailures folds tags failing the same verdict into one finding, naming at most shownTags of them.
+func (a *app) tagFailures(s shown, v palette.VariantReport, label string) []finding {
+	var order []string
+	tags := map[string][]string{}
+	for _, t := range v.Tags {
+		if t.Pass == nil || *t.Pass {
+			continue
+		}
+		verdict := i18n.Tf("hard to read on bg: %s, %s", has(t.WCAG, t.APCA), need(v.Floors, t.Tier))
+		if _, ok := tags[verdict]; !ok {
+			order = append(order, verdict)
+		}
+		tags[verdict] = append(tags[verdict], a.tag(s, t.Tag))
+	}
+	out := make([]finding, len(order))
+	for i, verdict := range order {
+		out[i] = finding{label, capped(tags[verdict], shownTags, ", "), verdict}
+	}
+	return out
+}
+
 // findings lists the report’s failures and notes, wider gamuts included.
 func (a *app) findings(r *palette.Report) (fails, notes []finding) {
 	for _, v := range r.Variants {
 		s, label := newShown(v), variantLabel(r, v)
-		for _, t := range v.Tags {
-			if t.Pass != nil && !*t.Pass {
-				fails = append(fails, finding{label, a.tag(s, t.Tag), i18n.Tf("hard to read on bg: %s, %s", has(t.WCAG, t.APCA), need(v.Floors, t.Tier))})
-			}
-		}
+		fails = append(fails, a.tagFailures(s, v, label)...)
 		soft := map[string][]palette.PairReport{}
 		var softOrder []string
 		for _, p := range v.TextOnBackground {
@@ -303,7 +334,7 @@ func (a *app) findings(r *palette.Report) (fails, notes []finding) {
 			}
 		}
 		if len(alike) > 0 {
-			notes = append(notes, finding{label, strings.Join(alike, "\n"), i18n.T("look almost the same; relmu parted them as far as it could without changing your colours")})
+			notes = append(notes, finding{label, capped(alike, shownAlike, "\n"), i18n.T("look almost the same; relmu parted them as far as it could without changing your colours")})
 		}
 	}
 	for _, w := range r.Wider {

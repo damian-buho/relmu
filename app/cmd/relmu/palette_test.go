@@ -51,6 +51,25 @@ func TestBuild_Deus(t *testing.T) {
 	}
 }
 
+// A long list keeps n items and counts the rest; exactly n is not capped.
+func TestCapped_Edges(t *testing.T) {
+	for _, c := range []struct {
+		items []string
+		n     int
+		sep   string
+		want  string
+	}{
+		{nil, 3, ", ", ""},
+		{[]string{"a", "b", "c"}, 3, ", ", "a, b, c"},
+		{[]string{"a", "b", "c", "d"}, 3, ", ", "a, b, c, and 1 more"},
+		{[]string{"a", "b", "c"}, 2, "\n", "a\nb\nand 1 more"},
+	} {
+		if got := capped(c.items, c.n, c.sep); got != c.want {
+			t.Errorf("capped(%q, %d, %q) = %q, want %q", c.items, c.n, c.sep, got, c.want)
+		}
+	}
+}
+
 func TestBuild_BelowTier(t *testing.T) {
 	pal := "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
 	code, out, errb := runStdin(t, env(), pal, "build", "-", flagRules, t.TempDir(), "--quiet")

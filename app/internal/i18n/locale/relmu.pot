@@ -1031,6 +1031,9 @@ msgstr ""
 msgid "an example palette, no file needed"
 msgstr ""
 
+msgid "and %d more"
+msgstr ""
+
 msgid "any theme as a relmu palette to edit and build"
 msgstr ""
 
