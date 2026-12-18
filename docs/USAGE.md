@@ -492,10 +492,11 @@ pairs:
 
 - `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
 - `variants`: each declares `kind: dark` or `light`, a `tone` and its colours in order. A value is a colour name, a
-  CSS colour, `mix(a, b, percent-of-b[, srgb|oklab|oklch])` (`oklab` by default) or `hue(a, b)`: a’s lightness,
-  chroma and alpha at b’s hue, where b is a hue name (`red`, a `bright-` twin, a wheel tag `h030`) or a colour;
-  a hue name wins over a colour of the same name. `hue(warm-amber, red)` is the red version of warm-amber; a grey b
-  leaves a’s hue. A colour serves its own name and
+  CSS colour, `mix(a, b, percent-of-b[, srgb|oklab|oklch])` (`oklab` by default) or one of `hue(a, b)`,
+  `lightness(a, b)`, `chroma(a, b)` (also `saturation`) and `alpha(a, b)`: a’s colour with b’s hue, lightness,
+  chroma or alpha. For `hue`, b is a hue name (`red`, a `bright-` twin, a wheel tag `h030`) or a colour; a hue name
+  wins over a colour of the same name, and a grey b leaves a’s hue. `hue(warm-amber, red)` is the red version of
+  warm-amber. A colour serves its own name and
   every tag in `serves`; the first colour to claim a tag owns it. A `serves` name is a tag of the vocabulary, another
   colour the variant declares, or a framework variable written `css--<property>`: the CSS custom property
   `--<property>`, so a Pico scheme’s `css--pico-primary` is `--pico-primary`. Any other name is an error.

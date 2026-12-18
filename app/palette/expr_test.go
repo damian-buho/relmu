@@ -37,3 +37,26 @@ func TestEvaluate_Hue(t *testing.T) {
 		}
 	}
 }
+
+// lightness, chroma (saturation) and alpha take that part of b and keep the rest of a.
+func TestEvaluate_Components(t *testing.T) {
+	a := color.MustParse("oklch(50% 0.05 10)").WithAlpha(0.5)
+	b := color.MustParse("oklch(70% 0.10 200)").WithAlpha(0.25)
+	lookup := func(n string) (color.Color, error) {
+		return map[string]color.Color{"a": a, "b": b}[n], nil
+	}
+	for expr, want := range map[string]color.Color{
+		"lightness(a, b)":  color.OKLCH(b.L, a.C, a.H).WithAlpha(a.Alpha()),
+		"chroma(a, b)":     color.OKLCH(a.L, b.C, a.H).WithAlpha(a.Alpha()),
+		"saturation(a, b)": color.OKLCH(a.L, b.C, a.H).WithAlpha(a.Alpha()),
+		"alpha(a, b)":      a.WithAlpha(b.Alpha()),
+	} {
+		got, err := evaluate(expr, lookup, nil)
+		if err != nil {
+			t.Fatalf("%s: %v", expr, err)
+		}
+		if math.Abs(got.L-want.L) > 1e-12 || math.Abs(got.C-want.C) > 1e-12 || math.Abs(got.H-want.H) > 1e-12 || math.Abs(got.Alpha()-want.Alpha()) > 1e-12 {
+			t.Errorf("%s = %v, want %v", expr, got, want)
+		}
+	}
+}

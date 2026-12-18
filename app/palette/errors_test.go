@@ -73,6 +73,9 @@ func TestEvaluate_Errors(t *testing.T) {
 		"hue(a)":             "expected hue(a, b)",
 		"hue(nope, b)":       "unknown nope",
 		"hue(a, nope)":       "unknown nope",
+		"lightness(a)":       "expected lightness(a, b)",
+		"chroma(nope, b)":    "unknown nope",
+		"alpha(a, nope)":     "unknown nope",
 		"oklch(1 2":          "",
 	}
 	for expr, want := range cases {
