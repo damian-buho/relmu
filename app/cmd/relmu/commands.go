@@ -168,8 +168,8 @@ func (a *app) contrastCmd() *cobra.Command {
 		Use:   "contrast <foreground> <background>",
 		Short: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background"),
 		Long: i18n.T("Measure WCAG 2 and APCA contrast of a colour on a background.") + "\n\n" +
-			i18n.T("Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do.") + "\n\n" +
-			i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it."),
+			i18n.T("Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair.") + "\n\n" +
+			i18n.T("Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it."),
 		Example: exampleLines(
 			i18n.T("how readable is brown text on cream?"), "relmu contrast '#7a5c21' '#fcf9f0'",
 			i18n.T("exit 4 unless gold on black suits body text"), "relmu contrast gold black --tier body",
@@ -203,16 +203,24 @@ func (a *app) contrastCmd() *cobra.Command {
 			m := measured(fg, bg)
 			i := slices.IndexFunc(tiers, func(t contrast.Tier) bool { return t.Passes(fg, bg) })
 			ok := i >= 0
+			type pair struct {
+				Foreground string  `json:"foreground"`
+				Background string  `json:"background"`
+				WCAG       float64 `json:"wcag"`
+				APCA       float64 `json:"apca"`
+			}
 			out := struct {
-				Foreground string             `json:"foreground"`
-				Background string             `json:"background"`
-				WCAG       float64            `json:"wcag"`
-				APCA       float64            `json:"apca"`
-				Strictest  string             `json:"strictest"`
-				Required   string             `json:"required,omitempty"`
-				Pass       *bool              `json:"pass,omitempty"`
-				Nearest    map[string]*string `json:"nearest"`
-			}{Foreground: fg.String(), Background: bg.String(), WCAG: m.WCAG, APCA: m.APCA, Nearest: map[string]*string{}}
+				Foreground        string             `json:"foreground"`
+				Background        string             `json:"background"`
+				WCAG              float64            `json:"wcag"`
+				APCA              float64            `json:"apca"`
+				Strictest         string             `json:"strictest"`
+				Required          string             `json:"required,omitempty"`
+				Pass              *bool              `json:"pass,omitempty"`
+				Nearest           map[string]*string `json:"nearest"`
+				NearestBackground map[string]*string `json:"nearestBackground"`
+				ClosestPair       *pair              `json:"closestPair,omitempty"`
+			}{Foreground: fg.String(), Background: bg.String(), WCAG: m.WCAG, APCA: m.APCA, Nearest: map[string]*string{}, NearestBackground: map[string]*string{}}
 			var nearRows [][]string
 			for _, t := range tiers {
 				c, reached := contrast.Nearest(fg, bg, t)
@@ -220,12 +228,18 @@ func (a *app) contrastCmd() *cobra.Command {
 				if !reached {
 					out.Nearest[t.Name] = nil
 					nearRows = append(nearRows, []string{t.Name, "unreachable"})
-					continue
+				} else {
+					s := c.String()
+					out.Nearest[t.Name] = &s
+					if !t.Passes(fg, bg) {
+						nearRows = append(nearRows, []string{t.Name, c.Hex()})
+					}
 				}
-				s := c.String()
-				out.Nearest[t.Name] = &s
-				if !t.Passes(fg, bg) {
-					nearRows = append(nearRows, []string{t.Name, c.Hex()})
+				if b, reached := contrast.NearestBg(fg, bg, t); reached && !t.Passes(fg, bg) {
+					s := b.String()
+					out.NearestBackground[t.Name] = &s
+				} else {
+					out.NearestBackground[t.Name] = nil
 				}
 			}
 			if ok {
@@ -235,6 +249,18 @@ func (a *app) contrastCmd() *cobra.Command {
 			if want != nil {
 				pass = want.Passes(fg, bg)
 				out.Required, out.Pass = want.Name, &pass
+			}
+			target := want
+			if target == nil && !ok {
+				if j := slices.IndexFunc(tiers, func(t contrast.Tier) bool { return !t.Passes(fg, bg) }); j >= 0 {
+					target = &tiers[j]
+				}
+			}
+			if target != nil && !target.Passes(fg, bg) {
+				if pf, pb, reached := contrast.NearestPair(fg, bg, *target); reached {
+					pm := measured(pf, pb)
+					out.ClosestPair = &pair{Foreground: pf.String(), Background: pb.String(), WCAG: pm.WCAG, APCA: pm.APCA}
+				}
 			}
 			a.log.Debug("contrast", "wcag", out.WCAG, "apca", out.APCA, "strictest", out.Strictest, "required", out.Required, "pass", pass)
 			switch {
@@ -248,6 +274,14 @@ func (a *app) contrastCmd() *cobra.Command {
 				rows := [][]string{{"wcag", fmt.Sprintf("%.2f", out.WCAG)}, {"apca", fmt.Sprintf("%.1f", out.APCA)}, {"strictest", out.Strictest}}
 				for _, r := range nearRows {
 					rows = append(rows, append([]string{"nearest"}, r...))
+				}
+				for _, t := range tiers {
+					if s := out.NearestBackground[t.Name]; s != nil {
+						rows = append(rows, []string{"nearest-background", t.Name, color.MustParse(*s).Hex()})
+					}
+				}
+				if p := out.ClosestPair; p != nil {
+					rows = append(rows, []string{"closest-pair", p.Foreground, p.Background})
 				}
 				a.table(rows, labelled)
 			default:
@@ -278,19 +312,18 @@ func (a *app) contrastHuman(args []string, fg, bg color.Color, m measure, tiers 
 			fmt.Fprintln(a.stdout, "  "+i18n.Tf("Readable as %s (%s).", label(*want), needs))
 			return
 		}
-		fix := i18n.T("no colour of this hue reaches it on this background")
-		if c, ok := contrast.Nearest(fg, bg, *want); ok {
-			fix = i18n.Tf("use %s instead", a.swatch(c)+c.Hex())
-		}
-		fmt.Fprintln(a.stdout, "  "+styleFail.Render(i18n.Tf("Too faint for %s", label(*want)))+" "+i18n.Tf("(%s): %s.", needs, fix))
+		fmt.Fprintln(a.stdout, "  "+styleFail.Render(i18n.Tf("Too faint for %s", label(*want)))+" "+i18n.Tf("(%s).", needs))
+		a.contrastFixes(fg, bg, []contrast.Tier{*want})
 		return
 	}
 	var ok, fail []string
+	var failing []contrast.Tier
 	for _, t := range tiers {
 		if t.Passes(fg, bg) {
 			ok = append(ok, label(t))
 		} else {
 			fail = append(fail, label(t))
+			failing = append(failing, t)
 		}
 	}
 	switch {
@@ -302,32 +335,48 @@ func (a *app) contrastHuman(args []string, fg, bg color.Color, m measure, tiers 
 	default:
 		fmt.Fprintln(a.stdout, "  "+i18n.Tf("Readable as %s and anything fainter; too faint for %s.", ok[0], joinAnd(fail)))
 	}
+	a.contrastFixes(fg, bg, failing)
+}
+
+// contrastFixes prints the nearest foreground per group of failing tiers with its measures, then the background and the closest pair for the strictest one.
+func (a *app) contrastFixes(fg, bg color.Color, failing []contrast.Tier) {
+	if len(failing) == 0 {
+		return
+	}
+	measures := func(f, b color.Color) string {
+		m := measured(f, b)
+		return i18n.Tf("WCAG 2 %s, APCA %s", ratio(m.WCAG), lc(m.APCA))
+	}
 	var groups [][]string
 	var hexes []string
-	for _, t := range tiers {
-		if t.Passes(fg, bg) {
-			continue
-		}
+	for _, t := range failing {
 		hex := "unreachable"
 		if c, reached := contrast.Nearest(fg, bg, t); reached {
 			hex = c.Hex()
 		}
 		if i := slices.Index(hexes, hex); i >= 0 {
-			groups[i] = append(groups[i], label(t))
+			groups[i] = append(groups[i], tierLabel(t.Name))
 			continue
 		}
-		hexes, groups = append(hexes, hex), append(groups, []string{label(t)})
+		hexes, groups = append(hexes, hex), append(groups, []string{tierLabel(t.Name)})
 	}
 	fmt.Fprintln(a.stdout, "\n"+styleHeading.Render(i18n.T("Closest colours that are readable enough")))
 	rows := make([][]string, len(groups))
 	for i, g := range groups {
-		shown := i18n.T("no colour of this hue")
+		shown, nums := i18n.T("no colour of this hue"), i18n.T("unreachable")
 		if c, err := color.Parse(hexes[i]); err == nil {
-			shown = a.swatch(c) + hexes[i]
+			shown, nums = a.swatch(c)+hexes[i], measures(c, bg)
 		}
-		rows[i] = []string{shown, i18n.Tf("for %s", joinAnd(g))}
+		rows[i] = []string{shown, nums, i18n.Tf("for %s", joinAnd(g))}
 	}
 	a.table(rows, func(int, int) lipgloss.Style { return lipgloss.NewStyle() })
+	strictest := failing[0]
+	if b, reached := contrast.NearestBg(fg, bg, strictest); reached {
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("or %s as the background, %s, for %s.", a.swatch(b)+b.Hex(), measures(fg, b), tierLabel(strictest.Name)))
+	}
+	if f, b, reached := contrast.NearestPair(fg, bg, strictest); reached && f.Hex() != fg.Hex() && b.Hex() != bg.Hex() {
+		fmt.Fprintln(a.stdout, "  "+i18n.Tf("closest readable pair: %s on %s, %s, for %s.", a.swatch(f)+f.Hex(), a.swatch(b)+b.Hex(), measures(f, b), tierLabel(strictest.Name)))
+	}
 }
 
 // tiers are the floors of every loaded rule pack, strictest first: WCAG, then APCA, then name.

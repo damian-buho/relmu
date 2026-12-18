@@ -161,7 +161,7 @@ msgstr ""
 msgid "%s: wrote %s"
 msgstr ""
 
-msgid "(%s): %s."
+msgid "(%s)."
 msgstr ""
 
 msgid "(default %s)"
@@ -347,7 +347,7 @@ msgstr ""
 msgid "Both ends are included. --space picks the path: oklch (default) keeps the colourfulness by turning round the hue circle, oklab goes straight and may pass near grey, srgb blends the raw numbers as old CSS gradients did."
 msgstr ""
 
-msgid "Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do."
+msgid "Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair."
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background"
@@ -884,7 +884,7 @@ msgstr ""
 msgid "This is a bug. Please report it: %s"
 msgstr ""
 
-msgid "Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it."
+msgid "Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it."
 msgstr ""
 
 msgid "Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"
@@ -1071,6 +1071,9 @@ msgid "chroma `preset` every generated hue takes from the tones"
 msgstr ""
 
 msgid "close"
+msgstr ""
+
+msgid "closest readable pair: %s on %s, %s, for %s."
 msgstr ""
 
 msgid "code context"
@@ -1412,9 +1415,6 @@ msgstr ""
 msgid "no colour of this hue"
 msgstr ""
 
-msgid "no colour of this hue reaches it on this background"
-msgstr ""
-
 msgid "no flag -%s"
 msgstr ""
 
@@ -1479,6 +1479,9 @@ msgid "only this named `set`; repeat for more"
 msgstr ""
 
 msgid "only this palette `variant`"
+msgstr ""
+
+msgid "or %s as the background, %s, for %s."
 msgstr ""
 
 msgid "output %q leaves %s"
@@ -1826,7 +1829,7 @@ msgstr ""
 msgid "unknown function %q, expected a colour model such as rgb, hsl, oklch or lab"
 msgstr ""
 
-msgid "use %s instead"
+msgid "unreachable"
 msgstr ""
 
 msgid "use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is."

@@ -59,3 +59,69 @@ func TestNearest_Unreachable(t *testing.T) {
 		}
 	}
 }
+
+// With the text fixed, the background moves to the closest lightness reaching the tier.
+func TestNearestBg_EdgeStep(t *testing.T) {
+	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
+	for _, p := range pairs {
+		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
+		for _, tier := range Tiers {
+			got, ok := NearestBg(fg, bg, tier)
+			if !ok {
+				continue
+			}
+			if !tier.Passes(fg, got) {
+				t.Errorf("%s on %s %s: %s does not pass", p[0], p[1], tier.Name, got)
+			}
+			if got == bg {
+				continue
+			}
+			if got.C != gamut.ClipChroma(color.OKLCH(got.L, bg.C, bg.H)).C || got.H != bg.H {
+				t.Errorf("%s on %s %s: %s left the hue or clipped chroma", p[0], p[1], tier.Name, got)
+			}
+			step := 1.0 / LightnessSteps
+			if got.L > bg.L {
+				step = -step
+			}
+			closer := gamut.ClipChroma(color.OKLCH(got.L+step, bg.C, bg.H))
+			if math.Abs(closer.L-bg.L) < math.Abs(got.L-bg.L) && tier.Passes(fg, closer) {
+				t.Errorf("%s on %s %s: %s passes and is closer than %s", p[0], p[1], tier.Name, closer, got)
+			}
+		}
+	}
+}
+
+// The closest pair reaches the tier and costs no more CIEDE2000 than moving one side alone; it reaches body for
+// mid-grey on grey, which neither side alone reaches.
+func TestNearestPair_Closest(t *testing.T) {
+	pairs := [][2]string{{"#7a5c21", "#fcf9f0"}, {"#d5c8a0", "#141414"}, {"#777", "#fff"}, {nGold, nWhite}, {"navy", "#334455"}}
+	for _, p := range pairs {
+		fg, bg := color.MustParse(p[0]), color.MustParse(p[1])
+		for _, tier := range Tiers {
+			f, b, ok := NearestPair(fg, bg, tier)
+			if !ok {
+				continue
+			}
+			if !tier.Passes(f, b) {
+				t.Errorf("%s on %s %s: %s on %s does not pass", p[0], p[1], tier.Name, f, b)
+			}
+			cost := DeltaE00(fg, f) + DeltaE00(bg, b)
+			if c, ok := Nearest(fg, bg, tier); ok && DeltaE00(fg, c) < cost-1e-9 {
+				t.Errorf("%s on %s %s: pair costs %v, %s alone %v", p[0], p[1], tier.Name, cost, c, DeltaE00(fg, c))
+			}
+			if c, ok := NearestBg(fg, bg, tier); ok && DeltaE00(bg, c) < cost-1e-9 {
+				t.Errorf("%s on %s %s: pair costs %v, background %s alone %v", p[0], p[1], tier.Name, cost, c, DeltaE00(bg, c))
+			}
+		}
+	}
+	fg, bg := color.MustParse("#777"), color.MustParse("#888")
+	if _, ok := Nearest(fg, bg, Tiers[0]); ok {
+		t.Errorf("the foreground alone reached %s", Tiers[0].Name)
+	}
+	if _, ok := NearestBg(fg, bg, Tiers[0]); ok {
+		t.Errorf("the background alone reached %s", Tiers[0].Name)
+	}
+	if _, _, ok := NearestPair(fg, bg, Tiers[0]); !ok {
+		t.Errorf("the pair did not reach %s", Tiers[0].Name)
+	}
+}

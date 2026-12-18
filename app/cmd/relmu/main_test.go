@@ -114,11 +114,11 @@ func TestContrast_TierExitCodes(t *testing.T) {
 		t.Fatalf("%d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--tier", "legible")
-	if code != exitBelowTier || !strings.Contains(out, "Too faint for just legible (needs 3:1 and Lc 30): use #3d3d3d instead.") || strings.Count(out, "#") != 3 {
+	if code != exitBelowTier || !strings.Contains(out, "Too faint for just legible (needs 3:1 and Lc 30).") || !strings.Contains(out, "#3d3d3d  WCAG 2 3.06:1, APCA Lc 30  for just legible") {
 		t.Fatalf("%d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "contrast", "#999", "white")
-	if code != exitOK || !strings.Contains(out, "Too faint for any use, even just legible.") || !strings.Contains(out, "#767676  for code meaning and text\n") || strings.Contains(out, "#949494  for body") {
+	if code != exitOK || !strings.Contains(out, "Too faint for any use, even just legible.") || !strings.Contains(out, "#767676  WCAG 2 4.54:1, APCA Lc 72  for code meaning and text\n") || strings.Contains(out, "#949494  WCAG 2 3.03:1, APCA Lc 57  for body") {
 		t.Fatalf("grouped fixes: %d %q", code, out)
 	}
 	code, out, _ = runCLI(t, env(), "contrast", "#7a5c21", "#fcf9f0")
@@ -140,8 +140,11 @@ func TestContrast_NearestJSON(t *testing.T) {
 	if code != exitOK || !strings.Contains(out, `"text": "oklch(56.75% 0 0)"`) || !strings.Contains(out, `"dim": "oklch(56.93% 0 0)"`) {
 		t.Fatalf("%d %q", code, out)
 	}
-	if code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "json"); !strings.Contains(out, `"body": null`) {
+	if code, out, _ = runCLI(t, env(), "contrast", "#777", "#888", "--format", "json"); !strings.Contains(out, `"body": null`) || !strings.Contains(out, `"nearestBackground"`) || !strings.Contains(out, `"closestPair"`) {
 		t.Fatalf("unreachable: %d %q", code, out)
+	}
+	if code, out, _ = runCLI(t, env(), "contrast", "#000", "#fff", "--format", "json"); strings.Contains(out, `"closestPair"`) {
+		t.Fatalf("a passing pair needs no fix: %d %q", code, out)
 	}
 	if hex := color.MustParse("oklch(56.75% 0 0)").Hex(); hex != "#767676" {
 		t.Errorf("nearest text grey is %s", hex)

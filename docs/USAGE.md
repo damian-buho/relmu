@@ -325,22 +325,30 @@ $ relmu contrast '#777' '#888'
   Too faint for any use, even just legible.
 
 Closest colours that are readable enough
-  no colour of this hue  for body text, code that must stand out, code structure, code meaning and text
-  #fefefe                for code context
-  #ededed                for faint text
-  #212121                for background detail
-  #3d3d3d                for just legible
+  no colour of this hue  unreachable                for body text, code that must stand out, code structure, code meaning and text
+  #fefefe                WCAG 2 3.51:1, APCA Lc 68  for code context
+  #ededed                WCAG 2 3.03:1, APCA Lc 57  for faint text
+  #212121                WCAG 2 4.54:1, APCA Lc 38  for background detail
+  #3d3d3d                WCAG 2 3.06:1, APCA Lc 30  for just legible
+  closest readable pair: #4b4b4b on #e6e6e6, WCAG 2 7.00:1, APCA Lc 75, for body text.
 $ relmu contrast '#777' '#888' --tier legible
 #777 on #888
   WCAG 2 1.26:1, APCA Lc 0
-  Too faint for just legible (needs 3:1 and Lc 30): use #3d3d3d instead.
+  Too faint for just legible (needs 3:1 and Lc 30).
+
+Closest colours that are readable enough
+  #3d3d3d  WCAG 2 3.06:1, APCA Lc 30  for just legible
+  or #d4d4d4 as the background, WCAG 2 3.02:1, APCA Lc 46, for just legible.
+  closest readable pair: #404040 on #8a8a8a, WCAG 2 3.01:1, APCA Lc 30, for just legible.
 ```
 
 `contrast` shows the two colours as you typed them, with a swatch each and a sample of the text on the background on
 a colour terminal, both measures, and one verdict: what the pair suits, and what it is too faint for. For each use it
-is too faint for, it gives the foreground at the nearest lightness that would do, hue and chroma kept, one row per
-colour (`nearest` in `--format json`, `null` when no lightness reaches it). With `--tier` it checks that tier alone:
-a pass, or exit 4 with one colour that reaches it.
+is too faint for, it gives the foreground at the nearest lightness that would do, hue and chroma kept, with the WCAG
+ratio and APCA Lc that colour reaches, one row per colour (`nearest` in `--format json`, `null` when no lightness
+reaches it). The strictest failing tier also gets the nearest background instead (`nearestBackground`) and the pair
+that reaches it with the least total move of both colours (`closestPair`), each with its measures. With `--tier` it
+checks that tier alone: a pass, or exit 4 with the colours that reach it.
 
 A pair reaches a tier when both its WCAG ratio and its absolute APCA Lc reach the floor. Tiers are the `floors` rows
 of the loaded rule packs (embedded `tiers`, then user and pack rules, which add or override rows), strictest first:
@@ -1270,9 +1278,9 @@ Report a bug:
 $ relmu contrast --help
 Measure WCAG 2 and APCA contrast of a colour on a background.
 
-Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do.
+Both say how readable text in the first colour is on the second: WCAG 2 as a ratio from 1:1 to 21:1, APCA as an Lc score. contrast then says what the pair suits and, for every use it is too faint for, the closest colour of the same hue that would do with the numbers it reaches, the closest background instead, and the closest readable pair.
 
-Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and gets one colour that reaches it.
+Tiers are the floors of the rule packs, strictest first (WCAG ratio / APCA Lc): body 7/75, text 4.5/60, dim 3/45, legible 3/30, and the syntax-role tiers critical, structural, semantic, contextual and ambient. With --tier, contrast checks that one tier: a pair below it exits 4 and shows the colours that reach it.
 
 Words used here:
   contrast ratio  WCAG 2’s contrast measure, from 1:1 (same colour) to 21:1 (black on white).
