@@ -415,6 +415,11 @@ func (a *app) scaleCmd() *cobra.Command {
 				}
 				return a.printColors(names, cols)
 			}
+			for _, r := range ratios {
+				if !(r >= 1) {
+					return usageErr("--ratio takes 1 or more, not %v.", r)
+				}
+			}
 			bg, err := a.parse(on)
 			if err != nil {
 				return err

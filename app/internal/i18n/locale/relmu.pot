@@ -206,6 +206,9 @@ msgstr ""
 msgid "--ratio needs --on <background>."
 msgstr ""
 
+msgid "--ratio takes 1 or more, not %v."
+msgstr ""
+
 msgid "--set takes a named set (%s), not %q."
 msgstr ""
 
