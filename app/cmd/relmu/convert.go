@@ -197,7 +197,7 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 			return nil, usageErr("--option applies to --to, not --templates.")
 		}
 		a.log.Debug("rendering template repository", "templates", templates)
-		files, err := base16.Templates{Repo: os.DirFS(templates), Log: a.log}.Export(theme)
+		files, err := base16.Templates{Repo: os.DirFS(templates), Root: templates, Log: a.log}.Export(theme)
 		if err != nil {
 			return nil, badInput(err)
 		}

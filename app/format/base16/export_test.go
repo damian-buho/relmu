@@ -184,6 +184,9 @@ func TestTemplates_Errors(t *testing.T) {
 			t.Errorf("%q: %v, want %q", config, err, want)
 		}
 	}
+	if _, err := (Templates{Repo: fstest.MapFS{}, Root: "emptytpl"}).Export(th); err == nil || !strings.Contains(err.Error(), "emptytpl/templates/config.yaml: does not exist") {
+		t.Errorf("missing repository: %v", err)
+	}
 	repo := fstest.MapFS{"templates/config.yaml": {Data: []byte("a:\n  extension: .conf\n  output: out\n")}, "templates/a.mustache": tpl}
 	files, err := Templates{Repo: repo}.Export(th)
 	if err != nil || string(files["out/base16-catppuccin-mocha.conf"]) != "1e1e2e\n" {

@@ -6,6 +6,7 @@ package base16
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -25,7 +26,22 @@ import (
 // `templates/<entry>.mustache`, for every base16 or base24 system the entry supports and every variant.
 type Templates struct {
 	Repo fs.FS
+	// Root is the repository as the user named it, so a missing file names a path they know; empty keeps the inner one.
+	Root string
 	Log  *slog.Logger
+}
+
+// named words a repository error with the path the user knows: Root joined with the file inside it.
+func (e Templates) named(file string, err error) error {
+	path := filepath.Join(e.Root, filepath.FromSlash(file))
+	if errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("%s: does not exist", path)
+	}
+	var pe *fs.PathError
+	if errors.As(err, &pe) {
+		err = pe.Err
+	}
+	return fmt.Errorf("%s: %w", path, err)
 }
 
 // entry is one template of config.yaml; Extension and Output are the legacy path form.
@@ -48,7 +64,7 @@ func (e Templates) Export(t *palette.Theme) (map[string][]byte, error) {
 	}
 	data, err := fs.ReadFile(e.Repo, "templates/config.yaml")
 	if err != nil {
-		return nil, fmt.Errorf("tinted: %w", err)
+		return nil, fmt.Errorf("tinted: %w", e.named("templates/config.yaml", err))
 	}
 	var config map[string]entry
 	dec := yaml.NewDecoder(bytes.NewReader(data))
@@ -73,7 +89,7 @@ func (e Templates) Export(t *palette.Theme) (map[string][]byte, error) {
 			var err error
 			if body == nil {
 				if body, err = fs.ReadFile(e.Repo, "templates/"+name+".mustache"); err != nil {
-					return nil, fmt.Errorf("tinted: %w", err)
+					return nil, fmt.Errorf("tinted: %w", e.named("templates/"+name+".mustache", err))
 				}
 			}
 			if schemes[system] == nil {
