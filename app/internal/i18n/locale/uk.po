@@ -1774,6 +1774,9 @@ msgstr "переключено: \"theme\": %s у %s"
 msgid "switched: added %s to %s"
 msgstr "переключено: додано %s до %s"
 
+msgid "switching apps needs --yes off a terminal"
+msgstr "перемикання застосунків поза терміналом потребує --yes"
+
 msgid "temperature"
 msgstr "температура"
 

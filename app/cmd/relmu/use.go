@@ -440,6 +440,9 @@ func (a *app) switchApps(ctx context.Context, apps []format.App, plans map[strin
 			fmt.Fprintln(a.stderr, "  "+m)
 		}
 	}
+	if !ok && len(changes) > 0 {
+		return &exitError{code: exitUsage, err: errors.New(i18n.T("switching apps needs --yes off a terminal"))}
+	}
 	return nil
 }
 

@@ -1765,6 +1765,9 @@ msgstr ""
 msgid "switched: added %s to %s"
 msgstr ""
 
+msgid "switching apps needs --yes off a terminal"
+msgstr ""
+
 msgid "temperature"
 msgstr ""
 

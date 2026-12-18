@@ -1767,6 +1767,9 @@ msgstr "cambiado: \"theme\": %s en %s"
 msgid "switched: added %s to %s"
 msgstr "cambiado: se añadió %s a %s"
 
+msgid "switching apps needs --yes off a terminal"
+msgstr "cambiar las aplicaciones necesita --yes fuera de una terminal"
+
 msgid "temperature"
 msgstr "temperatura"
 

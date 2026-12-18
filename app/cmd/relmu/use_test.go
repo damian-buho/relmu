@@ -70,7 +70,7 @@ func TestUse_ExampleWritesAndSwitches(t *testing.T) {
 	}
 }
 
-// A user’s palette is referenced where it is; --dry-run writes nothing; off a terminal without --yes nothing is switched.
+// A user’s palette is referenced where it is; --dry-run writes nothing; off a terminal without --yes nothing is switched and it exits 2.
 func TestUse_UserFileDryRunAndConsent(t *testing.T) {
 	getenv, home := useEnv(t)
 	cfg := filepath.Join(home, ".config")
@@ -83,7 +83,7 @@ func TestUse_UserFileDryRunAndConsent(t *testing.T) {
 		t.Errorf("dry run: exit %d, config dir %v: %s", code, err, errb)
 	}
 	code, _, errb = runCLI(t, getenv, "use", pal, flagFor, kittyApp, flagRules, t.TempDir())
-	if code != exitOK || !strings.Contains(errb, "Not switched: run again with --yes") || read(t, filepath.Join(cfg, "kitty", "kitty.conf")) != "" {
+	if code != exitUsage || !strings.Contains(errb, "Not switched: run again with --yes") || !strings.Contains(errb, "switching apps needs --yes off a terminal") || read(t, filepath.Join(cfg, "kitty", "kitty.conf")) != "" {
 		t.Errorf("no consent: exit %d: %s", code, errb)
 	}
 	if conf := read(t, filepath.Join(cfg, "relmu", "config.yaml")); !strings.Contains(conf, "ember: {path: "+pal+"}") {
