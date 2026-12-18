@@ -25,12 +25,12 @@ Columns: 0
 178 146  88	ansi-bright-black
 228 205 162	ansi-white
 238 233 217	ansi-bright-white
-119 196 136	diff-added
-250 155 144	diff-removed
- 22  29  24	diff-added-bg
- 34  26  25	diff-removed-bg
- 38  57  43	diff-added-gutter
- 70  47  44	diff-removed-gutter
+ 47 204 101	diff-added
+255 151 139	diff-removed
+ 16  30  21	diff-added-bg
+ 35  25  24	diff-removed-bg
+ 21  59  34	diff-added-gutter
+ 71  46  43	diff-removed-gutter
  74  60  35	search-bg
 228 205 162	fg
 248 153 142	red

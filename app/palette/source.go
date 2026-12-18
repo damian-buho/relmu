@@ -17,6 +17,7 @@ const (
 	SourceFallback  = "fallback"
 	SourceGenerated = "generated"
 	SourceMix       = "mix"
+	SourceStat      = "stat"
 )
 
 // Source says where a tag’s colour comes from, as data a script can read.
@@ -90,6 +91,8 @@ func (s Source) String() string {
 		return fmt.Sprintf("generated: %s L/C at %s°", s.Tone, strconv.FormatFloat(*s.Hue, 'f', -1, 64))
 	case SourceMix:
 		return fmt.Sprintf("mix(%s, %s, %s, %s)", s.Mix.A, s.Mix.B, strconv.FormatFloat(s.Mix.Percent, 'f', -1, 64), s.Mix.Space)
+	case SourceStat:
+		return s.Tag + ": " + s.Color
 	}
 	return s.Kind
 }

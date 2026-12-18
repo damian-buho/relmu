@@ -138,7 +138,7 @@ exit 0
 [1mEmber[m
 Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
-Adjusted 75 colours so text stays readable.
+Adjusted 79 colours so text stays readable.
 
 [1mNotes[m
   [33mnote[m  [34mdark[m  [48;2;240;243;253m    [m [48;2;245;241;250m    [m bright-indigo and bright-purple  look almost the same; relmu parted them as far as it could without changing your colours
@@ -289,7 +289,7 @@ exit 0
 [1mEmber[m
 Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
-Adjusted 75 colours so text stays readable.
+Adjusted 79 colours so text stays readable.
 
 [1mNotes[m
   [33mnote[m  [34mdark[m  [48;5;255m    [m [48;5;255m    [m bright-indigo and bright-purple  look almost the same; relmu parted them as far as it could without changing your colours
@@ -440,7 +440,7 @@ exit 0
 [1mEmber[m
 Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
-Adjusted 75 colours so text stays readable.
+Adjusted 79 colours so text stays readable.
 
 [1mNotes[m
   [33mnote[m  [34mdark[m  [107m    [m [107m    [m bright-indigo and bright-purple  look almost the same; relmu parted them as far as it could without changing your colours
@@ -591,7 +591,7 @@ exit 0
 Ember
 Checked 82 colours in each of 2 themes (dark, light) for readability.
 All readable. 1 note, listed below.
-Adjusted 75 colours so text stays readable.
+Adjusted 79 colours so text stays readable.
 
 Notes
   note  dark  bright-indigo and bright-purple  look almost the same; relmu parted them as far as it could without changing your colours

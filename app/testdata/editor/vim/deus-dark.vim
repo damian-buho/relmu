@@ -43,12 +43,12 @@ hi WarningMsg guifg=#eab308 ctermfg=178 gui=NONE cterm=NONE
 hi MoreMsg guifg=#2ccb63 ctermfg=41 gui=NONE cterm=NONE
 hi Question guifg=#2ccb63 ctermfg=41 gui=NONE cterm=NONE
 hi ModeMsg guifg=#d9cca4 ctermfg=187 gui=NONE cterm=NONE
-hi DiffAdd guibg=#161d18 ctermbg=234 gui=NONE cterm=NONE
-hi DiffDelete guibg=#221a19 ctermbg=234 gui=NONE cterm=NONE
+hi DiffAdd guibg=#101e15 ctermbg=234 gui=NONE cterm=NONE
+hi DiffDelete guibg=#231918 ctermbg=234 gui=NONE cterm=NONE
 hi DiffChange guibg=#241d10 ctermbg=234 gui=NONE cterm=NONE
 hi DiffText guibg=#4a3c23 ctermbg=237 gui=NONE cterm=NONE
-hi diffAdded guifg=#77c488 ctermfg=78 gui=NONE cterm=NONE
-hi diffRemoved guifg=#fa9b90 ctermfg=210 gui=NONE cterm=NONE
+hi diffAdded guifg=#2fcc65 ctermfg=41 gui=NONE cterm=NONE
+hi diffRemoved guifg=#ff978b ctermfg=210 gui=NONE cterm=NONE
 hi DiagnosticError guifg=#ff9488 ctermfg=210 gui=NONE cterm=NONE
 hi DiagnosticWarn guifg=#eab308 ctermfg=178 gui=NONE cterm=NONE
 hi DiagnosticInfo guifg=#77b7f9 ctermfg=111 gui=NONE cterm=NONE

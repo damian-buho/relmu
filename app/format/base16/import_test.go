@@ -36,7 +36,7 @@ func TestImport_Base16(t *testing.T) {
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
 		"bg": mochaBase, "bg-selection": "#313244", "comment": "#45475a", "fg": "#cdd6f4", "red": mochaRed,
-		brightRed: mochaRed, "keyword": "#cba6f7", "string": "#a6e3a1", "base0F": "#f2cdcd", "error": mochaRed,
+		brightRed: mochaRed, "keyword": "#cba6f7", "string": "#a6e3a1", "base0F": "#f2cdcd",
 	})
 }
 

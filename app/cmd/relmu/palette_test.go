@@ -472,11 +472,16 @@ func TestBuild_TargetGamut(t *testing.T) {
 	if err := json.Unmarshal([]byte(js), &r); err != nil {
 		t.Fatal(err)
 	}
-	if len(r.Wider) != 1 || r.Wider[0].Gamut != color.DisplayP3.Name || len(r.Wider[0].Variants[0].Mapped) != 0 {
-		t.Errorf("wider reports %+v, want one display-p3 report mapping nothing", r.Wider)
+	if len(r.Wider) != 1 || r.Wider[0].Gamut != color.DisplayP3.Name {
+		t.Errorf("wider reports %+v, want one display-p3 report", r.Wider)
 	}
-	if m := r.Variants[0].Mapped; len(m) != 1 || m[0].ToHex != gamut.MapCSS(wide).Hex() {
-		t.Errorf("sRGB mapping %+v, want %s", m, gamut.MapCSS(wide).Hex())
+	// error borrows accent’s chroma at the red hue, a hair outside P3; every declared colour stays inside.
+	if m := r.Wider[0].Variants[0].Mapped; len(m) != 1 || m[0].Tag != "error" || m[0].DeltaE > 0.01 {
+		t.Errorf("wider maps %+v, want only error at ΔE ≤ 0.01", m)
+	}
+	// error borrows accent’s chroma at the red hue, so it maps beside accent itself.
+	if m := r.Variants[0].Mapped; len(m) != 2 || m[0].Tag != "accent" || m[0].ToHex != gamut.MapCSS(wide).Hex() || m[1].Tag != "error" {
+		t.Errorf("sRGB mappings %+v, want accent %s then error", m, gamut.MapCSS(wide).Hex())
 	}
 	accent := r.Variants[0].Tags[0]
 	if conf := readFile(t, filepath.Join(dir, "wide.conf")); accent.Tag != "accent" || !strings.Contains(conf, "cursor "+accent.Hex) {

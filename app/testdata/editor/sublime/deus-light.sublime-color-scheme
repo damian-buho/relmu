@@ -18,9 +18,9 @@
     "tags_foreground": "#231d11",
     "accent": "#7a5c21",
     "misspelling": "#da2424",
-    "line_diff_added": "#42764e",
+    "line_diff_added": "#007b35",
     "line_diff_modified": "#4874a0",
-    "line_diff_deleted": "#995a53"
+    "line_diff_deleted": "#d1141b"
   },
   "rules": [
     {"name": "variable", "scope": "variable", "foreground": "#584624"},

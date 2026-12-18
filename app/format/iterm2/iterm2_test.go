@@ -42,7 +42,7 @@ func TestImport_Single(t *testing.T) {
 		t.Errorf("%q %s", p.Name, p.Variants[0].Key)
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindLight, map[string]string{
-		"bg": "#ffffff", "fg": "#000000", "red": "#cc0000", "bright-red": "#ff0000", "badge": "#0000ff", "error": "#cc0000",
+		"bg": "#ffffff", "fg": "#000000", "red": "#cc0000", "bright-red": "#ff0000", "badge": "#0000ff",
 	})
 }
 

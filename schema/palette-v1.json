@@ -61,7 +61,7 @@
               "additionalProperties": false,
               "required": ["value"],
               "properties": {
-                "value": { "type": "string", "description": "A colour name, a CSS colour, mix(a, b, percent-of-b[, srgb|oklab|oklch]) (oklab by default), or hue(a, b), lightness(a, b), chroma(a, b) (saturation too) or alpha(a, b): a’s colour with b’s component. Expressions nest." },
+                "value": { "type": "string", "description": "A colour name, a CSS colour, mix(a, b, percent-of-b[, srgb|oklab|oklch]) (oklab by default), or hue(a, b), lightness(a, b), chroma(a, b) (saturation too) or alpha(a, b): a’s colour with b’s component. A name may be a stat: most-saturated, most-bright, most-dark, warmest or coolest picks a palette colour. Expressions nest." },
                 "serves": { "type": "array", "description": "Tags this colour fills beside its own name: vocabulary tags, colours the variant declares, or framework variables css--<property> for the CSS custom property --<property>.", "items": { "type": "string" } }
               }
             }

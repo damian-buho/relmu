@@ -62,12 +62,12 @@
       "light": "#f0ecde"
     },
     "diffAdded": {
-      "dark": "#77c488",
-      "light": "#42764e"
+      "dark": "#2fcc65",
+      "light": "#007b35"
     },
     "diffRemoved": {
-      "dark": "#fa9b90",
-      "light": "#995a53"
+      "dark": "#ff978b",
+      "light": "#d1141b"
     },
     "diffContext": {
       "dark": "#daab57",
@@ -86,12 +86,12 @@
       "light": "#ae574e"
     },
     "diffAddedBg": {
-      "dark": "#161d18",
-      "light": "#eaede5"
+      "dark": "#101e15",
+      "light": "#e3eee3"
     },
     "diffRemovedBg": {
-      "dark": "#221a19",
-      "light": "#f2ebe6"
+      "dark": "#231918",
+      "light": "#f7e5e1"
     },
     "diffContextBg": {
       "dark": "#1a160f",
@@ -102,12 +102,12 @@
       "light": "#9b8558"
     },
     "diffAddedLineNumberBg": {
-      "dark": "#26392b",
-      "light": "#ced9cc"
+      "dark": "#153b22",
+      "light": "#bedac6"
     },
     "diffRemovedLineNumberBg": {
-      "dark": "#462f2c",
-      "light": "#e3d2cd"
+      "dark": "#472e2b",
+      "light": "#f0c2c0"
     },
     "markdownText": {
       "dark": "#e4cda2",

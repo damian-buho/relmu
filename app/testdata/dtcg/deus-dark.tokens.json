@@ -288,11 +288,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.755,
-        0.1158,
-        150
+        0.745,
+        0.192,
+        149.58
       ],
-      "hex": "#77c488"
+      "hex": "#2fcc65"
     }
   },
   "diff-removed": {
@@ -301,10 +301,10 @@
       "colorSpace": "oklch",
       "components": [
         0.7825,
-        0.1158,
-        27
+        0.1268,
+        27.33
       ],
-      "hex": "#fa9b90"
+      "hex": "#ff978b"
     }
   },
   "diff-added-bg": {
@@ -312,11 +312,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.2235,
-        0.0146,
-        151.73
+        0.2189,
+        0.027,
+        154.92
       ],
-      "hex": "#161d18"
+      "hex": "#101e15"
     }
   },
   "diff-removed-bg": {
@@ -324,11 +324,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.2261,
-        0.0138,
-        25.76
+        0.2257,
+        0.0156,
+        25.87
       ],
-      "hex": "#221a19"
+      "hex": "#231918"
     }
   },
   "diff-added-gutter": {
@@ -336,11 +336,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.3236,
-        0.0351,
-        150.92
+        0.3169,
+        0.0619,
+        152.42
       ],
-      "hex": "#26392b"
+      "hex": "#153b22"
     }
   },
   "diff-removed-gutter": {
@@ -348,11 +348,11 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [
-        0.3312,
-        0.0341,
-        26.32
+        0.3309,
+        0.0374,
+        26.57
       ],
-      "hex": "#462f2c"
+      "hex": "#472e2b"
     }
   },
   "search-bg": {

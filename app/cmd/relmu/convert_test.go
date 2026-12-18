@@ -30,7 +30,7 @@ func TestConvert_KonsoleRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, konsoleFormat, flagRules, t.TempDir())
-	if code != exitOK || out != string(want) || errb != "converting "+deusDark+"…\n8 colours stay below their tier in this theme, on tags the file does not write.\n" {
+	if code != exitOK || out != string(want) || errb != "converting "+deusDark+"…\n9 colours stay below their tier in this theme, on tags the file does not write.\n" {
 		t.Errorf("%d %q", code, errb[:min(len(errb), 200)])
 	}
 }
@@ -80,7 +80,7 @@ func TestConvert_OutputFile(t *testing.T) {
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
 	code, out, errb := runStdin(t, env(), grey, "convert", "-", "--from", konsoleFormat, flagTo, konsoleFormat, flagRules, t.TempDir())
-	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, "59 colours stay below their tier in this theme; relmu fix <file> shows which.") {
+	if code != exitOK || !strings.Contains(out, "Color=119,119,119") || !strings.Contains(errb, "58 colours stay below their tier in this theme; relmu fix <file> shows which.") {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
 }

@@ -91,6 +91,7 @@ type Variant struct {
 	Adjustments []Adjustment
 	Mappings    []Mapping
 	names       []string
+	palette     []Entry[color.Color]
 	colors      map[string]color.Color
 	origin      map[string]Source
 	before      map[string]color.Color
@@ -152,6 +153,7 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 		t.Pairs = append(t.Pairs, RulePair{pp.FG, pp.BG, pp.Tier, true})
 	}
 	base := map[string]color.Color{}
+	var named []Entry[color.Color]
 	for _, e := range p.Colors {
 		t.warnTypo("", e.Key)
 		c, err := color.Parse(e.Value)
@@ -159,9 +161,10 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 			return nil, fmt.Errorf("palette %s: colour %s: %w", p.Name, e.Key, err)
 		}
 		base[e.Key] = c
+		named = append(named, Entry[color.Color]{Key: e.Key, Value: c})
 	}
 	for _, e := range p.Variants {
-		v, err := t.loadVariant(e.Key, e.Value, base)
+		v, err := t.loadVariant(e.Key, e.Value, base, named)
 		if err != nil {
 			return nil, err
 		}
@@ -170,9 +173,9 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 	return t, nil
 }
 
-func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color) (*Variant, error) {
+func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color.Color, named []Entry[color.Color]) (*Variant, error) {
 	v := &Variant{
-		Name: name, Kind: spec.Kind, theme: t, colors: map[string]color.Color{}, origin: map[string]Source{}, before: map[string]color.Color{},
+		Name: name, Kind: spec.Kind, theme: t, palette: named, colors: map[string]color.Color{}, origin: map[string]Source{}, before: map[string]color.Color{},
 		served: map[string]string{}, tagsOf: map[string][]string{}, picked: map[string]Picked{}, tone: map[string]color.Color{}, toneRef: map[string]string{},
 		tiers: maps.Clone(t.tiers), floors: maps.Clone(t.floors),
 	}
@@ -208,6 +211,10 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		}
 		if c, err := color.Parse(ref); err == nil {
 			return c, nil
+		}
+		if isStat(ref) {
+			c, _, err := v.stat(ref)
+			return c, err
 		}
 		return color.Color{}, fmt.Errorf("variant %s: colour %s names unknown %q", name, own, ref)
 	}
@@ -504,6 +511,10 @@ func (v *Variant) pick(tag string, chain []string) (color.Color, error) {
 	if c, ok := v.served[tag]; ok {
 		before = v.before[c]
 	}
+	if isStat(tag) {
+		v.picked[tag] = Picked{raw, src, before}
+		return raw, nil
+	}
 	// Cache first: a pair background may be derived from this very tag.
 	v.picked[tag] = Picked{raw, src, before}
 	next := append(slices.Clone(chain), tag)
@@ -606,6 +617,13 @@ func (v *Variant) resolve(tag string, chain []string) (color.Color, Source, erro
 	if slices.Contains(chain, tag) {
 		return color.Color{}, Source{}, fmt.Errorf("variant %s: tag cycle %s", v.Name, path)
 	}
+	if isStat(tag) {
+		c, picked, err := v.stat(tag)
+		if err != nil {
+			return color.Color{}, Source{}, err
+		}
+		return c, Source{Kind: SourceStat, Tag: tag, Color: picked}, nil
+	}
 	if h, ok := v.theme.vocab.WheelHue(tag); ok {
 		return v.wheel(tag, h)
 	}
@@ -682,10 +700,13 @@ func (v *Variant) PickAll(tags []string) error {
 	return nil
 }
 
-// Picked returns every picked tag, sorted.
+// Picked returns every picked tag, sorted; stat pickers are helpers, not tags.
 func (v *Variant) Picked() []string {
 	out := make([]string, 0, len(v.picked))
 	for k := range v.picked {
+		if isStat(k) {
+			continue
+		}
 		out = append(out, k)
 	}
 	slices.Sort(out)

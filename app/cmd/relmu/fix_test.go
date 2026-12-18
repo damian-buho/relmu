@@ -94,7 +94,7 @@ func TestFix_WrittenFileStillBelowTier(t *testing.T) {
 func TestFix_UnreadableFormatStillWrites(t *testing.T) {
 	src := readFile(t, "../../testdata/ember-dark.colorscheme")
 	code, out, errb := runStdin(t, env(), src, "fix", "-", flagFrom, konsoleFormat, flagTo, "dircolors", flagRules, t.TempDir())
-	if code != exitOK || out == "" || !strings.HasSuffix(errb, "Colours moved to meet their tier: 8.\n") {
+	if code != exitOK || out == "" || !strings.HasSuffix(errb, "Colours moved to meet their tier: 10.\n") {
 		t.Errorf("%d %q %q", code, out, errb)
 	}
 }
