@@ -219,7 +219,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			}
 			file = path.Clean(file)
 			if !fs.ValidPath(file) || file == "." {
-				return nil, fmt.Errorf("target %s: artifact %s renders file %q, not a relative path inside the output", e.name, a.File, file)
+				return nil, format.UsageError{Err: fmt.Errorf("target %s: artifact %s renders file %q, not a relative path inside the output", e.name, a.File, file)}
 			}
 			if by, dup := writer[file]; dup {
 				return nil, format.UsageError{Err: fmt.Errorf("target %s: variants %s and %s both write %s; put the variant in the file name", e.name, by, v.Name, file)}

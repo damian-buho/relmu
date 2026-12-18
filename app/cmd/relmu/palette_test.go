@@ -371,6 +371,27 @@ func TestBuild_DeclaredTarget(t *testing.T) {
 	}
 }
 
+// A declared target rendering a file outside its output is a usage error, not a bug.
+func TestBuild_TargetFileOutsideOutput(t *testing.T) {
+	getenv, _ := hostConfig(t, "  - {name: escape, palette: deus, variant: dark, format: escape, output: OUT/x}\n")
+	dir := filepath.Join(getenv("XDG_CONFIG_HOME"), "relmu", "targets")
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	for name, body := range map[string]string{
+		"e.yaml": "version: 1\nname: escape\nartifacts:\n  - {file: '../x', template: e.tmpl}\n",
+		"e.tmpl": "x",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	code, _, errb := runCLI(t, getenv, "build", deus, flagRules, t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "not a relative path inside the output") || strings.Contains(errb, "issues") {
+		t.Errorf("%d %q", code, errb)
+	}
+}
+
 // A target rendering no file for its variants is a usage error, not a silent no-op.
 func TestBuild_TargetRendersNoFile(t *testing.T) {
 	getenv, out := hostConfig(t, "  - {name: none, palette: deus, variant: dark, format: light-only, output: OUT/x}\n")

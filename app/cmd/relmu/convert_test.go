@@ -199,6 +199,14 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	if err := os.Remove(filepath.Join(dir, "fixed.yaml")); err != nil {
 		t.Fatal(err)
 	}
+	write("outside.yaml", "version: 1\nname: outside\nartifacts:\n  - {file: '../x', template: bg.mustache}\n")
+	code, _, errb = runCLI(t, env(), "convert", "example:dusk", flagTo, "outside", "--targets", dir, flagRules, t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "not a relative path inside the output") || strings.Contains(errb, "issues") {
+		t.Errorf("outside file: %d %q", code, errb)
+	}
+	if err := os.Remove(filepath.Join(dir, "outside.yaml")); err != nil {
+		t.Fatal(err)
+	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, flagTo, "bg", "--targets", dir, flagRules, t.TempDir())
 	if code != exitFile || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {

@@ -172,12 +172,19 @@ func TestExport_SameFileTwiceFails(t *testing.T) {
 	}
 }
 
+// A file name rendered outside the output is a usage error: the target declares a bad template.
 func TestExport_FileOutsideOutputFails(t *testing.T) {
+	var ue format.UsageError
 	for _, name := range []string{"../x", "/etc/x", ""} {
 		dir := files("o.yaml", "version: 1\nname: o\nartifacts:\n  - {file: 'x{{\"\"}}', template: t.tmpl, kind: dark}\n", "t.tmpl", "x")
 		dir["o.yaml"].Data = []byte(strings.Replace(string(dir["o.yaml"].Data), "x{{\"\"}}", name+"{{\"\"}}", 1))
-		if _, err := one(t, dir, "o").Export(deustest.Theme(t)); err == nil {
+		_, err := one(t, dir, "o").Export(deustest.Theme(t))
+		if err == nil {
 			t.Errorf("file %q rendered", name)
+			continue
+		}
+		if !errors.As(err, &ue) {
+			t.Errorf("file %q: err %v is not a UsageError", name, err)
 		}
 	}
 }
