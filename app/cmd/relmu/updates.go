@@ -12,6 +12,8 @@ import (
 	"io"
 	"math/big"
 	"net/http"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -53,7 +55,7 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 			if err != nil {
 				return &exitError{code: exitNetworkErr, err: fmt.Errorf("%s", i18n.Tf("Can’t reach %s: %v. Check the network and run relmu check-updates again.", url, err))}
 			}
-			cur := buildVersion()
+			cur := installedVersion()
 			order := compareVersions(cur, tag)
 			a.log.Debug("version compared", "current", cur, "latest", tag, "order", order)
 			if a.structured() {
@@ -76,8 +78,40 @@ func (a *app) checkUpdatesCmd() *cobra.Command {
 	return common(cmd, "timeout")
 }
 
+// installedVersion is the build version without the app/ module prefix go install and git describe add.
+func installedVersion() string { return strings.TrimPrefix(buildVersion(), "app/") }
+
+// described turns a git describe build (v0.108.2-21-g6b513e7) into a semver past its tag
+// (v0.108.3-0.21.g6b513e7), so it reads as newer than the tag it counts from.
+func described(v string) string {
+	v = strings.TrimSuffix(strings.TrimPrefix(v, "app/"), "-dirty")
+	i := strings.LastIndex(v, "-g")
+	if i < 0 {
+		return v
+	}
+	head, hash := v[:i], v[i+2:]
+	j := strings.LastIndexByte(head, '-')
+	if j < 0 {
+		return v
+	}
+	tag, commits := head[:j], head[j+1:]
+	parts := strings.Split(strings.TrimPrefix(tag, "v"), ".")
+	if !semver.IsValid(tag) || strings.Contains(tag, "-") || len(parts) != 3 {
+		return v
+	}
+	if _, err := strconv.Atoi(commits); err != nil {
+		return v
+	}
+	patch, err := strconv.Atoi(parts[2])
+	if err != nil {
+		return v
+	}
+	return fmt.Sprintf("v%s.%s.%d-0.%s.g%s", parts[0], parts[1], patch+1, commits, hash)
+}
+
 // compareVersions orders cur against the latest tag by semver; a build with no valid version reads as older.
 func compareVersions(cur, latest string) int {
+	cur, latest = described(cur), described(latest)
 	if cur == latest {
 		return 0
 	}

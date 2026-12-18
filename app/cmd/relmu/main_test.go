@@ -220,7 +220,11 @@ func TestCheckUpdates_ComparesSemver(t *testing.T) {
 	t.Cleanup(func() { version = "" })
 	for cur, want := range map[string]string{
 		"v0.10.0":                               "relmu v0.10.0 is the latest release.\n",
+		"app/v0.10.0":                           "relmu v0.10.0 is the latest release.\n",
 		"v0.10.1-0.20261209120000-5d82a6a0b1c2": "relmu v0.10.1-0.20261209120000-5d82a6a0b1c2 is newer than the latest release, v0.10.0.\n",
+		"app/v0.10.0-21-g6b513e7":               "relmu v0.10.0-21-g6b513e7 is newer than the latest release, v0.10.0.\n",
+		"v0.10.1-4-gabc1234":                    "relmu v0.10.1-4-gabc1234 is newer than the latest release, v0.10.0.\n",
+		"v0.9.0-4-gabc1234":                     "relmu v0.9.0-4-gabc1234 is installed; the latest release is v0.10.0.\n",
 		"v0.9.0":                                "relmu v0.9.0 is installed; the latest release is v0.10.0.\n",
 		"v0.10.0-rc.1":                          "relmu v0.10.0-rc.1 is installed; the latest release is v0.10.0.\n",
 		"(devel)":                               "relmu (devel) is installed; the latest release is v0.10.0.\n",
@@ -229,6 +233,10 @@ func TestCheckUpdates_ComparesSemver(t *testing.T) {
 		if code, out, _ := runCLI(t, env(), "check-updates", "--url", srv.URL, "-q"); code != exitOK || out != want {
 			t.Errorf("%s: %d %q, want %q", cur, code, out, want)
 		}
+	}
+	version = "app/v0.108.2-21-g6b513e7"
+	if code, out, _ := runCLI(t, env(), "check-updates", "--url", srv.URL, "--format", "json"); code != exitOK || !strings.Contains(out, `"upToDate": true`) {
+		t.Errorf("json: %d %q", code, out)
 	}
 }
 
