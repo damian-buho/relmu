@@ -88,7 +88,7 @@ Uso:
 
 Opciones:
       --from formato          formato de entrada (por defecto: el que reclama el sufijo del archivo)
-  -o, --output directorio     directorio donde escribir los archivos de salida; - o none es stdout
+  -o, --output directory      directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to formato            formato de salida, o relmu para una paleta
   -f, --force                 reemplaza los archivos de salida que relmu no escribió, sin preguntar
   -h, --help                  muestra esta ayuda

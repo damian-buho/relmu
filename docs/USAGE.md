@@ -1391,7 +1391,7 @@ Usage:
 
 Flags:
       --from format          input format (default: the one claiming the file suffix)
-  -o, --output directory     directory to write the output files into; - or none is stdout
+  -o, --output directory     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to format            output format, or relmu for a palette
   -f, --force                replace output files relmu did not write, without asking
   -h, --help                 show this help

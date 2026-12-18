@@ -953,6 +953,9 @@ msgstr ""
 msgid "`background` colour the steps must contrast with"
 msgstr ""
 
+msgid "`directory` to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout"
+msgstr ""
+
 msgid "`directory` to write the output files into; - or none is stdout"
 msgstr ""
 

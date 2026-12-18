@@ -88,7 +88,7 @@ relmu glossary <word> says more.
 
 Прапорці:
       --from формат           формат вхідних даних (типово: той, що претендує на суфікс файлу)
-  -o, --output каталог        каталог, до якого записати вихідні файли; - або none — stdout
+  -o, --output directory      directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to формат             формат виводу або relmu для палітри
   -f, --force                 замінює вихідні файли, яких relmu не записував, без запиту
   -h, --help                  показати цю довідку

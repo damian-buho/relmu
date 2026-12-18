@@ -100,7 +100,7 @@ func (a *app) convertCmd() *cobra.Command {
 	cmd.Flags().Var(&onceString{value: &to}, "to", i18n.T("output `format`, or relmu for a palette"))
 	cmd.Flags().StringToStringVar(&options, "option", nil, i18n.T("format option as `key=value`, such as prefix=ember for css (repeatable)"))
 	cmd.Flags().StringVar(&templates, "templates", "", i18n.T("Tinted Theming template `directory` to render instead of --to (base16 and base24 templates)"))
-	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into; - or none is stdout"))
+	cmd.Flags().StringVarP(&outDir, "output", "o", "", i18n.T("`directory` to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout"))
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace output files relmu did not write, without asking"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
@@ -288,11 +288,22 @@ func (a *app) writeConverted(files map[string][]byte, dir string, force bool) er
 		}
 	}
 	paths := map[string][]byte{}
-	for name, data := range files {
-		if !filepath.IsLocal(filepath.FromSlash(name)) {
-			return usageErr("output %q leaves %s", name, dir)
+	// One file and a path with a suffix (or an existing file) writes exactly that path, as every user tries.
+	if len(files) == 1 && !strings.HasSuffix(dir, string(filepath.Separator)) {
+		st, statErr := os.Stat(dir)
+		if (statErr == nil && !st.IsDir()) || (statErr != nil && filepath.Ext(dir) != "") {
+			for _, data := range files {
+				paths[dir] = data
+			}
 		}
-		paths[filepath.Join(dir, filepath.FromSlash(name))] = data
+	}
+	if len(paths) == 0 {
+		for name, data := range files {
+			if !filepath.IsLocal(filepath.FromSlash(name)) {
+				return usageErr("output %q leaves %s", name, dir)
+			}
+			paths[filepath.Join(dir, filepath.FromSlash(name))] = data
+		}
 	}
 	g, err := a.loadGuard()
 	if err != nil {

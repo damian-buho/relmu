@@ -853,7 +853,7 @@ Usage:
 
 Common flags:
       --from format                          input format (default: the one claiming the file suffix)
-  -o, --output directory                     directory to write the output files into; - or none is stdout
+  -o, --output directory                     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to format                            output format, or relmu for a palette
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
   -q, --quiet                                print only the essential result
@@ -1222,7 +1222,7 @@ Uso:
 
 Opciones comunes:
       --from formato                         formato de entrada (por defecto: el que reclama el sufijo del archivo)
-  -o, --output directorio                    directorio donde escribir los archivos de salida; - o none es stdout
+  -o, --output directory                     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to formato                           formato de salida, o relmu para una paleta
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
@@ -1591,7 +1591,7 @@ exit 2
 
 Спільні прапорці:
       --from формат                          формат вхідних даних (типово: той, що претендує на суфікс файлу)
-  -o, --output каталог                       каталог, до якого записати вихідні файли; - або none — stdout
+  -o, --output directory                     directory to write the output files into, or the `file` (a path with a suffix) for a one-file format; - or none is stdout
       --to формат                            формат виводу або relmu для палітри
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
   -q, --quiet                                виводити лише основний результат

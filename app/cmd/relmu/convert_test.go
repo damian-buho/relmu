@@ -59,6 +59,23 @@ func TestConvert_OutputDir(t *testing.T) {
 	}
 }
 
+// --output naming a file for a one-file format writes exactly that file; an existing directory still holds the exporter’s name.
+func TestConvert_OutputFile(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "out.json")
+	code, out, errb := runCLI(t, env(), "convert", deusDark, flagTo, "opencode", "--output", file, flagRules, t.TempDir(), "--quiet")
+	data, err := os.ReadFile(file)
+	if code != exitOK || out != "" || errb != "" || err != nil || !strings.Contains(string(data), "\"theme\"") {
+		t.Fatalf("%d %q %q %v", code, out, errb, err)
+	}
+	dir := t.TempDir()
+	if code, _, errb := runCLI(t, env(), "convert", deusDark, flagTo, "opencode", "--output", dir, flagRules, t.TempDir(), "--quiet"); code != exitOK || errb != "" {
+		t.Fatalf("directory: %d %q", code, errb)
+	}
+	if entries, _ := os.ReadDir(dir); len(entries) != 1 {
+		t.Errorf("directory holds %d entries, want the exporter’s one file", len(entries))
+	}
+}
+
 // A scheme below every tier still converts: convert is faithful and exits 0.
 func TestConvert_BelowTierExitsZero(t *testing.T) {
 	grey := "[General]\nDescription=Grey\n[Background]\nColor=119,119,119\n[Foreground]\nColor=255,255,255\n[Color1]\nColor=120,0,0\n[Color1Intense]\nColor=130,0,0\n"
