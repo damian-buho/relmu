@@ -24,6 +24,9 @@ import (
 // tier is the floor every rewritten style must reach in every variant.
 const tier = "text"
 
+// maxListed caps the styles an error spells out; --verbose logs every one.
+const maxListed = 3
+
 // timeout bounds the dircolors process.
 const timeout = 30 * time.Second
 
@@ -87,16 +90,39 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 				return nil, err
 			}
 			if msg != "" {
-				log.Warn("dircolors style below tier", "variant", v.Name, "key", parts[0], "codes", strings.Join(next, ";"), "detail", msg)
+				log.Debug("dircolors style below tier", "variant", v.Name, "key", parts[0], "codes", strings.Join(next, ";"), "detail", msg)
 				short = append(short, fmt.Sprintf("%s %s %s: %s", v.Name, parts[0], strings.Join(next, ";"), msg))
 			}
 		}
 	}
-	log.Info("dircolors rewrote background styles", "changed", changed, "short", len(short))
+	log.Debug("dircolors rewrote background styles", "changed", changed, "below", len(short))
 	if len(short) > 0 {
-		return nil, fmt.Errorf("dircolors: %d styles %w %s:\n%s", len(short), format.ErrBelowTier, tier, strings.Join(short, "\n"))
+		return nil, belowTierError(short)
 	}
 	return map[string][]byte{strings.ToLower(t.Name) + ".dircolors": []byte(strings.Join(out, "\n") + "\n")}, nil
+}
+
+// belowTier is the export refusal: its message groups the failing styles and it maps to exit 4.
+type belowTier struct{ msg string }
+
+func (e belowTier) Error() string { return e.msg }
+func (e belowTier) Unwrap() error { return format.ErrBelowTier }
+
+// belowTierError groups the failing styles under one header, lists at most maxListed and counts the rest.
+func belowTierError(short []string) error {
+	lines, rest := short, 0
+	if len(lines) > maxListed {
+		lines, rest = lines[:maxListed], len(lines)-maxListed
+	}
+	styles, verb := "styles", "stay"
+	if len(short) == 1 {
+		styles, verb = "style", "stays"
+	}
+	msg := fmt.Sprintf("dircolors: %d %s %s below the %s tier; nothing was written:\n  %s", len(short), styles, verb, tier, strings.Join(lines, "\n  "))
+	if rest > 0 {
+		msg += fmt.Sprintf("\n… and %d more; --verbose lists every one", rest)
+	}
+	return belowTier{msg: msg}
 }
 
 // numbers are the SGR codes that are plain decimal numbers.

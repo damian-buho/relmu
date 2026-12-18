@@ -5,11 +5,15 @@
 package main
 
 import (
+	"bytes"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/palette/examples"
 )
@@ -266,5 +270,24 @@ func TestFix_RelmuPaletteIsUsage(t *testing.T) {
 	code, _, errb := runCLI(t, env(), "fix", duskRef)
 	if code != exitUsage || !strings.Contains(errb, "relmu build") {
 		t.Errorf("%d %q", code, errb)
+	}
+}
+
+// An exporter refusal prints its reason by default and stays silent under --quiet, keeping exit 4.
+func TestConvert_BelowTierReason(t *testing.T) {
+	for _, quiet := range []bool{false, true} {
+		var out, errb bytes.Buffer
+		a := newApp(nil, &out, &errb, env())
+		a.quiet = quiet
+		err := a.belowTierReason(fmt.Errorf("dircolors: 2 styles stay below the text tier; nothing was written: %w", format.ErrBelowTier))
+		if !errors.Is(err, format.ErrBelowTier) {
+			t.Errorf("exit code lost: %v", err)
+		}
+		if quiet != (errb.Len() == 0) {
+			t.Errorf("quiet %v: stderr %q", quiet, errb.String())
+		}
+		if !quiet && !strings.Contains(errb.String(), "error: dircolors: 2 styles stay below the text tier") {
+			t.Errorf("reason not printed: %q", errb.String())
+		}
 	}
 }

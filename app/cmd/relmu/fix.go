@@ -82,7 +82,7 @@ func (a *app) fixCmd() *cobra.Command {
 				return err
 			})
 			if err != nil {
-				return err
+				return a.belowTierReason(err)
 			}
 			check, err := a.checkWritten(reg, to, files, vocabPath, rulesDir)
 			if err != nil {

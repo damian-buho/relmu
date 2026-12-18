@@ -5,8 +5,11 @@
 package dircolors
 
 import (
+	"bytes"
 	"errors"
 	"flag"
+	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"strings"
@@ -91,5 +94,43 @@ func TestExport_DatabaseError(t *testing.T) {
 	db := func() ([]byte, error) { return nil, os.ErrNotExist }
 	if _, err := (Exporter{Database: db}).Export(deustest.Theme(t)); err == nil {
 		t.Error("database error swallowed")
+	}
+}
+
+// Many failing styles group under one header: maxListed lines, then the count left to --verbose.
+func TestExport_ManyBelowTextGroups(t *testing.T) {
+	var db strings.Builder
+	total := maxListed + 4
+	for i := range total {
+		fmt.Fprintf(&db, "KEY%d 30\n", i)
+	}
+	_, err := Exporter{Database: func() ([]byte, error) { return []byte(db.String()), nil }}.Export(deustest.Theme(t))
+	if err == nil || !errors.Is(err, format.ErrBelowTier) {
+		t.Fatalf("error = %v, want ErrBelowTier", err)
+	}
+	for _, want := range []string{
+		fmt.Sprintf("%d styles stay below the text tier; nothing was written:", total),
+		"dark KEY0 30: ansi-black on bg",
+		"… and 4 more; --verbose lists every one",
+	} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error %q misses %q", err, want)
+		}
+	}
+	if n := strings.Count(err.Error(), "ansi-black on bg"); n != maxListed {
+		t.Errorf("listed %d styles, want %d", n, maxListed)
+	}
+}
+
+// A below-tier style logs nothing at the default level; its detail waits for --verbose.
+func TestExport_LogsNothingByDefault(t *testing.T) {
+	var buf bytes.Buffer
+	log := slog.New(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelWarn}))
+	db := func() ([]byte, error) { return []byte("FAINT 30\n"), nil }
+	if _, err := (Exporter{Database: db, Log: log}).Export(deustest.Theme(t)); err == nil {
+		t.Fatal("want an error")
+	}
+	if buf.Len() != 0 {
+		t.Errorf("logged %q at the default level", buf.String())
 	}
 }

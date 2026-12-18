@@ -83,7 +83,7 @@ func (a *app) convertCmd() *cobra.Command {
 				return err
 			})
 			if err != nil {
-				return err
+				return a.belowTierReason(err)
 			}
 			a.log.Debug("converted", "input", origin, "from", source, "to", to, "templates", templates, "files", len(files), "output", outDir)
 			if toStdout(outDir) && len(files) != 1 {
@@ -221,6 +221,14 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 		return nil, &exitError{code: exitBelowTier, err: err}
 	}
 	return files, err
+}
+
+// belowTierReason prints an exporter refusal, which exitCode keeps silent, unless --quiet; it returns err unchanged.
+func (a *app) belowTierReason(err error) error {
+	if errors.Is(err, format.ErrBelowTier) && !a.quiet {
+		a.diagnose(labelError(), err.Error())
+	}
+	return err
 }
 
 // convertFailures counts on stderr the colours below their tier and names the command that shows them; it never fails the run.
