@@ -11,19 +11,21 @@ Unlike the palettes shipped inside the binary (`relmu example`), these are not
 embedded: read one by path.
 
 ```sh
-relmu build examples/web-01.yaml
-relmu convert examples/web-01.yaml --to konsole --output dusk/
+relmu build examples/amber-drift.yaml
+relmu convert examples/amber-drift.yaml --to konsole --output out/
 ```
 
-## Website colour schemes
+## Example palettes
 
-`web-NN.yaml` holds one of 50 website colour schemes. The five hex values are
-read from the published swatches beside each screenshot.
+Each `*.yaml` holds one collected colour scheme, named for the palette rather
+than its source. The five hex values are read from published swatches.
 
-Each file keeps the five colours under the names `base` (darkest), `paper`
+Every file keeps the five colours under the names `base` (darkest), `paper`
 (lightest), `vivid` (most chromatic), `warm` and `cool`, then builds a dark and
 a light variant from them. Only `bg`, `fg` and `accent` are declared: every
 other tag comes from the vocabulary’s defaults, which derive `error`,
 `warning` and `success` from the palette’s own colours by a stat
 (`most-saturated`, `most-bright`, `warmest` …) and a `hue()` turn. A palette
 that needs a different pick overrides that one tag.
+
+`preview/index.html` links an HTML preview of every palette.

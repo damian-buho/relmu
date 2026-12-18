@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# An example palette: five collected colours, built as a dark and a light variant.
+
+---
+version: 1
+name: Obsidian Bloom
+description: An example palette with dark and light variants.
+colors:
+  base: '#2C3532'
+  paper: '#D2E9E3'
+  vivid: '#FFCB9B'
+  warm: '#D8B08C'
+  cool: '#106466'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: vivid, bright: paper}
+    colors:
+      bg: {value: 'mix(base, black, 50)'}
+      fg: {value: 'mix(paper, white, 60)'}
+      accent: {value: vivid}
+  light:
+    kind: light
+    tone: {normal: vivid, bright: base}
+    colors:
+      bg: {value: 'mix(paper, white, 75)'}
+      fg: {value: 'mix(base, black, 70)'}
+      accent: {value: vivid}
