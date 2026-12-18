@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Pico
+description: Dusk’s colours, serving Pico CSS’s variables.
+author: relmu examples
+colors:
+  night: '#0c0e12'
+  slate: '#171a20'
+  steel: '#50545d'
+  mist: '#9fa3ad'
+  snow: '#fbfaff'
+  haze: '#93a3c8'
+  frost: '#c7d7ff'
+  dawn: '#fdfbff'
+  cloud: '#ecedf6'
+  ink: '#2f323b'
+  denim: '#4a5f8b'
+  navy: '#374c78'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: haze, bright: frost}
+    colors:
+      bg: {value: night, serves: [css--pico-background-color]}
+      bg-panel: {value: '#111318', serves: [css--pico-card-background-color]}
+      bg-element: {value: slate, serves: [css--pico-form-element-background-color]}
+      bg-line: {value: 'mix(night, steel, 12)'}
+      bg-selection: {value: '#22262e'}
+      fg: {value: snow, serves: [css--pico-color, css--pico-h1-color, css--pico-h2-color, css--pico-h3-color]}
+      fg-muted: {value: mist, serves: [css--pico-muted-color]}
+      fg-faint: {value: '#7f838d'}
+      border: {value: steel, serves: [css--pico-muted-border-color, css--pico-card-border-color]}
+      accent:
+        value: haze
+        serves: [blue, css--pico-primary, css--pico-primary-background, css--pico-primary-hover,
+                 css--pico-primary-focus, css--pico-primary-underline, css--pico-secondary,
+                 css--pico-secondary-background]
+      error: {value: '#ff7b6e', serves: [diff-removed, css--pico-del-color]}
+      warning: {value: 'oklch(82.5% 0.0571 85)', serves: [css--pico-mark-color]}
+      success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added, css--pico-ins-color]}
+  light:
+    kind: light
+    tone: {normal: denim, bright: navy}
+    colors:
+      bg: {value: dawn, serves: [css--pico-background-color]}
+      bg-panel: {value: '#f2f3fb', serves: [css--pico-card-background-color]}
+      bg-element: {value: cloud, serves: [css--pico-form-element-background-color]}
+      bg-line: {value: '#e6e8f1'}
+      bg-selection: {value: '#dfe2ed'}
+      fg: {value: ink, serves: [css--pico-color, css--pico-h1-color, css--pico-h2-color, css--pico-h3-color]}
+      fg-muted: {value: '#5b5f68', serves: [css--pico-muted-color]}
+      fg-faint: {value: '#777b84'}
+      border: {value: '#aeb2bc', serves: [css--pico-muted-border-color, css--pico-card-border-color]}
+      accent:
+        value: denim
+        serves: [blue, css--pico-primary, css--pico-primary-background, css--pico-primary-hover,
+                 css--pico-primary-focus, css--pico-primary-underline, css--pico-secondary,
+                 css--pico-secondary-background]
+      error: {value: '#bb1b1b', serves: [diff-removed, css--pico-del-color]}
+      warning: {value: 'oklch(50% 0.0757 85)', serves: [css--pico-mark-color]}
+      success: {value: 'oklch(50% 0.0757 145)', serves: [diff-added, css--pico-ins-color]}
+pairs:
+  - {fg: fg, bg: bg-selection, tier: text}

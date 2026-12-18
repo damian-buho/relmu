@@ -7,6 +7,30 @@
       "kind": "light"
     }
   },
+  "bg-darker": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.9802,
+        0.0066,
+        91.82
+      ],
+      "hex": "#faf8f4"
+    }
+  },
+  "bg-darkest": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.9802,
+        0.0066,
+        91.82
+      ],
+      "hex": "#faf8f4"
+    }
+  },
   "bg-panel": {
     "$type": "color",
     "$value": {

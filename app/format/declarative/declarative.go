@@ -237,7 +237,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 // context is what a template sees of one variant, and the `tag` function picking any tag through its fallback chain.
 func context(t *palette.Theme, v *palette.Variant, log *slog.Logger) (map[string]any, func(string) (color.Color, error)) {
 	colors := map[string]any{}
-	for _, tag := range t.Tags() {
+	for _, tag := range v.Tags() {
 		c, err := v.Pick(tag)
 		if err != nil {
 			log.Debug("tag left out of colors", "variant", v.Name, "tag", tag, "err", err)

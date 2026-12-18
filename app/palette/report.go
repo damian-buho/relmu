@@ -132,10 +132,11 @@ const (
 	GroupStatus     = "status"
 	GroupSyntax     = "syntax"
 	GroupTerminal   = "terminal"
+	GroupFramework  = "framework"
 )
 
 // Groups lists every tag group in report order.
-var Groups = []string{GroupBackground, GroupText, GroupStatus, GroupSyntax, GroupTerminal}
+var Groups = []string{GroupBackground, GroupText, GroupStatus, GroupSyntax, GroupTerminal, GroupFramework}
 
 // AdjustmentReport is an Adjustment with its colours spelled out and the way it moved.
 type AdjustmentReport struct {
@@ -299,10 +300,13 @@ func (t *Theme) group(v *Variant, tag string) string {
 			return GroupTerminal
 		}
 	}
-	if _, ok := v.tiers[tag]; !ok {
-		return GroupBackground
+	if _, ok := v.tiers[tag]; ok {
+		return GroupText
 	}
-	return GroupText
+	if _, ok := CSSProperty(tag); ok {
+		return GroupFramework
+	}
+	return GroupBackground
 }
 
 // passes evaluates every tiered gate at floor on fg over bg; soft gates never fail it.

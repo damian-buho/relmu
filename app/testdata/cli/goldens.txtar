@@ -136,7 +136,7 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber[m
-Checked 80 colours in each of 2 themes (dark, light) for readability.
+Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
 Adjusted 75 colours so text stays readable.
 
@@ -291,7 +291,7 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber[m
-Checked 80 colours in each of 2 themes (dark, light) for readability.
+Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
 Adjusted 75 colours so text stays readable.
 
@@ -446,7 +446,7 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color always
 exit 0
 --- stdout
 [1mEmber[m
-Checked 80 colours in each of 2 themes (dark, light) for readability.
+Checked 82 colours in each of 2 themes (dark, light) for readability.
 [32mAll readable.[m 1 note, listed below.
 Adjusted 75 colours so text stays readable.
 
@@ -601,7 +601,7 @@ $ relmu build ../../testdata/ember.yaml --rules /nonexistent --color auto
 exit 0
 --- stdout
 Ember
-Checked 80 colours in each of 2 themes (dark, light) for readability.
+Checked 82 colours in each of 2 themes (dark, light) for readability.
 All readable. 1 note, listed below.
 Adjusted 75 colours so text stays readable.
 

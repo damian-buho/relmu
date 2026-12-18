@@ -190,7 +190,7 @@ func (a *app) nearestTags(c color.Color, path, variant string, opt palette.Optio
 		if variant != "" && v.Name != variant {
 			continue
 		}
-		if err := v.PickAll(theme.Tags()); err != nil {
+		if err := v.PickAll(v.Tags()); err != nil {
 			return nil, badInput(err)
 		}
 		var best nameMatch

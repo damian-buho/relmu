@@ -138,7 +138,7 @@ func (a *app) inspectCmd() *cobra.Command {
 				return badInput(err)
 			}
 			for _, v := range theme.Variants {
-				if err := v.PickAll(theme.Tags()); err != nil {
+				if err := v.PickAll(v.Tags()); err != nil {
 					return badInput(err)
 				}
 			}

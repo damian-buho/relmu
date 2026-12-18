@@ -15,6 +15,9 @@ import (
 	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
+	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/css/deus.css from the exporter")
@@ -87,6 +90,46 @@ func TestExport_Prefix(t *testing.T) {
 		if _, err := (Exporter{}).Configure(want); err == nil || !strings.Contains(err.Error(), opts) {
 			t.Errorf("%v: %v", want, err)
 		}
+	}
+}
+
+// A css-- framework variable keeps its property name, unprefixed by the palette’s.
+func TestExport_FrameworkTag(t *testing.T) {
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Parse([]byte(`version: 1
+name: Apps
+colors: {ink: '#101010', paper: '#f0f0f0'}
+variants:
+  dark:
+    kind: dark
+    tone: {normal: paper, bright: paper}
+    colors:
+      bg: {value: ink}
+      bg-line: {value: ink}
+      fg: {value: paper}
+      accent: {value: paper, serves: [css--pico-primary]}
+`), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := Exporter{}.Export(th)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(files["apps.css"])
+	if !strings.Contains(s, "\n  --pico-primary: ") || strings.Contains(s, "css--pico-primary") {
+		t.Errorf("framework property missing or prefixed:\n%s", s)
 	}
 }
 

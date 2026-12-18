@@ -28,6 +28,8 @@ hues:
 
 # Per tag, what answers when no palette colour serves it: a tag, or mix(tag, tag, percent-of-second[, space]).
 fallback:
+  bg-darker: [bg]
+  bg-darkest: [bg-darker]
   bg-panel: [bg]
   bg-element: [bg-panel]
   bg-line: [bg-panel]

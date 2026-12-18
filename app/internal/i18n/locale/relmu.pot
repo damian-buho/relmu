@@ -491,6 +491,9 @@ msgstr ""
 msgid "Formats (← also read by --from), with the apps relmu use themes through them:"
 msgstr ""
 
+msgid "Framework variables"
+msgstr ""
+
 msgid "Give a colour, a list of colours or an image: relmu generate '#eab308'."
 msgstr ""
 
@@ -518,7 +521,7 @@ msgstr ""
 msgid "Imports the file in the format its suffix names (or --from), keeps every colour as declared and exports it with --to; --to relmu writes a relmu palette. One output file goes to stdout; a format writing several needs --output, else convert stops with a usage error naming them before it writes anything. Colours below their tier are counted on stderr and never change the exit code; an exporter that refuses a colour exits 4. Use - with --from to read stdin."
 msgstr ""
 
-msgid "In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too."
+msgid "In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too. A framework variable is written css--<property>, the CSS custom property --<property>: css--pico-primary is --pico-primary."
 msgstr ""
 
 msgid "Keep your colours in one palette file that says what each colour is for (background, text, accent, error …). build checks every text stays readable on its background; use writes each app’s theme from the palette and switches the app to it. Single colours have their own commands: relmu color, contrast, mix, scale and more."

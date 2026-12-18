@@ -22,7 +22,7 @@ const deus = "../../testdata/deus.yaml"
 func TestBuild_Deus(t *testing.T) {
 	rules := t.TempDir()
 	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules)
-	if code != exitOK || !strings.HasPrefix(out, "Deus\nChecked 80 colours in each of 2 themes (dark, light) for readability.\nAll readable. 1 note, listed below.\nAdjusted 51 colours so text stays readable.\n\nNotes\n  note  light  12 texts on ansi-black  a little hard to read: the faintest has 3.13:1 and Lc 21, aims for 3:1 and Lc 30, just legible\n") || !strings.Contains(errb, "relmu build "+deus+" --all") {
+	if code != exitOK || !strings.HasPrefix(out, "Deus\nChecked 82 colours in each of 2 themes (dark, light) for readability.\nAll readable. 1 note, listed below.\nAdjusted 51 colours so text stays readable.\n\nNotes\n  note  light  12 texts on ansi-black  a little hard to read: the faintest has 3.13:1 and Lc 21, aims for 3:1 and Lc 30, just legible\n") || !strings.Contains(errb, "relmu build "+deus+" --all") {
 		t.Fatalf("summary: %d %q %q", code, out, errb)
 	}
 	code, out, errb = runCLI(t, env(), "build", deus, flagRules, rules, "--all")

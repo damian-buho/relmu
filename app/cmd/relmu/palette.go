@@ -119,7 +119,7 @@ func (a *app) buildCmd() *cobra.Command {
 // check picks every tag of theme and reports it, each wider gamut in themes appended with its failures counted.
 func (a *app) check(theme *palette.Theme, themes map[*color.RGBSpace]*palette.Theme, origin string) (*palette.Report, error) {
 	for _, v := range theme.Variants {
-		if err := v.PickAll(theme.Tags()); err != nil {
+		if err := v.PickAll(v.Tags()); err != nil {
 			return nil, badInput(err)
 		}
 		a.log.Debug("variant resolved", "variant", v.Name, "kind", v.Kind, "tags", len(v.Picked()), "adjustments", len(v.Adjustments))

@@ -62,7 +62,7 @@
               "required": ["value"],
               "properties": {
                 "value": { "type": "string", "description": "A colour name, a CSS colour, or mix(a, b, percent-of-b[, srgb|oklab|oklch]), oklab by default." },
-                "serves": { "type": "array", "items": { "type": "string" } }
+                "serves": { "type": "array", "description": "Tags this colour fills beside its own name: vocabulary tags, colours the variant declares, or framework variables css--<property> for the CSS custom property --<property>.", "items": { "type": "string" } }
               }
             }
           },

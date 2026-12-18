@@ -226,7 +226,7 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 // convertFailures counts on stderr the colours below their tier and names the command that shows them; it never fails the run.
 func (a *app) convertFailures(theme *palette.Theme, p *palette.Palette, input string, isPalette bool) error {
 	for _, v := range theme.Variants {
-		if err := v.PickAll(theme.Tags()); err != nil {
+		if err := v.PickAll(v.Tags()); err != nil {
 			return err
 		}
 	}

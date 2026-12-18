@@ -180,6 +180,14 @@ func (t *Theme) loadVariant(name string, spec VariantSpec, base map[string]color
 		return nil, err
 	}
 	declared := spec.Colors
+	known := t.knownTags(base, declared)
+	for _, e := range declared {
+		for _, tag := range e.Value.Serves {
+			if !t.knownTag(known, tag) {
+				return nil, fmt.Errorf("variant %s, colour %s: serves %q, which is not a vocabulary tag, a colour this variant declares, or a css-- framework variable", name, e.Key, tag)
+			}
+		}
+	}
 	var lookup func(ref, own string, seen []string) (color.Color, error)
 	lookup = func(ref, own string, seen []string) (color.Color, error) {
 		if ref != own {
@@ -603,6 +611,24 @@ func (v *Variant) wheel(tag string, h float64) (color.Color, Source, error) {
 	return c, generatedSource(v.toneRef["normal"], h), nil
 }
 
+// Tags lists every tag v answers: the theme’s tags, then each tag its colours serve beyond them, in declaration order.
+func (v *Variant) Tags() []string {
+	out := v.theme.Tags()
+	seen := make(map[string]bool, len(out))
+	for _, tag := range out {
+		seen[tag] = true
+	}
+	for _, name := range v.names {
+		for _, tag := range v.tagsOf[name][1:] {
+			if !seen[tag] {
+				seen[tag] = true
+				out = append(out, tag)
+			}
+		}
+	}
+	return out
+}
+
 // PickAll picks tags in order and returns the first error.
 func (v *Variant) PickAll(tags []string) error {
 	for _, tag := range tags {
@@ -629,10 +655,10 @@ func (v *Variant) Get(tag string) (Picked, bool) {
 	return p, ok
 }
 
-// PickAll picks every tag build resolves (Tags) in every variant and returns the first error.
+// PickAll picks every tag each variant resolves (Variant.Tags) and returns the first error.
 func (t *Theme) PickAll() error {
 	for _, v := range t.Variants {
-		if err := v.PickAll(t.Tags()); err != nil {
+		if err := v.PickAll(v.Tags()); err != nil {
 			return err
 		}
 	}

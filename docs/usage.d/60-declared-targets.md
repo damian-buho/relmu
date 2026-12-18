@@ -39,8 +39,9 @@ text=f7f3eaff
 selection=bb5e30ff
 ```
 
-Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every
-vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which
-picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
+Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every tag
+the variant resolves with its parameterless filters: the vocabulary’s, and each framework variable or extra tag its
+colours serve (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which picks any tag through its fallback
+chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
 ALPHA`, `rgb_csv` (`26,22,15`), `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`; `title` upper-cases each word of a string. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
 `relmu` is reserved for `convert --to relmu`.

@@ -144,7 +144,7 @@ func variantColours(theme *palette.Theme, name string) ([]color.Color, string, e
 		if name != "" && v.Name != name {
 			continue
 		}
-		if err := v.PickAll(theme.Tags()); err != nil {
+		if err := v.PickAll(v.Tags()); err != nil {
 			return nil, "", badInput(err)
 		}
 		seen := map[string]bool{}

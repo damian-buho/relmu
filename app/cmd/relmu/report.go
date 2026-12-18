@@ -101,6 +101,8 @@ func groupLabel(g string) string {
 		return i18n.T("Status")
 	case palette.GroupSyntax:
 		return i18n.T("Code")
+	case palette.GroupFramework:
+		return i18n.T("Framework variables")
 	}
 	return i18n.T("Terminal colours")
 }

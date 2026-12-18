@@ -13,11 +13,11 @@ import (
 	"kiota.ch/damian-buho/relmu/color"
 )
 
-// With the embedded vocabulary, build resolves 80 tags, each once.
+// With the embedded vocabulary, build resolves 82 tags, each once.
 func TestTags_EveryTagOnce(t *testing.T) {
 	th := deusTheme(t)
 	tags := th.Tags()
-	if len(tags) != 80 || tags[0] != "bg-panel" || !slices.Contains(tags, "bg") || !slices.Contains(tags, "diff-added-bg") {
+	if len(tags) != 82 || tags[0] != "bg-darker" || !slices.Contains(tags, "bg") || !slices.Contains(tags, "diff-added-bg") {
 		t.Errorf("%d tags: %v", len(tags), tags)
 	}
 	seen := map[string]bool{}

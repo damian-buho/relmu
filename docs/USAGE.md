@@ -484,7 +484,9 @@ pairs:
 - `colors`: any CSS colour. `relmu fmt` rewrites them as `oklch()`.
 - `variants`: each declares `kind: dark` or `light`, a `tone` and its colours in order. A value is a colour name, a
   CSS colour or `mix(a, b, percent-of-b[, srgb|oklab|oklch])`, `oklab` by default. A colour serves its own name and
-  every tag in `serves`; the first colour to claim a tag owns it.
+  every tag in `serves`; the first colour to claim a tag owns it. A `serves` name is a tag of the vocabulary, another
+  colour the variant declares, or a framework variable written `css--<property>`: the CSS custom property
+  `--<property>`, so a Pico scheme’s `css--pico-primary` is `--pico-primary`. Any other name is an error.
 - `tone`: the hue names nothing serves (red, orange, yellow, green, teal, cyan, blue, indigo, purple, magenta, pink,
   and each `bright-` twin) are generated at the lightness and chroma of `normal` and `bright`. Older palettes call it `soul`; relmu
   reads that key as `tone` with a warning until a later release.
@@ -498,7 +500,7 @@ Schemas: `schema/palette-v1.json`, `schema/rule-pack-v1.json`, `schema/config-v1
 
 ### `relmu example`
 
-relmu ships four example palettes, each passing every gate in a dark and a light variant:
+relmu ships seven example palettes, each passing every gate in a dark and a light variant:
 
 | Example | Shows |
 |---|---|
@@ -506,6 +508,9 @@ relmu ships four example palettes, each passing every gate in a dark and a light
 | `paper` | brown ink on cream, a rust accent; its light variant comes first, so it is the default |
 | `meadow` | surfaces mixed from two colours with `mix()` |
 | `beacon` | high contrast: `floors` raised so every text tag reaches WCAG 7:1 |
+| `pico` | Pico CSS’s variables served as tags (`css--pico-primary` and friends) |
+| `bootstrap` | Bootstrap’s CSS variables served as tags |
+| `tailwind` | Tailwind CSS’s theme variables served as tags |
 
 `relmu example` lists them, `relmu example <name>` prints one (`relmu example dusk > my-palette.yaml` to start your
 own), and every command that takes a palette file takes `example:<name>` too: `relmu build example:beacon`,
@@ -723,6 +728,9 @@ from its own colours, and `base10`/`base11` (the darker backgrounds) fall back t
 The formats sharing a suffix (`.json`, `.toml`, `.yaml`) are told apart by their keys. Each slot serves the tags its use implies (a background `bg`,
 ANSI colour 1 `red`, a `keyword` token `keyword`), so an imported theme builds and exports without hand edits. A theme
 that names nothing is named after its file.
+
+A `css` export writes a framework variable tag as its own property, unprefixed: `css--pico-primary` becomes
+`--pico-primary`, while other tags keep the palette prefix (`--deus-bg`).
 
 A swatch file (`aco`, `gpl`) whose swatches are named `bg` and `fg` reads by tag name, as relmu writes it. Any other
 is a plain set of colours: it is tagged as `relmu generate --from-colors` tags one (lightness and hue; each swatch name
@@ -978,9 +986,10 @@ text=f7f3eaff
 selection=bb5e30ff
 ```
 
-Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every
-vocabulary tag with its parameterless filters (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which
-picks any tag through its fallback chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
+Templates see `name`, `slug`, `description`, `author`, `variant`, `variant_slug`, `kind` and `colors`, every tag
+the variant resolves with its parameterless filters: the vocabulary’s, and each framework variable or extra tag its
+colours serve (`{{colors.bg.hex}}` in Mustache). Go templates also get `tag`, which picks any tag through its fallback
+chain, and every colour filter: `hex`, `hex_no_hash`, `hex_upper`, `rgb`, `rgba
 ALPHA`, `rgb_csv` (`26,22,15`), `rgb_float`, `oklch`, `ansi256`, `alpha P`, `lighten P`, `darken P`; `title` upper-cases each word of a string. A template never reads another file, and a variable that does not resolve fails the render in either engine. The name
 `relmu` is reserved for `convert --to relmu`.
 

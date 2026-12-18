@@ -133,6 +133,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   database through `Exporter.Database`; tests pin uutils 0.10.0’s (`testdata/dircolors/`)
 - Hue names and wheel steps are carried tags (report, wheel resolution); generation fills every name not explicitly
   served, so `error` never silently becomes `red`
+- A palette serves a framework variable as `css--<property>`, the CSS custom property `--<property>`
+  (`css--pico-primary`); a serves name must be a vocabulary tag, a colour the variant declares, its `faint-` twin or
+  such a variable, else it is an error. `Variant.Tags` is the theme’s tags plus what its colours serve, so `.colors`,
+  reports, `env` and hooks see them; the `css` exporter writes a framework tag as its property, unprefixed
 - `schema/*.json` are published; each has a test that its properties equal the Go struct’s `yaml` tags
 - Importers live in `format/<name>` (in `import.go` beside an exporter), build through `format.NewPalette` from a
   slot table, claim suffixes (longest wins) and implement `Sniff` when they share one (`.json`). One with an exporter

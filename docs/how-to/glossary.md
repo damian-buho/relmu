@@ -184,7 +184,7 @@ Also: seed, seed color.
 
 ## serves
 
-In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too.
+In a palette, the tags a colour fills beyond the one it is listed under: accent: {value: amber, serves: [yellow]} makes amber the yellow too. A framework variable is written css--<property>, the CSS custom property --<property>: css--pico-primary is --pico-primary.
 
 Also: serve, served.
 

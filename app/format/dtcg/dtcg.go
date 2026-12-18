@@ -89,7 +89,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 		meta = append(meta, member{"variant", v.Name}, member{"kind", v.Kind})
 		doc = append(doc, member{"$extensions", object{{extension, meta}}})
 		p := &format.Picker{V: v}
-		for _, tag := range t.Tags() {
+		for _, tag := range v.Tags() {
 			doc = append(doc, member{tag, object{{"$type", "color"}, {"$value", value(p.Pick(tag))}}})
 		}
 		if p.Err != nil {

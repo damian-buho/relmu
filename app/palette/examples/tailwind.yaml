@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+---
+version: 1
+name: Tailwind
+description: Dusk’s colours, serving Tailwind CSS’s theme variables.
+author: relmu examples
+colors:
+  night: '#0c0e12'
+  slate: '#171a20'
+  steel: '#50545d'
+  mist: '#9fa3ad'
+  snow: '#fbfaff'
+  haze: '#93a3c8'
+  frost: '#c7d7ff'
+  dawn: '#fdfbff'
+  cloud: '#ecedf6'
+  ink: '#2f323b'
+  denim: '#4a5f8b'
+  navy: '#374c78'
+variants:
+  dark:
+    kind: dark
+    tone: {normal: haze, bright: frost}
+    colors:
+      bg: {value: night, serves: [css--color-background, css--color-primary-foreground]}
+      bg-panel: {value: '#111318', serves: [css--color-card]}
+      bg-element: {value: slate, serves: [css--color-muted]}
+      bg-line: {value: 'mix(night, steel, 12)'}
+      bg-selection: {value: '#22262e'}
+      fg: {value: snow, serves: [css--color-foreground]}
+      fg-muted: {value: mist, serves: [css--color-muted-foreground]}
+      fg-faint: {value: '#7f838d'}
+      border: {value: steel, serves: [css--color-border, css--color-input]}
+      accent: {value: haze, serves: [blue, css--color-primary, css--color-ring]}
+      error: {value: '#ff7b6e', serves: [diff-removed, css--color-destructive, css--color-error]}
+      warning: {value: 'oklch(82.5% 0.0571 85)', serves: [css--color-warning]}
+      success: {value: 'oklch(77.5% 0.0571 145)', serves: [diff-added, css--color-success]}
+  light:
+    kind: light
+    tone: {normal: denim, bright: navy}
+    colors:
+      bg: {value: dawn, serves: [css--color-background, css--color-primary-foreground]}
+      bg-panel: {value: '#f2f3fb', serves: [css--color-card]}
+      bg-element: {value: cloud, serves: [css--color-muted]}
+      bg-line: {value: '#e6e8f1'}
+      bg-selection: {value: '#dfe2ed'}
+      fg: {value: ink, serves: [css--color-foreground]}
+      fg-muted: {value: '#5b5f68', serves: [css--color-muted-foreground]}
+      fg-faint: {value: '#777b84'}
+      border: {value: '#aeb2bc', serves: [css--color-border, css--color-input]}
+      accent: {value: denim, serves: [blue, css--color-primary, css--color-ring]}
+      error: {value: '#bb1b1b', serves: [diff-removed, css--color-destructive, css--color-error]}
+      warning: {value: 'oklch(50% 0.0757 85)', serves: [css--color-warning]}
+      success: {value: 'oklch(50% 0.0757 145)', serves: [diff-added, css--color-success]}
+pairs:
+  - {fg: fg, bg: bg-selection, tier: text}

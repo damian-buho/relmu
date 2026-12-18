@@ -62,7 +62,7 @@ func (f Format) Export(t *palette.Theme) (map[string][]byte, error) {
 	for _, v := range t.Variants {
 		p := &format.Picker{V: v}
 		var es []entry
-		for _, tag := range t.Tags() {
+		for _, tag := range v.Tags() {
 			es = append(es, entry{tag, p.Pick(tag)})
 		}
 		if p.Err != nil {

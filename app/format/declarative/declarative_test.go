@@ -16,6 +16,8 @@ import (
 	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/internal/deustest"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 )
 
 // files builds a targets directory from path → content pairs.
@@ -83,6 +85,58 @@ func TestExport_BothEngines(t *testing.T) {
 		want = " " + v.Kind + " bg=" + strings.TrimPrefix(hexOf(t, theme, v.Name, "bg"), "#") + " fg-faint=" + hexOf(t, theme, v.Name, "fg-faint")
 		if !strings.HasSuffix(css, want) {
 			t.Errorf("%s css = %q, want suffix %q", v.Name, css, want)
+		}
+	}
+}
+
+// frameworkTheme serves a css-- variable, which deustest’s Deus does not.
+func frameworkTheme(t *testing.T) *palette.Theme {
+	t.Helper()
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Parse([]byte(`version: 1
+name: apps
+colors: {ink: '#101010', paper: '#f0f0f0'}
+variants:
+  dark:
+    kind: dark
+    tone: {normal: paper, bright: paper}
+    colors:
+      bg: {value: ink}
+      bg-line: {value: ink}
+      fg: {value: paper}
+      accent: {value: paper, serves: [css--pico-primary]}
+`), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return th
+}
+
+// A served framework variable reaches .colors in both engines, and tag too.
+func TestExport_FrameworkTag(t *testing.T) {
+	dir := files(
+		"f.yaml", "version: 1\nname: f\nartifacts:\n  - {file: f.txt, template: f.tmpl}\n  - {file: fm.txt, template: f.mustache}\n",
+		"f.tmpl", `{{index .colors "css--pico-primary" "hex"}} {{tag "css--pico-primary" | hex}}`,
+		"f.mustache", "{{colors.css--pico-primary.hex}}",
+	)
+	out, err := one(t, dir, "f").Export(frameworkTheme(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for file, want := range map[string]string{"f.txt": "#f0f0f0 #f0f0f0", "fm.txt": "#f0f0f0"} {
+		if got := string(out[file]); got != want {
+			t.Errorf("%s = %q, want %q", file, got, want)
 		}
 	}
 }

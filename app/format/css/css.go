@@ -64,7 +64,7 @@ type prop struct {
 	c    color.Color
 }
 
-// Export renders every tag the theme resolves, in the theme’s tag order.
+// Export renders every tag each variant resolves, in its tag order; a css-- framework variable keeps its property name, unprefixed.
 func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	slug := template.Slug(t.Name)
 	prefix := slug
@@ -74,7 +74,6 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	if prefix != "" {
 		prefix += "-"
 	}
-	tags := t.Tags()
 	var blocks []block
 	props := map[string][]prop{}
 	for _, v := range t.Variants {
@@ -82,8 +81,12 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			return nil, fmt.Errorf("%s: variant name %q holds a quote or backslash", formatName, v.Name)
 		}
 		p := &format.Picker{V: v}
-		for _, tag := range tags {
-			props[v.Name] = append(props[v.Name], prop{"--" + prefix + tag, p.Pick(tag)})
+		for _, tag := range v.Tags() {
+			name := "--" + prefix + tag
+			if property, ok := palette.CSSProperty(tag); ok {
+				name = property
+			}
+			props[v.Name] = append(props[v.Name], prop{name, p.Pick(tag)})
 		}
 		if p.Err != nil {
 			return nil, fmt.Errorf("%s: %w", formatName, p.Err)
