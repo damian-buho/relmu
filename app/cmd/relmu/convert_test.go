@@ -300,17 +300,13 @@ func TestConvert_BelowTierReason(t *testing.T) {
 	}
 }
 
-// A palette name that would write outside --output is a usage error, not a bug.
-func TestConvert_NameOutsideOutputIsUsage(t *testing.T) {
-	dir := t.TempDir()
-	in := filepath.Join(dir, "evil.yaml")
-	body := "version: 1\nname: ../../evil\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, tone: {normal: s, bright: s}, colors: {}}\n"
-	if err := os.WriteFile(in, []byte(body), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	code, _, errb := runCLI(t, env(), cmdConvert, in, flagTo, relmuFormat, "--output", t.TempDir(), flagRules, t.TempDir())
-	if code != exitUsage || !strings.Contains(errb, "leaves") || strings.Contains(errb, "issues") {
-		t.Errorf("%d %q", code, errb)
+// A file name that would write outside --output is a usage error, not a bug.
+func TestWriteConverted_NameOutsideOutputIsUsage(t *testing.T) {
+	a := newApp(nil, &bytes.Buffer{}, &bytes.Buffer{}, env())
+	err := a.writeConverted(map[string][]byte{"../../evil.yaml": []byte("x")}, t.TempDir(), false)
+	var ee *exitError
+	if !errors.As(err, &ee) || ee.code != exitUsage || !strings.Contains(err.Error(), "leaves") {
+		t.Errorf("err = %v", err)
 	}
 }
 
@@ -334,5 +330,27 @@ func TestWriteConverted_BinaryRefusesTerminal(t *testing.T) {
 	out.Reset()
 	if err := a.writeConverted(map[string][]byte{"x.aco": {0, 1, 0, 0}}, "", false); err != nil || out.Len() != 4 {
 		t.Fatalf("pipe: %v %q", err, out.Bytes())
+	}
+}
+
+// --to relmu names its file after the slugged palette name.
+func TestConvert_RelmuFileNameIsSlugged(t *testing.T) {
+	dusk, ok, err := examples.Ref(duskRef)
+	if !ok || err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	in := filepath.Join(dir, "in.yaml")
+	body := strings.Replace(string(dusk), "name: Dusk", "name: Golden Rod", 1)
+	if err := os.WriteFile(in, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out := t.TempDir()
+	code, _, errb := runCLI(t, env(), cmdConvert, in, flagTo, relmuFormat, "--output", out, flagRules, t.TempDir(), "--quiet")
+	if code != exitOK {
+		t.Fatalf("%d %q", code, errb)
+	}
+	if _, err := os.Stat(filepath.Join(out, "golden-rod.yaml")); err != nil {
+		t.Error(err)
 	}
 }

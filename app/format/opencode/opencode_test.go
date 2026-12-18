@@ -24,3 +24,16 @@ func TestOpenCode_Deus(t *testing.T) {
 	}
 	deustest.Golden(t, "opencode", files, *update)
 }
+
+// The file name is the slugged palette name, so a space never reaches the path.
+func TestOpenCode_FileNameIsSlugged(t *testing.T) {
+	th := deustest.Theme(t)
+	th.Name = "Golden Rod"
+	files, err := Exporter{}.Export(th)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := files["golden-rod.json"]; !ok || len(files) != 1 {
+		t.Errorf("got %d files, want golden-rod.json", len(files))
+	}
+}

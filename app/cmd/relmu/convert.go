@@ -26,6 +26,7 @@ import (
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/palette/examples"
 	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/template"
 )
 
 // relmuFormat is the --to name of relmu’s own palette YAML.
@@ -207,7 +208,7 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 		enc := yaml.NewEncoder(&out)
 		enc.SetIndent(2)
 		err := errors.Join(enc.Encode(p), enc.Close())
-		return map[string][]byte{p.Name + ".yaml": out.Bytes()}, err
+		return map[string][]byte{template.Slug(p.Name) + ".yaml": out.Bytes()}, err
 	}
 	e, err := reg.Exporter(to)
 	if err != nil {

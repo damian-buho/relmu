@@ -134,3 +134,21 @@ func TestExport_LogsNothingByDefault(t *testing.T) {
 		t.Errorf("logged %q at the default level", buf.String())
 	}
 }
+
+// The file name is the slugged palette name; the header keeps the display name.
+func TestExport_FileNameIsSlugged(t *testing.T) {
+	db := func() ([]byte, error) { return []byte("DIR " + boldBlue + "\n"), nil }
+	th := deustest.Theme(t)
+	th.Name = "Golden Rod"
+	files, err := Exporter{Database: db}.Export(th)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, ok := files["golden-rod.dircolors"]
+	if !ok || len(files) != 1 {
+		t.Fatalf("got %d files, want golden-rod.dircolors", len(files))
+	}
+	if !strings.Contains(string(data), "# Golden Rod:") {
+		t.Errorf("display name lost: %q", data)
+	}
+}

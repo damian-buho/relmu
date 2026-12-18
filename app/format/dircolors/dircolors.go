@@ -18,6 +18,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/template"
 	"kiota.ch/damian-buho/relmu/contrast"
 )
 
@@ -99,7 +100,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 	if len(short) > 0 {
 		return nil, belowTierError(short)
 	}
-	return map[string][]byte{strings.ToLower(t.Name) + ".dircolors": []byte(strings.Join(out, "\n") + "\n")}, nil
+	return map[string][]byte{template.Slug(t.Name) + ".dircolors": []byte(strings.Join(out, "\n") + "\n")}, nil
 }
 
 // belowTier is the export refusal: its message groups the failing styles and it maps to exit 4.

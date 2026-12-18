@@ -109,3 +109,22 @@ func TestGenerate_Errors(t *testing.T) {
 		}
 	}
 }
+
+// A palette name is slugged for the file; the palette inside keeps the name.
+func TestGenerate_FileNameIsSlugged(t *testing.T) {
+	for name, file := range map[string]string{"My Palette": "my-palette.yaml", "a/b": "ab.yaml", "../../evil": "evil.yaml"} {
+		dir := t.TempDir()
+		code, _, errb := runCLI(t, env(), cmdGenerate, flagFromColor, seedHex, "--name", name, "--output", dir, flagRules, t.TempDir())
+		if code != exitOK {
+			t.Errorf("%s: %d %q", name, code, errb)
+			continue
+		}
+		p, err := palette.Load(filepath.Join(dir, file))
+		if err != nil || p.Name != name {
+			t.Errorf("%s: %v %v", name, p, err)
+		}
+		if _, err := os.Stat(filepath.Join(dir, "a")); err == nil {
+			t.Errorf("%s wrote a nested directory", name)
+		}
+	}
+}

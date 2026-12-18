@@ -24,6 +24,7 @@ import (
 	"kiota.ch/damian-buho/relmu/app/generate"
 	"kiota.ch/damian-buho/relmu/app/internal/i18n"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/template"
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -132,7 +133,7 @@ func (a *app) generateCmd() *cobra.Command {
 				a.showGenerated(report)
 				return nil
 			}
-			return a.writeConverted(map[string][]byte{report.Name + ".yaml": out}, outDir, force)
+			return a.writeConverted(map[string][]byte{template.Slug(report.Name) + ".yaml": out}, outDir, force)
 		},
 	}
 	cmd.Flags().StringVar(&fromColor, "from-color", "", i18n.T("seed `colour`, any CSS colour"))

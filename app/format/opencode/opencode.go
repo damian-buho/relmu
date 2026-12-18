@@ -12,6 +12,7 @@ import (
 
 	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/template"
 )
 
 //go:embed table.json
@@ -57,7 +58,7 @@ func (Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 			return nil, p.Err
 		}
 	}
-	return map[string][]byte{strings.ToLower(t.Name) + ".json": []byte(b.String())}, nil
+	return map[string][]byte{template.Slug(t.Name) + ".json": []byte(b.String())}, nil
 }
 
 func comma(i, n int) string {
