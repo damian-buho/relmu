@@ -372,6 +372,22 @@ func TestSpread_LeavesDeclaredAndFaithful(t *testing.T) {
 	}
 }
 
+// A spread writes through to the pick cache: a tag picked before the spread answers the new colour.
+func TestSpread_WriteBackKeepsPicks(t *testing.T) {
+	v := &Variant{
+		colors: map[string]color.Color{"teal": color.MustParse("#111111")},
+		served: map[string]string{"teal": "teal"},
+		picked: map[string]Picked{"teal": {Color: color.MustParse("#222222")}},
+	}
+	if got := v.pickedColor("teal").Hex(); got != "#222222" {
+		t.Errorf("pickedColor = %s, want the picked #222222", got)
+	}
+	v.setColor("teal", color.MustParse("#333333"))
+	if c, p := v.colors["teal"].Hex(), v.picked["teal"].Color.Hex(); c != "#333333" || p != "#333333" {
+		t.Errorf("after setColor: colour %s, pick %s, want #333333", c, p)
+	}
+}
+
 // The Markdown report marks a hue pair the distinctness gate fails, as --format json does, and leaves a passing one bare.
 func TestReport_MarkdownFlagsIndistinctHues(t *testing.T) {
 	r := &Report{Name: "t", Variants: []VariantReport{{Name: "dark", Closest: []HuePair{

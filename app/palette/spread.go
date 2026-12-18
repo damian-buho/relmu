@@ -70,6 +70,15 @@ func (v *Variant) spread() error {
 	if v.theme.faithful || len(v.theme.spreading()) == 0 {
 		return nil
 	}
+	// Pick every pair side first: a pair fix moves lightness, and the spread must measure the moved colour.
+	// A tag that does not resolve is left to the build’s own report.
+	for _, p := range v.theme.Pairs {
+		for _, tag := range []string{p.FG, p.BG} {
+			if _, err := v.Pick(tag); err != nil {
+				v.theme.log.Debug("pair side does not resolve before the spread", "variant", v.Name, "tag", tag, "error", err)
+			}
+		}
+	}
 	pairs := v.theme.huePairs()
 	for round := range spreadRounds {
 		moved := false
@@ -91,7 +100,7 @@ func (v *Variant) spread() error {
 // spreadPair raises both generated members of a failing pair by the smallest chroma that clears the most gates.
 func (v *Variant) spreadPair(p [2]string) (bool, error) {
 	name := [2]string{v.served[p[0]], v.served[p[1]]}
-	cur := [2]color.Color{v.colors[name[0]], v.colors[name[1]]}
+	cur := [2]color.Color{v.pickedColor(p[0]), v.pickedColor(p[1])}
 	base, err := v.theme.failing(cur[0], cur[1])
 	if err != nil || base == 0 {
 		return false, err
@@ -144,7 +153,32 @@ func (v *Variant) spreadPair(p [2]string) (bool, error) {
 		n.Note = fmt.Sprintf(" (chroma %.3f → %.3f)", cur[i].C, c.C)
 		v.Adjustments = append(v.Adjustments, n)
 		v.theme.log.Info("hue spread", "variant", v.Name, "tag", name[i], "from", cur[i].Hex(), "to", c.Hex(), "apart_from", p[1-i])
-		v.colors[name[i]] = c
+		v.setColor(name[i], c)
 	}
 	return true, nil
+}
+
+// pickedColor is the colour a tag answers now: its pick after any pair fix, else the served colour.
+func (v *Variant) pickedColor(tag string) color.Color {
+	if p, ok := v.picked[tag]; ok {
+		return p.Color
+	}
+	if n, ok := v.served[tag]; ok {
+		return v.colors[n]
+	}
+	return v.colors[tag]
+}
+
+// setColor changes a served colour and every picked tag that answers it, so no pick keeps the old one.
+func (v *Variant) setColor(name string, c color.Color) {
+	v.colors[name] = c
+	for tag, n := range v.served {
+		if n != name {
+			continue
+		}
+		if p, ok := v.picked[tag]; ok {
+			p.Color = c
+			v.picked[tag] = p
+		}
+	}
 }
