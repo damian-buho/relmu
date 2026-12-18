@@ -26,6 +26,8 @@ relmu glossary <word> dice más.
 Ejemplos:
   # tematiza kitty y Zed con tu paleta
   relmu use ember.yaml --for kitty,zed --yes
+  # aplicar el tema a cada aplicación encontrada aquí
+  relmu use example:dusk --for all --yes
   # empieza desde un ejemplo: copiado para editar y luego usado
   relmu use example:dusk --for ghostty --yes
   # cambia a la variante clara
@@ -42,7 +44,7 @@ Uso:
 
 Opciones:
   -n, --dry-run             di qué se escribiría y cambiaría, sin cambiar nada
-      --for apps            las apps a añadir y cambiar, separadas por comas (por defecto: preguntar entre las aplicaciones encontradas)
+      --for apps            las apps que añadir y cambiar, separadas por comas, o all para cada aplicación encontrada aquí (por defecto: preguntar entre las encontradas)
   -f, --force               reemplaza archivos de tema que relmu no escribió, sin preguntar
   -h, --help                muestra esta ayuda
       --rules directorio    directorio de paquetes de reglas (por defecto $XDG_CONFIG_HOME/relmu/rules)

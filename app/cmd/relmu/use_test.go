@@ -139,6 +139,33 @@ func TestUse_BelowTierWritesNothing(t *testing.T) {
 	}
 }
 
+// --for all themes every app found here and creates nothing for the others; none found is a usage error.
+func TestUse_ForAll(t *testing.T) {
+	getenv, home := useEnv(t)
+	for _, name := range []string{"kitty", "zed"} {
+		if err := os.WriteFile(filepath.Join(getenv("PATH"), name), nil, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	code, _, errb := runCLI(t, getenv, "use", duskRef, flagFor, "all", "--yes", flagRules, t.TempDir())
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, errb)
+	}
+	for _, dir := range []string{"kitty", "zed"} {
+		if _, err := os.Stat(filepath.Join(home, ".config", dir)); err != nil {
+			t.Errorf("%s not themed: %v", dir, err)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(home, ".config", "helix")); !os.IsNotExist(err) {
+		t.Errorf("helix not found, yet written: %v", err)
+	}
+	empty, _ := useEnv(t)
+	code, _, errb = runCLI(t, empty, "use", duskRef, flagFor, "all", "--yes", flagRules, t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "found none") {
+		t.Errorf("none found: %d %s", code, errb)
+	}
+}
+
 // markLine replaces the marked line, or appends marker and line after a blank line.
 func TestMarkLine(t *testing.T) {
 	for in, want := range map[string]string{

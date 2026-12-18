@@ -1186,9 +1186,6 @@ msgstr "кожна стаття як JSON, для інших інструмен�
 msgid "every flag and example of build"
 msgstr "кожен прапорець і приклад build"
 
-msgid "every pack with its version, licence and contents"
-msgstr "кожен пакет із його версією, ліцензією та вмістом"
-
 msgid "every variable as JSON"
 msgstr "кожна змінна як JSON"
 
@@ -1786,9 +1783,6 @@ msgstr "чорний термінала, поширене тло"
 msgid "text"
 msgstr "текст"
 
-msgid "the `apps` to add and switch, comma-separated (default: ask among the apps found)"
-msgstr "`apps` для додавання й перемикання, через кому (типово: запитати серед знайдених застосунків)"
-
 msgid "the `shell` syntax: sh or fish"
 msgstr "синтаксис `shell`: sh або fish"
 
@@ -1989,3 +1983,12 @@ msgstr "Далі перемикає кожен застосунок на пер�
 
 msgid "no config yet"
 msgstr "ще без конфігурації"
+
+msgid "every pack with its licence and contents"
+msgstr "кожен пакет із його ліцензією та вмістом"
+
+msgid "the `apps` to add and switch, comma-separated, or all for every app found here (default: ask among the apps found)"
+msgstr "`apps`, які додати й перемкнути, через кому, або all для кожного знайденого тут застосунку (типово: запитати серед знайдених)"
+
+msgid "theme every app found here"
+msgstr "оформити кожен знайдений тут застосунок"

@@ -54,6 +54,7 @@ func (a *app) useCmd() *cobra.Command {
 			i18n.T("Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine, in table order (terminals, editors, graphics, shells), marking the ones with no config directory yet."),
 		Example: exampleLines(
 			i18n.T("theme kitty and Zed with your palette"), "relmu use ember.yaml --for kitty,zed --yes",
+			i18n.T("theme every app found here"), "relmu use example:dusk --for all --yes",
 			i18n.T("start from an example: copied to edit, then used"), "relmu use example:dusk --for ghostty --yes",
 			i18n.T("switch to the light variant"), "relmu use ember.yaml --for kitty --variant light --yes",
 			i18n.T("show what would change, change nothing"), "relmu use ember.yaml --for kitty,zed --dry-run",
@@ -64,7 +65,7 @@ func (a *app) useCmd() *cobra.Command {
 			return a.use(cmd.Context(), args[0], o)
 		},
 	}
-	cmd.Flags().StringSliceVar(&o.apps, "for", nil, i18n.T("the `apps` to add and switch, comma-separated (default: ask among the apps found)"))
+	cmd.Flags().StringSliceVar(&o.apps, "for", nil, i18n.T("the `apps` to add and switch, comma-separated, or all for every app found here (default: ask among the apps found)"))
 	cmd.Flags().StringVar(&o.variant, "variant", "", i18n.T("the `variant` apps switch to (default: the first)"))
 	cmd.Flags().BoolVarP(&o.yes, "yes", "y", false, i18n.T("switch the apps without asking"))
 	cmd.Flags().BoolVarP(&o.dryRun, "dry-run", "n", false, i18n.T("say what would be written and switched, change nothing"))
@@ -189,6 +190,9 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 	return a.switchApps(ctx, apps, plans, active, o)
 }
 
+// allApps is the --for value that picks every app found here.
+const allApps = "all"
+
 // chooseApps resolves --for, or asks among the apps found here on a terminal; off one it is a usage error listing them.
 func (a *app) chooseApps(ctx context.Context, known []format.App, names []string) ([]format.App, error) {
 	byName := map[string]format.App{}
@@ -197,6 +201,13 @@ func (a *app) chooseApps(ctx context.Context, known []format.App, names []string
 	}
 	found := foundApps(known, a.getenv)
 	a.log.Debug("apps", "known", len(known), "found", appNames(found), "asked", names)
+	if slices.ContainsFunc(names, func(n string) bool { return strings.TrimSpace(n) == allApps }) {
+		if len(found) == 0 {
+			return nil, usageErr("Name the apps to theme with --for; relmu found none of %s here.", strings.Join(slices.Sorted(maps.Keys(byName)), ", "))
+		}
+		names = append(appNames(found), slices.DeleteFunc(slices.Clone(names), func(n string) bool { return strings.TrimSpace(n) == allApps })...)
+		a.log.Debug("apps expanded", "all", len(found), "asked", names)
+	}
 	if len(names) == 0 {
 		if !a.canPrompt() {
 			if len(found) == 0 {

@@ -26,21 +26,20 @@ holding `.relmu/`; a pack name found in two places is an error naming both. Cont
 
 ```yaml
 # ~/.local/share/relmu/packs/kitty-extras/pack.yaml
-schema: 1
+version: 1
 name: kitty-extras
-version: 1.0.0
 licence: MIT
 homepage: https://example.org/kitty-extras
 ```
 
 ### `relmu pack list`
 
-Lists each pack with its version, licence, contents and directory; `--quiet` prints only the names, `--format json` all of it.
+Lists each pack with its licence, contents and directory; `--quiet` prints only the names, `--format json` all of it.
 With no pack it names the directories it searched.
 
 ```console
 $ relmu pack list
-kitty-extras 1.0.0 (MIT)  targets 1, rules 0, names 0, palettes 1
+kitty-extras (MIT)  targets 1, rules 0, names 0, palettes 1
   /home/me/.local/share/relmu/packs/kitty-extras
 ```
 

@@ -40,7 +40,7 @@ func packEnv(t *testing.T) (func(string) string, string) {
 	t.Helper()
 	data := t.TempDir()
 	dir := filepath.Join(data, "relmu", "packs", "extras")
-	putFile(t, dir, "pack.yaml", "schema: 1\nname: extras\nversion: 0.1.0\nlicence: MIT\n")
+	putFile(t, dir, "pack.yaml", "version: 1\nname: extras\nlicence: MIT\n")
 	putFile(t, dir, "targets/bg.yaml", "version: 1\nname: bg\nartifacts:\n  - {file: bg.txt, template: bg.mustache}\n")
 	putFile(t, dir, "targets/bg.mustache", "{{name}} {{colors.bg.hex}}\n")
 	putFile(t, dir, "rules/mine.yaml", "version: 1\nname: mine\nsource: {citation: x}\nmetrics: {wcag: 'wcag(fg, bg)'}\n")
@@ -52,7 +52,7 @@ func TestPacks_List(t *testing.T) {
 	t.Chdir(t.TempDir())
 	getenv, dir := packEnv(t)
 	code, out, errb := runCLI(t, getenv, "pack", "list")
-	want := "extras 0.1.0 (MIT)  targets 1, rules 1, names 0, palettes 0\n  " + dir + "\n"
+	want := "extras (MIT)  targets 1, rules 1, names 0, palettes 0\n  " + dir + "\n"
 	if code != exitOK || out != want || errb != "" {
 		t.Errorf("text: %d %q %q", code, out, errb)
 	}
@@ -120,7 +120,7 @@ func TestPacks_ProjectRoot(t *testing.T) {
 	project := t.TempDir()
 	t.Chdir(project)
 	getenv, dir := packEnv(t)
-	putFile(t, project, ".relmu/packs/local/pack.yaml", "schema: 1\nname: extras\nversion: 0.2.0\nlicence: MIT\n")
+	putFile(t, project, ".relmu/packs/local/pack.yaml", "version: 1\nname: extras\nlicence: MIT\n")
 	code, _, errb := runCLI(t, getenv, "pack", "list")
 	if code != exitFile || !strings.Contains(errb, dir) || !strings.Contains(errb, filepath.Join(project, ".relmu", "packs", "local")) {
 		t.Errorf("clash: %d %q", code, errb)
@@ -203,7 +203,7 @@ func TestPacks_CheckNamedSets(t *testing.T) {
 // The project root is the nearest ancestor holding .relmu, so packs are found from a subdirectory.
 func TestPacks_ProjectAncestor(t *testing.T) {
 	project := t.TempDir()
-	putFile(t, project, ".relmu/packs/local/pack.yaml", "schema: 1\nname: local\nversion: 0.1.0\nlicence: MIT\n")
+	putFile(t, project, ".relmu/packs/local/pack.yaml", "version: 1\nname: local\nlicence: MIT\n")
 	sub := filepath.Join(project, "a", "b")
 	if err := os.MkdirAll(sub, 0o750); err != nil {
 		t.Fatal(err)

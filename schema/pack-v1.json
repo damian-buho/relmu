@@ -5,11 +5,10 @@
   "description": "pack.yaml: the manifest of a pack, a directory bundling targets/, rules/, names/ and palettes/. Packs are found in $XDG_CONFIG_HOME/relmu/packs, $XDG_DATA_HOME/relmu/packs and the project’s .relmu/packs; a name found twice is an error.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "name", "version", "licence"],
+  "required": ["version", "name", "licence"],
   "properties": {
-    "schema": { "const": 1, "description": "Schema version of this file." },
+    "version": { "const": 1, "description": "Schema version of this file." },
     "name": { "type": "string", "minLength": 1, "description": "Pack name, unique across every search root." },
-    "version": { "type": "string", "minLength": 1, "description": "The pack’s own version, such as 1.2.0." },
     "licence": { "type": "string", "minLength": 1, "description": "SPDX licence expression of the pack’s content." },
     "homepage": { "type": "string", "format": "uri" },
     "description": { "type": "string" }

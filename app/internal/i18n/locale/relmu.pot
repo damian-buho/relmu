@@ -1189,7 +1189,7 @@ msgstr ""
 msgid "every flag and example of build"
 msgstr ""
 
-msgid "every pack with its version, licence and contents"
+msgid "every pack with its licence and contents"
 msgstr ""
 
 msgid "every variable as JSON"
@@ -1804,7 +1804,7 @@ msgstr ""
 msgid "text"
 msgstr ""
 
-msgid "the `apps` to add and switch, comma-separated (default: ask among the apps found)"
+msgid "the `apps` to add and switch, comma-separated, or all for every app found here (default: ask among the apps found)"
 msgstr ""
 
 msgid "the `shell` syntax: sh or fish"
@@ -1862,6 +1862,9 @@ msgid "the same through help, by another spelling"
 msgstr ""
 
 msgid "the same to the eye"
+msgstr ""
+
+msgid "theme every app found here"
 msgstr ""
 
 msgid "theme every app the host config lists"

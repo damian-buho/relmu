@@ -67,7 +67,7 @@ func (a *app) packListCmd() *cobra.Command {
 		Use:   "list",
 		Short: i18n.T("List the packs relmu finds and where each comes from"),
 		Example: exampleLines(
-			i18n.T("every pack with its version, licence and contents"), "relmu pack list",
+			i18n.T("every pack with its licence and contents"), "relmu pack list",
 			i18n.T("the same as JSON, for scripts"), "relmu pack list --format json",
 			i18n.T("pack names only"), "relmu pack list --quiet"),
 		Args: cobra.NoArgs,
@@ -102,7 +102,7 @@ func (a *app) packCheckCmd() *cobra.Command {
 	}
 }
 
-// listPacks prints each pack with its version, licence, contents and directory, or where relmu searched when there is none.
+// listPacks prints each pack with its licence, contents and directory, or where relmu searched when there is none.
 func (a *app) listPacks(found []pack.Pack) error {
 	type listed struct {
 		pack.Pack
@@ -134,7 +134,7 @@ func (a *app) listPacks(found []pack.Pack) error {
 		for _, k := range pack.Kinds {
 			counts = append(counts, fmt.Sprintf("%s %d", k, p.Contents[k]))
 		}
-		fmt.Fprintf(a.stdout, "%s %s (%s)  %s\n  %s\n", p.Name, p.Version, p.Licence, strings.Join(counts, ", "), p.Dir)
+		fmt.Fprintf(a.stdout, "%s (%s)  %s\n  %s\n", p.Name, p.Licence, strings.Join(counts, ", "), p.Dir)
 	}
 	return nil
 }

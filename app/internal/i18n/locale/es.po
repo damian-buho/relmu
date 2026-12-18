@@ -1179,9 +1179,6 @@ msgstr "cada entrada como JSON, para otras herramientas"
 msgid "every flag and example of build"
 msgstr "cada flag y ejemplo de build"
 
-msgid "every pack with its version, licence and contents"
-msgstr "cada paquete con su versión, licencia y contenido"
-
 msgid "every variable as JSON"
 msgstr "cada variable como JSON"
 
@@ -1779,9 +1776,6 @@ msgstr "negro de terminal, un fondo común"
 msgid "text"
 msgstr "texto"
 
-msgid "the `apps` to add and switch, comma-separated (default: ask among the apps found)"
-msgstr "las `apps` a añadir y cambiar, separadas por comas (por defecto: preguntar entre las aplicaciones encontradas)"
-
 msgid "the `shell` syntax: sh or fish"
 msgstr "la sintaxis de `shell`: sh o fish"
 
@@ -1982,3 +1976,12 @@ msgstr "Luego cambia cada aplicación a la primera variante, o a --variant; las 
 
 msgid "no config yet"
 msgstr "sin configurar aún"
+
+msgid "every pack with its licence and contents"
+msgstr "cada paquete con su licencia y contenido"
+
+msgid "the `apps` to add and switch, comma-separated, or all for every app found here (default: ask among the apps found)"
+msgstr "las `apps` que añadir y cambiar, separadas por comas, o all para cada aplicación encontrada aquí (por defecto: preguntar entre las encontradas)"
+
+msgid "theme every app found here"
+msgstr "aplicar el tema a cada aplicación encontrada aquí"

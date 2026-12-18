@@ -26,6 +26,8 @@ relmu glossary <word> says more.
 Examples:
   # theme kitty and Zed with your palette
   relmu use ember.yaml --for kitty,zed --yes
+  # theme every app found here
+  relmu use example:dusk --for all --yes
   # start from an example: copied to edit, then used
   relmu use example:dusk --for ghostty --yes
   # switch to the light variant
@@ -42,7 +44,7 @@ Usage:
 
 Flags:
   -n, --dry-run            say what would be written and switched, change nothing
-      --for apps           the apps to add and switch, comma-separated (default: ask among the apps found)
+      --for apps           the apps to add and switch, comma-separated, or all for every app found here (default: ask among the apps found)
   -f, --force              replace theme files relmu did not write, without asking
   -h, --help               show this help
       --rules directory    rule pack directory (default $XDG_CONFIG_HOME/relmu/rules)
