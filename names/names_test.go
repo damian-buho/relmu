@@ -100,3 +100,15 @@ func TestLoad_ReadsTSVNamedAfterFile(t *testing.T) {
 		t.Fatalf("got %v, %v", sets, err)
 	}
 }
+
+// A broken set names the file it failed in, with the line.
+func TestLoad_BrokenSetNamesTheFile(t *testing.T) {
+	dir := t.TempDir()
+	file := filepath.Join(dir, "demo.tsv")
+	if err := os.WriteFile(file, []byte("name\tcolor\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(dir); err == nil || !strings.Contains(err.Error(), file) || !strings.Contains(err.Error(), "line 1") {
+		t.Fatalf("got %v, want %s line 1", err, file)
+	}
+}

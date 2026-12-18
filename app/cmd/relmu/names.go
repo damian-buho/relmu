@@ -215,6 +215,9 @@ func (a *app) nearestTags(c color.Color, path, variant string, opt palette.Optio
 	return out, nil
 }
 
+// fileError keeps a file’s message but classifies it as a broken file, not the colour inside it.
+type fileError struct{ error }
+
 // namedSets returns the built-in sets, then those in $XDG_DATA_HOME/relmu/names and every pack’s names directory.
 func (a *app) namedSets() ([]*names.Set, error) {
 	found, err := a.packs()
@@ -233,7 +236,7 @@ func (a *app) namedSets() ([]*names.Set, error) {
 	for _, dir := range dirs {
 		loaded, err := names.Load(dir)
 		if err != nil {
-			return nil, badInput(err)
+			return nil, badInput(fileError{err})
 		}
 		for _, s := range loaded {
 			where := filepath.Join(dir, s.ID+names.Ext)

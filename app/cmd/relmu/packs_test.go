@@ -194,6 +194,10 @@ func TestPacks_CheckNamedSets(t *testing.T) {
 	if code, _, errb := runCLI(t, getenv, "pack", "check"); code != exitFile || !strings.Contains(errb, "line 1") {
 		t.Errorf("broken: %d %q", code, errb)
 	}
+	putFile(t, dir, "names/xkcd.tsv", "name\tcolor\n")
+	if code, _, errb := runCLI(t, getenv, "pack", "check"); code != exitFile || !strings.Contains(errb, filepath.Join(dir, "names", "xkcd.tsv")) {
+		t.Errorf("bad colour: %d %q", code, errb)
+	}
 }
 
 // The project root is the nearest ancestor holding .relmu, so packs are found from a subdirectory.

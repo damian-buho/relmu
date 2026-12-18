@@ -128,11 +128,26 @@ func Builtin() []*Set {
 
 // Load reads every `*.tsv` in dir as a set named after its file; a missing dir holds no sets.
 func Load(dir string) ([]*Set, error) {
-	sets, err := loadFS(os.DirFS(dir), ".")
-	if err != nil && !os.IsNotExist(err) {
+	fset := os.DirFS(dir)
+	files, err := fs.Glob(fset, "*"+Ext)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := fs.Stat(fset, "."); err != nil {
+		if os.IsNotExist(err) {
+			return nil, nil
+		}
 		return nil, fmt.Errorf("%s: %w", dir, err)
 	}
-	return sets, nil
+	var sets []*Set
+	for _, f := range files {
+		s, err := loadSet(fset, f)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Join(dir, f), err)
+		}
+		sets = append(sets, s)
+	}
+	return sortSets(sets), nil
 }
 
 func loadFS(fsys fs.FS, dir string) ([]*Set, error) {
@@ -145,18 +160,24 @@ func loadFS(fsys fs.FS, dir string) ([]*Set, error) {
 	}
 	var sets []*Set
 	for _, f := range files {
-		r, err := fsys.Open(f)
+		s, err := loadSet(fsys, f)
 		if err != nil {
-			return nil, err
-		}
-		s, err := Parse(strings.TrimSuffix(filepath.Base(f), Ext), r)
-		_ = r.Close()
-		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("%s: %w", f, err)
 		}
 		sets = append(sets, s)
 	}
 	return sortSets(sets), nil
+}
+
+// loadSet reads one set file as a set named after its file.
+func loadSet(fsys fs.FS, f string) (*Set, error) {
+	r, err := fsys.Open(f)
+	if err != nil {
+		return nil, err
+	}
+	s, err := Parse(strings.TrimSuffix(filepath.Base(f), Ext), r)
+	_ = r.Close()
+	return s, err
 }
 
 func sortSets(sets []*Set) []*Set {
