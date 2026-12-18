@@ -134,11 +134,11 @@ func (a *app) use(ctx context.Context, ref string, o useOpts) error {
 	if err != nil {
 		return badInput(err)
 	}
-	outs, err := a.renderConfig(cfg, cfgPath, dest, o.targetsDir, p, themeIn)
+	outs, err := a.renderConfig(cfg, cfgPath, dest, o.targetsDir, "", p, themeIn)
 	if err != nil {
 		return err
 	}
-	report, err := a.check(theme, themes, dest)
+	report, err := a.check(theme, themes, dest, "")
 	if err != nil {
 		return err
 	}

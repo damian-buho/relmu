@@ -1498,6 +1498,9 @@ msgstr ""
 msgid "one notation per line, tab-separated"
 msgstr ""
 
+msgid "one variant only, dark or light"
+msgstr ""
+
 msgid "only the answer, waiting up to 30 seconds on a slow line"
 msgstr ""
 
@@ -1784,6 +1787,9 @@ msgid "the `shell` syntax: sh or fish"
 msgstr ""
 
 msgid "the `variant` apps switch to (default: the first)"
+msgstr ""
+
+msgid "the `variant` to build: a name, dark or light (default every variant)"
 msgstr ""
 
 msgid "the `variant` to print: a name, dark or light (default the palette’s first)"

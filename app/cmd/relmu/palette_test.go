@@ -51,6 +51,46 @@ func TestBuild_Deus(t *testing.T) {
 	}
 }
 
+// --variant builds one variant only: the report shows it, and targets render it or are skipped.
+func TestBuild_Variant(t *testing.T) {
+	rules := t.TempDir()
+	var r struct {
+		Failures int `json:"failures"`
+		Variants []struct {
+			Name string `json:"name"`
+		} `json:"variants"`
+	}
+	code, out, errb := runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, "light", "--format", "json")
+	if err := json.Unmarshal([]byte(out), &r); code != exitOK || err != nil || len(r.Variants) != 1 || r.Variants[0].Name != "light" {
+		t.Fatalf("light: %d %v %+v %s", code, err, r, errb)
+	}
+	code, out, _ = runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, "dark", "--format", "json")
+	if err := json.Unmarshal([]byte(out), &r); code != exitOK || err != nil || len(r.Variants) != 1 || r.Variants[0].Name != "dark" {
+		t.Fatalf("dark: %d %v %+v", code, err, r)
+	}
+	code, _, errb = runCLI(t, env(), "build", deus, flagRules, rules, flagVariant, "nope")
+	if code != exitFile || !strings.Contains(errb, `no variant "nope"`) {
+		t.Errorf("nope: %d %s", code, errb)
+	}
+}
+
+// --variant renders only that variant: a target asking for another one writes nothing.
+func TestBuild_VariantNarrowsTargets(t *testing.T) {
+	getenv, out := hostConfig(t, `  - {name: both, palette: deus, variant: all, format: jetbrains, output: OUT/icls}
+  - {name: light, palette: deus, variant: light, format: opencode, output: OUT/opencode.json}
+`)
+	code, _, errb := runCLI(t, getenv, "build", deus, flagVocab, vocabFile, flagRules, t.TempDir(), flagVariant, "dark")
+	if code != exitOK {
+		t.Fatalf("%d %s", code, errb)
+	}
+	if got, want := readFile(t, filepath.Join(out, "icls")), readFile(t, "../../testdata/jetbrains/Deus Dark.icls"); got != want {
+		t.Errorf("single-variant target differs from its golden")
+	}
+	if _, err := os.Stat(filepath.Join(out, "opencode.json")); !os.IsNotExist(err) {
+		t.Errorf("light-only target written: %v", err)
+	}
+}
+
 // A target collision is found before the report prints.
 func TestBuild_SaysCollisionBeforeTheReport(t *testing.T) {
 	getenv, _ := hostConfig(t, "  - {name: a, palette: deus, format: opencode, output: OUT/x.json}\n  - {name: b, palette: deus, format: opencode, output: OUT/x.json}\n")

@@ -46,8 +46,8 @@ type built struct {
 	outs   []rendered
 }
 
-// buildPalette reads the palette ref names, resolves and checks it, and renders its host-config targets when targets is set; cfg nil reads the host config.
-func (a *app) buildPalette(ctx context.Context, ref string, targets bool, d engineDirs, cfg *hostconfig.Config) (*built, error) {
+// buildPalette reads the palette ref names, resolves and checks it, and renders its host-config targets when targets is set; variant narrows it to one variant and cfg nil reads the host config.
+func (a *app) buildPalette(ctx context.Context, ref string, targets bool, variant string, d engineDirs, cfg *hostconfig.Config) (*built, error) {
 	file, err := a.palettePath(ref)
 	if err != nil {
 		return nil, err
@@ -59,6 +59,17 @@ func (a *app) buildPalette(ctx context.Context, ref string, targets bool, d engi
 	p, err := a.parsePalette(data, origin)
 	if err != nil {
 		return nil, badInput(err)
+	}
+	only := ""
+	if variant != "" {
+		name, ok := p.VariantNamed(variant)
+		if !ok {
+			if variant == palette.KindDark || variant == palette.KindLight {
+				return nil, badInput(fmt.Errorf("palette %s has no %s variant", p.Name, variant))
+			}
+			return nil, badInput(fmt.Errorf("palette %s has no variant %q (it has %s, or ask for dark or light)", p.Name, variant, strings.Join(p.VariantNames(), ", ")))
+		}
+		only = name
 	}
 	b := &built{origin: origin, p: p}
 	err = a.work(ctx, i18n.Tf("building %s…", origin), func() error {
@@ -79,11 +90,11 @@ func (a *app) buildPalette(ctx context.Context, ref string, targets bool, d engi
 					return err
 				}
 			}
-			if b.outs, err = a.renderConfig(cfg, cfgPath, origin, d.targets, p, themeIn); err != nil {
+			if b.outs, err = a.renderConfig(cfg, cfgPath, origin, d.targets, only, p, themeIn); err != nil {
 				return err
 			}
 		}
-		b.report, err = a.check(theme, themes, origin)
+		b.report, err = a.check(theme, themes, origin, only)
 		return err
 	})
 	return b, err
@@ -134,7 +145,7 @@ func (a *app) applyCmd() *cobra.Command {
 					return interrupted()
 				}
 				ref := cfg.Palettes[n].Path
-				b, err := a.buildPalette(cmd.Context(), ref, true, d, cfg)
+				b, err := a.buildPalette(cmd.Context(), ref, true, "", d, cfg)
 				if err != nil {
 					return fmt.Errorf("palette %s: %w", n, err)
 				}
@@ -313,7 +324,7 @@ func (a *app) envCmd() *cobra.Command {
 				return usageErr("--shell takes sh or fish, not %q.", shell)
 			}
 			a.noProgress = true
-			b, err := a.buildPalette(cmd.Context(), args[0], false, d, nil)
+			b, err := a.buildPalette(cmd.Context(), args[0], false, "", d, nil)
 			if err != nil {
 				return err
 			}

@@ -1500,6 +1500,9 @@ msgstr "sobre blanco"
 msgid "one notation per line, tab-separated"
 msgstr "una notación por línea, separadas por tabulaciones"
 
+msgid "one variant only, dark or light"
+msgstr "una sola variante, oscura o clara"
+
 msgid "only the answer, waiting up to 30 seconds on a slow line"
 msgstr "solo la respuesta, esperando hasta 30 segundos en una línea lenta"
 
@@ -1787,6 +1790,9 @@ msgstr "la sintaxis de `shell`: sh o fish"
 
 msgid "the `variant` apps switch to (default: the first)"
 msgstr "la `variant` a la que cambian las aplicaciones (por defecto: la primera)"
+
+msgid "the `variant` to build: a name, dark or light (default every variant)"
+msgstr "la `variant` a construir: un nombre, dark o light (por defecto, todas las variantes)"
 
 msgid "the `variant` to print: a name, dark or light (default the palette’s first)"
 msgstr "la `variant` a imprimir: un nombre, dark o light (por defecto la primera de la paleta)"

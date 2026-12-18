@@ -41,7 +41,7 @@ const paletteGroup = "palette"
 const lockTries = 5
 
 func (a *app) buildCmd() *cobra.Command {
-	var vocabPath, rulesDir, targetsDir string
+	var vocabPath, rulesDir, targetsDir, variant string
 	var dryRun, all, force bool
 	cmd := &cobra.Command{
 		Use:   "build <palette.yaml>",
@@ -53,6 +53,7 @@ func (a *app) buildCmd() *cobra.Command {
 		Example: exampleLines(
 			i18n.T("is every text of this palette readable?"), "relmu build ember.yaml",
 			i18n.T("try an example palette, no file needed"), "relmu build example:beacon",
+			i18n.T("one variant only, dark or light"), "relmu build ember.yaml --variant dark",
 			i18n.T("the full report: every tag, text on background and adjustment"), "relmu build ember.yaml --all",
 			i18n.T("say which app files would change, write nothing"), "relmu build ember.yaml --dry-run",
 			i18n.T("replace app files relmu did not write, without asking"), "relmu build ember.yaml --force",
@@ -61,7 +62,7 @@ func (a *app) buildCmd() *cobra.Command {
 			i18n.T("with your own rule packs, targets and vocabulary"), "relmu build ember.yaml --rules rules/ --targets targets/ --vocabulary vocabulary.yaml"),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			b, err := a.buildPalette(cmd.Context(), args[0], args[0] != "-", engineDirs{vocabPath, rulesDir, targetsDir}, nil)
+			b, err := a.buildPalette(cmd.Context(), args[0], args[0] != "-", variant, engineDirs{vocabPath, rulesDir, targetsDir}, nil)
 			if err != nil {
 				return err
 			}
@@ -116,14 +117,31 @@ func (a *app) buildCmd() *cobra.Command {
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("render the targets and say which files would change, without writing"))
 	cmd.Flags().BoolVarP(&force, "force", "f", false, i18n.T("replace target files relmu did not write, without asking"))
 	cmd.Flags().BoolVarP(&all, "all", "a", false, i18n.T("print the full report: every tag, text on background, look-alike colour and adjustment"))
+	cmd.Flags().StringVar(&variant, "variant", "", i18n.T("the `variant` to build: a name, dark or light (default every variant)"))
 	cmd.Flags().StringVar(&vocabPath, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&rulesDir, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(withMarkdown(common(cmd, "all", "dry-run")), "tag", "variant", "serves", "fallback", "tone", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
+	return explains(withMarkdown(common(cmd, "all", "dry-run", "variant")), "tag", "variant", "serves", "fallback", "tone", "tier", "adjustment", "text on background", "rule pack", "host config", "target", "vocabulary")
 }
 
-// check picks every tag of theme and reports it, each wider gamut in themes appended with its failures counted.
-func (a *app) check(theme *palette.Theme, themes map[*color.RGBSpace]*palette.Theme, origin string) (*palette.Report, error) {
+// onlyVariant is t with just the variant named name, for a report narrowed by --variant.
+func onlyVariant(t *palette.Theme, name string) *palette.Theme {
+	sub := *t
+	sub.Variants = nil
+	for _, v := range t.Variants {
+		if v.Name == name {
+			sub.Variants = append(sub.Variants, v)
+		}
+	}
+	return &sub
+}
+
+// check picks every tag of theme and reports it, each wider gamut in themes appended with its failures counted; only narrows it to one variant.
+func (a *app) check(theme *palette.Theme, themes map[*color.RGBSpace]*palette.Theme, origin, only string) (*palette.Report, error) {
+	main := theme
+	if only != "" {
+		theme = onlyVariant(theme, only)
+	}
 	for _, v := range theme.Variants {
 		if err := v.PickAll(v.Tags()); err != nil {
 			return nil, badInput(err)
@@ -136,8 +154,11 @@ func (a *app) check(theme *palette.Theme, themes map[*color.RGBSpace]*palette.Th
 	}
 	for _, s := range gamut.Spaces {
 		wide, ok := themes[s]
-		if !ok || wide == theme {
+		if !ok || wide == main {
 			continue
+		}
+		if only != "" {
+			wide = onlyVariant(wide, only)
 		}
 		if err := wide.PickAll(); err != nil {
 			return nil, badInput(err)
@@ -273,8 +294,8 @@ func (a *app) hostConfig() (*hostconfig.Config, string, error) {
 	return cfg, cfgPath, nil
 }
 
-// renderConfig exports every target cfg lists for the palette at origin.
-func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error)) ([]rendered, error) {
+// renderConfig exports every target cfg lists for the palette at origin, narrowed to one variant when only is set.
+func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir, only string, p *palette.Palette, themeIn func(*color.RGBSpace) (*palette.Theme, error)) ([]rendered, error) {
 	var err error
 	for n, ref := range cfg.Palettes {
 		if ref.Path, err = a.palettePath(ref.Path); err != nil {
@@ -303,6 +324,13 @@ func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir s
 		names, err := cfg.Variants(t, p)
 		if err != nil {
 			return nil, badInput(fmt.Errorf("target %s: %w", t.Name, err))
+		}
+		if only != "" {
+			names = slices.DeleteFunc(names, func(n string) bool { return n != only })
+			if len(names) == 0 {
+				a.log.Debug("target skipped, other variant", "target", t.Name, "variant", only)
+				continue
+			}
 		}
 		theme, err := themeIn(format.GamutOf(e))
 		if err != nil {

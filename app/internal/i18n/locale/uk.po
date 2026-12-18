@@ -1507,6 +1507,9 @@ msgstr "на білому"
 msgid "one notation per line, tab-separated"
 msgstr "одна нотація на рядок, через табуляцію"
 
+msgid "one variant only, dark or light"
+msgstr "лише один варіант, темний або світлий"
+
 msgid "only the answer, waiting up to 30 seconds on a slow line"
 msgstr "лише відповідь, чекаючи до 30 секунд на повільній лінії"
 
@@ -1794,6 +1797,9 @@ msgstr "синтаксис `shell`: sh або fish"
 
 msgid "the `variant` apps switch to (default: the first)"
 msgstr "`variant`, на який перемикаються застосунки (типово: перший)"
+
+msgid "the `variant` to build: a name, dark or light (default every variant)"
+msgstr "`variant`, який збудувати: назва, dark або light (типово всі варіанти)"
 
 msgid "the `variant` to print: a name, dark or light (default the palette’s first)"
 msgstr "`variant` для друку: назва, dark або light (типово перший у палітрі)"

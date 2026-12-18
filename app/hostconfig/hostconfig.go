@@ -197,21 +197,13 @@ func (c *Config) VariantName(paletteName, want string, p *palette.Palette) (stri
 			return marked, nil
 		}
 	}
-	if _, ok := p.Variants.Get(want); ok {
-		return want, nil
+	if name, ok := p.VariantNamed(want); ok {
+		return name, nil
 	}
 	if !kind {
-		names := make([]string, 0, len(p.Variants))
-		for _, v := range p.Variants {
-			names = append(names, v.Key)
-		}
-		return "", fmt.Errorf("palette %s has no variant %q (it has %s, or ask for dark or light)", paletteName, want, strings.Join(names, ", "))
+		return "", fmt.Errorf("palette %s has no variant %q (it has %s, or ask for dark or light)", paletteName, want, strings.Join(p.VariantNames(), ", "))
 	}
-	i := slices.IndexFunc(p.Variants, func(e palette.Entry[palette.VariantSpec]) bool { return e.Value.Kind == want })
-	if i < 0 {
-		return "", fmt.Errorf("palette %s has no %s variant", paletteName, want)
-	}
-	return p.Variants[i].Key, nil
+	return "", fmt.Errorf("palette %s has no %s variant", paletteName, want)
 }
 
 // Add puts palette name at ref and the targets into a host config file’s YAML, keeping its comments: a palette or target of the same name is replaced.

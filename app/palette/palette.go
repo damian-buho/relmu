@@ -95,6 +95,31 @@ type Palette struct {
 	Warnings []string `yaml:"-" json:"-"`
 }
 
+// VariantNames lists every variant key in file order.
+func (p *Palette) VariantNames() []string {
+	names := make([]string, 0, len(p.Variants))
+	for _, v := range p.Variants {
+		names = append(names, v.Key)
+	}
+	return names
+}
+
+// VariantNamed picks a variant: the one named want, or the first whose kind is want (dark or light).
+func (p *Palette) VariantNamed(want string) (string, bool) {
+	if _, ok := p.Variants.Get(want); ok {
+		return want, true
+	}
+	if want != KindDark && want != KindLight {
+		return "", false
+	}
+	for _, v := range p.Variants {
+		if v.Value.Kind == want {
+			return v.Key, true
+		}
+	}
+	return "", false
+}
+
 // VariantSpec is one named variant: its kind, its tone and the colours it declares in order.
 type VariantSpec struct {
 	Kind string `yaml:"kind" json:"kind"`

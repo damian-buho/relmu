@@ -806,6 +806,7 @@ Usage:
 Common flags:
   -a, --all                                  print the full report: every tag, text on background, look-alike colour and adjustment
   -n, --dry-run                              render the targets and say which files would change, without writing
+      --variant variant                      the variant to build: a name, dark or light (default every variant)
       --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
   -q, --quiet                                print only the essential result
 
@@ -1173,6 +1174,7 @@ Uso:
 Opciones comunes:
   -a, --all                                  imprime el informe completo: cada etiqueta, texto sobre fondo, color parecido y ajuste
   -n, --dry-run                              renderiza los destinos e indica qué archivos cambiarían, sin escribir
+      --variant variant                      la variant a construir: un nombre, dark o light (por defecto, todas las variantes)
       --format human|json|yaml|markdown|tsv  formato de salida: human para una terminal, json o yaml para scripts, markdown para documentos, tsv para un registro separado por tabulaciones por línea (por defecto human)
   -q, --quiet                                imprime solo el resultado esencial
 
@@ -1540,6 +1542,7 @@ exit 2
 Спільні прапорці:
   -a, --all                                  друкує повний звіт: кожен тег, текст на тлі, схожий колір і коригування
   -n, --dry-run                              сформувати цілі й повідомити, які файли змінилися б, без запису
+      --variant variant                      variant, який збудувати: назва, dark або light (типово всі варіанти)
       --format human|json|yaml|markdown|tsv  формат виводу: human для термінала, json або yaml для скриптів, markdown для документів, tsv для одного запису через табуляцію на рядок (типово human)
   -q, --quiet                                виводити лише основний результат
 
