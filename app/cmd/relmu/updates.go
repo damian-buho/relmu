@@ -187,7 +187,7 @@ func fetchTag(ctx context.Context, client *http.Client, url string) (string, err
 }
 
 func (a *app) noticesCmd() *cobra.Command {
-	return &cobra.Command{
+	return textOnly(&cobra.Command{
 		Use:   "notices",
 		Short: i18n.T("Print the licences and notices of the code and data relmu ships"),
 		Example: exampleLines(
@@ -198,5 +198,5 @@ func (a *app) noticesCmd() *cobra.Command {
 			_, err := io.WriteString(a.rawOut, notices.Text)
 			return err
 		},
-	}
+	})
 }

@@ -82,6 +82,10 @@ func TestColor_ToOneModel(t *testing.T) {
 	if code, _, errb := runCLI(t, env(), "color", "#eab308", "--to", "hct", "--to", "oklch"); code != exitUsage || !strings.Contains(errb, "--to is given twice") {
 		t.Errorf("--to twice: %d %q", code, errb)
 	}
+	code, out, _ = runCLI(t, env(), "color", "#eab308", "--to", "oklch", "--format", "json")
+	if code != exitOK || !strings.Contains(out, `"model": "oklch"`) || !strings.Contains(out, `"value": "oklch(`) {
+		t.Errorf("--to json: %d %q", code, out)
+	}
 }
 
 func TestPlain_OneRecordPerLine(t *testing.T) {

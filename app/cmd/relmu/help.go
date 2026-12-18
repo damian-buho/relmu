@@ -280,7 +280,11 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 			b.WriteString(aligned(commandRows(c, g.ID)))
 		}
 	}
-	local, inherited := flagRows(c.LocalFlags(), concise), flagRows(c.InheritedFlags(), concise)
+	hidden := ""
+	if c.Annotations[textOnlyAnnotation] != "" {
+		hidden = "format"
+	}
+	local, inherited := flagRows(c.LocalFlags(), concise, ""), flagRows(c.InheritedFlags(), concise, hidden)
 	if concise {
 		local = append(local, inherited...)
 		if len(local) > 0 {
@@ -333,11 +337,11 @@ func commandRows(c *cobra.Command, group string) [][2]string {
 	return rows
 }
 
-// flagRows lists flags as label and usage, common ones first; concise keeps only the common ones.
-func flagRows(fs *pflag.FlagSet, concise bool) [][2]string {
+// flagRows lists flags as label and usage, common ones first; concise keeps only the common ones and skip omits one.
+func flagRows(fs *pflag.FlagSet, concise bool, skip string) [][2]string {
 	var first, rest [][2]string
 	fs.VisitAll(func(f *pflag.Flag) {
-		if f.Hidden {
+		if f.Hidden || f.Name == skip {
 			return
 		}
 		_, isCommon := f.Annotations[commonFlag]
@@ -383,7 +387,7 @@ func aligned(rows [][2]string) string {
 
 // helpCmd is `relmu help [command]`.
 func (a *app) helpCmd(root *cobra.Command) *cobra.Command {
-	return &cobra.Command{
+	return textOnly(&cobra.Command{
 		Use:   "help [command|term]",
 		Short: i18n.T("Show the help of relmu or of one command, or explain a word"),
 		Example: exampleLines(
@@ -402,12 +406,12 @@ func (a *app) helpCmd(root *cobra.Command) *cobra.Command {
 			a.log.Debug("help", "command", c.CommandPath())
 			return c.Help()
 		},
-	}
+	})
 }
 
 // completionCmd prints the bash or zsh completion script.
 func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
-	return &cobra.Command{
+	return textOnly(&cobra.Command{
 		Use:   "completion <shell>",
 		Short: i18n.T("Print the tab-completion script for bash or zsh"),
 		Long: i18n.T("Print the tab-completion script for bash or zsh.") + "\n\n" +
@@ -430,5 +434,5 @@ func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
 			}
 			return usageErr("relmu completes bash and zsh, not %q.", args[0])
 		},
-	}
+	})
 }

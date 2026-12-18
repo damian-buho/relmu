@@ -885,9 +885,8 @@ Usage:
   relmu fmt <palette.yaml>... [flags]
 
 Common flags:
-  -n, --dry-run                              report which files would change, write nothing
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
-  -q, --quiet                                print only the essential result
+  -n, --dry-run  report which files would change, write nothing
+  -q, --quiet    print only the essential result
 
 Run relmu fmt --help for every flag.
 relmu fmt needs <palette.yaml>....
@@ -929,8 +928,7 @@ Usage:
   relmu completion <shell> [flags]
 
 Common flags:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (default human)
-  -q, --quiet                                print only the essential result
+  -q, --quiet  print only the essential result
 
 Run relmu completion --help for every flag.
 relmu completion needs <shell>.
@@ -1254,9 +1252,8 @@ Uso:
   relmu fmt <palette.yaml>... [flags]
 
 Opciones comunes:
-  -n, --dry-run                              informa de qué archivos cambiarían, sin escribir nada
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
-  -q, --quiet                                imprime solo el resultado esencial
+  -n, --dry-run  informa de qué archivos cambiarían, sin escribir nada
+  -q, --quiet    imprime solo el resultado esencial
 
 Ejecuta relmu fmt --help para ver todas las opciones.
 relmu fmt requiere <palette.yaml>....
@@ -1298,8 +1295,7 @@ Uso:
   relmu completion <shell> [flags]
 
 Opciones comunes:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (por defecto human)
-  -q, --quiet                                imprime solo el resultado esencial
+  -q, --quiet  imprime solo el resultado esencial
 
 Ejecuta relmu completion --help para ver todas las opciones.
 relmu completion requiere <shell>.
@@ -1623,9 +1619,8 @@ exit 2
   relmu fmt <palette.yaml>... [flags]
 
 Спільні прапорці:
-  -n, --dry-run                              повідомляє, які файли змінилися б, нічого не записує
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
-  -q, --quiet                                виводити лише основний результат
+  -n, --dry-run  повідомляє, які файли змінилися б, нічого не записує
+  -q, --quiet    виводити лише основний результат
 
 Запустіть relmu fmt --help, щоб побачити всі прапорці.
 relmu fmt потребує <palette.yaml>....
@@ -1667,8 +1662,7 @@ exit 2
   relmu completion <shell> [flags]
 
 Спільні прапорці:
-      --format human|json|yaml|markdown|tsv  output format: human for a terminal, json or yaml for scripts, markdown for documents, tsv for one tab-separated record per line (типово human)
-  -q, --quiet                                виводити лише основний результат
+  -q, --quiet  виводити лише основний результат
 
 Запустіть relmu completion --help, щоб побачити всі прапорці.
 relmu completion потребує <shell>.

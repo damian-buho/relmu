@@ -72,7 +72,7 @@ func (a *app) useCmd() *cobra.Command {
 	cmd.Flags().StringVar(&o.vocab, "vocabulary", "", i18n.T("vocabulary `file` instead of the embedded one"))
 	cmd.Flags().StringVar(&o.rules, "rules", "", i18n.T("rule pack `directory` (default $XDG_CONFIG_HOME/relmu/rules)"))
 	cmd.Flags().StringVar(&o.targetsDir, "targets", "", i18n.T("declared target `directory` (default $XDG_CONFIG_HOME/relmu/targets)"))
-	return explains(common(cmd, "dry-run"), "palette", "variant", "pack", "host config", "target", "rule pack", "vocabulary")
+	return textOnly(explains(common(cmd, "dry-run"), "palette", "variant", "pack", "host config", "target", "rule pack", "vocabulary"))
 }
 
 // use themes the chosen apps with the palette at ref and switches them to it.

@@ -30,6 +30,18 @@ var outputFormats = []string{formatHuman, formatJSON, formatYAML, formatMarkdown
 // markdownAnnotation marks a command that renders --format markdown.
 const markdownAnnotation = "relmu/markdown"
 
+// textOnlyAnnotation marks a command whose output stays text whatever --format says, so its help hides the flag.
+const textOnlyAnnotation = "relmu/text-only"
+
+// textOnly marks cmd as printing text whatever --format says.
+func textOnly(cmd *cobra.Command) *cobra.Command {
+	if cmd.Annotations == nil {
+		cmd.Annotations = map[string]string{}
+	}
+	cmd.Annotations[textOnlyAnnotation] = annotationOn
+	return cmd
+}
+
 // withMarkdown marks cmd as rendering --format markdown.
 func withMarkdown(cmd *cobra.Command) *cobra.Command {
 	if cmd.Annotations == nil {

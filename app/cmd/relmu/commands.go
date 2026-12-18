@@ -108,6 +108,9 @@ func (a *app) colorCmd() *cobra.Command {
 				a.log.Debug("one model", "model", model.Name, "input", args[0])
 				v, mapped := gamut.ForModel(model, c)
 				a.log.Debug("one model", "model", model.Name, "mapped", mapped)
+				if a.structured() {
+					return a.printData(map[string]string{"model": model.Name, "value": model.String(v)})
+				}
 				_, err := fmt.Fprintln(a.stdout, model.String(v))
 				return err
 			}

@@ -453,7 +453,7 @@ func (a *app) fmtCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "n", false, i18n.T("report which files would change, write nothing"))
-	return explains(common(cmd, "dry-run"), "OKLCH", "tag", "variant")
+	return textOnly(explains(common(cmd, "dry-run"), "OKLCH", "tag", "variant"))
 }
 
 // palettePath is the file a `pack:<pack>/<palette>` reference names, or ref itself.
