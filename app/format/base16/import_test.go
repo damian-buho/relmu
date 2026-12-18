@@ -62,6 +62,7 @@ func TestImport_Tinted8(t *testing.T) {
 	}
 	importtest.Expect(t, importtest.Resolve(t, p), palette.KindDark, map[string]string{
 		"bg": mochaBase, "fg": "#cdd6f4", "ansi-black": mochaBase, "orange": "#fab387", "type": "#f9e2af", "operator": "#94e2d5",
+		"syntax-punctuation-brackets": "#eba0ac", "syntax-punctuation-brackets-angle": "#89dceb",
 	})
 }
 

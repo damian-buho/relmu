@@ -204,7 +204,7 @@ func (im Importer) tinted8(doc *document, log *slog.Logger) (*palette.Palette, e
 		return nil, err
 	}
 	for _, scope := range slices.Sorted(maps.Keys(syntax)) {
-		role, ok := roles[scope]
+		role, ok := roleOf(roles, scope)
 		if !ok {
 			log.Debug("tinted8 scope has no role", "scope", scope)
 			continue
@@ -247,6 +247,20 @@ func kind(variant string) string {
 		return variant
 	}
 	return ""
+}
+
+// roleOf finds the role of a scope, or of its longest listed prefix: `punctuation.brackets.angle` reads as `punctuation`.
+func roleOf(roles map[string]string, scope string) (string, bool) {
+	for {
+		if role, ok := roles[scope]; ok {
+			return role, true
+		}
+		i := strings.LastIndex(scope, ".")
+		if i < 0 {
+			return "", false
+		}
+		scope = scope[:i]
+	}
 }
 
 // flatten reads nested or dotted mappings into dotted keys with scalar values.
