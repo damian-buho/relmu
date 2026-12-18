@@ -151,6 +151,28 @@ func TestContrast_NearestJSON(t *testing.T) {
 	}
 }
 
+// Equal floors and equal colours give one TSV row per colour, not one per tier.
+func TestContrast_TSVGroupsTiers(t *testing.T) {
+	code, out, _ := runCLI(t, env(), "contrast", "#888", "#999", "--format", "tsv")
+	if code != exitOK {
+		t.Fatalf("%d %q", code, out)
+	}
+	if !strings.Contains(out, "nearest\tbody, critical,") {
+		t.Errorf("body and critical do not share a row:\n%s", out)
+	}
+	seen := map[string]bool{}
+	for _, line := range strings.Split(out, "\n") {
+		f := strings.Split(line, "\t")
+		if len(f) != 3 || (f[0] != "nearest" && f[0] != "nearest-background") {
+			continue
+		}
+		if seen[f[0]+f[2]] {
+			t.Errorf("%s repeats %s: %s", f[0], f[2], line)
+		}
+		seen[f[0]+f[2]] = true
+	}
+}
+
 func TestBadColour_Exit3NamesPosition(t *testing.T) {
 	code, _, errb := runCLI(t, env(), "color", "#12g")
 	if code != exitBadColour || !strings.Contains(errb, `"#12g" as a colour at position 4`) {

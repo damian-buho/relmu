@@ -272,14 +272,17 @@ func (a *app) contrastCmd() *cobra.Command {
 				fmt.Fprintf(a.stdout, "%.2f %.1f\n", out.WCAG, out.APCA)
 			case a.tsv():
 				rows := [][]string{{"wcag", fmt.Sprintf("%.2f", out.WCAG)}, {"apca", fmt.Sprintf("%.1f", out.APCA)}, {"strictest", out.Strictest}}
+				var nearest, background [][2]string
 				for _, r := range nearRows {
-					rows = append(rows, append([]string{"nearest"}, r...))
+					nearest = append(nearest, [2]string{r[0], r[1]})
 				}
 				for _, t := range tiers {
 					if s := out.NearestBackground[t.Name]; s != nil {
-						rows = append(rows, []string{"nearest-background", t.Name, color.MustParse(*s).Hex()})
+						background = append(background, [2]string{t.Name, color.MustParse(*s).Hex()})
 					}
 				}
+				rows = append(rows, group("nearest", nearest)...)
+				rows = append(rows, group("nearest-background", background)...)
 				if p := out.ClosestPair; p != nil {
 					rows = append(rows, []string{"closest-pair", p.Foreground, p.Background})
 				}
@@ -394,6 +397,21 @@ func (a *app) tiers() ([]contrast.Tier, error) {
 	})
 	a.log.Debug("tiers", "count", len(out))
 	return out, nil
+}
+
+// group joins rows sharing a value, names comma-separated: tiers with equal floors reach one colour.
+func group(kind string, pairs [][2]string) [][]string {
+	var out [][]string
+	at := map[string]int{}
+	for _, p := range pairs {
+		if i, ok := at[p[1]]; ok {
+			out[i][1] += ", " + p[0]
+			continue
+		}
+		at[p[1]] = len(out)
+		out = append(out, []string{kind, p[0], p[1]})
+	}
+	return out
 }
 
 func (a *app) mixCmd() *cobra.Command {
