@@ -704,10 +704,10 @@ msgstr ""
 msgid "Print the licences and notices of the code and data relmu ships"
 msgstr ""
 
-msgid "Print the tab-completion script for bash or zsh"
+msgid "Print the tab-completion script for bash, zsh or fish"
 msgstr ""
 
-msgid "Print the tab-completion script for bash or zsh."
+msgid "Print the tab-completion script for bash, zsh or fish."
 msgstr ""
 
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy"
@@ -1169,6 +1169,9 @@ msgstr ""
 msgid "first wavelength in `nm`"
 msgstr ""
 
+msgid "fish: add the line below to ~/.config/fish/config.fish."
+msgstr ""
+
 msgid "fits %s"
 msgstr ""
 
@@ -1266,6 +1269,9 @@ msgid "inside sRGB"
 msgstr ""
 
 msgid "install for bash, loaded in every new shell"
+msgstr ""
+
+msgid "install for fish, loaded in every new shell"
 msgstr ""
 
 msgid "install for zsh, into the first directory of fpath"
@@ -1559,7 +1565,7 @@ msgstr ""
 msgid "relmu %s is the latest release."
 msgstr ""
 
-msgid "relmu completes bash and zsh, not %q."
+msgid "relmu completes bash, zsh and fish, not %q."
 msgstr ""
 
 msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."

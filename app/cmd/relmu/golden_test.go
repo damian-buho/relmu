@@ -58,7 +58,7 @@ pack extra
 pack list extra
 check-updates extra
 completion
-completion fish
+completion elvish
 `
 
 func goldenCases() []goldenCase {

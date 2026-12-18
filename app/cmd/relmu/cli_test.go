@@ -152,8 +152,8 @@ func TestInterrupted_Exit130(t *testing.T) {
 	}
 }
 
-func TestCompletion_BashAndZsh(t *testing.T) {
-	for _, shell := range []string{"bash", "zsh"} {
+func TestCompletion_BashZshAndFish(t *testing.T) {
+	for _, shell := range []string{shellBash, shellZsh, shellFish} {
 		if code, out, _ := runCLI(t, env(), "completion", shell); code != exitOK || !strings.Contains(out, "relmu") {
 			t.Errorf("%s: %d %d bytes", shell, code, len(out))
 		}

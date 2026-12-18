@@ -57,7 +57,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
 
 Команди інструментів:
   check-updates  Порівнює цю версію з останнім випуском (один запит HTTPS до kiota.ch)
-  completion     Виводить скрипт автодоповнення для bash або zsh
+  completion     Print the tab-completion script for bash, zsh or fish
   glossary       Explain the colour and relmu words the help and reports use
   help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships

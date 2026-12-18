@@ -55,7 +55,7 @@ Palette commands:
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  completion     Print the tab-completion script for bash or zsh
+  completion     Print the tab-completion script for bash, zsh or fish
   glossary       Explain the colour and relmu words the help and reports use
   help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships
@@ -112,7 +112,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu pack list` | lists the packs relmu finds and where each comes from |
 | `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
-| `relmu completion` | prints the bash or zsh completion script |
+| `relmu completion` | prints the bash, zsh or fish completion script |
 | `relmu notices` | prints the licences and notices of the modules and data relmu ships |
 | `relmu glossary` | explains the colour and relmu words the help and reports use |
 | `relmu help` | shows the help of relmu or of one command, like `--help`, or a glossary entry |
@@ -171,6 +171,7 @@ A key that names no flag of any command is an error naming the file (exit 6), so
 ```console
 $ relmu completion bash > ~/.local/share/bash-completion/completions/relmu
 $ relmu completion zsh > "${fpath[1]}/_relmu"
+$ relmu completion fish > ~/.config/fish/completions/relmu.fish
 ```
 
 bash needs the `bash-completion` package; zsh needs `compinit` in `~/.zshrc`. Open a new shell afterwards.

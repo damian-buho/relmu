@@ -47,7 +47,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mcompletion[m     Print the tab-completion script for bash, zsh or fish
   [34mglossary[m       Explain the colour and relmu words the help and reports use
   [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
@@ -198,7 +198,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mcompletion[m     Print the tab-completion script for bash, zsh or fish
   [34mglossary[m       Explain the colour and relmu words the help and reports use
   [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
@@ -349,7 +349,7 @@ New here? relmu example lists palettes to try, relmu glossary explains every col
 
 [1mTool commands:[m
   [34mcheck-updates[m  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  [34mcompletion[m     Print the tab-completion script for bash or zsh
+  [34mcompletion[m     Print the tab-completion script for bash, zsh or fish
   [34mglossary[m       Explain the colour and relmu words the help and reports use
   [34mhelp[m           Show the help of relmu or of one command, or explain a word
   [34mnotices[m        Print the licences and notices of the code and data relmu ships
@@ -500,7 +500,7 @@ Palette commands:
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  completion     Print the tab-completion script for bash or zsh
+  completion     Print the tab-completion script for bash, zsh or fish
   glossary       Explain the colour and relmu words the help and reports use
   help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships
@@ -900,7 +900,7 @@ $ relmu completion
 exit 2
 --- stdout
 --- stderr
-Print the tab-completion script for bash or zsh.
+Print the tab-completion script for bash, zsh or fish.
 
 Examples:
   # install for bash, loaded in every new shell
@@ -917,11 +917,11 @@ Common flags:
 Run relmu completion --help for every flag.
 relmu completion needs <shell>.
 -- en completion 1 args --
-$ relmu completion fish
+$ relmu completion elvish
 exit 2
 --- stdout
 --- stderr
-error: relmu completes bash and zsh, not "fish".
+error: relmu completes bash, zsh and fish, not "elvish".
 -- en colr --
 $ relmu colr
 exit 2
@@ -1267,7 +1267,7 @@ $ relmu completion
 exit 2
 --- stdout
 --- stderr
-Imprime el script de autocompletado para bash o zsh.
+Print the tab-completion script for bash, zsh or fish.
 
 Ejemplos:
   # install for bash, loaded in every new shell
@@ -1284,11 +1284,11 @@ Opciones comunes:
 Ejecuta relmu completion --help para ver todas las opciones.
 relmu completion requiere <shell>.
 -- es completion 1 args --
-$ relmu completion fish
+$ relmu completion elvish
 exit 2
 --- stdout
 --- stderr
-error: relmu completa bash y zsh, no "fish".
+error: relmu completes bash, zsh and fish, not "elvish".
 -- es colr --
 $ relmu colr
 exit 2
@@ -1634,7 +1634,7 @@ $ relmu completion
 exit 2
 --- stdout
 --- stderr
-Виводить скрипт автодоповнення для bash або zsh.
+Print the tab-completion script for bash, zsh or fish.
 
 Приклади:
   # install for bash, loaded in every new shell
@@ -1651,11 +1651,11 @@ exit 2
 Запустіть relmu completion --help, щоб побачити всі прапорці.
 relmu completion потребує <shell>.
 -- uk completion 1 args --
-$ relmu completion fish
+$ relmu completion elvish
 exit 2
 --- stdout
 --- stderr
-error: relmu доповнює bash і zsh, а не "fish".
+error: relmu completes bash, zsh and fish, not "elvish".
 -- uk colr --
 $ relmu colr
 exit 2

@@ -99,7 +99,7 @@ Palette commands:
 
 Tool commands:
   check-updates  Compare this version with the latest release (one HTTPS request to kiota.ch)
-  completion     Print the tab-completion script for bash or zsh
+  completion     Print the tab-completion script for bash, zsh or fish
   glossary       Explain the colour and relmu words the help and reports use
   help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships

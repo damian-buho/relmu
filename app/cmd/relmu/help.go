@@ -409,21 +409,24 @@ func (a *app) helpCmd(root *cobra.Command) *cobra.Command {
 	})
 }
 
-// completionCmd prints the bash or zsh completion script.
+// completionCmd prints the bash, zsh or fish completion script.
 func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
 	return textOnly(&cobra.Command{
 		Use:   "completion <shell>",
-		Short: i18n.T("Print the tab-completion script for bash or zsh"),
-		Long: i18n.T("Print the tab-completion script for bash or zsh.") + "\n\n" +
+		Short: i18n.T("Print the tab-completion script for bash, zsh or fish"),
+		Long: i18n.T("Print the tab-completion script for bash, zsh or fish.") + "\n\n" +
 			i18n.T("bash: add the line below to ~/.bashrc (needs the bash-completion package).") + "\n" +
 			"  source <(relmu completion bash)\n\n" +
 			i18n.T("zsh: add the line below to ~/.zshrc, after compinit.") + "\n" +
-			"  source <(relmu completion zsh)",
+			"  source <(relmu completion zsh)\n\n" +
+			i18n.T("fish: add the line below to ~/.config/fish/config.fish.") + "\n" +
+			"  relmu completion fish | source",
 		Example: exampleLines(
 			i18n.T("install for bash, loaded in every new shell"), "relmu completion bash > ~/.local/share/bash-completion/completions/relmu",
-			i18n.T("install for zsh, into the first directory of fpath"), "relmu completion zsh > \"${fpath[1]}/_relmu\""),
+			i18n.T("install for zsh, into the first directory of fpath"), "relmu completion zsh > \"${fpath[1]}/_relmu\"",
+			i18n.T("install for fish, loaded in every new shell"), "relmu completion fish > ~/.config/fish/completions/relmu.fish"),
 		Args:      cobra.ExactArgs(1),
-		ValidArgs: []string{shellBash, shellZsh},
+		ValidArgs: []string{shellBash, shellZsh, shellFish},
 		RunE: func(_ *cobra.Command, args []string) error {
 			a.log.Debug("completion", "shell", args[0])
 			switch args[0] {
@@ -431,8 +434,10 @@ func (a *app) completionCmd(root *cobra.Command) *cobra.Command {
 				return root.GenBashCompletionV2(a.rawOut, true)
 			case shellZsh:
 				return root.GenZshCompletion(a.rawOut)
+			case shellFish:
+				return root.GenFishCompletion(a.rawOut, true)
 			}
-			return usageErr("relmu completes bash and zsh, not %q.", args[0])
+			return usageErr("relmu completes bash, zsh and fish, not %q.", args[0])
 		},
 	})
 }

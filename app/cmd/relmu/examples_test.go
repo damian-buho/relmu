@@ -93,7 +93,7 @@ func TestHelpExamples_RunAsWritten(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		for _, sub := range []string{filepath.Join(home, ".local/share/bash-completion/completions"), filepath.Join(home, "fpath"), filepath.Join(dir, "rules"), filepath.Join(dir, "targets")} {
+		for _, sub := range []string{filepath.Join(home, ".local/share/bash-completion/completions"), filepath.Join(home, ".config/fish/completions"), filepath.Join(home, "fpath"), filepath.Join(dir, "rules"), filepath.Join(dir, "targets")} {
 			if err := os.MkdirAll(sub, 0o750); err != nil {
 				t.Fatal(err)
 			}

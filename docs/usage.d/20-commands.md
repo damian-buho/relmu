@@ -23,7 +23,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 | `relmu pack list` | lists the packs relmu finds and where each comes from |
 | `relmu pack check` | loads every target, rule pack and palette of every pack, failing on the first broken one |
 | `relmu check-updates` | compares this version with the latest release (one HTTPS request to kiota.ch) |
-| `relmu completion` | prints the bash or zsh completion script |
+| `relmu completion` | prints the bash, zsh or fish completion script |
 | `relmu notices` | prints the licences and notices of the modules and data relmu ships |
 | `relmu glossary` | explains the colour and relmu words the help and reports use |
 | `relmu help` | shows the help of relmu or of one command, like `--help`, or a glossary entry |
@@ -82,6 +82,7 @@ A key that names no flag of any command is an error naming the file (exit 6), so
 ```console
 $ relmu completion bash > ~/.local/share/bash-completion/completions/relmu
 $ relmu completion zsh > "${fpath[1]}/_relmu"
+$ relmu completion fish > ~/.config/fish/completions/relmu.fish
 ```
 
 bash needs the `bash-completion` package; zsh needs `compinit` in `~/.zshrc`. Open a new shell afterwards.

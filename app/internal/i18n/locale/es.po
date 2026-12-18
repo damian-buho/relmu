@@ -267,12 +267,6 @@ msgstr "Infórmalo y adjunta ese archivo: %s"
 msgid "Print evenly spaced stops between two colours"
 msgstr "Imprime puntos equidistantes entre dos colores"
 
-msgid "Print the tab-completion script for bash or zsh"
-msgstr "Imprime el script de autocompletado para bash o zsh"
-
-msgid "Print the tab-completion script for bash or zsh."
-msgstr "Imprime el script de autocompletado para bash o zsh."
-
 msgid "Print the visible spectrum: each wavelength’s colour, frequency and photon energy"
 msgstr "Imprime el espectro visible: el color, la frecuencia y la energía del fotón de cada longitud de onda"
 
@@ -542,9 +536,6 @@ msgstr "relmu %s es más reciente que la última versión, %s."
 
 msgid "relmu %s is the latest release."
 msgstr "relmu %s es la última versión."
-
-msgid "relmu completes bash and zsh, not %q."
-msgstr "relmu completa bash y zsh, no %q."
 
 msgid "relmu did not write these files, so it leaves them alone:\n%s\nMove them aside, or pass --force to replace them."
 msgstr "relmu no escribió estos archivos, así que los deja como están:\n%s\nApártalos o indica --force para reemplazarlos."

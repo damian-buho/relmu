@@ -101,7 +101,7 @@ Comandos de paleta:
 
 Comandos de la herramienta:
   check-updates  Compara esta versión con la última versión publicada (una solicitud HTTPS a kiota.ch)
-  completion     Imprime el script de autocompletado para bash o zsh
+  completion     Print the tab-completion script for bash, zsh or fish
   glossary       Explain the colour and relmu words the help and reports use
   help           Show the help of relmu or of one command, or explain a word
   notices        Print the licences and notices of the code and data relmu ships
