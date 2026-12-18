@@ -72,7 +72,7 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   green, then blue, which ImageMagick’s `-hald-clut` reads (checked 2026-12-10: no pixel off by more than 2 %)
 - `relmu notices` prints `internal/notices/third-party-notices.txt`: every linked module’s LICENSE/COPYING/NOTICE
   files, then each embedded third-party data file (`embedded` in `gen`: sidecars and `names/sets/*.tsv` headers) and the
-  `LICENSES/` text of every licence they name but `LicenseRef-Facts`, dated `Copyright` lines dropped (they name relmu’s
+  `LICENSES/` text of every licence they name, dated `Copyright` lines dropped (they name relmu’s
   author), written by `go generate ./internal/notices` (`gen` reads and writes through `os.Root`); `TestModules_MatchTheBuild`
   fails when `go list -deps` differs, so a dependency bump reruns it
 - CLI messages: English msgids in `internal/i18n/locale/relmu.pot`, rewritten by

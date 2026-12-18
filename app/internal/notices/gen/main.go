@@ -33,6 +33,8 @@ const mainPkg = "kiota.ch/damian-buho/relmu/app/cmd/relmu"
 // embedded are the third-party data files: a .license sidecar, or a glob of files whose leading # lines carry their SPDX tags.
 var embedded = []string{
 	"spectral/cie-xyz-1931-2deg.csv.license",
+	"spectral/pointer-1980.csv.license",
+	"contrast/machado-2009.csv.license",
 	"app/format/jetbrains/parents/DefaultColorSchemesManager.xml.license",
 	"names/sets/*.tsv",
 }
@@ -129,9 +131,6 @@ func run(outDir, moduleDir string) error {
 		}
 	}
 	for _, id := range slices.Sorted(maps.Keys(licences)) {
-		if id == "LicenseRef-Facts" {
-			continue
-		}
 		text, err := src.ReadFile(filepath.Join("LICENSES", id+".txt"))
 		if err != nil {
 			return err

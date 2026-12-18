@@ -38,7 +38,7 @@ func TestModules_MatchTheBuild(t *testing.T) {
 	}
 }
 
-// Every embedded named set is listed with its header, and every licence it names but Facts is quoted without relmu’s holder.
+// Every embedded named set is listed with its header, and every licence it names is quoted without relmu’s holder.
 func TestNamedSets_QuoteTheirLicences(t *testing.T) {
 	sets, err := filepath.Glob("../../../names/sets/*.tsv")
 	if err != nil || len(sets) == 0 {
@@ -55,8 +55,13 @@ func TestNamedSets_QuoteTheirLicences(t *testing.T) {
 		if !strings.Contains(Text, "\n== data "+name+" ==\n") {
 			t.Errorf("%s is not listed", name)
 		}
-		if id != "LicenseRef-Facts" && !strings.Contains(Text, "\n== licence "+id+" ==\n") {
+		if !strings.Contains(Text, "\n== licence "+id+" ==\n") {
 			t.Errorf("%s: licence %s is not quoted", name, id)
+		}
+	}
+	for _, name := range []string{"spectral/pointer-1980.csv", "contrast/machado-2009.csv"} {
+		if !strings.Contains(Text, "\n== data "+name+" ==\n") {
+			t.Errorf("%s is not attributed", name)
 		}
 	}
 	if strings.Contains(Text, "Damián") {
