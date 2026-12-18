@@ -226,7 +226,7 @@ func (p *parser) rgb(a []token) (Color, error) {
 		if err != nil {
 			return Color{}, err
 		}
-		v[i] = n / 255
+		v[i] = clamp01(n / 255)
 	}
 	return FromSRGB(v[0], v[1], v[2]), nil
 }
@@ -241,7 +241,7 @@ func (p *parser) hsl(a []token) (Color, error) {
 		return Color{}, err
 	}
 	l, err := p.number(a[2], 100)
-	return FromHSL(h, s/100, l/100), err
+	return FromHSL(h, clamp01(s/100), clamp01(l/100)), err
 }
 
 func (p *parser) oklch(a []token) (Color, error) {

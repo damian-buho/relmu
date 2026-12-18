@@ -96,9 +96,14 @@ func TestParse_Forms(t *testing.T) {
 		"rgb(234, 179, 8)":              hexWarning,
 		"rgba(234, 179, 8, 0.5)":        hexWarnA,
 		"rgb(100% 0% 0% / 50%)":         hexRedHalf,
+		"rgb(300 0 0)":                  hexRed,
+		"rgb(-50 0 0)":                  hexBlack,
+		"rgb(110% -10% 0%)":             hexRed,
 		"hsl(120 100% 50%)":             hexGreen,
 		"hsl(0.5turn, 100%, 50%)":       hexCyan,
 		"hsl(none 0% 40%)":              "#666666",
+		"hsl(0 150% 50%)":               hexRed,
+		"hsl(0 50% -10%)":               hexBlack,
 		"oklch(100% 0 0)":               hexWhite,
 		"oklch(0.628 0.2577 29.23)":     hexRed,
 		"oklch(62.8% 64.425% 29.23deg)": hexRed,
@@ -114,6 +119,10 @@ func TestParse_Forms(t *testing.T) {
 		if got := c.Hex(); got != want {
 			t.Errorf("Parse(%q).Hex() = %s, want %s", in, got, want)
 		}
+	}
+	// The extended range belongs to color(), not the legacy functions.
+	if r, _, _ := MustParse("color(srgb 1.5 0 0)").SRGB(); r <= 1 {
+		t.Errorf("color(srgb 1.5 0 0) clamps red to %v", r)
 	}
 }
 
