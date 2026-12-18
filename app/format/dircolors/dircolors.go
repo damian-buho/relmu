@@ -164,14 +164,16 @@ func rewrite(codes []string) []string {
 		}
 	}
 	var out []string
-	if slices.Contains(nums, 1) {
+	bold := slices.Contains(nums, 1)
+	if bold {
 		out = append(out, "01")
 	}
 	if hue != 0 {
 		return append(out, "07", fmt.Sprintf("3%d", hue))
 	}
 	for _, c := range codes {
-		if n := numbers([]string{c}); len(n) == 1 && n[0] >= 40 && n[0] <= 47 {
+		n := numbers([]string{c})
+		if len(n) == 1 && ((n[0] >= 40 && n[0] <= 47) || (bold && n[0] == 1)) {
 			continue
 		}
 		out = append(out, c)

@@ -47,13 +47,36 @@ func TestRewrite_Styles(t *testing.T) {
 		"34;42":           "07;32",
 		"40;31;01":        "01;07;31",
 		"40;30":           "30",
-		"40;37;01":        "01;37;01",
+		"40;37;01":        "01;37",
+		"01;40;37;01":     "01;37",
 		"00":              "00",
 		"01;05;37;41":     "01;07;31",
 		"38;5;208;48;5;0": "38;5;208;48;5;0",
 	} {
 		if got := strings.Join(rewrite(strings.Split(in, ";")), ";"); got != want {
 			t.Errorf("rewrite(%s) = %s, want %s", in, got, want)
+		}
+	}
+}
+
+// No style of the database comes out with an SGR code twice, bold included.
+func TestRewrite_DatabaseHasNoDuplicateCodes(t *testing.T) {
+	data, err := fixture()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for line := range strings.Lines(string(data)) {
+		parts := strings.Fields(line)
+		if len(parts) != 2 || strings.HasPrefix(strings.TrimSpace(line), "#") || !strings.ContainsAny(parts[1], "0123456789") {
+			continue
+		}
+		next := rewrite(strings.Split(parts[1], ";"))
+		seen := map[string]bool{}
+		for _, c := range next {
+			if seen[c] {
+				t.Errorf("%s rewrites to %s, with %q twice", strings.TrimSpace(line), strings.Join(next, ";"), c)
+			}
+			seen[c] = true
 		}
 	}
 }
