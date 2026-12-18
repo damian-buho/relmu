@@ -7,7 +7,9 @@ package palette
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -156,6 +158,9 @@ func Parse(data []byte, origin string) (*Palette, error) {
 	dec.KnownFields(true)
 	var p Palette
 	if err := dec.Decode(&p); err != nil {
+		if errors.Is(err, io.EOF) {
+			return nil, fmt.Errorf("palette %s: empty, expected a palette", origin)
+		}
 		return nil, fmt.Errorf("palette %s: %w", origin, err)
 	}
 	if p.Version != 1 {
@@ -168,14 +173,16 @@ func Parse(data []byte, origin string) (*Palette, error) {
 		if v.Value.Kind != KindDark && v.Value.Kind != KindLight {
 			return nil, fmt.Errorf("palette %s: variant %s has kind %q, expected dark or light", origin, v.Key, v.Value.Kind)
 		}
-		if v.Value.Soul == nil {
-			continue
+		if v.Value.Soul != nil {
+			if v.Value.Tone != (Tone{}) {
+				return nil, fmt.Errorf("palette %s: variant %s has both tone and soul, the old name of tone; keep tone", origin, v.Key)
+			}
+			p.Variants[i].Value.Tone, p.Variants[i].Value.Soul = *v.Value.Soul, nil
+			p.Warnings = append(p.Warnings, fmt.Sprintf("palette %s: variant %s: soul is now called tone; rename the key, as soul stops working in a later release", origin, v.Key))
 		}
-		if v.Value.Tone != (Tone{}) {
-			return nil, fmt.Errorf("palette %s: variant %s has both tone and soul, the old name of tone; keep tone", origin, v.Key)
+		if tone := p.Variants[i].Value.Tone; tone.Normal == "" || tone.Bright == "" {
+			return nil, fmt.Errorf("palette %s: variant %s: tone needs normal and bright, got %q and %q", origin, v.Key, tone.Normal, tone.Bright)
 		}
-		p.Variants[i].Value.Tone, p.Variants[i].Value.Soul = *v.Value.Soul, nil
-		p.Warnings = append(p.Warnings, fmt.Sprintf("palette %s: variant %s: soul is now called tone; rename the key, as soul stops working in a later release", origin, v.Key))
 	}
 	return &p, nil
 }
