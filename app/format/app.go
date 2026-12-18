@@ -114,6 +114,15 @@ func (a App) Found(getenv func(string) string) bool {
 	return err == nil && st.IsDir()
 }
 
+// Configured says whether the app is ready to theme: its configuration directory exists, or it declares none.
+func (a App) Configured(getenv func(string) string) bool {
+	if a.Config == "" {
+		return true
+	}
+	st, err := os.Stat(Expand(a.Config, getenv))
+	return err == nil && st.IsDir()
+}
+
 // SwitchStep is the switch line with the theme’s name and file filled in.
 func (a App) SwitchStep(name, file string) string {
 	base := strings.TrimSuffix(filepath.Base(file), filepath.Ext(file))

@@ -915,9 +915,6 @@ msgstr "Tematiza tus aplicaciones con una paleta y cámbialas a ella"
 msgid "Theme your apps with a palette and switch them to it."
 msgstr "Tematiza tus aplicaciones con una paleta y cámbialas a ella."
 
-msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."
-msgstr "Luego cambia cada aplicación a la primera variante, o a --variant; las aplicaciones que siguen el ajuste claro u oscuro del sistema reciben ambas. Cambiar edita la propia configuración de la aplicación, así que use pregunta una vez en una terminal; --yes cambia sin preguntar, --dry-run muestra cada cambio y no hace ninguno. Sin --for, use ofrece las aplicaciones que encuentra en esta máquina."
-
 msgid "This is a bug. Please report it: %s"
 msgstr "Esto es un error. Infórmalo: %s"
 
@@ -1979,3 +1976,9 @@ msgstr "decir qué colores se moverían y qué etiquetas seguirían por debajo d
 
 msgid "say which colours would move, write nothing"
 msgstr "decir qué colores se moverían, no escribir nada"
+
+msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine, in table order (terminals, editors, graphics, shells), marking the ones with no config directory yet."
+msgstr "Luego cambia cada aplicación a la primera variante, o a --variant; las aplicaciones que siguen el ajuste claro u oscuro del sistema reciben ambas. Cambiar edita la propia configuración de la aplicación, así que use pregunta una vez en una terminal; --yes cambia sin preguntar, --dry-run muestra cada cambio y no hace ninguno. Sin --for, use ofrece las aplicaciones que encuentra en esta máquina, en orden de tabla (terminales, editores, gráficos, shells), marcando las que aún no tienen directorio de configuración."
+
+msgid "no config yet"
+msgstr "sin configurar aún"

@@ -51,7 +51,7 @@ func (a *app) useCmd() *cobra.Command {
 		Short: i18n.T("Theme your apps with a palette and switch them to it"),
 		Long: i18n.T("Theme your apps with a palette and switch them to it.") + "\n\n" +
 			i18n.T("use writes every variant of the palette as each app’s theme files, in the place the app reads them, and adds the palette and those targets to the host config, so a later relmu build rewrites them. Every target the host config already lists for the palette is rewritten too, keeping all its apps on the same theme; --for picks the apps added and switched. An example or pack palette is first copied to $XDG_CONFIG_HOME/relmu/palettes/ for you to edit; your own file stays where it is.") + "\n\n" +
-			i18n.T("Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."),
+			i18n.T("Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine, in table order (terminals, editors, graphics, shells), marking the ones with no config directory yet."),
 		Example: exampleLines(
 			i18n.T("theme kitty and Zed with your palette"), "relmu use ember.yaml --for kitty,zed --yes",
 			i18n.T("start from an example: copied to edit, then used"), "relmu use example:dusk --for ghostty --yes",
@@ -202,7 +202,7 @@ func (a *app) chooseApps(ctx context.Context, known []format.App, names []string
 			if len(found) == 0 {
 				return nil, usageErr("Name the apps to theme with --for; relmu found none of %s here.", strings.Join(slices.Sorted(maps.Keys(byName)), ", "))
 			}
-			return nil, usageErr("Name the apps to theme with --for. Found here: %s.", strings.Join(appNames(found), ", "))
+			return nil, usageErr("Name the apps to theme with --for. Found here: %s.", strings.Join(appLabels(found, a.getenv), ", "))
 		}
 		return a.pickApps(ctx, known, found)
 	}
@@ -225,6 +225,18 @@ func foundApps(known []format.App, getenv func(string) string) []format.App {
 	for _, app := range known {
 		if app.Found(getenv) {
 			out = append(out, app)
+		}
+	}
+	return out
+}
+
+// appLabels are the apps’ names, each marked when it is installed but not configured yet.
+func appLabels(apps []format.App, getenv func(string) string) []string {
+	out := make([]string, len(apps))
+	for i, app := range apps {
+		out[i] = app.Name
+		if !app.Configured(getenv) {
+			out[i] += " (" + i18n.T("no config yet") + ")"
 		}
 	}
 	return out
@@ -604,9 +616,17 @@ func (a *app) useHint(ref, header string) []string {
 	if strings.ContainsAny(ref, " '\"$\\`*?;&|<>()") {
 		ref = shellQuote(ref)
 	}
-	lines := []string{fmt.Sprintf(header, found[0].Title), "  relmu use " + ref + " --for " + found[0].Name}
+	lines := []string{fmt.Sprintf(header, labelApp(found[0], a.getenv)), "  relmu use " + ref + " --for " + found[0].Name}
 	if len(found) > 1 {
-		lines = append(lines, i18n.Tf("Also found: %s.", strings.Join(appNames(found[1:]), ", ")))
+		lines = append(lines, i18n.Tf("Also found: %s.", strings.Join(appLabels(found[1:], a.getenv), ", ")))
 	}
 	return lines
+}
+
+// labelApp is an app’s title, marked when it is installed but not configured yet.
+func labelApp(app format.App, getenv func(string) string) string {
+	if getenv == nil || app.Configured(getenv) {
+		return app.Title
+	}
+	return app.Title + " (" + i18n.T("no config yet") + ")"
 }

@@ -162,8 +162,8 @@ func TestUseHint_NamesFoundApps(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	want := "  relmu use example:dusk --for kitty\nAlso found: zed, dircolors.\n"
-	if code, _, errb := runCLI(t, getenv, "build", duskRef, flagRules, t.TempDir()); code != exitOK || !strings.HasSuffix(errb, "Theme kitty with it:\n"+want) {
+	want := "  relmu use example:dusk --for kitty\nAlso found: zed (no config yet), dircolors.\n"
+	if code, _, errb := runCLI(t, getenv, "build", duskRef, flagRules, t.TempDir()); code != exitOK || !strings.HasSuffix(errb, "Theme kitty (no config yet) with it:\n"+want) {
 		t.Errorf("build: exit %d\n%s", code, errb)
 	}
 	if code, out, _ := runCLI(t, getenv); code != exitOK || !strings.HasSuffix(out, want) {

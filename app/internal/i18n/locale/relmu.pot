@@ -922,7 +922,7 @@ msgstr ""
 msgid "Theme your apps with a palette and switch them to it."
 msgstr ""
 
-msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."
+msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine, in table order (terminals, editors, graphics, shells), marking the ones with no config directory yet."
 msgstr ""
 
 msgid "This is a bug. Please report it: %s"
@@ -1463,6 +1463,9 @@ msgid "no"
 msgstr ""
 
 msgid "no colour of this hue"
+msgstr ""
+
+msgid "no config yet"
 msgstr ""
 
 msgid "no flag -%s"

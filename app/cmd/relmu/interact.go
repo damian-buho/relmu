@@ -143,6 +143,7 @@ func interrupted() error {
 type pickModel struct {
 	items       []format.App
 	chosen      []bool
+	getenv      func(string) string
 	cursor      int
 	cancelled   bool
 	interrupted bool
@@ -193,7 +194,7 @@ func (m pickModel) View() tea.View {
 		if i == m.cursor {
 			pointer = "> "
 		}
-		fmt.Fprintf(&b, "%s%s %s (%s)\n", pointer, mark, app.Title, app.Name)
+		fmt.Fprintf(&b, "%s%s %s (%s)\n", pointer, mark, labelApp(app, m.getenv), app.Name)
 	}
 	return tea.NewView(b.String())
 }
@@ -208,7 +209,7 @@ func (a *app) pickApps(ctx context.Context, known, found []format.App) ([]format
 		items = known
 	}
 	chosen := make([]bool, len(items))
-	p := tea.NewProgram(pickModel{items: items, chosen: chosen}, tea.WithInput(a.stdin), tea.WithOutput(a.stderr.Forward), tea.WithContext(ctx), tea.WithColorProfile(a.stderr.Profile))
+	p := tea.NewProgram(pickModel{items: items, chosen: chosen, getenv: a.getenv}, tea.WithInput(a.stdin), tea.WithOutput(a.stderr.Forward), tea.WithContext(ctx), tea.WithColorProfile(a.stderr.Profile))
 	m, err := p.Run()
 	if err != nil {
 		return nil, err

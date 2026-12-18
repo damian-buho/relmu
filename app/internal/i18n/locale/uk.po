@@ -922,9 +922,6 @@ msgstr "Оформлює ваші застосунки палітрою й пе�
 msgid "Theme your apps with a palette and switch them to it."
 msgstr "Оформлює ваші застосунки палітрою й перемикає їх на неї."
 
-msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine."
-msgstr "Далі перемикає кожен застосунок на перший варіант або на --variant; застосунки, що йдуть за світлим чи темним налаштуванням системи, отримують обидва. Перемикання редагує власну конфігурацію застосунку, тож use питає один раз у терміналі; --yes перемикає без питання, --dry-run показує кожну зміну й не робить жодної. Без --for use пропонує застосунки, які знаходить на цій машині."
-
 msgid "This is a bug. Please report it: %s"
 msgstr "Це помилка. Повідомте про неї: %s"
 
@@ -1986,3 +1983,9 @@ msgstr "сказати, які кольори пересунулися б і я�
 
 msgid "say which colours would move, write nothing"
 msgstr "сказати, які кольори пересунулися б, нічого не писати"
+
+msgid "Then it switches each app to the first variant, or to --variant; apps that follow the system’s light or dark setting get both. Switching edits the app’s own config, so use asks once on a terminal; --yes switches without asking, --dry-run shows every change and makes none. Without --for, use offers the apps it finds on this machine, in table order (terminals, editors, graphics, shells), marking the ones with no config directory yet."
+msgstr "Далі перемикає кожен застосунок на перший варіант або на --variant; застосунки, що йдуть за світлим чи темним налаштуванням системи, отримують обидва. Перемикання редагує власну конфігурацію застосунку, тож use питає один раз у терміналі; --yes перемикає без питання, --dry-run показує кожну зміну й не робить жодної. Без --for use пропонує застосунки, які знаходить на цій машині, у порядку таблиці (термінали, редактори, графіка, оболонки), позначаючи ті, що ще не мають каталогу конфігурації."
+
+msgid "no config yet"
+msgstr "ще без конфігурації"
