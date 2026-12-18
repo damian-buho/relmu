@@ -100,6 +100,13 @@ func FromCAM16UCS(j, a, b float64) Color {
 	return FromXYZ(x/100, y/100, z/100)
 }
 
+// materialSRGBToXYZ is Material Color Utilities’ sRGB matrix, which HCT is defined on.
+var materialSRGBToXYZ = mat3{
+	{0.41233895, 0.35762064, 0.18051042},
+	{0.2126, 0.7152, 0.0722},
+	{0.01932141, 0.11916382, 0.95034478},
+}
+
 // hctView is Material’s default: D65, La = 200/π × Y(L* 50)/100, background L* 50, surround 2.
 var hctView = func() viewing {
 	yb := labYFromL(50) * 100
@@ -115,7 +122,7 @@ func labYFromL(l float64) float64 {
 
 // HCT returns Material’s hue and chroma (CAM16) and tone (CIELAB L*).
 func (c Color) HCT() (h, ch, t float64) {
-	x, y, z := c.XYZ()
+	x, y, z := materialSRGBToXYZ.apply(c.LinearSRGB())
 	_, ch, h = hctView.jch(x*100, y*100, z*100)
 	t, _, _ = c.LabD65()
 	return h, ch, t
@@ -137,5 +144,6 @@ func FromHCT(h, ch, t float64) Color {
 		}
 	}
 	x, y, z := hctView.xyz((lo+hi)/2, ch, h)
-	return FromXYZ(x/100, y/100, z/100)
+	r, g, b := materialSRGBToXYZ.inverse().apply(x/100, y/100, z/100)
+	return FromLinearSRGB(r, g, b)
 }

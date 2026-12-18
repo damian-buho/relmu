@@ -52,15 +52,12 @@ var modelTolerance = map[string]float64{
 
 const (
 	pastBlueCusp  = "the OKLab hue line leaves sRGB before reaching the blue primary, so S passes 1"
-	materialWhite = "Material’s D65 white (95.047, 108.883) is not CSS’s, so its greys carry chroma"
 )
 
 // skipRefs are references that differ by definition, each with its reason.
 var skipRefs = map[string]string{
 	"okhsl #0000ff": pastBlueCusp,
 	"okhsv #0000ff": pastBlueCusp,
-	"hct #ffffff":   materialWhite,
-	"hct #808080":   materialWhite,
 }
 
 func TestModels_MatchReferences(t *testing.T) {
