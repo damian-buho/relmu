@@ -1451,6 +1451,9 @@ msgstr ""
 msgid "only this palette `variant`"
 msgstr ""
 
+msgid "output %q leaves %s"
+msgstr ""
+
 msgid "output `format` (default: the input format)"
 msgstr ""
 

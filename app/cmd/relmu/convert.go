@@ -220,6 +220,10 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 	if errors.Is(err, format.ErrBelowTier) {
 		return nil, &exitError{code: exitBelowTier, err: err}
 	}
+	var ue format.UsageError
+	if errors.As(err, &ue) {
+		return nil, &exitError{code: exitUsage, err: ue}
+	}
 	return files, err
 }
 
@@ -277,7 +281,7 @@ func (a *app) writeConverted(files map[string][]byte, dir string, force bool) er
 	paths := map[string][]byte{}
 	for name, data := range files {
 		if !filepath.IsLocal(filepath.FromSlash(name)) {
-			return fmt.Errorf("output %q leaves %s", name, dir)
+			return usageErr("output %q leaves %s", name, dir)
 		}
 		paths[filepath.Join(dir, filepath.FromSlash(name))] = data
 	}

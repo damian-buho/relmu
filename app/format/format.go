@@ -20,6 +20,12 @@ import (
 // ErrBelowTier marks an export refused because a colour pair misses its tier.
 var ErrBelowTier = errors.New("below tier")
 
+// UsageError marks an exporter failure the user fixes by changing the input or its configuration, not a bug in relmu.
+type UsageError struct{ Err error }
+
+func (e UsageError) Error() string { return e.Err.Error() }
+func (e UsageError) Unwrap() error { return e.Err }
+
 // Exporter renders a resolved theme into files, keyed by file name.
 type Exporter interface {
 	Name() string

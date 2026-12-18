@@ -6,6 +6,7 @@ package declarative
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 	"reflect"
 	"slices"
@@ -161,8 +162,13 @@ func TestExport_KindLimitsVariants(t *testing.T) {
 
 func TestExport_SameFileTwiceFails(t *testing.T) {
 	dir := files("s.yaml", "version: 1\nname: s\nartifacts:\n  - {file: one.txt, template: t.tmpl}\n", "t.tmpl", "x")
-	if _, err := one(t, dir, "s").Export(deustest.Theme(t)); err == nil || !strings.Contains(err.Error(), "both write one.txt") {
+	_, err := one(t, dir, "s").Export(deustest.Theme(t))
+	if err == nil || !strings.Contains(err.Error(), "both write one.txt") {
 		t.Errorf("err = %v", err)
+	}
+	var ue format.UsageError
+	if !errors.As(err, &ue) {
+		t.Errorf("err %v is not a UsageError", err)
 	}
 }
 

@@ -19,6 +19,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"kiota.ch/damian-buho/relmu/app/format"
 	"kiota.ch/damian-buho/relmu/app/palette"
 	"kiota.ch/damian-buho/relmu/app/template"
 	"kiota.ch/damian-buho/relmu/color"
@@ -221,7 +222,7 @@ func (e Exporter) Export(t *palette.Theme) (map[string][]byte, error) {
 				return nil, fmt.Errorf("target %s: artifact %s renders file %q, not a relative path inside the output", e.name, a.File, file)
 			}
 			if by, dup := writer[file]; dup {
-				return nil, fmt.Errorf("target %s: variants %s and %s both write %s; put the variant in the file name", e.name, by, v.Name, file)
+				return nil, format.UsageError{Err: fmt.Errorf("target %s: variants %s and %s both write %s; put the variant in the file name", e.name, by, v.Name, file)}
 			}
 			body, err := render(a.origin, a.mustache, a.text, ctx, tag)
 			if err != nil {

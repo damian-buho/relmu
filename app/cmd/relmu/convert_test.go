@@ -174,6 +174,14 @@ func TestConvert_DeclaredTarget(t *testing.T) {
 	if err := os.Remove(filepath.Join(dir, "reserved.yaml")); err != nil {
 		t.Fatal(err)
 	}
+	write("fixed.yaml", "version: 1\nname: fixed\nartifacts:\n  - {file: fixed.txt, template: bg.mustache}\n")
+	code, _, errb = runCLI(t, env(), "convert", "example:dusk", flagTo, "fixed", "--targets", dir, flagRules, t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "both write fixed.txt") || strings.Contains(errb, "issues") {
+		t.Errorf("fixed file: %d %q", code, errb)
+	}
+	if err := os.Remove(filepath.Join(dir, "fixed.yaml")); err != nil {
+		t.Fatal(err)
+	}
 	write("clash.yaml", "version: 1\nname: konsole\nartifacts:\n  - {file: k, template: bg.mustache}\n")
 	code, _, errb = runCLI(t, env(), "convert", deusDark, flagTo, "bg", "--targets", dir, flagRules, t.TempDir())
 	if code != exitFile || !strings.Contains(errb, filepath.Join(dir, "clash.yaml")+": target name konsole is reserved") {
@@ -289,5 +297,19 @@ func TestConvert_BelowTierReason(t *testing.T) {
 		if !quiet && !strings.Contains(errb.String(), "error: dircolors: 2 styles stay below the text tier") {
 			t.Errorf("reason not printed: %q", errb.String())
 		}
+	}
+}
+
+// A palette name that would write outside --output is a usage error, not a bug.
+func TestConvert_NameOutsideOutputIsUsage(t *testing.T) {
+	dir := t.TempDir()
+	in := filepath.Join(dir, "evil.yaml")
+	body := "version: 1\nname: ../../evil\ncolors: {s: '#808080'}\nvariants:\n  v: {kind: dark, tone: {normal: s, bright: s}, colors: {}}\n"
+	if err := os.WriteFile(in, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errb := runCLI(t, env(), cmdConvert, in, flagTo, relmuFormat, "--output", t.TempDir(), flagRules, t.TempDir())
+	if code != exitUsage || !strings.Contains(errb, "leaves") || strings.Contains(errb, "issues") {
+		t.Errorf("%d %q", code, errb)
 	}
 }
