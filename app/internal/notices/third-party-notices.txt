@@ -1,6 +1,6 @@
 relmu links these modules and embeds this data; each keeps its own licence, quoted in full.
 
-== module cel.dev/cel-go v0.33.4 ==
+== module cel.dev/cel-go v0.33.5 ==
 
 -- LICENSE --
 
