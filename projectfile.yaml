@@ -114,7 +114,7 @@ org:
       - linux
     release:
       tag-prefix: v
-    status: experimental
+    status: maintained
 repositories:
   - branch: main
     role: origin
