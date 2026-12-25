@@ -10,7 +10,10 @@ import (
 	"testing"
 )
 
+// REUSE-IgnoreStart
 const mitLicenseLine = "SPDX-License-Identifier: MIT\n"
+
+// REUSE-IgnoreEnd
 
 // gen rewrites the committed notices byte for byte; a dependency bump without go generate fails here.
 func TestRun_MatchesCommitted(t *testing.T) {
@@ -112,7 +115,9 @@ func TestRun_EmbeddedDataErrors(t *testing.T) {
 		"spectral/pointer-1980.csv.license": mitLicenseLine,
 		"contrast/machado-2009.csv.license": mitLicenseLine,
 		"app/format/jetbrains/parents/DefaultColorSchemesManager.xml.license": mitLicenseLine,
+		// REUSE-IgnoreStart
 		"names/sets/x.tsv": "# SPDX-License-Identifier: MIT\nname\t#fff\n",
+		// REUSE-IgnoreEnd
 	})
 	if err := run(t.TempDir(), noLicence); err == nil {
 		t.Error("missing LICENSES text accepted")
