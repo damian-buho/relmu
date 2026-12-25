@@ -6,6 +6,7 @@ package color
 
 import (
 	"errors"
+	"math"
 	"testing"
 )
 
@@ -144,7 +145,12 @@ func TestParse_ErrorsNamePosition(t *testing.T) {
 		{"device-cmyk(0 0 0)", 13},
 		{"rgb(1 2)", 5},
 		{"hsl(10% 50% 50%)", 5},
+		{"hsl(0 x 50%)", 7},
 		{"oklch(1 0 0 / 1 / 1)", 17},
+		{"oklch(1 0 0 / 1 2)", 17},
+		{"oklch(x 0 0)", 7},
+		{"oklch(0.5 x 0)", 11},
+		{"oklab(x 0 0)", 7},
 	}
 	for _, r := range rows {
 		_, err := Parse(r.in)
@@ -223,5 +229,72 @@ func TestSRGB_RoundTripEveryByte(t *testing.T) {
 	}
 	if got := MustParse("hsl(120 100% 25%)").Hex(); got != "#008000" {
 		t.Errorf("hsl(120 100%% 25%%) = %s, CSS rounds 127.5 to #008000", got)
+	}
+}
+
+func TestParseError_Error(t *testing.T) {
+	_, err := Parse("#12g")
+	var pe *ParseError
+	if !errors.As(err, &pe) {
+		t.Fatalf("got %v, want *ParseError", err)
+	}
+	if got := pe.Error(); got != `invalid colour "#12g" at position 4: 'g' is not a hex digit` {
+		t.Errorf("Error() = %q", got)
+	}
+}
+
+func TestMustParse_PanicsOnInvalid(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Error("MustParse accepted an invalid colour")
+		}
+	}()
+	MustParse("not-a-colour")
+}
+
+func TestParseSpace(t *testing.T) {
+	for _, sp := range []Space{SpaceSRGB, SpaceOKLab, SpaceOKLCH} {
+		if got, err := ParseSpace(string(sp)); err != nil || got != sp {
+			t.Errorf("ParseSpace(%q) = %q, %v", sp, got, err)
+		}
+	}
+	if _, err := ParseSpace("hsl"); err == nil {
+		t.Error("ParseSpace accepted hsl")
+	}
+}
+
+func TestMix_TransparentAndAchromaticHue(t *testing.T) {
+	transparent := MustParse("transparent")
+	for _, sp := range []Space{SpaceSRGB, SpaceOKLab, SpaceOKLCH} {
+		got, err := Mix(transparent, transparent, 0.5, sp)
+		if err != nil || got.Alpha() != 0 {
+			t.Errorf("transparent mix in %s = %v, %v", sp, got, err)
+		}
+	}
+	grey, red := MustParse("oklch(50% 0 0)"), MustParse("oklch(62.8% 0.2577 29.23)")
+	for _, tc := range []struct {
+		a, b Color
+		want float64
+	}{
+		{grey, grey, 0},
+		{grey, red, red.H},
+		{red, grey, red.H},
+	} {
+		got, err := Mix(tc.a, tc.b, 0.5, SpaceOKLCH)
+		if err != nil || math.Abs(got.H-tc.want) > 1e-9 {
+			t.Errorf("Mix(%v, %v) hue = %v, want %v (%v)", tc.a, tc.b, got.H, tc.want, err)
+		}
+	}
+}
+
+func TestFromXYY_ZeroYIsBlack(t *testing.T) {
+	if got := FromXYY(0.3, 0, 0.5); got != (Color{}) {
+		t.Errorf("FromXYY(0.3, 0, 0.5) = %v, want black", got)
+	}
+}
+
+func TestFromHSL_NegativeHueWraps(t *testing.T) {
+	if got, want := FromHSL(-30, 1, 0.5).Hex(), FromHSL(330, 1, 0.5).Hex(); got != want {
+		t.Errorf("FromHSL(-30) = %s, want %s", got, want)
 	}
 }

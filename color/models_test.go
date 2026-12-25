@@ -184,3 +184,12 @@ func TestModels_SRGBMarksTheClampingOnes(t *testing.T) {
 		}
 	}
 }
+
+func TestModelByName(t *testing.T) {
+	if m, ok := ModelByName("hsl"); !ok || m.Name != "hsl" {
+		t.Errorf("ModelByName(hsl) = %v, %v", m, ok)
+	}
+	if m, ok := ModelByName("no-such-model"); ok || m.Name != "" {
+		t.Errorf("ModelByName(no-such-model) = %v, %v", m, ok)
+	}
+}

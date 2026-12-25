@@ -34,8 +34,8 @@ func TestInit_PicksFirstUsableLanguage(t *testing.T) {
 		{map[string]string{"LC_MESSAGES": "xx_YY"}, "en"},
 	}
 	for _, r := range rows {
-		if got := Init(env(r.env)); got != r.want {
-			t.Errorf("Init(%v) = %s, want %s", r.env, got, r.want)
+		if got := Init(env(r.env)); got != r.want || Lang() != r.want {
+			t.Errorf("Init(%v) = %s (Lang %s), want %s", r.env, got, Lang(), r.want)
 		}
 	}
 }
@@ -83,7 +83,7 @@ func TestParsePO(t *testing.T) {
 	if len(m.Messages) != 1 || m.Messages["ab"] != "cd" {
 		t.Errorf("parsePO = %v, want only ab → cd", m.Messages)
 	}
-	for _, bad := range []string{"\"stray\"\n", "msgid \"a\nmsgstr \"b\"\n"} {
+	for _, bad := range []string{"\"stray\"\n", "msgid \"a\nmsgstr \"b\"\n", "msgid \"x\"\nmsgstr[0 \"y\"\n", "msgid \"x\"\nmsgstr[-1] \"y\"\n", "msgid \"x\"\nmsgstr[z] \"y\"\n"} {
 		if _, err := parsePO(openPO(t, bad)); err == nil {
 			t.Errorf("parsePO(%q) accepted", bad)
 		}

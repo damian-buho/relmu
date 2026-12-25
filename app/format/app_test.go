@@ -8,6 +8,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"kiota.ch/damian-buho/relmu/app/palette"
 )
 
 // homeVar is the home directory variable.
@@ -70,6 +72,81 @@ func TestApp_Found(t *testing.T) {
 		if got := c.app.Found(get); got != c.want {
 			t.Errorf("%+v found = %v, want %v", c.app, got, c.want)
 		}
+	}
+}
+
+type appsStub struct {
+	name string
+	apps []App
+}
+
+func (a appsStub) Name() string                                   { return a.name }
+func (appsStub) Export(*palette.Theme) (map[string][]byte, error) { return nil, nil }
+func (a appsStub) Apps() []App                                    { return a.apps }
+
+func TestAppsOf_SortsByKindThenName(t *testing.T) {
+	r, err := NewRegistry([]Exporter{
+		stub("css"),
+		appsStub{name: "z-apps", apps: []App{{Name: "zed", Kind: KindEditor}, {Name: "b", Kind: KindTerminal}}},
+		appsStub{name: "a-apps", apps: []App{{Name: "a", Kind: KindTerminal}}},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := AppsOf(r)
+	want := []string{"a", "b", "zed"}
+	if len(got) != len(want) {
+		t.Fatalf("AppsOf = %+v", got)
+	}
+	for i, name := range want {
+		if got[i].Name != name {
+			t.Errorf("AppsOf[%d] = %s, want %s", i, got[i].Name, name)
+		}
+	}
+}
+
+func TestNamed_FillsMissingFields(t *testing.T) {
+	in := []App{
+		{Name: konsoleName, Title: "Konsole", Binaries: []string{konsoleName}},
+		{},
+	}
+	got := Named(in, kittyName)
+	if in[1].Format != "" || in[1].Name != "" || in[1].Binaries != nil {
+		t.Errorf("Named mutated input: %+v", in)
+	}
+	if got[0].Format != kittyName || got[0].Name != konsoleName || got[0].Title != "Konsole" || got[0].Binaries[0] != konsoleName {
+		t.Errorf("explicit fields changed: %+v", got[0])
+	}
+	if got[1].Format != kittyName || got[1].Name != kittyName || got[1].Title != kittyName || len(got[1].Binaries) != 1 || got[1].Binaries[0] != kittyName {
+		t.Errorf("missing fields not filled: %+v", got[1])
+	}
+}
+
+func TestApp_Configured(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, ".config", "conf"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, ".config", "file"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		config string
+		want   bool
+	}{
+		{"", true},
+		{"$XDG_CONFIG_HOME/conf", true},
+		{"$XDG_CONFIG_HOME/file", false},
+		{"$XDG_CONFIG_HOME/missing", false},
+	} {
+		home := env(map[string]string{homeVar: dir})
+		if got := (App{Config: tc.config}).Configured(home); got != tc.want {
+			t.Errorf("Configured(%q) = %v, want %v", tc.config, got, tc.want)
+		}
+	}
+	home := env(map[string]string{homeVar: dir})
+	if !(App{Config: "~/.config/conf"}).Configured(home) {
+		t.Error("existing config dir not configured")
 	}
 }
 

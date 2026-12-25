@@ -38,3 +38,16 @@ func TestSetJSONCKey(t *testing.T) {
 		}
 	}
 }
+
+func TestStripJSONC_Edges(t *testing.T) {
+	if got := string(StripJSONC([]byte("a /* open"))); got != "a " {
+		t.Errorf("unterminated comment gave %q", got)
+	}
+	if got := string(StripJSONC([]byte("   }"))); got != "   }" {
+		t.Errorf("whitespace before brace gave %q", got)
+	}
+	data := []byte(`"open`)
+	if got := skipString(data, 0); got != len(data)-1 {
+		t.Errorf("skipString unterminated = %d, want %d", got, len(data)-1)
+	}
+}

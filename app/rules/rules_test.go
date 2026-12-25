@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 
+	"cel.dev/cel-go/common/types"
+
 	"kiota.ch/damian-buho/relmu/color"
 	"kiota.ch/damian-buho/relmu/contrast"
 )
@@ -144,9 +146,10 @@ func TestEnv_FieldsAndFunctions(t *testing.T) {
 		"mix":   "mix(fg, bg, 0.5, 'srgb').oklch.l + mix(fg, bg, 0.5).oklch.l",
 		"de":    "deltaE(fg, bg) + deltaE00(fg, bg) + apca(fg, bg) + wcag(fg, bg)",
 		"gamut": "inGamut(fg, 'srgb') && size(fg.hex) == 7 ? 1.0 : 0.0",
+		"cvd":   "cvd(fg, 'deutan', 0.5).oklch.l",
 	}
 	s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: exprs, Gates: map[string]GateSpec{
-		"g": {Level: Hard, Applies: AppliesTiered, Pass: "m.l > 0.0 && m.mix > 0.0 && m.de > 0.0 && m.gamut == 1.0"},
+		"g": {Level: Hard, Applies: AppliesTiered, Pass: "m.l > 0.0 && m.mix > 0.0 && m.de > 0.0 && m.gamut == 1.0 && m.cvd > 0.0"},
 	}}})
 	if err != nil {
 		t.Fatal(err)
@@ -321,7 +324,7 @@ func TestEnv_InGamutEverySpace(t *testing.T) {
 
 // CEL colour functions fail evaluation, not silently, on a bad space or share.
 func TestEnv_FunctionErrors(t *testing.T) {
-	for _, expr := range []string{"mix(fg, bg, 2.0).oklch.l", "mix(fg, bg, 0.5, 'lab').oklch.l", "inGamut(fg, 'p3') ? 1.0 : 0.0"} {
+	for _, expr := range []string{"mix(fg, bg, 2.0).oklch.l", "mix(fg, bg, 0.5, 'lab').oklch.l", "inGamut(fg, 'p3') ? 1.0 : 0.0", "cvd(fg, 'achromat').oklch.l", "cvd(fg, 'protan', 2.0).oklch.l"} {
 		s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Metrics: map[string]string{"x": expr}, Gates: map[string]GateSpec{
 			"g": {Level: Soft, Applies: AppliesHues, Pass: "m.x > 0.0"},
 		}}})
@@ -367,5 +370,65 @@ func TestVisionGate_Edges(t *testing.T) {
 	}
 	if eval(dark, under) || !eval(dark, over) {
 		t.Errorf("CIEDE2000 edge at 1 (L step %g)", lo)
+	}
+}
+
+type valueVal struct {
+	types.Bool
+	v any
+}
+
+func (v valueVal) Value() any { return v.v }
+
+func TestColourOf_UnwrapsBothForms(t *testing.T) {
+	c := color.MustParse("gold")
+	if got := colourOf(valueVal{Bool: types.Bool(false), v: Colour{c: c}}); got != c {
+		t.Errorf("Colour value = %v, want %v", got, c)
+	}
+	if got := colourOf(types.String("x")); got != (color.Color{}) {
+		t.Errorf("non-colour = %v, want zero", got)
+	}
+}
+
+func TestEval_RuntimeErrors(t *testing.T) {
+	heavy := "[" + strings.TrimSuffix(strings.Repeat("1,", 100), ",") + "]"
+	deep := "double(size(" + heavy + ".map(a, " + heavy + ".map(b, " + heavy + ".map(c, a + b + c)))))"
+	s, err := Compile(map[string]*Pack{"p": {Version: 1, Name: "p", Gates: map[string]GateSpec{
+		"pass":   {Level: Soft, Applies: AppliesHues, Pass: deep + " > 0.0"},
+		"margin": {Level: Soft, Applies: AppliesHues, Pass: "true", Margin: deep},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, g := range s.Gates(AppliesHues) {
+		if _, _, err := g.Eval(color.Color{}, color.Color{}, nil); err == nil || !strings.Contains(err.Error(), "gate "+g.Name) {
+			t.Errorf("%s error = %v", g.Name, err)
+		}
+	}
+}
+
+func TestNumber(t *testing.T) {
+	if f, ok := number(3); !ok || f != 3 {
+		t.Errorf("number(int) = %v, %v", f, ok)
+	}
+	if f, ok := number("3"); ok || f != 0 {
+		t.Errorf("number(string) = %v, %v", f, ok)
+	}
+}
+
+func TestLoad_BadUserPackAndStatError(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "bad.yaml"), []byte("version: [\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(dir); err == nil {
+		t.Error("broken pack loaded")
+	}
+	file := filepath.Join(dir, "file")
+	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(filepath.Join(file, "sub")); err == nil {
+		t.Error("stat error ignored")
 	}
 }

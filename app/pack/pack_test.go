@@ -178,3 +178,11 @@ func TestPalettePath(t *testing.T) {
 		}
 	}
 }
+
+func TestFind_UnreadableRoot(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "file")
+	write(t, filepath.Dir(file), "file", "x")
+	if _, err := Find([]string{file}, nil); err == nil {
+		t.Error("a file as pack root loaded")
+	}
+}

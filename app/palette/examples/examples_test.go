@@ -6,6 +6,8 @@ package examples
 
 import (
 	"bytes"
+	"errors"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -54,5 +56,24 @@ func TestDusk_EveryKeyExplained(t *testing.T) {
 		if !found {
 			t.Errorf("dusk shows no %s", k)
 		}
+	}
+}
+
+func TestRef_ReadsExamplesAndRefusesUnknown(t *testing.T) {
+	if got := Names(); !slices.IsSorted(got) || !slices.Contains(got, "dusk") {
+		t.Errorf("Names() = %v", got)
+	}
+	data, ok, err := Ref(Scheme + "dusk")
+	if !ok || err != nil || len(data) == 0 {
+		t.Errorf("Ref(dusk) = %d bytes, ok %v, err %v", len(data), ok, err)
+	}
+	if data, ok, err := Ref("dusk"); ok || err != nil || data != nil {
+		t.Errorf("Ref(plain) = %q, ok %v, err %v", data, ok, err)
+	}
+	if _, ok, err := Ref(Scheme + "nope"); !ok || err == nil || !strings.Contains(err.Error(), "no example palette") {
+		t.Errorf("Ref(nope) = ok %v, err %v", ok, err)
+	}
+	if _, err := Read("nope"); err == nil || !errors.Is(err, err) {
+		t.Errorf("Read(nope) = %v", err)
 	}
 }

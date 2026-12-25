@@ -15,9 +15,13 @@ import (
 
 // Words several format tests share.
 const (
-	dark      = "Dark"
-	deusLight = "Deus Light"
-	keyword   = "keyword"
+	dark        = "Dark"
+	deusLight   = "Deus Light"
+	keyword     = "keyword"
+	konsoleName = "konsole"
+	kittyName   = "kitty"
+	wideName    = "wide"
+	redHex      = "#ff0000"
 )
 
 func slot(name, hex string, serves ...string) Slot {
@@ -30,7 +34,7 @@ func TestNewPalette_KindAndSoul(t *testing.T) {
 		bg, kind, tone string
 		slots          []Slot
 	}{
-		{"#636363", palette.KindDark, "c1", []Slot{slot("c1", "#ff0000", "red"), slot("c2", "#00ff00")}},
+		{"#636363", palette.KindDark, "c1", []Slot{slot("c1", redHex, "red"), slot("c2", "#00ff00")}},
 		{"#646464", palette.KindLight, "c2", []Slot{slot("c1", "#808070"), slot("c2", "#0000ff")}},
 		{"#000000", palette.KindDark, "fg", nil},
 	} {
@@ -42,6 +46,30 @@ func TestNewPalette_KindAndSoul(t *testing.T) {
 		if v.Key != tc.kind || v.Value.Tone.Normal != tc.tone || v.Value.Tone.Bright != tc.tone {
 			t.Errorf("bg %s: %s tone %+v, want %s %s", tc.bg, v.Key, v.Value.Tone, tc.kind, tc.tone)
 		}
+	}
+}
+
+func TestNewPalette_AchromaticToneFallsBackToFG(t *testing.T) {
+	p, err := NewPalette("t", Scheme{Slots: []Slot{
+		{Name: "bg", Color: color.OKLCH(0.1, 0, 0)},
+		{Name: "fg", Color: color.OKLCH(0.9, 0, 0)},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := p.Variants[0].Value
+	if v.Tone.Normal != "fg" || v.Tone.Bright != "fg" {
+		t.Errorf("tone = %+v, want fg", v.Tone)
+	}
+}
+
+func TestSpell_KeepsWideGamutAsCanonical(t *testing.T) {
+	if got := Spell(color.MustParse(redHex)); got != redHex {
+		t.Errorf("Spell(#ff0000) = %q", got)
+	}
+	wide := color.MustParse("color(display-p3 1 0 0)")
+	if got := Spell(wide); got != wide.String() || got == wide.Hex() {
+		t.Errorf("Spell(wide) = %q, want %q", got, wide.String())
 	}
 }
 
@@ -91,7 +119,7 @@ func TestRoles(t *testing.T) {
 
 // Bare hex reads as hex; CSS names and functions pass through; a bad # stays an error.
 func TestParseHex(t *testing.T) {
-	for in, want := range map[string]string{"ff8800": "#ff8800", "fff": "#ffffff", "#123456": "#123456", "red": "#ff0000", "rgb(0 0 255)": "#0000ff"} {
+	for in, want := range map[string]string{"ff8800": "#ff8800", "fff": "#ffffff", "#123456": "#123456", "red": redHex, "rgb(0 0 255)": "#0000ff"} {
 		c, err := ParseHex(in)
 		if err != nil || c.Hex() != want {
 			t.Errorf("%s: %s %v, want %s", in, c.Hex(), err, want)

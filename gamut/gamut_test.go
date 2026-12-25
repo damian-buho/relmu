@@ -170,3 +170,10 @@ func TestForModel_EdgeOfSRGB(t *testing.T) {
 		}
 	}
 }
+
+func TestClipChroma_AlreadyInSRGB(t *testing.T) {
+	c := color.MustParse("#ff0000")
+	if got := ClipChroma(c); got != c {
+		t.Errorf("ClipChroma(%v) = %v, want unchanged", c, got)
+	}
+}

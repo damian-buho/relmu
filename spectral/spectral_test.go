@@ -202,3 +202,63 @@ func inSRGB(c color.Color) bool {
 	r, g, b := c.SRGB()
 	return min(r, g, b) >= -1e-4 && max(r, g, b) <= 1+1e-4
 }
+
+func TestChromaticity_OutOfRange(t *testing.T) {
+	if _, _, ok := Chromaticity(359); ok {
+		t.Error("Chromaticity(359) ok")
+	}
+	if _, y, ok := Chromaticity(550); !ok || y <= 0 {
+		t.Errorf("Chromaticity(550) ok %v y %v", ok, y)
+	}
+}
+
+func TestCCT_Black(t *testing.T) {
+	if _, _, ok := CCT(color.MustParse("black")); ok {
+		t.Error("black has a CCT")
+	}
+}
+
+func TestParseCMF_PanicsOnBrokenTable(t *testing.T) {
+	rows := []string{
+		"360,0.1,0.2",
+		"360,x,0.2,0.3",
+		"361,0.1,0.2,0.3",
+		"360,0.1,0.2,0.3",
+	}
+	for _, src := range rows {
+		func() {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("parseCMF(%q) did not panic", src)
+				}
+			}()
+			parseCMF(src)
+		}()
+	}
+}
+
+func TestParsePointer_PanicsOnBrokenTable(t *testing.T) {
+	rows := []string{
+		"50,10",
+		"50,x,10",
+		"50,10,10",
+	}
+	for _, src := range rows {
+		func() {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("parsePointer(%q) did not panic", src)
+				}
+			}()
+			parsePointer(src)
+		}()
+	}
+}
+
+// A ray parallel to a locus segment skips that segment instead of dividing by zero.
+func TestCrossing_ParallelSegment(t *testing.T) {
+	e := [2]float64{locus[1][0] - locus[0][0], locus[1][1] - locus[0][1]}
+	if _, ok := crossing([2]float64{0.3, 0.3}, e, true); !ok {
+		t.Error("ray across the locus found no crossing")
+	}
+}

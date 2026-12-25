@@ -168,8 +168,11 @@ func TestHueCentre(t *testing.T) {
 func TestParse_Errors(t *testing.T) {
 	cases := map[string]string{
 		"version: 2\n": "version 2",
+		"version: [":   "vocabulary t.yaml",
 		"version: 1\nfallback: {keyword: [accent]}\nroles: [{name: keyword, tier: text, fallback: [x]}]\n": "also has a fallback",
-		"version: 1\nnope: 1\n": "field nope not found",
+		"version: 1\ntiers: {keyword: text}\nroles: [{name: keyword, tier: text, fallback: [x]}]\n":        "also has a tiers",
+		"version: 1\nstatus: [[only]]\n": "needs at least two tags",
+		"version: 1\nnope: 1\n":          "field nope not found",
 	}
 	for in, want := range cases {
 		if _, err := Parse([]byte(in), "t.yaml"); err == nil || !strings.Contains(err.Error(), want) {
@@ -186,5 +189,15 @@ func TestLoad_File(t *testing.T) {
 	}
 	if _, err := Load("/nonexistent/v.yaml"); err == nil {
 		t.Error("missing file loaded")
+	}
+}
+
+func TestParse_MinimalInitialisesMaps(t *testing.T) {
+	v, err := Parse([]byte("version: 1\n"), "t.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v.Fallback == nil || v.Tiers == nil {
+		t.Errorf("maps not initialised: fallback %v tiers %v", v.Fallback, v.Tiers)
 	}
 }

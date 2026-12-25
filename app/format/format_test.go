@@ -11,6 +11,9 @@ import (
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
+	"kiota.ch/damian-buho/relmu/color"
 )
 
 // dotJSON is the suffix the sniffers share; tJSON a file carrying it.
@@ -27,7 +30,7 @@ func (stub) Import([]byte) (*palette.Palette, error)          { return nil, nil 
 func (s stub) Extensions() []string                           { return []string{"." + string(s)} }
 
 func TestRegistry(t *testing.T) {
-	r, err := NewRegistry([]Exporter{stub("konsole"), stub("css")}, []Importer{stub("konsole")})
+	r, err := NewRegistry([]Exporter{stub(konsoleName), stub("css")}, []Importer{stub(konsoleName)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -43,7 +46,7 @@ func TestRegistry(t *testing.T) {
 	if _, err := r.Importer("vim"); err == nil || !strings.Contains(err.Error(), "known: konsole") {
 		t.Errorf("unknown importer error = %v", err)
 	}
-	if i, err := r.ImporterFor("a/Dark.KONSOLE", nil); err != nil || i.Name() != "konsole" {
+	if i, err := r.ImporterFor("a/Dark.KONSOLE", nil); err != nil || i.Name() != konsoleName {
 		t.Errorf("ImporterFor(.KONSOLE) = %v, %v", i, err)
 	}
 	if _, err := r.ImporterFor("a/dark.konsolex", nil); err == nil || !strings.Contains(err.Error(), "--from") {
@@ -69,10 +72,10 @@ func (c configurable) Configure(o map[string]string) (Exporter, error) {
 
 // An exporter without options refuses any; a configurable one decides itself.
 func TestConfigure(t *testing.T) {
-	if e, err := Configure(stub("konsole"), nil); err != nil || e.Name() != "konsole" {
+	if e, err := Configure(stub(konsoleName), nil); err != nil || e.Name() != konsoleName {
 		t.Errorf("no options = %v, %v", e, err)
 	}
-	if _, err := Configure(stub("konsole"), map[string]string{"prefix": "x", "a": ""}); err == nil || !strings.Contains(err.Error(), "takes no options, got a, prefix") {
+	if _, err := Configure(stub(konsoleName), map[string]string{"prefix": "x", "a": ""}); err == nil || !strings.Contains(err.Error(), "takes no options, got a, prefix") {
 		t.Errorf("options on konsole = %v", err)
 	}
 	if _, err := Configure(configurable{stub("css")}, map[string]string{"prefix": ""}); err != nil {
@@ -136,6 +139,86 @@ func (s sniffer) Name() string                          { return s.name }
 func (sniffer) Import([]byte) (*palette.Palette, error) { return nil, nil }
 func (s sniffer) Extensions() []string                  { return s.exts }
 func (s sniffer) Sniff(data []byte) bool                { return strings.HasPrefix(string(data), s.mark) }
+
+type gamuted struct {
+	stub
+	gamut *color.RGBSpace
+}
+
+func (g gamuted) Gamut() *color.RGBSpace { return g.gamut }
+
+func TestUsageErrorAndGamutOf(t *testing.T) {
+	inner := errors.New("bad input")
+	err := UsageError{Err: inner}
+	if err.Error() != "bad input" || !errors.Is(err, inner) || errors.Unwrap(err) != inner {
+		t.Errorf("UsageError = %q, unwrap %v", err, errors.Unwrap(err))
+	}
+	if GamutOf(stub("css")) != color.SRGBSpace {
+		t.Error("plain exporter gamut is not sRGB")
+	}
+	if GamutOf(gamuted{stub: wideName}) != color.SRGBSpace {
+		t.Error("nil gamut is not sRGB")
+	}
+	space := &color.RGBSpace{Name: wideName}
+	if GamutOf(gamuted{stub: wideName, gamut: space}) != space {
+		t.Error("declared gamut lost")
+	}
+}
+
+func TestRegistry_ImporterNamesAndEarlyKeyStop(t *testing.T) {
+	r, err := NewRegistry(nil, []Importer{stub(konsoleName)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if i, err := r.Importer(konsoleName); err != nil || i.Name() != konsoleName {
+		t.Errorf("Importer(konsole) = %v, %v", i, err)
+	}
+	if got := strings.Join(r.ImporterNames(), ","); got != konsoleName {
+		t.Errorf("ImporterNames = %q", got)
+	}
+	n := 0
+	keys(map[string]int{"a": 1, "b": 2})(func(string) bool {
+		n++
+		return false
+	})
+	if n != 1 {
+		t.Errorf("keys yielded %d after stop", n)
+	}
+}
+
+func TestPicker_StickyErrorAndSee(t *testing.T) {
+	p, err := palette.Parse([]byte("version: 1\nname: t\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      fg: {value: '#cccccc'}\n"), "t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := false
+	ok := &Picker{V: th.Variants[0], See: func(color.Color) color.Color {
+		seen = true
+		return color.MustParse("red")
+	}}
+	if got := ok.Hex("fg"); got != redHex || !seen || ok.Err != nil {
+		t.Errorf("Pick(fg) = %s, seen %v, err %v", got, seen, ok.Err)
+	}
+	bad := &Picker{V: th.Variants[0]}
+	if got := bad.Pick("no-such-tag"); got != (color.Color{}) || bad.Err == nil {
+		t.Errorf("Pick(no-such-tag) = %v, err %v", got, bad.Err)
+	}
+	if got := bad.Pick("fg"); got != (color.Color{}) {
+		t.Errorf("Pick after error = %v, want zero", got)
+	}
+}
 
 // The longest suffix wins; importers sharing a suffix are asked in name order whether the content is theirs.
 func TestRegistry_ImporterForSniffs(t *testing.T) {

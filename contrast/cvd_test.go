@@ -76,3 +76,26 @@ func TestSimulate_Edges(t *testing.T) {
 		t.Error("unknown type accepted")
 	}
 }
+
+func TestParseMachado_PanicsOnBrokenTable(t *testing.T) {
+	const okRow = "protan,0.0,1,0,0,0,1,0,0,0,1"
+	rows := []string{
+		"type,severity,a,b,c,d,e,f,g,h,i\nprotan,0,1",
+		"type,severity,a,b,c,d,e,f,g,h,i\nprotan,x,0,0,0,0,0,0,0,0,0",
+		"type,severity,a,b,c,d,e,f,g,h,i\nprotan,0.0,x,0,0,0,0,0,0,0,0",
+		"type,severity,a,b,c,d,e,f,g,h,i\n" + okRow,
+	}
+	for _, src := range rows[:3] {
+		func() {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("parseMachado(%q) did not panic", src)
+				}
+			}()
+			parseMachado(src)
+		}()
+	}
+	if got := parseMachado(rows[3]); got[protan][0][0] != 1 {
+		t.Errorf("valid row parsed as %v", got)
+	}
+}

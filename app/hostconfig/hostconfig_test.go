@@ -265,4 +265,17 @@ func TestAdd(t *testing.T) {
 	if _, err := Add([]byte("- a\n"), "b", PaletteRef{}, nil); err == nil {
 		t.Error("Add took a list")
 	}
+	if _, err := Add([]byte("a: [\n"), "b", PaletteRef{}, nil); err == nil {
+		t.Error("Add took broken YAML")
+	}
+	replaced, err := Add(out, "a", PaletteRef{Path: "/a2.yaml"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c, err := Parse(replaced, "t", env(nil)); err != nil || c.Palettes["a"].Path != "/a2.yaml" {
+		t.Errorf("palette not replaced: %+v, %v\n%s", c, err, replaced)
+	}
+	if _, err := Add([]byte("version: 1\npalettes: {a: {path: /a}}\ntargets: [oops]\n"), "b", PaletteRef{Path: "/b"}, []Target{{Name: "w", Palette: "b", Format: "f", Output: "/w"}}); err != nil {
+		t.Errorf("Add over non-mapping target: %v", err)
+	}
 }

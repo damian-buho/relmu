@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"kiota.ch/damian-buho/relmu/color"
 )
@@ -133,5 +134,31 @@ func TestLoad_BrokenSetNamesTheFile(t *testing.T) {
 	}
 	if _, err := Load(dir); err == nil || !strings.Contains(err.Error(), file) || !strings.Contains(err.Error(), "line 1") {
 		t.Fatalf("got %v, want %s line 1", err, file)
+	}
+}
+
+func TestParse_ScannerError(t *testing.T) {
+	_, err := Parse("t", strings.NewReader(strings.Repeat("x", 70_000)))
+	if err == nil || !strings.Contains(err.Error(), "named set t") {
+		t.Fatalf("got %v, want a scan error naming the set", err)
+	}
+}
+
+func TestFind_Absent(t *testing.T) {
+	if s, ok := Find(Builtin(), "no-such-set"); s != nil || ok {
+		t.Fatalf("got %v, %v", s, ok)
+	}
+}
+
+func TestLoadFS_RefusesBrokenSetAndMissingDir(t *testing.T) {
+	broken := fstest.MapFS{"sets/x.tsv": &fstest.MapFile{Data: []byte("no tab")}}
+	if _, err := loadFS(broken, "sets"); err == nil || !strings.Contains(err.Error(), "sets/x.tsv") {
+		t.Errorf("broken set: got %v", err)
+	}
+	if _, err := loadFS(fstest.MapFS{}, "absent"); err == nil {
+		t.Error("missing dir accepted")
+	}
+	if _, err := loadSet(fstest.MapFS{}, "sets/x.tsv"); err == nil {
+		t.Error("missing file accepted")
 	}
 }

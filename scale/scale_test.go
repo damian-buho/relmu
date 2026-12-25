@@ -82,3 +82,15 @@ func TestGradient(t *testing.T) {
 		t.Errorf("2-stop gradient refused: %v", err)
 	}
 }
+
+func TestContrastRamp_PropagatesReachError(t *testing.T) {
+	if _, err := ContrastRamp(color.MustParse("#3b82f6"), color.MustParse("#ffffff"), []float64{3, 21.01}); err == nil {
+		t.Error("unreachable ratio accepted")
+	}
+}
+
+func TestGradient_PropagatesMixError(t *testing.T) {
+	if _, err := Gradient(color.MustParse("#000"), color.MustParse("#fff"), 2, color.Space("hsl")); err == nil {
+		t.Error("unknown space accepted")
+	}
+}
