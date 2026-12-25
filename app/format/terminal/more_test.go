@@ -148,3 +148,16 @@ func TestImport_MoreErrors(t *testing.T) {
 		t.Errorf("windows invalid JSON: %v", err)
 	}
 }
+
+func TestFormats_MissingTableEntryPanics(t *testing.T) {
+	saved := table["kitty"]
+	delete(table, "kitty")
+	defer func() { table["kitty"] = saved }()
+	defer func() {
+		if r := recover(); r == nil || !strings.Contains(r.(string), "kitty") {
+			t.Errorf("Formats without kitty: panic %v", r)
+		}
+	}()
+	Formats(nil)
+	t.Error("Formats without a table entry succeeded")
+}

@@ -88,3 +88,11 @@ func TestACO_More(t *testing.T) {
 		t.Errorf("trailing header error = %v", err)
 	}
 }
+
+func TestReadACO_BadColourSpace(t *testing.T) {
+	// Version 1, one swatch whose colour-space word (9) acoColor does not read.
+	data := []byte{0, 1, 0, 1, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+	if _, err := (Format{syntax: syntax{name: "aco", ext: ".aco", read: readACO}}).Import(data); err == nil || !strings.Contains(err.Error(), "swatch 1") {
+		t.Errorf("bad colour space: %v", err)
+	}
+}

@@ -432,3 +432,17 @@ func TestLoad_BadUserPackAndStatError(t *testing.T) {
 		t.Error("stat error ignored")
 	}
 }
+
+func TestLoad_UnreadablePack(t *testing.T) {
+	dir := t.TempDir()
+	file := filepath.Join(dir, "p.yaml")
+	if err := os.WriteFile(file, []byte("version: 1\nname: p\nsource: {citation: x}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(file, 0o000); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(dir); err == nil {
+		t.Error("unreadable pack accepted")
+	}
+}

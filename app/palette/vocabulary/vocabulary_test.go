@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"go.yaml.in/yaml/v3"
+
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -199,5 +201,11 @@ func TestParse_MinimalInitialisesMaps(t *testing.T) {
 	}
 	if v.Fallback == nil || v.Tiers == nil {
 		t.Errorf("maps not initialised: fallback %v tiers %v", v.Fallback, v.Tiers)
+	}
+}
+
+func TestOrder_EmptyDocument(t *testing.T) {
+	if got := order(&yaml.Node{}, &Vocabulary{}); got != nil {
+		t.Errorf("order of an empty document = %v, want nil", got)
 	}
 }

@@ -81,3 +81,10 @@ trailing`,
 		t.Errorf("long trunc: %v", err)
 	}
 }
+
+func TestImport_NestedUnclosedAtRule(t *testing.T) {
+	sheet := "@supports (display: grid) { :root { --app-bg: #000000; @media (min-width: 1px) { --app-fg: #ffffff; }"
+	if _, err := (Importer{}).Import([]byte(sheet)); err == nil {
+		t.Errorf("unclosed nested at-rule imported")
+	}
+}

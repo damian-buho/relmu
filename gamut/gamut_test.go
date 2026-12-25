@@ -177,3 +177,20 @@ func TestClipChroma_AlreadyInSRGB(t *testing.T) {
 		t.Errorf("ClipChroma(%v) = %v, want unchanged", c, got)
 	}
 }
+
+// Every grid colour maps into every space, whether the mapper clips it or searches in chroma.
+func TestMapInto_GridLandsInTheSpace(t *testing.T) {
+	for _, space := range Spaces {
+		for l := 0.05; l < 1; l += 0.05 {
+			for c := 0.0; c <= 0.45; c += 0.03 {
+				for h := 0.0; h < 360; h += 15 {
+					in := color.OKLCH(l, c, h)
+					got := MapInto(in, space)
+					if !In(got, space, 1e-3) {
+						t.Fatalf("MapInto(%v, %s) = %v, outside the space", in, space.Name, got)
+					}
+				}
+			}
+		}
+	}
+}

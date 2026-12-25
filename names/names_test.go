@@ -162,3 +162,22 @@ func TestLoadFS_RefusesBrokenSetAndMissingDir(t *testing.T) {
 		t.Error("missing file accepted")
 	}
 }
+
+func TestLoad_NotADirectory(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "plain.txt")
+	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(file); err == nil {
+		t.Error("Load of a regular file succeeded")
+	}
+}
+
+func TestLoadFS_MissingAndBadPattern(t *testing.T) {
+	if _, err := loadFS(fstest.MapFS{}, "missing"); err == nil {
+		t.Error("loadFS of a missing dir succeeded")
+	}
+	if _, err := loadFS(fstest.MapFS{}, "x["); err == nil {
+		t.Error("loadFS of a bad pattern succeeded")
+	}
+}

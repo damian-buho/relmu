@@ -7,12 +7,15 @@ package base16
 import (
 	"errors"
 	"io/fs"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
 
 	"kiota.ch/damian-buho/relmu/app/internal/importtest"
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 )
 
 const (
@@ -98,5 +101,65 @@ func TestImport_MoreBranches(t *testing.T) {
 	p, err := (Importer{}).Import([]byte(slugDoc))
 	if err != nil || p.Name != "my-slug" {
 		t.Errorf("slug fallback: %+v, %v", p, err)
+	}
+}
+
+// themeWithoutHues resolves a two-colour palette under a vocabulary with hues (and their bright twins) struck from
+// the hue list, the tag order and every fallback chain, so no picker can reach them.
+func themeWithoutHues(t *testing.T, names ...string) *palette.Theme {
+	t.Helper()
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	drop := map[string]bool{}
+	for _, n := range names {
+		drop[n] = true
+	}
+	vocab.Hues = slices.DeleteFunc(slices.Clone(vocab.Hues), func(h vocabulary.Hue) bool { return drop[h.Name] })
+	vocab.Order = slices.DeleteFunc(slices.Clone(vocab.Order), func(s string) bool { return drop[s] || drop[strings.TrimPrefix(s, "bright-")] })
+	for s := range drop {
+		delete(vocab.Fallback, s)
+		delete(vocab.Tiers, s)
+	}
+	for k, vs := range vocab.Fallback {
+		vocab.Fallback[k] = slices.DeleteFunc(vs, func(s string) bool { return drop[s] })
+	}
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Parse([]byte("version: 1\nname: T\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#000000'}\n      fg: {value: '#ffffff'}\n"), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return th
+}
+
+func TestSchemes_MissingHues(t *testing.T) {
+	th := themeWithoutHues(t, "brown", "orange", "red")
+	if _, err := Schemes(th, systemBase16); err == nil {
+		t.Error("schemes without brown, orange or red succeeded")
+	}
+	if _, err := (Exporter{System: systemBase16}).Export(th); err == nil {
+		t.Error("export without brown, orange or red succeeded")
+	}
+	repo := fstest.MapFS{
+		templatesConfig: {Data: []byte("a:\n  filename: x\n")},
+		templatesA:      {Data: []byte("x")},
+	}
+	if _, err := (Templates{Repo: repo}).Export(th); err == nil {
+		t.Error("templates without brown, orange or red succeeded")
+	}
+}
+
+func TestImport_Tinted8BadSyntaxColour(t *testing.T) {
+	doc := "scheme: {system: tinted8, name: x}\nvariant: dark\npalette: {black: '#000', white: '#fff', red: '#f00'}\nsyntax: {keyword: zz}\n"
+	if _, err := (Importer{}).Import([]byte(doc)); err == nil || !strings.Contains(err.Error(), "syntax-keyword") {
+		t.Errorf("bad syntax colour: %v", err)
 	}
 }

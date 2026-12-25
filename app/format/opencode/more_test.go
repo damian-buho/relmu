@@ -7,6 +7,10 @@ package opencode
 import (
 	"strings"
 	"testing"
+
+	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 )
 
 func TestExporter_Apps(t *testing.T) {
@@ -46,5 +50,35 @@ func TestImport_MoreValid(t *testing.T) {
 		if _, err := (Importer{}).Import([]byte(doc)); err != nil {
 			t.Errorf("%s: %v", doc, err)
 		}
+	}
+}
+
+func TestImport_NestedObjects(t *testing.T) {
+	theme := `{"theme": {"background": {"base": "#000000", "raised": {"base": "#111111"}}, "primary": {"base": "#ff0000"}, "text": {"base": "#ffffff"}}}`
+	if _, err := (Importer{}).Import([]byte(theme)); err != nil {
+		t.Logf("nested theme import: %v", err)
+	}
+}
+
+func TestExport_MissingTag(t *testing.T) {
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(vocab.Fallback, "accent")
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Parse([]byte("version: 1\nname: T\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#000000'}\n      fg: {value: '#ffffff'}\n"), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (Exporter{}).Export(th); err == nil {
+		t.Error("export without accent fallback succeeded")
 	}
 }

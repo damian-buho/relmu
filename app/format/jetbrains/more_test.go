@@ -41,3 +41,9 @@ func TestMore(t *testing.T) {
 		t.Errorf("picker error = %v", err)
 	}
 }
+
+func TestImport_Garbage(t *testing.T) {
+	if _, err := (Importer{}).Import([]byte("not xml at all")); err == nil {
+		t.Error("garbage imported")
+	}
+}

@@ -5,10 +5,14 @@
 package generate
 
 import (
+	"maps"
 	"slices"
+	"strings"
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -141,5 +145,100 @@ func TestFromColors_TooFew(t *testing.T) {
 	p, err := FromColors(parseAll(t, "#000000", "#ffffff", "#000000"), Options{Engine: engine(t)})
 	if err != nil || len(p.Colors) != 4 {
 		t.Errorf("%v %v", p.Colors, err)
+	}
+}
+
+func TestFromColors_NoVocabulary(t *testing.T) {
+	if _, err := FromColors(parseAll(t, "#000000", "#ffffff"), Options{}); err == nil || !strings.Contains(err.Error(), "no vocabulary") {
+		t.Errorf("no vocabulary: %v", err)
+	}
+}
+
+func TestFromColors_GivenNamesShorterThanColours(t *testing.T) {
+	cs := parseAll(t, "#000000", "#ffffff", "#808080", "oklch(68% 0.16 45)")
+	p, err := FromColors(cs, Options{Names: []string{"brand-one", "paper"}, Engine: engine(t)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for key, want := range map[string]string{"brand-one": "#000000", "paper": "#ffffff"} {
+		if v, ok := p.Colors.Get(key); !ok || v != want {
+			t.Errorf("colour %s = %q, want %q", key, v, want)
+		}
+	}
+	found := false
+	for _, e := range p.Colors {
+		found = found || (strings.HasPrefix(e.Key, "grey-") && e.Value == "#808080")
+	}
+	if !found {
+		t.Errorf("unnamed grey lost its generated name: %+v", p.Colors)
+	}
+}
+
+func TestFromColors_ManyNeutralsAreSortedNearestFirst(t *testing.T) {
+	cs := parseAll(t, "oklch(0% 0 0)", "oklch(5% 0 0)", "oklch(12% 0 0)", "oklch(50% 0 0)", "oklch(88% 0 0)", "oklch(97% 0 0)", "oklch(68% 0.16 45)")
+	p, err := FromColors(cs, Options{Name: "Greys", Engine: engine(t)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	dark := tags(t, p, palette.KindDark)
+	for _, want := range []string{"bg-line=grey-5", "bg-selection=grey-12"} {
+		if !slices.Contains(dark, want) {
+			t.Errorf("dark %q lacks %s", dark, want)
+		}
+	}
+}
+
+// statusEngine is the embedded engine with its rule packs replaced.
+func statusEngine(t *testing.T, packs map[string]*rules.Pack) palette.Options {
+	t.Helper()
+	opt := engine(t)
+	rs, err := rules.Compile(packs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	opt.Rules = rs
+	return opt
+}
+
+func TestFromColors_StatusSearchFails(t *testing.T) {
+	opt := statusEngine(t, map[string]*rules.Pack{})
+	cs := parseAll(t, "#000000", "#ffffff", "oklch(68% 0.16 45)")
+	if _, err := FromColors(cs, Options{Engine: opt}); err == nil || !strings.Contains(err.Error(), "tier") {
+		t.Errorf("status search without floors: %v", err)
+	}
+}
+
+func TestFromColors_NoStatusCandidate(t *testing.T) {
+	opt := engine(t)
+	packs := maps.Clone(opt.Rules.Packs)
+	packs["never"] = &rules.Pack{Version: 1, Name: "never", Source: rules.Source{Citation: "test"}, Gates: map[string]rules.GateSpec{
+		"never": {Level: rules.Hard, Applies: rules.AppliesStatus, Pass: "false"},
+	}}
+	opt = statusEngine(t, packs)
+	cs := parseAll(t, "#1b1b1f", "#f7f3ea", "#8a8178", "oklch(68% 0.16 45)")
+	p, err := FromColors(cs, Options{Name: "Ember", Engine: opt})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kv := range tags(t, p, palette.KindDark) {
+		if strings.HasPrefix(kv, "warning=") || strings.HasPrefix(kv, "success=") {
+			t.Errorf("dark %q gained a status colour no gate passed", kv)
+		}
+	}
+}
+
+func TestFromColors_NoErrorTag(t *testing.T) {
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(vocab.Fallback, "error")
+	delete(vocab.Tiers, "error")
+	vocab.Order = slices.DeleteFunc(vocab.Order, func(s string) bool { return s == "error" })
+	opt := engine(t)
+	opt.Vocabulary = vocab
+	cs := parseAll(t, "#000000", "#ffffff", "oklch(68% 0.16 45)")
+	if _, err := FromColors(cs, Options{Engine: opt}); err == nil {
+		t.Error("status search without an error tag succeeded")
 	}
 }

@@ -209,3 +209,15 @@ func TestFromColor_ChromaPresets(t *testing.T) {
 		t.Errorf("unknown preset: %v", err)
 	}
 }
+
+func TestFromColor_StatusSearchFails(t *testing.T) {
+	opt := engine(t)
+	rs, err := rules.Compile(map[string]*rules.Pack{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	opt.Rules = rs
+	if _, err := FromColor(color.MustParse("#eab308"), Options{Engine: opt}); err == nil || !strings.Contains(err.Error(), "tier") {
+		t.Errorf("status search without floors: %v", err)
+	}
+}

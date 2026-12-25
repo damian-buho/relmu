@@ -6,10 +6,14 @@ package dtcg
 
 import (
 	"encoding/json"
+	"math"
 	"strings"
 	"testing"
 
 	"kiota.ch/damian-buho/relmu/app/internal/deustest"
+	"kiota.ch/damian-buho/relmu/app/palette"
+	"kiota.ch/damian-buho/relmu/app/palette/vocabulary"
+	"kiota.ch/damian-buho/relmu/app/rules"
 	"kiota.ch/damian-buho/relmu/color"
 )
 
@@ -80,5 +84,34 @@ func TestImport_MoreBranches(t *testing.T) {
 	split := `{"a": {"bg": {"$type": "color", "$value": "#000"}}, "b": {"fg": {"$type": "color", "$value": "#fff"}}}`
 	if _, err := (Importer{}).Import([]byte(split)); err == nil {
 		t.Error("non-shared group names accepted")
+	}
+}
+
+func TestMarshalJSON_NaNValue(t *testing.T) {
+	if _, err := (object{{"k", math.NaN()}}).MarshalJSON(); err == nil {
+		t.Error("NaN member marshalled")
+	}
+}
+
+func TestExport_FailingTag(t *testing.T) {
+	vocab, err := vocabulary.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	vocab.Order = append(vocab.Order, "zzz")
+	rs, err := rules.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := palette.Parse([]byte("version: 1\nname: T\ncolors: {s: '#808080'}\nvariants:\n  v:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#000000'}\n      fg: {value: '#ffffff'}\n"), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	th, err := palette.Resolve(p, palette.Options{Vocabulary: vocab, Rules: rs})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (Exporter{}).Export(th); err == nil || !strings.Contains(err.Error(), "zzz") {
+		t.Errorf("failing tag: %v", err)
 	}
 }
