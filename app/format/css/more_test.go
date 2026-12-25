@@ -88,3 +88,10 @@ func TestImport_NestedUnclosedAtRule(t *testing.T) {
 		t.Errorf("unclosed nested at-rule imported")
 	}
 }
+
+func TestImport_BraceInStringInsideAtRule(t *testing.T) {
+	sheet := "@media (min-width: 1px) { --app-note: \"}\"; }"
+	if _, err := (Importer{}).Import([]byte(sheet)); err == nil {
+		t.Error("brace in string inside at-rule imported")
+	}
+}

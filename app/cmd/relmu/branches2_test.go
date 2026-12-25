@@ -38,6 +38,10 @@ const (
 	konsoleTitle   = "Konsole"
 	trueCmd        = "true"
 	greyYAML       = "grey.yaml"
+	xTxt           = "x.txt"
+	oneName        = "one"
+	kittyTitle     = "Kitty"
+	buildUse       = "build <palette>"
 )
 
 const greyPalette = "version: 1\nname: grey\ncolors: {s: '#808080'}\nvariants:\n  dark:\n    kind: dark\n    tone: {normal: s, bright: s}\n    colors:\n      bg: {value: '#777777'}\n      fg: {value: '#ffffff'}\n"
@@ -466,7 +470,7 @@ func TestWriteConverted_Interrupted(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	a.ctx = ctx
-	err := a.writeConverted(map[string][]byte{"x.txt": []byte("data")}, t.TempDir()+"/", false)
+	err := a.writeConverted(map[string][]byte{xTxt: []byte("data")}, t.TempDir()+"/", false)
 	var ee *exitError
 	if !errors.As(err, &ee) || ee.code != exitInterrupted {
 		t.Errorf("writeConverted under a cancelled context: %v", err)
@@ -588,7 +592,7 @@ func TestChooseApps_PickerViaPTY(t *testing.T) {
 	var out, errb bytes.Buffer
 	a := newApp(slave, &out, &errb, env())
 	a.stderr.Forward = devNull(t)
-	known := []format.App{{Name: kittyApp, Title: "Kitty"}, {Name: "zed", Title: "Zed"}}
+	known := []format.App{{Name: kittyApp, Title: kittyTitle}, {Name: "zed", Title: "Zed"}}
 	done := make(chan error, 1)
 	go func() {
 		_, err := a.chooseApps(context.Background(), known, nil)
@@ -643,7 +647,7 @@ func TestPlanApp_DircolorsBelowTier(t *testing.T) {
 
 func TestSwitchApps_ConfirmCancelledAndQuiet(t *testing.T) {
 	plan := switchPlan{titles: map[string]string{palette.KindDark: "Grey Dark"}, files: map[string]string{palette.KindDark: "grey-dark.conf"}, kinds: map[string]string{palette.KindDark: palette.KindDark}, output: "out", order: []string{palette.KindDark}}
-	app := format.App{Name: kittyApp, Title: "Kitty", Format: kittyApp, Themes: "$XDG_CONFIG_HOME/kitty/themes"}
+	app := format.App{Name: kittyApp, Title: kittyTitle, Format: kittyApp, Themes: "$XDG_CONFIG_HOME/kitty/themes"}
 	plans := map[string]switchPlan{kittyApp: plan}
 	var out, errb bytes.Buffer
 	a := newApp(devNull(t), &out, &errb, env("XDG_CONFIG_HOME", t.TempDir()))
@@ -712,7 +716,7 @@ func TestPackCheck_BrokenContents(t *testing.T) {
 
 func TestPackCheck_DuplicatePack(t *testing.T) {
 	cfg := t.TempDir()
-	for _, d := range []string{"one", "two"} {
+	for _, d := range []string{oneName, "two"} {
 		putFile(t, filepath.Join(cfg, "relmu", "packs", d), "pack.yaml", "version: 1\nname: same\nlicence: MIT\n")
 	}
 	if code, _, _ := runCLI(t, env("XDG_CONFIG_HOME", cfg), "pack", "check"); code != exitFile {
@@ -896,7 +900,7 @@ func TestRecord_CorruptStateFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	a := newApp(strings.NewReader(""), io.Discard, io.Discard, env("XDG_STATE_HOME", state))
-	target := filepath.Join(t.TempDir(), "x.txt")
+	target := filepath.Join(t.TempDir(), xTxt)
 	if err := a.record(map[string][]byte{target: []byte("data")}); err != nil {
 		t.Fatalf("record over a corrupt state file: %v", err)
 	}
@@ -922,7 +926,7 @@ func TestAbsolute_DeletedWorkingDir(t *testing.T) {
 	if err := os.RemoveAll(dir); err != nil {
 		t.Fatal(err)
 	}
-	if got := absolute(filepath.Join("rel", "x.txt")); got != filepath.Join("rel", "x.txt") {
+	if got := absolute(filepath.Join("rel", xTxt)); got != filepath.Join("rel", xTxt) {
 		t.Errorf("absolute under a deleted cwd = %q", got)
 	}
 }
@@ -1032,7 +1036,7 @@ func TestWriteTargets_InterruptedAndError(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	a.ctx = ctx
-	outs := []rendered{{target: hostconfig.Target{Name: "t"}, path: filepath.Join(t.TempDir(), "x.txt"), data: []byte("data")}}
+	outs := []rendered{{target: hostconfig.Target{Name: "t"}, path: filepath.Join(t.TempDir(), xTxt), data: []byte("data")}}
 	if _, err := a.writeTargets(ctx, outs, false, false); err == nil {
 		t.Error("writeTargets under a cancelled context wrote")
 	}
@@ -1042,7 +1046,7 @@ func TestWriteTargets_InterruptedAndError(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = os.Chmod(ro, 0o700) }()
-	outs = []rendered{{target: hostconfig.Target{Name: "t"}, path: filepath.Join(ro, "x.txt"), data: []byte("data")}}
+	outs = []rendered{{target: hostconfig.Target{Name: "t"}, path: filepath.Join(ro, xTxt), data: []byte("data")}}
 	if _, err := b.writeTargets(context.Background(), outs, true, false); err == nil {
 		t.Error("writeTargets into a read-only directory succeeded")
 	}

@@ -272,7 +272,7 @@ func TestHelpText_UngroupedCommands(t *testing.T) {
 	var out, errb bytes.Buffer
 	a := newApp(strings.NewReader(""), &out, &errb, env())
 	root := &cobra.Command{Use: relmuFormat, Short: "test root"}
-	root.AddCommand(&cobra.Command{Use: "one", Short: "first", RunE: func(*cobra.Command, []string) error { return nil }})
+	root.AddCommand(&cobra.Command{Use: oneName, Short: "first", RunE: func(*cobra.Command, []string) error { return nil }})
 	if got := a.helpText(root, false); !strings.Contains(got, "Commands:") {
 		t.Errorf("help lacks Commands section:\n%s", got)
 	}
@@ -369,10 +369,10 @@ func TestGuard_PromptEOFReturnsError(t *testing.T) {
 	}
 	var ran bool
 	root := &cobra.Command{Use: relmuFormat, SilenceUsage: true, SilenceErrors: true}
-	sub := &cobra.Command{Use: "build <palette>", Args: cobra.ExactArgs(1), RunE: func(*cobra.Command, []string) error { ran = true; return nil }}
+	sub := &cobra.Command{Use: buildUse, Args: cobra.ExactArgs(1), RunE: func(*cobra.Command, []string) error { ran = true; return nil }}
 	root.AddCommand(sub)
 	a.guard(sub)
-	root.SetArgs([]string{"build"})
+	root.SetArgs([]string{cmdBuild})
 	if err := root.Execute(); err == nil {
 		t.Error("guard ran the command without its argument")
 	}
@@ -412,10 +412,10 @@ func TestGuard_PromptsAndRuns(t *testing.T) {
 	a.stderr.Forward = devNull(t)
 	var got []string
 	root := &cobra.Command{Use: relmuFormat, SilenceUsage: true, SilenceErrors: true}
-	sub := &cobra.Command{Use: "build <palette>", Args: cobra.ExactArgs(1), RunE: func(_ *cobra.Command, args []string) error { got = append(got, args...); return nil }}
+	sub := &cobra.Command{Use: buildUse, Args: cobra.ExactArgs(1), RunE: func(_ *cobra.Command, args []string) error { got = append(got, args...); return nil }}
 	root.AddCommand(sub)
 	a.guard(sub)
-	root.SetArgs([]string{"build"})
+	root.SetArgs([]string{cmdBuild})
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	root.SetContext(ctx)

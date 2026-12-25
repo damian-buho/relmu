@@ -118,3 +118,36 @@ func TestRun_EmbeddedDataErrors(t *testing.T) {
 		t.Error("missing LICENSES text accepted")
 	}
 }
+
+// fakeGo puts a script named go first on PATH, printing body as its stdout.
+func fakeGo(t *testing.T, body string) {
+	t.Helper()
+	bin := t.TempDir()
+	script := "#!/bin/sh\nprintf '%s' '" + body + "'\n"
+	if err := os.WriteFile(filepath.Join(bin, "go"), []byte(script), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+}
+
+func TestRun_ModuleDirMissing(t *testing.T) {
+	fakeGo(t, `{"Module":{"Path":"example.com/m","Version":"v1.0.0","Dir":"/nonexistent-module-dir-xyz"}}`)
+	if err := run(t.TempDir(), "."); err == nil {
+		t.Error("module with a missing directory accepted")
+	}
+}
+
+func TestRun_LicenceUnreadable(t *testing.T) {
+	dir := t.TempDir()
+	licence := filepath.Join(dir, "LICENSE")
+	if err := os.WriteFile(licence, []byte("MIT\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(licence, 0o000); err != nil {
+		t.Fatal(err)
+	}
+	fakeGo(t, `{"Module":{"Path":"example.com/m","Version":"v1.0.0","Dir":"`+dir+`"}}`)
+	if err := run(t.TempDir(), "."); err == nil {
+		t.Error("unreadable licence file accepted")
+	}
+}

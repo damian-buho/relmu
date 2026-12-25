@@ -82,3 +82,14 @@ func TestExport_MissingTag(t *testing.T) {
 		t.Error("export without accent fallback succeeded")
 	}
 }
+
+func TestImport_V2NestedBase(t *testing.T) {
+	theme := `{"base": {"background": {"base": "#000000"}, "text": {"base": "#ffffff"}, "primary": {"base": "#ff0000"}}, "dark": {}}`
+	p, err := (Importer{}).Import([]byte(theme))
+	if err != nil {
+		t.Fatalf("V2 nested theme: %v", err)
+	}
+	if p == nil {
+		t.Fatal("V2 nested theme gave no palette")
+	}
+}

@@ -43,7 +43,7 @@ func TestMore(t *testing.T) {
 }
 
 func TestImport_Garbage(t *testing.T) {
-	if _, err := (Importer{}).Import([]byte("not xml at all")); err == nil {
+	if _, err := (Importer{}).Import([]byte("<scheme><option")); err == nil {
 		t.Error("garbage imported")
 	}
 }
