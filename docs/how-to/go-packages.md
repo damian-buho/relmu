@@ -47,6 +47,7 @@ goldenrod
 | `gamut` | membership in sRGB, Display P3, A98, Rec.2020, ProPhoto and ACEScg, `Smallest`, `ClipChroma`, CSS Color 4 gamut mapping (`MapCSS`, `MapInto`) |
 | `contrast` | WCAG 2 ratio, APCA Lc, OKLab ΔE and CIEDE2000, tiers, colour-vision simulation (Machado 2009) |
 | `scale` | 100…900 ramps, contrast-targeted steps, gradients |
+| `harmony` | 24-step OKLCH and RYB wheels, seven harmonic schemes, and optional user-supplied Munsell wheels |
 | `spectral` | CIE 1931 2° colour-matching functions, spectral locus, dominant wavelength and purity, CCT and Duv (Ohno 2013), Pointer’s gamut, photon units |
 | `names` | named colour sets (built-in and your own `*.tsv`), nearest name by CIEDE2000 |
 | `recolor` | maps colours and images onto a palette (Gaussian-weighted or nearest in OKLab), Hald CLUTs |

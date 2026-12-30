@@ -25,6 +25,31 @@ oklch(70% 0.3 150)
 
 `hex`, `rgb` y `hsl` de un color fuera de sRGB se recortan canal por canal; el color mapeado de la línea siguiente es el
 mapeo de gamut de CSS Color 4, que conserva mejor el tono y la luminosidad. El contraste se mide sobre el color mapeado.
+Munsell y Pantone quedan fuera de los modelos integrados: relmu no incluye ningún sistema de color propietario. Un
+conjunto de nombres Munsell de tu propiedad puede proporcionar en su lugar la rueda de armonía opcional de abajo.
+
+### `relmu harmony`
+
+```text
+relmu harmony <colour> [--wheel oklch|ryb|munsell] [--scheme SCHEME] [--format FORMAT]
+```
+
+```console
+$ relmu harmony red --wheel ryb --scheme complementary
+  base        oklch(62.8% 0.2577 29.23)   #ff0000
+  complement  oklch(86.64% 0.2948 142.5)  #00ff00
+```
+
+OKLCH es la rueda por defecto, con pasos de tono perceptualmente pares. RYB sigue la rueda del pintor, donde el
+complemento del rojo es el verde, usando el [`Computational RYB Color Model and its Applications`](https://doi.org/10.11371/tievciieej.5.2_110)
+de Sugita y Takahashi (2017). Munsell se ofrece solo cuando un conjunto de nombres llamado `munsell`, de tu propiedad,
+está instalado en `$XDG_DATA_HOME/relmu/names/` o en el directorio `names/` de un paquete, con al menos dos entradas en
+orden de tono; relmu nunca incluye estos datos propietarios.
+
+Omite `--scheme` para imprimir 24 pasos de 15 grados alrededor del color de entrada. Los esquemas son `complementary`
+(180°), `split-complementary` (150° y 210°), `analogous` (±30°), `triadic` (120° y 240°), `square` (pasos de 90°),
+`rectangle` (60°, 180° y 240°), y `monochromatic` (la rampa de luminosidad 100…900). `--format json`, `yaml` y `tsv`
+dan los mismos colores como filas legibles por máquina.
 
 ### `relmu contrast`
 

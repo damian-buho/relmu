@@ -253,6 +253,9 @@ msgstr "--ratio потребує --on <тло>."
 msgid "--ratio takes 1 or more, not %v."
 msgstr "--ratio приймає 1 або більше, а не %v."
 
+msgid "--scheme takes %s, not %q."
+msgstr "--scheme приймає %s, а не %q."
+
 msgid "--set takes a named set (%s), not %q."
 msgstr "--set приймає іменований набір (%s), а не %q."
 
@@ -288,6 +291,15 @@ msgstr "--to приймає модель кольору (%s), а не %q."
 
 msgid "--variant needs --palette."
 msgstr "--variant потребує --palette."
+
+msgid "--wheel takes %s, not %q."
+msgstr "--wheel приймає %s, а не %q."
+
+msgid "24 OKLCH hues around gold"
+msgstr "24 відтінки OKLCH навколо золота"
+
+msgid "24 painter hues around red"
+msgstr "24 художні відтінки навколо червоного"
 
 msgid "60 % white into gold: a pastel gold"
 msgstr "60 % білого в золото: пастельне золото"
@@ -402,6 +414,12 @@ msgstr "Будує рампу світлоти 100…900 або кроки, що
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background."
 msgstr "Будує шкалу світлоти 100…900 або кроки, що сягають потрібних відношень контрасту на тлі."
+
+msgid "Build a colour wheel or a harmonic scheme from one colour"
+msgstr "Будує колесо кольорів або гармонійну схему з одного кольору"
+
+msgid "Build a colour wheel or a harmonic scheme from one colour."
+msgstr "Будує колесо кольорів або гармонійну схему з одного кольору."
 
 msgid "Build every palette of the host config and write all its targets"
 msgstr "Збирає кожну палітру конфігурації хоста й записує всі її цілі"
@@ -714,6 +732,9 @@ msgstr "Нічого не записано; відредагуйте паліт�
 
 msgid "Nothing written."
 msgstr "Нічого не записано."
+
+msgid "OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement is green. Munsell is offered only when a named set called munsell is installed in your user names or a pack; its entries must be ordered around the hue circle. Omit --scheme to print 24 steps of 15 degrees; choose a scheme to print its colours."
+msgstr "OKLCH — типове колесо з перцептивно рівномірними кроками відтінків. RYB спирається на колесо художника, де доповняльним до червоного є зелений. Munsell пропонується лише коли іменований набір munsell встановлено у вашому каталозі names або в пакеті; його записи мають бути впорядковані за колом відтінків. Якщо опустити --scheme, буде надруковано 24 кроки по 15 градусів; оберіть схему, щоб надрукувати її кольори."
 
 msgid "One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light."
 msgstr "Одна повна тема всередині палітри, названа вільно: dark, light, high-contrast … Її вид каже, темна вона чи світла."
@@ -1036,6 +1057,9 @@ msgstr "трохи важко читати: найтьмяніший %s, пра�
 msgid "a livelier scheme with its own name"
 msgstr "жвавіша схема з власною назвою"
 
+msgid "a painter’s triadic scheme"
+msgstr "тріадична схема художника"
+
 msgid "a second “/”"
 msgstr "другий “/”"
 
@@ -1134,6 +1158,9 @@ msgstr "код, що має виділятися"
 
 msgid "colour"
 msgstr "колір"
+
+msgid "colour `wheel`: oklch (default), ryb, or munsell when its named set is installed"
+msgstr "колір `wheel`: oklch (типово), ryb або munsell, коли його іменований набір встановлено"
 
 msgid "colour vision"
 msgstr "колірний зір"
@@ -1287,6 +1314,9 @@ msgstr "важко читати: %s, %s"
 
 msgid "hard to tell apart; relmu parted them as far as it could without changing your colours. To fix: move one of them, or ignore this."
 msgstr "важко розрізнити; relmu розвів їх наскільки міг, не змінюючи ваші кольори. Щоб виправити: пересуньте один із них або зігноруйте це."
+
+msgid "harmonic `scheme`; omit to print the 24-step wheel"
+msgstr "гармонійна `scheme`; опустіть, щоб надрукувати колесо з 24 кроками"
 
 msgid "has %s and %s"
 msgstr "має %s і %s"

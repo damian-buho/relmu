@@ -48,6 +48,7 @@ goldenrod
 | `gamut` | pertenencia a sRGB, Display P3, A98, Rec.2020, ProPhoto y ACEScg, `Smallest`, `ClipChroma`, mapeo de gamut de CSS Color 4 (`MapCSS`, `MapInto`) |
 | `contrast` | ratio WCAG 2, APCA Lc, ΔE de OKLab y CIEDE2000, niveles, simulación de visión del color (Machado 2009) |
 | `scale` | rampas 100…900, pasos con contraste objetivo, degradados |
+| `harmony` | ruedas OKLCH y RYB de 24 pasos, siete esquemas armónicos y ruedas Munsell opcionales proporcionadas por el usuario |
 | `spectral` | funciones de igualación de color CIE 1931 2°, lugar espectral, longitud de onda dominante y pureza, CCT y Duv (Ohno 2013), gamut de Pointer, unidades de fotones |
 | `names` | conjuntos de colores con nombre (integrados y tus propios `*.tsv`), nombre más cercano por CIEDE2000 |
 | `recolor` | proyecta colores e imágenes sobre una paleta (ponderado gaussiano o el más cercano en OKLab), CLUT Hald |

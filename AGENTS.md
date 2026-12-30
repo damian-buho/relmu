@@ -11,9 +11,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 ## Key facts
 
 - Two modules, one `go.work`: the library `kiota.ch/damian-buho/relmu` at the root (tags `vX.Y.Z`) holds only the
-  pure packages `color`, `gamut`, `contrast`, `scale`, `spectral`, `names`, `recolor`, which import only the standard
+  pure packages `color`, `gamut`, `contrast`, `scale`, `harmony`, `spectral`, `names`, `recolor`, which import only the standard
   library and log nothing, so its `go.mod` has no `require`; everything else is `kiota.ch/damian-buho/relmu/app` in
-  `app/` (tags `app/vX.Y.Z`, CLI in `app/cmd/relmu`, cobra for flags). Paths below outside those seven packages, `docs/`
+  `app/` (tags `app/vX.Y.Z`, CLI in `app/cmd/relmu`, cobra for flags). Paths below outside those eight packages, `docs/`
   and `schema/` are under `app/`. Run Go over both with the `work` pattern (`go test work`): `./...` stops at `app/`
 - Releasing: tag `vX.Y.Z`, then set `app/go.mod`’s `require kiota.ch/damian-buho/relmu` to it, commit, tag
   `app/vX.Y.Z` (by hand); `app/go.mod` never carries a `replace`, which would break `go install …@latest`
@@ -35,6 +35,9 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
   hue pairs (soft). The report’s vision section and `preview`’s simulated sections (after `SimulatedMarker`) show it
 - `color.Color` stores OKLCH; OKLab → sRGB uses Ottosson’s published matrices and sRGB → OKLab their exact float64
   inverse, so a round trip holds to 1e-12 and halves round up (`byte255`)
+- `harmony` builds 24-step OKLCH/RYB wheels and seven schemes; RYB rotates the six Sugita–Takahashi anchors
+  (doi:10.11371/tievciieej.5.2_110), so red complements green. Munsell is available only from a user or pack named set
+  `munsell` with at least two entries in hue order; it is never bundled
 - APCA is clean-room from the published formula; `apca-w3` (W3-only licence) is a black-box reference for
   test values, never a source to copy
 - Goldens name their source: palette-lab `13f5252` for the colour model, contrast and clip; colorjs.io 0.6.1 for

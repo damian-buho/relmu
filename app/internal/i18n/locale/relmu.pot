@@ -248,6 +248,9 @@ msgstr ""
 msgid "--ratio takes 1 or more, not %v."
 msgstr ""
 
+msgid "--scheme takes %s, not %q."
+msgstr ""
+
 msgid "--set takes a named set (%s), not %q."
 msgstr ""
 
@@ -282,6 +285,15 @@ msgid "--to takes a colour model (%s), not %q."
 msgstr ""
 
 msgid "--variant needs --palette."
+msgstr ""
+
+msgid "--wheel takes %s, not %q."
+msgstr ""
+
+msgid "24 OKLCH hues around gold"
+msgstr ""
+
+msgid "24 painter hues around red"
 msgstr ""
 
 msgid "60 % white into gold: a pastel gold"
@@ -395,6 +407,12 @@ msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a 
 msgstr ""
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background."
+msgstr ""
+
+msgid "Build a colour wheel or a harmonic scheme from one colour"
+msgstr ""
+
+msgid "Build a colour wheel or a harmonic scheme from one colour."
 msgstr ""
 
 msgid "Build every palette of the host config and write all its targets"
@@ -713,6 +731,9 @@ msgid "Nothing was written; run relmu fix without --check to write the moves."
 msgstr ""
 
 msgid "Nothing written."
+msgstr ""
+
+msgid "OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement is green. Munsell is offered only when a named set called munsell is installed in your user names or a pack; its entries must be ordered around the hue circle. Omit --scheme to print 24 steps of 15 degrees; choose a scheme to print its colours."
 msgstr ""
 
 msgid "One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light."
@@ -1039,6 +1060,9 @@ msgstr ""
 msgid "a livelier scheme with its own name"
 msgstr ""
 
+msgid "a painter’s triadic scheme"
+msgstr ""
+
 msgid "a second “/”"
 msgstr ""
 
@@ -1136,6 +1160,9 @@ msgid "code that must stand out"
 msgstr ""
 
 msgid "colour"
+msgstr ""
+
+msgid "colour `wheel`: oklch (default), ryb, or munsell when its named set is installed"
 msgstr ""
 
 msgid "colour vision"
@@ -1295,6 +1322,9 @@ msgid "hard to read: %s, %s"
 msgstr ""
 
 msgid "hard to tell apart; relmu parted them as far as it could without changing your colours. To fix: move one of them, or ignore this."
+msgstr ""
+
+msgid "harmonic `scheme`; omit to print the 24-step wheel"
 msgstr ""
 
 msgid "has %s and %s"

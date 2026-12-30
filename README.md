@@ -78,6 +78,7 @@ Colour commands:
   color     Show a colour in every colour model, its gamut and its contrast on black and white
   contrast  Measure WCAG 2 and APCA contrast of a colour on a background
   gradient  Print evenly spaced stops between two colours
+  harmony   Build a colour wheel or a harmonic scheme from one colour
   mix       Mix two colours like CSS color-mix()
   name      Name a colour: hue name, wheel step, nearest entry of each named set and of a palette
   scale     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background

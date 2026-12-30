@@ -10,6 +10,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 | `relmu color` | shows a colour in every colour model, its gamut and its contrast on black and white |
 | `relmu contrast` | measures WCAG 2 and APCA contrast of a colour on a background |
 | `relmu gradient` | prints evenly spaced stops between two colours |
+| `relmu harmony` | builds a colour wheel or a harmonic scheme from one colour |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
 | `relmu name` | names a colour: hue name, wheel step, nearest entry of each named set and of a palette |
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |

@@ -247,6 +247,9 @@ msgstr "--ratio necesita --on <fondo>."
 msgid "--ratio takes 1 or more, not %v."
 msgstr "--ratio acepta 1 o más, no %v."
 
+msgid "--scheme takes %s, not %q."
+msgstr "--scheme acepta %s, no %q."
+
 msgid "--set takes a named set (%s), not %q."
 msgstr "--set acepta un conjunto con nombre (%s), no %q."
 
@@ -282,6 +285,15 @@ msgstr "--to acepta un modelo de color (%s), no %q."
 
 msgid "--variant needs --palette."
 msgstr "--variant necesita --palette."
+
+msgid "--wheel takes %s, not %q."
+msgstr "--wheel acepta %s, no %q."
+
+msgid "24 OKLCH hues around gold"
+msgstr "24 tonos OKLCH alrededor de oro"
+
+msgid "24 painter hues around red"
+msgstr "24 tonos de pintor alrededor de rojo"
 
 msgid "60 % white into gold: a pastel gold"
 msgstr "60 % de blanco en oro: un oro pastel"
@@ -395,6 +407,12 @@ msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de 
 
 msgid "Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background."
 msgstr "Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo."
+
+msgid "Build a colour wheel or a harmonic scheme from one colour"
+msgstr "Crea una rueda de color o un esquema armónico a partir de un color"
+
+msgid "Build a colour wheel or a harmonic scheme from one colour."
+msgstr "Crea una rueda de color o un esquema armónico a partir de un color."
 
 msgid "Build every palette of the host config and write all its targets"
 msgstr "Construye cada paleta de la configuración del host y escribe todos sus destinos"
@@ -707,6 +725,9 @@ msgstr "No se escribió nada; edita la paleta o indica otro formato con --to."
 
 msgid "Nothing written."
 msgstr "No se escribió nada."
+
+msgid "OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement is green. Munsell is offered only when a named set called munsell is installed in your user names or a pack; its entries must be ordered around the hue circle. Omit --scheme to print 24 steps of 15 degrees; choose a scheme to print its colours."
+msgstr "OKLCH es la rueda por defecto, con pasos de tono perceptualmente uniformes. RYB sigue la rueda del pintor, donde el complementario del rojo es el verde. Munsell se ofrece solo cuando un conjunto con nombre llamado munsell está instalado en tus nombres de color o en un paquete; sus entradas deben estar ordenadas alrededor del círculo de tonos. Omite --scheme para imprimir 24 pasos de 15 grados; elige un esquema para imprimir sus colores."
 
 msgid "One complete theme inside a palette, named freely: dark, light, high-contrast … Its kind says whether it is dark or light."
 msgstr "Un tema completo dentro de una paleta, con nombre libre: dark, light, high-contrast … Su tipo dice si es oscuro o claro."
@@ -1029,6 +1050,9 @@ msgstr "un poco difícil de leer: el más tenue %s, apunta a %s"
 msgid "a livelier scheme with its own name"
 msgstr "un esquema más vivo con nombre propio"
 
+msgid "a painter’s triadic scheme"
+msgstr "un esquema triádico de pintor"
+
 msgid "a second “/”"
 msgstr "una segunda “/”"
 
@@ -1127,6 +1151,9 @@ msgstr "código que debe destacar"
 
 msgid "colour"
 msgstr "color"
+
+msgid "colour `wheel`: oklch (default), ryb, or munsell when its named set is installed"
+msgstr "rueda de color `wheel`: oklch (por defecto), ryb o munsell cuando su conjunto con nombre está instalado"
 
 msgid "colour vision"
 msgstr "visión del color"
@@ -1280,6 +1307,9 @@ msgstr "difícil de leer: %s, %s"
 
 msgid "hard to tell apart; relmu parted them as far as it could without changing your colours. To fix: move one of them, or ignore this."
 msgstr "difíciles de distinguir; relmu los separó todo lo que pudo sin cambiar tus colores. Para corregirlo: mueve uno de ellos, o ignora esto."
+
+msgid "harmonic `scheme`; omit to print the 24-step wheel"
+msgstr "esquema armónico `scheme`; omítelo para imprimir la rueda de 24 pasos"
 
 msgid "has %s and %s"
 msgstr "tiene %s y %s"

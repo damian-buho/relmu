@@ -113,7 +113,7 @@ func FromCMYK(cy, m, y, k float64) Color {
 	return FromSRGB((1-cy)*(1-k), (1-m)*(1-k), (1-y)*(1-k))
 }
 
-// RYB returns red, yellow and blue 0…1 of the clamped sRGB colour (Sugita and Takahashi 2015).
+// RYB returns red, yellow and blue 0…1 of the clamped sRGB colour (Sugita and Takahashi 2017, doi:10.11371/tievciieej.5.2_110).
 func (c Color) RYB() (r, y, b float64) {
 	R, G, B := c.clamped()
 	iw := math.Min(R, math.Min(G, B))

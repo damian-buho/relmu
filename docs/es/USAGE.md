@@ -36,6 +36,7 @@ Comandos de color:
   color     Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco
   contrast  Mide el contraste WCAG 2 y APCA de un color sobre un fondo
   gradient  Imprime puntos equidistantes entre dos colores
+  harmony   Crea una rueda de color o un esquema armónico a partir de un color
   mix       Mezcla dos colores como color-mix() de CSS
   name      Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta
   scale     Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo
@@ -99,6 +100,7 @@ La salida de los ejemplos de abajo está en inglés; el programa la imprime en e
 | `relmu color` | muestra un color en todas las notaciones, su gamut y su contraste sobre negro y blanco |
 | `relmu contrast` | mide el contraste WCAG 2 y APCA de un color sobre un fondo |
 | `relmu gradient` | imprime puntos equidistantes entre dos colores |
+| `relmu harmony` | crea una rueda de color o un esquema armónico a partir de un color |
 | `relmu mix` | mezcla dos colores como `color-mix()` de CSS |
 | `relmu scale` | crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo |
 | `relmu build` | resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e imprime un informe |
@@ -143,6 +145,31 @@ oklch(70% 0.3 150)
 
 `hex`, `rgb` y `hsl` de un color fuera de sRGB se recortan canal por canal; el color mapeado de la línea siguiente es el
 mapeo de gamut de CSS Color 4, que conserva mejor el tono y la luminosidad. El contraste se mide sobre el color mapeado.
+Munsell y Pantone quedan fuera de los modelos integrados: relmu no incluye ningún sistema de color propietario. Un
+conjunto de nombres Munsell de tu propiedad puede proporcionar en su lugar la rueda de armonía opcional de abajo.
+
+### `relmu harmony`
+
+```text
+relmu harmony <colour> [--wheel oklch|ryb|munsell] [--scheme SCHEME] [--format FORMAT]
+```
+
+```console
+$ relmu harmony red --wheel ryb --scheme complementary
+  base        oklch(62.8% 0.2577 29.23)   #ff0000
+  complement  oklch(86.64% 0.2948 142.5)  #00ff00
+```
+
+OKLCH es la rueda por defecto, con pasos de tono perceptualmente pares. RYB sigue la rueda del pintor, donde el
+complemento del rojo es el verde, usando el [`Computational RYB Color Model and its Applications`](https://doi.org/10.11371/tievciieej.5.2_110)
+de Sugita y Takahashi (2017). Munsell se ofrece solo cuando un conjunto de nombres llamado `munsell`, de tu propiedad,
+está instalado en `$XDG_DATA_HOME/relmu/names/` o en el directorio `names/` de un paquete, con al menos dos entradas en
+orden de tono; relmu nunca incluye estos datos propietarios.
+
+Omite `--scheme` para imprimir 24 pasos de 15 grados alrededor del color de entrada. Los esquemas son `complementary`
+(180°), `split-complementary` (150° y 210°), `analogous` (±30°), `triadic` (120° y 240°), `square` (pasos de 90°),
+`rectangle` (60°, 180° y 240°), y `monochromatic` (la rampa de luminosidad 100…900). `--format json`, `yaml` y `tsv`
+dan los mismos colores como filas legibles por máquina.
 
 ### `relmu contrast`
 
@@ -1205,6 +1232,47 @@ Opciones globales:
 
 Documentación:
   https://github.com/damian-buho/relmu/blob/main/docs/es/USAGE.md#relmu-gradient
+
+Informar de un error:
+  https://github.com/damian-buho/relmu/issues
+```
+
+## relmu harmony
+
+```console
+$ relmu harmony --help
+Crea una rueda de color o un esquema armónico a partir de un color.
+
+OKLCH es la rueda por defecto, con pasos de tono perceptualmente uniformes. RYB sigue la rueda del pintor, donde el complementario del rojo es el verde. Munsell se ofrece solo cuando un conjunto con nombre llamado munsell está instalado en tus nombres de color o en un paquete; sus entradas deben estar ordenadas alrededor del círculo de tonos. Omite --scheme para imprimir 24 pasos de 15 grados; elige un esquema para imprimir sus colores.
+
+Palabras usadas aquí:
+  OKLCH      Un espacio de color donde pasos numéricos iguales parecen pasos iguales: L luminosidad, C croma, H tono.
+  named set  Una lista de nombres de colores con sus colores (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  hue wheel  El círculo de 360° de tonos cortado en 24 pasos de 15°, etiquetados h000, h015 … h345, para aplicaciones que piden un tono por ángulo.
+  pack       Un directorio de complementos que relmu encuentra por sí mismo: formatos extra de aplicaciones (destinos), paquetes de reglas, conjuntos con nombre y paletas.
+relmu glossary <word> dice más.
+
+Ejemplos:
+  # 24 tonos OKLCH alrededor de oro
+  relmu harmony gold
+  # un esquema triádico de pintor
+  relmu harmony red --wheel ryb --scheme triadic
+  # 24 tonos de pintor alrededor de rojo
+  relmu harmony red --wheel ryb
+
+Uso:
+  relmu harmony <colour> [flags]
+
+Opciones:
+      --scheme complementary|split-complementary|analogous|triadic|square|rectangle|monochromatic  esquema armónico scheme; omítelo para imprimir la rueda de 24 pasos
+      --wheel oklch|ryb|munsell                                                                    rueda de color wheel: oklch (por defecto), ryb o munsell cuando su conjunto con nombre está instalado (por defecto oklch)
+  -h, --help                                                                                       muestra esta ayuda
+
+Opciones globales:
+  …
+
+Documentación:
+  https://github.com/damian-buho/relmu/blob/main/docs/es/USAGE.md#relmu-harmony
 
 Informar de un error:
   https://github.com/damian-buho/relmu/issues

@@ -34,6 +34,7 @@ Colour commands:
   color     Show a colour in every colour model, its gamut and its contrast on black and white
   contrast  Measure WCAG 2 and APCA contrast of a colour on a background
   gradient  Print evenly spaced stops between two colours
+  harmony   Build a colour wheel or a harmonic scheme from one colour
   mix       Mix two colours like CSS color-mix()
   name      Name a colour: hue name, wheel step, nearest entry of each named set and of a palette
   scale     Build a 100…900 lightness ramp, or steps reaching contrast ratios on a background
@@ -99,6 +100,7 @@ relmu writes a colour as `oklch(L% C H)`, rounded to two decimals for L and H an
 | `relmu color` | shows a colour in every colour model, its gamut and its contrast on black and white |
 | `relmu contrast` | measures WCAG 2 and APCA contrast of a colour on a background |
 | `relmu gradient` | prints evenly spaced stops between two colours |
+| `relmu harmony` | builds a colour wheel or a harmonic scheme from one colour |
 | `relmu mix` | mixes two colours like CSS `color-mix()` |
 | `relmu name` | names a colour: hue name, wheel step, nearest entry of each named set and of a palette |
 | `relmu scale` | builds a 100…900 lightness ramp, or steps reaching contrast ratios on a background |
@@ -300,8 +302,8 @@ gamut mapping, which keeps hue and lightness closer than clamping each channel; 
 `mapped`. The wide-gamut, CIE and perceptual models keep the colour itself. Contrast is measured on the mapped colour.
 Okhsl and Okhsv saturation can pass 100 % for colours inside sRGB (pure blue reads `okhsl(264.05 102.34% 36.66%)`):
 the OKLab hue line leaves sRGB before the primary, and relmu keeps the raw value as Ottosson’s reference and culori
-do, so it reads back to the same colour. Munsell and
-Pantone are left out: relmu bundles no proprietary colour system.
+do, so it reads back to the same colour. Munsell and Pantone are left out of the built-in models: relmu bundles no
+proprietary colour system. A user-owned Munsell named set can instead supply the optional harmony wheel below.
 
 Below the models comes the colour’s passport. `smallest gamut` is the narrowest of sRGB, Display P3, DCI-P3, A98,
 Rec.2020, ProPhoto and ACEScg holding it, and `leaves` lists every one it does not fit with the distance CSS gamut
@@ -311,6 +313,28 @@ complementary wavelength instead. The line also says when the colour lies outsid
 makes it) or beyond Pointer’s gamut of real surface colours. Colours that read as white light (|Duv| ≤ 0.006, ANSI C78.377) add their correlated colour temperature
 and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
 `--format json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
+
+### `relmu harmony`
+
+```text
+relmu harmony <colour> [--wheel oklch|ryb|munsell] [--scheme SCHEME] [--format FORMAT]
+```
+
+```console
+$ relmu harmony red --wheel ryb --scheme complementary
+  base        oklch(62.8% 0.2577 29.23)   #ff0000
+  complement  oklch(86.64% 0.2948 142.5)  #00ff00
+```
+
+OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement
+is green, using Sugita and Takahashi’s [`Computational RYB Color Model and its Applications`](https://doi.org/10.11371/tievciieej.5.2_110)
+(2017). Munsell is offered only when a user-owned named set called `munsell` is installed in `$XDG_DATA_HOME/relmu/names/`
+or a pack’s `names/` directory, with at least two entries in hue order; relmu never bundles this proprietary data.
+
+Omit `--scheme` to print 24 steps of 15 degrees around the input colour. The schemes are `complementary` (180°),
+`split-complementary` (150° and 210°), `analogous` (±30°), `triadic` (120° and 240°), `square` (90° steps), `rectangle`
+(60°, 180° and 240°), and `monochromatic` (the 100…900 lightness ramp). `--format json`, `yaml` and `tsv` give the same
+colours as machine-readable rows.
 
 ### `relmu contrast`
 
@@ -1769,6 +1793,47 @@ Global flags:
 
 Documentation:
   https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-gradient
+
+Report a bug:
+  https://github.com/damian-buho/relmu/issues
+```
+
+## relmu harmony
+
+```console
+$ relmu harmony --help
+Build a colour wheel or a harmonic scheme from one colour.
+
+OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement is green. Munsell is offered only when a named set called munsell is installed in your user names or a pack; its entries must be ordered around the hue circle. Omit --scheme to print 24 steps of 15 degrees; choose a scheme to print its colours.
+
+Words used here:
+  OKLCH      A colour space where equal number steps look like equal steps: L lightness, C chroma, H hue.
+  named set  A list of colour names with their colours (CSS, X11, xkcd, ISCC–NBS, Tailwind …).
+  hue wheel  The 360° circle of hues cut into 24 steps of 15°, tagged h000, h015 … h345, for apps that ask for a hue by angle.
+  pack       A directory of add-ons relmu finds by itself: extra app formats (targets), rule packs, named sets and palettes.
+relmu glossary <word> says more.
+
+Examples:
+  # 24 OKLCH hues around gold
+  relmu harmony gold
+  # a painter’s triadic scheme
+  relmu harmony red --wheel ryb --scheme triadic
+  # 24 painter hues around red
+  relmu harmony red --wheel ryb
+
+Usage:
+  relmu harmony <colour> [flags]
+
+Flags:
+      --scheme complementary|split-complementary|analogous|triadic|square|rectangle|monochromatic  harmonic scheme; omit to print the 24-step wheel
+      --wheel oklch|ryb|munsell                                                                    colour wheel: oklch (default), ryb, or munsell when its named set is installed (default oklch)
+  -h, --help                                                                                       show this help
+
+Global flags:
+  …
+
+Documentation:
+  https://github.com/damian-buho/relmu/blob/main/docs/USAGE.md#relmu-harmony
 
 Report a bug:
   https://github.com/damian-buho/relmu/issues

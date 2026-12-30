@@ -80,6 +80,7 @@ Comandos de color:
   color     Muestra un color en todos los modelos de color, su gamut y su contraste sobre negro y blanco
   contrast  Mide el contraste WCAG 2 y APCA de un color sobre un fondo
   gradient  Imprime puntos equidistantes entre dos colores
+  harmony   Crea una rueda de color o un esquema armónico a partir de un color
   mix       Mezcla dos colores como color-mix() de CSS
   name      Nombra un color: nombre del tono, paso de la rueda, entrada más cercana de cada conjunto con nombre y de una paleta
   scale     Crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo

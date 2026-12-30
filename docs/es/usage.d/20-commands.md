@@ -12,6 +12,7 @@ La salida de los ejemplos de abajo está en inglés; el programa la imprime en e
 | `relmu color` | muestra un color en todas las notaciones, su gamut y su contraste sobre negro y blanco |
 | `relmu contrast` | mide el contraste WCAG 2 y APCA de un color sobre un fondo |
 | `relmu gradient` | imprime puntos equidistantes entre dos colores |
+| `relmu harmony` | crea una rueda de color o un esquema armónico a partir de un color |
 | `relmu mix` | mezcla dos colores como `color-mix()` de CSS |
 | `relmu scale` | crea una rampa de luminosidad 100…900, o pasos que alcancen ratios de contraste sobre un fondo |
 | `relmu build` | resuelve cada etiqueta de una paleta, exige a cada una su nivel de contraste e imprime un informe |

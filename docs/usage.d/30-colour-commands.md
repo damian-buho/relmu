@@ -86,8 +86,8 @@ gamut mapping, which keeps hue and lightness closer than clamping each channel; 
 `mapped`. The wide-gamut, CIE and perceptual models keep the colour itself. Contrast is measured on the mapped colour.
 Okhsl and Okhsv saturation can pass 100 % for colours inside sRGB (pure blue reads `okhsl(264.05 102.34% 36.66%)`):
 the OKLab hue line leaves sRGB before the primary, and relmu keeps the raw value as Ottosson’s reference and culori
-do, so it reads back to the same colour. Munsell and
-Pantone are left out: relmu bundles no proprietary colour system.
+do, so it reads back to the same colour. Munsell and Pantone are left out of the built-in models: relmu bundles no
+proprietary colour system. A user-owned Munsell named set can instead supply the optional harmony wheel below.
 
 Below the models comes the colour’s passport. `smallest gamut` is the narrowest of sRGB, Display P3, DCI-P3, A98,
 Rec.2020, ProPhoto and ACEScg holding it, and `leaves` lists every one it does not fit with the distance CSS gamut
@@ -97,6 +97,28 @@ complementary wavelength instead. The line also says when the colour lies outsid
 makes it) or beyond Pointer’s gamut of real surface colours. Colours that read as white light (|Duv| ≤ 0.006, ANSI C78.377) add their correlated colour temperature
 and Duv. `colour vision` shows the colour as protan, deutan and tritan see it, and the names come from `relmu name`.
 `--format json` prints all of it, every named set included, as described by `schema/passport-v1.json`.
+
+### `relmu harmony`
+
+```text
+relmu harmony <colour> [--wheel oklch|ryb|munsell] [--scheme SCHEME] [--format FORMAT]
+```
+
+```console
+$ relmu harmony red --wheel ryb --scheme complementary
+  base        oklch(62.8% 0.2577 29.23)   #ff0000
+  complement  oklch(86.64% 0.2948 142.5)  #00ff00
+```
+
+OKLCH is the default wheel, with perceptually even hue steps. RYB follows the painter’s wheel, where red’s complement
+is green, using Sugita and Takahashi’s [`Computational RYB Color Model and its Applications`](https://doi.org/10.11371/tievciieej.5.2_110)
+(2017). Munsell is offered only when a user-owned named set called `munsell` is installed in `$XDG_DATA_HOME/relmu/names/`
+or a pack’s `names/` directory, with at least two entries in hue order; relmu never bundles this proprietary data.
+
+Omit `--scheme` to print 24 steps of 15 degrees around the input colour. The schemes are `complementary` (180°),
+`split-complementary` (150° and 210°), `analogous` (±30°), `triadic` (120° and 240°), `square` (90° steps), `rectangle`
+(60°, 180° and 240°), and `monochromatic` (the 100…900 lightness ramp). `--format json`, `yaml` and `tsv` give the same
+colours as machine-readable rows.
 
 ### `relmu contrast`
 
