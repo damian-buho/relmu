@@ -11,7 +11,7 @@ Muestra un color en todos los modelos de color, su gamut y su contraste sobre ne
 
 Un color es cualquier color CSS: un código hex (#eab308), rgb(), hsl(), oklch(), color(display-p3 …) o un nombre (gold). Debajo de las notaciones vienen los gamuts que lo contienen, sus nombres más cercanos y su legibilidad como texto sobre negro y sobre blanco.
 
-Toda notación impresa se puede leer de nuevo como entrada. Modelos: hex, rgb, srgb, srgb-linear, display-p3, dci-p3, a98-rgb, prophoto-rgb, rec2020, acescg, hsl, hsv, hsi, hwb, hcg, cmy, cmyk, ryb, xyz-d65, xyz-d50, xyy, lab, lch, lab-d65, lch-d65, luv, lchuv, hsluv, hpluv, hunter-lab, oklab, oklch, okhsl, okhsv, cam16-ucs, hct, jzazbz, jzczhz, ictcp, yiq, yuv, ycbcr-601, ycbcr-709, ycbcr-2020, ycocg, ansi256, ansi16.
+Toda notación impresa se puede leer de nuevo como entrada. Modelos: hex, rgb, srgb, srgb-linear, display-p3, dci-p3, a98-rgb, prophoto-rgb, rec2020, acescg, hsl, hsv, hsi, hwb, hcg, cmy, cmyk, ryb, xyz-d65, xyz-d50, xyy, lab, lch, lab-d65, lch-d65, luv, lchuv, hsluv, hpluv, hunter-lab, oklab, oklch, okhsl, okhsv, okhwb, cam16-ucs, dlab, dlch, hct, jzazbz, jzczhz, ictcp, xyb, yiq, yuv, ycbcr-601, ycbcr-709, ycbcr-2020, ycocg, ansi256, ansi16.
 
 Palabras usadas aquí:
   colour model  Una forma de escribir un color como números: hex, rgb(), hsl(), oklch() y muchas más.

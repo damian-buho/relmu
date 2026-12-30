@@ -134,3 +134,30 @@ func clamp01(x float64) float64 { return math.Min(math.Max(x, 0), 1) }
 
 // byte255 rounds halves up, as CSS does, even when float error leaves them a hair under.
 func byte255(x float64) uint8 { return uint8(math.Floor(clamp01(x)*255 + 0.5 + 1e-9)) }
+
+const xybBias = 0.00379307325527544933
+
+var (
+	xybLMS      = mat3{{0.3, 0.622, 0.078}, {0.23, 0.692, 0.078}, {0.24342268924547819, 0.20476744424496821, 0.5518098665095536}}
+	xybLMSInv   = xybLMS.inverse()
+	xybBiasCbrt = math.Cbrt(xybBias)
+)
+
+func xybForward(v float64) float64 { return math.Cbrt(v+xybBias) - xybBiasCbrt }
+
+func xybInverse(v float64) float64 { return cube(v+xybBiasCbrt) - xybBias }
+
+// XYB returns JPEG XL’s X, Y and B coordinates from unclamped linear sRGB.
+func (c Color) XYB() (x, y, b float64) {
+	r, g, bl := c.LinearSRGB()
+	l, m, s := xybLMS.apply(r, g, bl)
+	l, m, s = xybForward(l), xybForward(m), xybForward(s)
+	return (l - m) / 2, (l + m) / 2, s - (l+m)/2
+}
+
+// FromXYB builds an opaque colour from JPEG XL’s X, Y and B coordinates.
+func FromXYB(x, y, b float64) Color {
+	l, m, s := xybInverse(x+y), xybInverse(y-x), xybInverse(b+y)
+	r, g, bl := xybLMSInv.apply(l, m, s)
+	return FromLinearSRGB(r, g, bl)
+}

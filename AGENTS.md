@@ -45,9 +45,10 @@ Go colour library and CLI. No container image: the `projectfile/core` library sh
 - Colour models are one registry, `color.Models` (`models.go`): each declares family, components (precision, percent
   reference, hue) and `To`/`From`, so `relmu color`, `--to`, `--format json` and `color.Parse` all read it; every printed
   notation parses back (`TestModels_EveryNotationParsesBack`), RYB excepted (Sugita–Takahashi is not reversible).
-  `color/testdata/model-refs.tsv` holds pasted outputs of culori 4.0.2, hsluv 1.0.1, material-color-utilities 0.3.0,
-  color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6 (sRGB matrix derived from primaries), with
-  per-model tolerances and `skipRefs` reasons; RGB spaces derive their matrices from primaries and white (`rgbspace.go`).
+  `color/testdata/model-refs.tsv` holds pasted outputs of culori 4.0.2, culors 1.7.0 (dlab, dlch, xyb), palette 0.7.7
+  (okhwb), hsluv 1.0.1, material-color-utilities 0.3.0, color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6
+  (sRGB matrix derived from primaries), with per-model tolerances and `skipRefs` reasons; RGB spaces derive their matrices
+  from primaries and white (`rgbspace.go`).
   A model with `SRGB: true` clamps per sRGB channel (`TestModels_SRGBMarksTheClampingOnes`), so every printer goes
   through `gamut.ForModel`, which shows such a model the `MapCSS` colour outside sRGB (passport notation `mapped`).
   HCT is Material’s model, so it converts through Material’s sRGB matrix and D65 white, never CSS Color 4’s

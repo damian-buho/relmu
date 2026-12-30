@@ -76,15 +76,17 @@ func (m Model) prefix() string {
 }
 
 var (
-	unit    = Component{Prec: 4, Percent: 1}
-	unit6   = Component{Prec: 6, Percent: 1}
-	unitPct = Component{Prec: 2, Percent: 1, PrintPercent: true}
-	hue     = Component{Prec: 2, Hue: true}
-	lab100  = Component{Prec: 2, Percent: 100}
-	lab125  = Component{Prec: 2, Percent: 125}
-	free4   = Component{Prec: 4}
-	free2   = Component{Prec: 2}
-	free6   = Component{Prec: 6}
+	unit     = Component{Prec: 4, Percent: 1}
+	unit6    = Component{Prec: 6, Percent: 1}
+	unitPct  = Component{Prec: 2, Percent: 1, PrintPercent: true}
+	unitPct9 = Component{Prec: 9, Percent: 1, PrintPercent: true}
+	hue      = Component{Prec: 2, Hue: true}
+	hue9     = Component{Prec: 9, Hue: true}
+	lab100   = Component{Prec: 2, Percent: 100}
+	lab125   = Component{Prec: 2, Percent: 125}
+	free4    = Component{Prec: 4}
+	free2    = Component{Prec: 2}
+	free6    = Component{Prec: 6}
 )
 
 func three(f func(Color) (float64, float64, float64)) func(Color) []float64 {
@@ -183,7 +185,10 @@ var Models = []Model{
 	{Name: "oklch", Family: FamilyPerceptual, Format: Color.String},
 	{Name: "okhsl", SRGB: true, Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsl), From: from3(FromOkhsl)},
 	{Name: "okhsv", SRGB: true, Family: FamilyPerceptual, Components: []Component{hue, unitPct, unitPct}, To: three(Color.Okhsv), From: from3(FromOkhsv)},
+	{Name: "okhwb", SRGB: true, Family: FamilyPerceptual, Components: []Component{hue9, unitPct9, unitPct9}, To: three(Color.Okhwb), From: from3(FromOkhwb)},
 	{Name: "cam16-ucs", Family: FamilyPerceptual, Components: []Component{lab100, free2, free2}, To: three(Color.CAM16UCS), From: from3(FromCAM16UCS)},
+	{Name: "dlab", Family: FamilyPerceptual, Components: []Component{lab100, free2, free2}, To: three(Color.Din99o), From: from3(FromDin99o)},
+	{Name: "dlch", Family: FamilyPerceptual, Components: []Component{lab100, free2, hue}, To: three(Color.Din99oLCh), From: from3(fromDin99oLCh)},
 	{Name: "hct", Family: FamilyPerceptual, Components: []Component{hue, free2, lab100}, To: three(Color.HCT), From: from3(FromHCT)},
 	{Name: "jzazbz", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.Jzazbz), From: from3(FromJzazbz)},
 	{
@@ -191,6 +196,7 @@ var Models = []Model{
 		From: from3(func(j, c, h float64) Color { a, b := polar(c, h); return FromJzazbz(j, a, b) }),
 	},
 	{Name: "ictcp", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.ICtCp), From: from3(FromICtCp)},
+	{Name: "xyb", Family: FamilyPerceptual, Components: []Component{free6, free6, free6}, To: three(Color.XYB), From: from3(FromXYB)},
 
 	{Name: "yiq", SRGB: true, Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YIQ), From: from3(FromYIQ)},
 	{Name: "yuv", SRGB: true, Family: FamilyVideo, Components: []Component{free4, free4, free4}, To: three(Color.YUV), From: from3(FromYUV)},

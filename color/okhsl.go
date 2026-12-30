@@ -220,6 +220,22 @@ func FromOkhsv(h, s, v float64) Color {
 	return OKLCH(ln*scale, ch*scale, hue)
 }
 
+// Okhwb returns hue in degrees and whiteness and blackness 0…1, from the clamped sRGB colour.
+func (c Color) Okhwb() (h, w, bl float64) {
+	h, s, v := c.Okhsv()
+	return h, (1 - s) * v, 1 - v
+}
+
+// FromOkhwb builds an opaque colour from Okhwb: hue in degrees, whiteness and blackness 0…1.
+func FromOkhwb(h, w, bl float64) Color {
+	v := 1 - bl
+	s := 0.0
+	if v != 0 {
+		s = 1 - w/v
+	}
+	return FromOkhsv(h, s, v)
+}
+
 // clampSRGB is c clamped into the sRGB cube, as models defined on sRGB read it.
 func (c Color) clampSRGB() Color {
 	r, g, b := c.SRGB()

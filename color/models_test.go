@@ -193,3 +193,20 @@ func TestModelByName(t *testing.T) {
 		t.Errorf("ModelByName(no-such-model) = %v, %v", m, ok)
 	}
 }
+
+// Printed Okhwb keeps enough precision for a 1e-9 OKLab round trip.
+func TestOkhwb_PrintedNotationRoundTrip(t *testing.T) {
+	c := MustParse("oklch(70% 0.1 30)")
+	m, ok := ModelByName("okhwb")
+	if !ok {
+		t.Fatal("okhwb is not registered")
+	}
+	notation := m.String(c)
+	back, err := Parse(notation)
+	if err != nil {
+		t.Fatalf("Parse(%q) = %v", notation, err)
+	}
+	if d := deltaEOK(c, back); d > 1e-9 {
+		t.Errorf("%s → %q → %s, ΔE %.3g", c.String(), notation, back.String(), d)
+	}
+}

@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-// modelRefsFile holds outside libraries’ outputs, one `model hex v1 v2 v3` row per line: culori 4.0.2, hsluv 1.0.1, material-color-utilities 0.3.0, color-convert 3.1.0, colorjs.io 0.6.1 (rec2020, lch) and colour-science 0.4.6.
+// modelRefsFile holds one model/hex/v1/v2/v3 row per reference: culori 4.0.2, culors 1.7.0 (dlab, dlch, xyb), palette 0.7.7 (okhwb), hsluv 1.0.1, material-color-utilities 0.3.0, color-convert 3.1.0, colorjs.io 0.6.1 and colour-science 0.4.6.
 const modelRefsFile = "testdata/model-refs.tsv"
 
 type modelRef struct {
@@ -47,7 +47,8 @@ func modelRefs(t *testing.T) []modelRef {
 var modelTolerance = map[string]float64{
 	"lab": 1e-5, "lch": 1e-5,
 	"dci-p3": 1e-4, "acescg": 1e-4, "xyy": 1e-4, "luv": 3e-4, "lchuv": 3e-4, "hunter-lab": 2e-4, "cam16-ucs": 1e-3,
-	"hct": 1e-3, "okhsl": 1e-5, "okhsv": 1e-3, "jzazbz": 1e-3,
+	"hct": 1e-3, "okhsl": 1e-5, "okhsv": 1e-3, "okhwb": 1e-3, "jzazbz": 1e-3,
+	"dlab": 1e-5, "dlch": 1e-5, "xyb": 1e-6,
 }
 
 const (
@@ -58,6 +59,7 @@ const (
 var skipRefs = map[string]string{
 	"okhsl #0000ff": pastBlueCusp,
 	"okhsv #0000ff": pastBlueCusp,
+	"okhwb #0000ff": pastBlueCusp,
 }
 
 func TestModels_MatchReferences(t *testing.T) {

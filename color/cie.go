@@ -201,3 +201,54 @@ func FromHunterLab(l, a, b float64) Color {
 func hunterK() (ka, kb float64) {
 	return 175.0 / 198.04 * (whiteD65[0] + whiteD65[1]) * 100, 70.0 / 218.11 * (whiteD65[1] + whiteD65[2]) * 100
 }
+
+const din99Theta = 26 * math.Pi / 180
+
+var din99Factor = 100 / math.Log(139.0/100.0)
+
+// Din99o returns DIN99o Lab D65: L 0…100, a and b unbounded.
+func (c Color) Din99o() (l, a, b float64) {
+	l, ch, h := c.Din99oLCh()
+	if ch == 0 {
+		return l, 0, 0
+	}
+	a, b = polar(ch, h)
+	return l, a, b
+}
+
+// FromDin99o builds an opaque colour from DIN99o Lab D65.
+func FromDin99o(l, a, b float64) Color {
+	ch := math.Hypot(a, b)
+	h := 0.0
+	if ch != 0 {
+		h = math.Mod(math.Atan2(b, a)*180/math.Pi+360, 360)
+	}
+	return fromDin99oLCh(l, ch, h)
+}
+
+// Din99oLCh returns DIN99o in polar form: L 0…100, chroma and hue in degrees.
+func (c Color) Din99oLCh() (l, ch, h float64) {
+	labL, a, b := c.LabD65()
+	cosT, sinT := math.Cos(din99Theta), math.Sin(din99Theta)
+	e := a*cosT + b*sinT
+	f := 0.83 * (b*cosT - a*sinT)
+	g := math.Hypot(e, f)
+	l = din99Factor * math.Log(1+0.0039*labL)
+	ch = math.Log(1+0.075*g) / 0.0435
+	if ch <= 1e-7 {
+		return l, 0, 0
+	}
+	h = math.Mod(math.Atan2(f, e)*180/math.Pi+26+360, 360)
+	return l, ch, h
+}
+
+func fromDin99oLCh(l, ch, h float64) Color {
+	labL := (math.Exp(l/din99Factor) - 1) / 0.0039
+	g := (math.Exp(0.0435*ch) - 1) / 0.075
+	hr := (h - 26) * math.Pi / 180
+	e, f := g*math.Cos(hr), g*math.Sin(hr)
+	cosT, sinT := math.Cos(din99Theta), math.Sin(din99Theta)
+	a := e*cosT - (f/0.83)*sinT
+	b := e*sinT + (f/0.83)*cosT
+	return FromLabD65(labL, a, b)
+}
