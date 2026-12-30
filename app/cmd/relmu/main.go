@@ -229,8 +229,7 @@ func dropTime(groups []string, attr slog.Attr) slog.Attr {
 
 // paletteError words a decode failure: a YAML type mismatch means the file is not a relmu palette.
 func paletteError(origin string, err error) error {
-	var typeErr *yaml.TypeError
-	if errors.As(err, &typeErr) {
+	if _, ok := errors.AsType[*yaml.TypeError](err); ok {
 		return errors.New(i18n.Tf("%s is not a relmu palette; convert it with relmu convert --to relmu.", origin))
 	}
 	return err

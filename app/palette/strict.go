@@ -106,8 +106,7 @@ func strictMerged(n *yaml.Node, t reflect.Type) error {
 // yamlFields maps the names a struct declares in its yaml tags to their fields.
 func strictFields(t reflect.Type) map[string]reflect.StructField {
 	fields := map[string]reflect.StructField{}
-	for i := range t.NumField() {
-		f := t.Field(i)
+	for f := range t.Fields() {
 		if !f.IsExported() {
 			continue
 		}

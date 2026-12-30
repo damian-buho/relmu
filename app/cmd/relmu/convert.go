@@ -221,8 +221,7 @@ func (a *app) convertTo(reg *format.Registry, to, templates string, options map[
 	if errors.Is(err, format.ErrBelowTier) {
 		return nil, &exitError{code: exitBelowTier, err: err}
 	}
-	var ue format.UsageError
-	if errors.As(err, &ue) {
+	if ue, ok := errors.AsType[format.UsageError](err); ok {
 		return nil, &exitError{code: exitUsage, err: ue}
 	}
 	return files, err

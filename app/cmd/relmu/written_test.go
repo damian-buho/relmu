@@ -172,8 +172,7 @@ func TestBuild_BrokenStateFile(t *testing.T) {
 
 // exitCodeOf is the exit code an error carries, 0 for none.
 func exitCodeOf(err error) int {
-	var ee *exitError
-	if errors.As(err, &ee) {
+	if ee, ok := errors.AsType[*exitError](err); ok {
 		return ee.code
 	}
 	return 0

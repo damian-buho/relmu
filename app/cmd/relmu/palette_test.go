@@ -495,7 +495,7 @@ func TestBuild_TargetGamut(t *testing.T) {
 	}
 	wide := color.MustParse("color(display-p3 1 0.4 0)")
 	beyond := false
-	for _, line := range strings.Split(readFile(t, filepath.Join(dir, "wide.css")), "\n") {
+	for line := range strings.SplitSeq(readFile(t, filepath.Join(dir, "wide.css")), "\n") {
 		if v, ok := strings.CutPrefix(strings.TrimSpace(line), "--ember-accent: "); ok {
 			c := color.MustParse(strings.TrimSuffix(v, ";"))
 			if !gamut.In(c, color.DisplayP3, gamut.Eps) {

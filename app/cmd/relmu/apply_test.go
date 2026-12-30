@@ -119,7 +119,7 @@ func TestEnv_Shells(t *testing.T) {
 	if !strings.Contains(sh, "export RELMU_BG_HEX="+m["RELMU_BG_HEX"]+"\n") || !strings.Contains(fish, "set -gx RELMU_BG_HEX '"+m["RELMU_BG_HEX"]+"'\n") {
 		t.Errorf("sh %q\nfish %q", sh, fish)
 	}
-	for _, line := range strings.Split(strings.TrimSuffix(fish, "\n"), "\n") {
+	for line := range strings.SplitSeq(strings.TrimSuffix(fish, "\n"), "\n") {
 		if !strings.Contains(line, " '") || !strings.HasSuffix(line, "'") {
 			t.Errorf("fish line %q is not quoted", line)
 		}

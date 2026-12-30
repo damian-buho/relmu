@@ -208,8 +208,8 @@ func (p *parser) number(t token, pct float64) (float64, error) {
 func (p *parser) hue(t token) (float64, error) {
 	units := map[string]float64{"deg": 1, "grad": 0.9, "rad": 180 / math.Pi, "turn": 360}
 	for _, u := range []string{"grad", "turn", "deg", "rad"} {
-		if strings.HasSuffix(t.text, u) {
-			v, err := p.number(token{text: strings.TrimSuffix(t.text, u), pos: t.pos}, math.NaN())
+		if before, ok := strings.CutSuffix(t.text, u); ok {
+			v, err := p.number(token{text: before, pos: t.pos}, math.NaN())
 			return v * units[u], err
 		}
 	}

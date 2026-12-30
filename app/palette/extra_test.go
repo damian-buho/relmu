@@ -5,6 +5,7 @@
 package palette
 
 import (
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -37,9 +38,7 @@ func compileProbe(t *testing.T, base *rules.Set, name, applies, level, pass stri
 	t.Helper()
 	packs := map[string]*rules.Pack{}
 	if base != nil {
-		for k, v := range base.Packs {
-			packs[k] = v
-		}
+		maps.Copy(packs, base.Packs)
 	}
 	spec := rules.GateSpec{Level: level, Applies: applies, Pass: pass}
 	if applies == rules.AppliesHues {
@@ -681,9 +680,9 @@ func TestReport_MarkdownSections(t *testing.T) {
 				{Tag: "bg", Hex: "#000", Source: Source{Kind: SourceGenerated, Tone: "s", Hue: new(0.0)}, WCAG: 15, APCA: 100, Tier: GroupText, Pass: &no},
 			},
 			TextOnBackground: []PairReport{
-				{RulePair: RulePair{FG: "fg", BG: "bg", Tier: GroupText, Hard: true}, Pass: true},
-				{RulePair: RulePair{FG: "fg", BG: "bg", Tier: GroupText, Hard: true}, Pass: false},
-				{RulePair: RulePair{FG: "fg", BG: "bg", Tier: GroupText, Hard: false}, Pass: false},
+				{FG: "fg", BG: "bg", Tier: GroupText, Hard: true, Pass: true},
+				{FG: "fg", BG: "bg", Tier: GroupText, Hard: true, Pass: false},
+				{FG: "fg", BG: "bg", Tier: GroupText, Hard: false, Pass: false},
 			},
 			Closest: []HuePair{{A: "teal", B: cyanTag, DeltaE: 0.02, Distinct: false}},
 			StatusColors: []VisionPair{
@@ -691,8 +690,8 @@ func TestReport_MarkdownSections(t *testing.T) {
 				{A: "a", B: "b", Seen: map[string]VisionMeasure{}, Pass: false, Hard: true},
 				{A: "a", B: "b", Seen: map[string]VisionMeasure{}, Pass: false, Hard: false},
 			},
-			Adjustments: []AdjustmentReport{{Adjustment: Adjustment{Tag: "fg", From: color.MustParse("#111111"), To: color.MustParse("#eeeeee"), Tiers: []string{GroupText}}, Change: ChangeLighter}},
-			Mapped:      []MappingReport{{Mapping: Mapping{Tag: "fg", From: color.MustParse("#111111"), To: color.MustParse("#222222"), DeltaE: 0.01}, FromOKLCH: "a", ToOKLCH: "b", FromHex: "#111111", ToHex: "#222222"}},
+			Adjustments: []AdjustmentReport{{Tag: "fg", From: color.MustParse("#111111"), To: color.MustParse("#eeeeee"), Tiers: []string{GroupText}, Change: ChangeLighter}},
+			Mapped:      []MappingReport{{Tag: "fg", From: color.MustParse("#111111"), To: color.MustParse("#222222"), DeltaE: 0.01, FromOKLCH: "a", ToOKLCH: "b", FromHex: "#111111", ToHex: "#222222"}},
 		}},
 		Wider: []*Report{{Name: "wider", Gamut: color.DisplayP3.Name}},
 	}

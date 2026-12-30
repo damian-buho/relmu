@@ -31,8 +31,8 @@ func sampleReport() *palette.Report {
 	mix := &palette.MixSource{A: inkName, B: "paper", Percent: 25, Space: "oklab"}
 	failing := func(hard bool, fix *palette.PairFix) palette.PairReport {
 		return palette.PairReport{
-			RulePair: palette.RulePair{FG: "fg", BG: "bg", Tier: tierBody, Hard: hard},
-			FGHex:    hexWhite, BGHex: hexBlack, WCAG: 1.5, APCA: 10, Pass: false, Fix: fix,
+			FG: "fg", BG: "bg", Tier: tierBody, Hard: hard,
+			FGHex: hexWhite, BGHex: hexBlack, WCAG: 1.5, APCA: 10, Pass: false, Fix: fix,
 		}
 	}
 	seen := map[string]palette.VisionMeasure{
@@ -66,9 +66,9 @@ func sampleReport() *palette.Report {
 			TextOnBackground: []palette.PairReport{
 				failing(true, &palette.PairFix{Tag: "fg", Hex: hexEEE, Change: palette.ChangeLighter}),
 				failing(true, &palette.PairFix{Tag: "bg", Hex: "#111111", Change: palette.ChangeDarker}),
-				{RulePair: palette.RulePair{FG: "fg", BG: "bg", Tier: tierBody}, FGHex: hexWhite, BGHex: hexBlack, WCAG: 5, APCA: 40, Pass: false},
-				{RulePair: palette.RulePair{FG: "fg", BG: "bg", Tier: tierBody}, FGHex: hexWhite, BGHex: hexBlack, WCAG: 21, APCA: 100, Pass: true},
-				{RulePair: palette.RulePair{FG: "fg", BG: "bg-element", Tier: tierText}, FGHex: hexWhite, BGHex: hexBlack, WCAG: 21, APCA: 100, Pass: true},
+				{FG: "fg", BG: "bg", Tier: tierBody, FGHex: hexWhite, BGHex: hexBlack, WCAG: 5, APCA: 40, Pass: false},
+				{FG: "fg", BG: "bg", Tier: tierBody, FGHex: hexWhite, BGHex: hexBlack, WCAG: 21, APCA: 100, Pass: true},
+				{FG: "fg", BG: "bg-element", Tier: tierText, FGHex: hexWhite, BGHex: hexBlack, WCAG: 21, APCA: 100, Pass: true},
 			},
 			Closest: []palette.HuePair{{A: "a", B: "b", DeltaE: 0.01, LookAlike: true}},
 			StatusColors: []palette.VisionPair{
@@ -76,12 +76,12 @@ func sampleReport() *palette.Report {
 				{A: "a", B: "b", Seen: seen, Pass: false, Hard: false},
 			},
 			Adjustments: []palette.AdjustmentReport{
-				{Adjustment: palette.Adjustment{Tag: "fg", Tiers: []string{tierBody}}, Change: palette.ChangeLighter, FromHex: hexEEE, ToHex: hexWhite},
-				{Adjustment: palette.Adjustment{Tag: "fg", Tiers: []string{tierBody}}, Change: palette.ChangeDarker, FromHex: hexEEE, ToHex: hexDDD},
-				{Adjustment: palette.Adjustment{Tag: "fg", Tiers: []string{tierBody}}, Change: palette.ChangeMoreColourful, FromHex: hexEEE, ToHex: hexDDD},
-				{Adjustment: palette.Adjustment{Tag: "fg", Tiers: []string{"distinct from a"}, Note: "no lightness passes, best effort"}, Change: palette.ChangeLessColourful, FromHex: hexEEE, ToHex: hexDDD},
+				{Tag: "fg", Tiers: []string{tierBody}, Change: palette.ChangeLighter, FromHex: hexEEE, ToHex: hexWhite},
+				{Tag: "fg", Tiers: []string{tierBody}, Change: palette.ChangeDarker, FromHex: hexEEE, ToHex: hexDDD},
+				{Tag: "fg", Tiers: []string{tierBody}, Change: palette.ChangeMoreColourful, FromHex: hexEEE, ToHex: hexDDD},
+				{Tag: "fg", Tiers: []string{"distinct from a"}, Note: "no lightness passes, best effort", Change: palette.ChangeLessColourful, FromHex: hexEEE, ToHex: hexDDD},
 			},
-			Mapped: []palette.MappingReport{{Mapping: palette.Mapping{Tag: "fg", DeltaE: 0.012}, FromOKLCH: "oklch(1 0 0)", ToOKLCH: "oklch(1 0 0)", FromHex: hexWhite, ToHex: "#fefefe"}},
+			Mapped: []palette.MappingReport{{Tag: "fg", DeltaE: 0.012, FromOKLCH: "oklch(1 0 0)", ToOKLCH: "oklch(1 0 0)", FromHex: hexWhite, ToHex: "#fefefe"}},
 		}},
 		Wider: []*palette.Report{{
 			Name: "demo", Gamut: color.SRGBSpace.Name,
@@ -192,7 +192,7 @@ func TestReport_Helpers(t *testing.T) {
 	a.adjustments(shown{vr: palette.VariantReport{}})
 	a.statusColours(shown{vr: palette.VariantReport{}})
 	a.lookAlike(shown{vr: palette.VariantReport{}})
-	_, _ = a.findings(&palette.Report{Wider: []*palette.Report{{Name: "w", Variants: []palette.VariantReport{{Name: "v", TextOnBackground: []palette.PairReport{{RulePair: palette.RulePair{FG: "fg", BG: "bg", Tier: tierBody, Hard: true}, Pass: false}}}}}}})
+	_, _ = a.findings(&palette.Report{Wider: []*palette.Report{{Name: "w", Variants: []palette.VariantReport{{Name: "v", TextOnBackground: []palette.PairReport{{FG: "fg", BG: "bg", Tier: tierBody, Hard: true, Pass: false}}}}}}})
 	if got := a.fixWords(sampleReport().Variants[0].TextOnBackground[0]); !strings.Contains(got, "make it lighter") {
 		t.Errorf("fixWords = %q", got)
 	}

@@ -177,7 +177,7 @@ func TestContrast_TSVGroupsTiers(t *testing.T) {
 		t.Errorf("body and critical do not share a row:\n%s", out)
 	}
 	seen := map[string]bool{}
-	for _, line := range strings.Split(out, "\n") {
+	for line := range strings.SplitSeq(out, "\n") {
 		f := strings.Split(line, "\t")
 		if len(f) != 3 || (f[0] != "nearest" && f[0] != "nearest-background") {
 			continue

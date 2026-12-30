@@ -157,7 +157,7 @@ func TestProject(t *testing.T) {
 // PalettePath maps pack:<pack>/<palette> into the pack’s palettes directory and refuses anything leaving it.
 func TestPalettePath(t *testing.T) {
 	const notRef = "is not pack:"
-	found := []Pack{{Meta: Meta{Name: "extras"}, Dir: "/p/extras"}}
+	found := []Pack{{Name: "extras", Dir: "/p/extras"}}
 	if f, ok, err := PalettePath(found, "deus.yaml"); ok || err != nil || f != "" {
 		t.Errorf("plain path: %q %v %v", f, ok, err)
 	}

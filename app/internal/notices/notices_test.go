@@ -20,7 +20,7 @@ func TestModules_MatchTheBuild(t *testing.T) {
 		t.Fatal(err)
 	}
 	var want []string
-	for _, line := range strings.Split(string(out), "\n") {
+	for line := range strings.SplitSeq(string(out), "\n") {
 		if line != "" && !slices.Contains(want, line) {
 			want = append(want, line)
 		}

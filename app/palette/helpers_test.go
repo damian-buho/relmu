@@ -127,7 +127,7 @@ func TestStrict(t *testing.T) {
 	if err := strict(parseNode(t, "a: 1\n"), nil); err != nil {
 		t.Errorf("nil type: %v", err)
 	}
-	inner := reflect.TypeOf(strictInner{})
+	inner := reflect.TypeFor[strictInner]()
 	ok := parseNode(t, "name: ok\n")
 	if err := strict(ok, inner); err != nil {
 		t.Errorf("valid mapping: %v", err)
@@ -135,14 +135,14 @@ func TestStrict(t *testing.T) {
 	if err := strict(parseNode(t, "bad: 1\n"), inner); err == nil || !strings.Contains(err.Error(), "field bad not found") {
 		t.Errorf("unknown struct field: %v", err)
 	}
-	mapType := reflect.TypeOf(map[string]strictInner{})
+	mapType := reflect.TypeFor[map[string]strictInner]()
 	if err := strict(parseNode(t, "a:\n  name: ok\n"), mapType); err != nil {
 		t.Errorf("valid map: %v", err)
 	}
 	if err := strict(parseNode(t, "a:\n  bad: 1\n"), mapType); err == nil || !strings.Contains(err.Error(), "field bad not found") {
 		t.Errorf("bad map value: %v", err)
 	}
-	seqType := reflect.TypeOf([]strictInner{})
+	seqType := reflect.TypeFor[[]strictInner]()
 	if err := strict(parseNode(t, "- name: ok\n"), seqType); err != nil {
 		t.Errorf("valid sequence: %v", err)
 	}

@@ -245,7 +245,7 @@ func (a *app) helpText(c *cobra.Command, concise bool) string {
 	if words := c.Annotations[wordsAnnotation]; words != "" && !concise {
 		section(i18n.T("Words used here:"))
 		var rows [][2]string
-		for _, w := range strings.Split(words, ",") {
+		for w := range strings.SplitSeq(words, ",") {
 			t, _ := lookup(w)
 			rows = append(rows, [2]string{styleLabel.Render(t.Name), firstSentence(t.Definition)})
 		}

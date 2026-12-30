@@ -646,11 +646,11 @@ func (a *app) textOnBackground(s shown) {
 			}
 		}
 		if len(ps) > 1 && all {
-			samples := ""
+			var samples strings.Builder
 			for _, p := range ps {
-				samples += a.tight("Aa", p.FGHex, p.BGHex)
+				samples.WriteString(a.tight("Aa", p.FGHex, p.BGHex))
 			}
-			rows = append(rows, []string{samples, i18n.Tf("%d texts on %s", len(ps), where), i18n.T("readable"), i18n.Tf("lowest %s", ratio(lowest.WCAG)), need(s.vr.Floors, lowest.Tier)})
+			rows = append(rows, []string{samples.String(), i18n.Tf("%d texts on %s", len(ps), where), i18n.T("readable"), i18n.Tf("lowest %s", ratio(lowest.WCAG)), need(s.vr.Floors, lowest.Tier)})
 			continue
 		}
 		for _, p := range ps {

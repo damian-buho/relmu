@@ -347,8 +347,7 @@ func (a *app) renderConfig(cfg *hostconfig.Config, cfgPath, origin, targetsDir, 
 		if errors.Is(err, format.ErrBelowTier) {
 			return nil, &exitError{code: exitBelowTier, err: fmt.Errorf("target %s: %w", t.Name, err)}
 		}
-		var ue format.UsageError
-		if errors.As(err, &ue) {
+		if ue, ok := errors.AsType[format.UsageError](err); ok {
 			return nil, &exitError{code: exitUsage, err: fmt.Errorf("target %s: %w", t.Name, ue)}
 		}
 		if err != nil {

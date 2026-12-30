@@ -173,13 +173,14 @@ func (a *app) showGenerated(report *palette.Report) {
 			tags[t.Tag] = t
 		}
 		bg := tags["bg"].Hex
-		line := "  " + styleLabel.Render(fmt.Sprintf("%-6s", v.Name)) + " "
+		var line strings.Builder
+		line.WriteString("  " + styleLabel.Render(fmt.Sprintf("%-6s", v.Name)) + " ")
 		for _, tag := range []string{"fg", "fg-muted", "accent", "error", "warning", "success", "red", "orange", "yellow", "green", "cyan", "blue", "purple"} {
 			if t, ok := tags[tag]; ok {
-				line += a.chip(tag, t.Hex, bg)
+				line.WriteString(a.chip(tag, t.Hex, bg))
 			}
 		}
-		fmt.Fprintln(a.stdout, line)
+		fmt.Fprintln(a.stdout, line.String())
 	}
 	fmt.Fprintln(a.stdout, "\n"+i18n.T("Save it: run the same command with > mine.yaml, then relmu use mine.yaml."))
 }

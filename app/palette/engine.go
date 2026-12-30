@@ -136,12 +136,8 @@ func Resolve(p *Palette, opt Options) (*Theme, error) {
 		t.floors[name] = map[string]float64{"wcag": f.WCAG, "apca": f.APCA}
 	}
 	t.tiers = map[string]string{}
-	for k, v := range opt.Vocabulary.Tiers {
-		t.tiers[k] = v
-	}
-	for k, v := range p.Tiers {
-		t.tiers[k] = v
-	}
+	maps.Copy(t.tiers, opt.Vocabulary.Tiers)
+	maps.Copy(t.tiers, p.Tiers)
 	t.surfaces = opt.Rules.Strings("surfaces", "tag")
 	if p.Surfaces != nil {
 		t.surfaces = p.Surfaces

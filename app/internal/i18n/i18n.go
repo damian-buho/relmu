@@ -39,7 +39,7 @@ func Init(getenv func(string) string) string {
 
 func pick(getenv func(string) string) string {
 	for _, key := range []string{"LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"} {
-		for _, tag := range strings.Split(getenv(key), ":") {
+		for tag := range strings.SplitSeq(getenv(key), ":") {
 			code := strings.ToLower(strings.SplitN(strings.SplitN(tag, ".", 2)[0], "_", 2)[0])
 			if code == "" || code == "c" || code == "posix" {
 				continue
