@@ -99,3 +99,5 @@ google.golang.org/protobuf v1.36.10/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 kiota.ch/damian-buho/relmu v0.108.2 h1:UOaa1eMtI2DMpompLZoNu1h5UB+zW/vq7ZDvAaQjTqg=
 kiota.ch/damian-buho/relmu v0.108.2/go.mod h1:pra5hfDIuJJRZg37x+wpYXX6Dweixli0rlIZqeo5nbU=
+kiota.ch/damian-buho/relmu v0.110.0 h1:8D6iPVFVqDaSEIGh+fMQKgw7COIib14WjuX5JXfX3Ic=
+kiota.ch/damian-buho/relmu v0.110.0/go.mod h1:pra5hfDIuJJRZg37x+wpYXX6Dweixli0rlIZqeo5nbU=
