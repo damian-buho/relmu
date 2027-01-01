@@ -10,7 +10,7 @@ require (
 	cel.dev/cel-go v0.33.5
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.2
-	charm.land/lipgloss/v2 v2.1.1
+	charm.land/lipgloss/v2 v2.1.2
 	github.com/Nadim147c/material/v3 v3.1.2
 	github.com/cbroglie/mustache v1.4.2
 	github.com/charmbracelet/colorprofile v0.4.3
