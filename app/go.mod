@@ -23,8 +23,10 @@ require (
 	golang.org/x/image v0.49.0
 	golang.org/x/mod v0.44.0
 	golang.org/x/text v0.45.0
-	kiota.ch/damian-buho/relmu v0.110.0
+	kiota.ch/damian-buho/relmu v0.110.1
 )
+
+replace kiota.ch/damian-buho/relmu => ..
 
 require (
 	cel.dev/expr v0.25.1 // indirect
